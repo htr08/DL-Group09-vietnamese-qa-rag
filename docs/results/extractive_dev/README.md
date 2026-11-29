@@ -1,6 +1,6 @@
 # Chế độ trích xuất trên 30 câu dev (kiểm tra kỹ thuật)
 
-Kết quả của `notebooks/08_kaggle_extractive_dev_run.ipynb`, chạy trên Kaggle (Tesla T4) với dataset dựng từ commit `323599d` (truy hồi hiện hành của `main`) và checkpoint PhoBERT LR 5e-5, seed 12 của A (`run_manifest.json`: fingerprint `3e04aedb82c6…`).
+Kết quả của `notebooks/08_kaggle_extractive_dev_run.ipynb`, chạy trên Kaggle (Tesla T4) với dataset dựng từ commit `323599d` (truy hồi hiện hành của `main`) và checkpoint PhoBERT LR 5e-5, seed 12 của A thuộc đợt huấn luyện lịch sử (W&B `i0pttl2l`; `run_manifest.json`: fingerprint `3e04aedb82c6…`). **Đây không phải bản V2 chính thức của A** (xem mục "Checkpoint" bên dưới); số liệu cần chạy lại với V2 trước khi đưa vào báo cáo.
 
 | File | Nội dung |
 |---|---|
@@ -31,3 +31,20 @@ Lưu ý khi dùng:
 - Lần chạy này thay lần chạy trước (mã `main` lúc đó, RRF xếp BM25 trước khi đồng điểm). Đổi tie-break làm top-5 đổi thứ tự ở 21/30 câu nhưng không đổi câu trả lời, nhãn từ chối, EM và F1 của câu nào; thay đổi duy nhất là số câu có Khoản đúng ở hạng 1 (24 lên 25) và `score_diff` của hai câu (B33 từ 3,66 lên 5,08; C22 từ -4,65 lên -4,53).
 - Mã băm trong `code_snapshot` và `gold_dev_sha256_12` tính trên file có xuống dòng CRLF (dataset được dựng bằng `git archive` trên Windows). Sau khi chuẩn hóa xuống dòng, mọi file khớp commit `323599d`.
 - Trường `config.checkpoint` đã thay tên tài khoản Kaggle bằng `<kaggle-user>`.
+
+## Checkpoint
+
+Mã băm SHA-256 từng file nằm ở `extractive_dev_results.json`, mục `config.checkpoint_sha256`; so sánh với V2 ở `config.checkpoint_vs_official_v2`.
+
+| | Lần chạy này (lịch sử, `i0pttl2l`) | V2 chính thức (`A_QA_V2_FINAL_FOR_C.zip`, `j212ro7f`) |
+|---|---|---|
+| `model.safetensors` | `9b03a67fd6ef…` | `91da676e6e34…` |
+| `qa_head.pt` | `1226eccb3969…` | `9d322cc56b09…` |
+| `config.json` | `96a398dc1fd0…` | `5266845f82fe…` |
+| `tokenizer_config.json` | `e6a9eb7dfcdc…` | `1ab8f3d8190e…` |
+| `special_tokens_map.json` | không có | `d05497f1da52…` |
+| `added_tokens.json`, `bpe.codes`, `vocab.txt`, `qa_config.json`, `qa_dropout.pt` | giống V2 | giống |
+
+- Mã băm của lần chạy này được tính sau đó trên zip gốc A gửi (`phobert_qa_lr5e-5_seed12_FULL (2).zip`) và trên bản giải nén dùng để dựng Dataset Kaggle; hai bản khớp từng file. Notebook 08 lúc chạy chưa ghi mã băm nên chưa kiểm trực tiếp bản trên Kaggle. Từ bản notebook hiện tại, mã băm và kết quả so với V2 được ghi ngay lúc chạy.
+- V2 đạt EM 54,91 / F1 70,34 trên ViQuAD Dev (ngưỡng 0,2480, tinh chỉnh trên Dev); checkpoint lịch sử có F1 69,93 ở epoch 3 (`history.json`, ngưỡng và cách đo khác nên không so trực tiếp). B1 của chính V2 trên 30 câu dev (BM25 top-3, ngưỡng 0) là EM 63,33 / F1 78,98, thấp hơn B1 ở mục "Lưu ý" trên (70,00 / 86,73, checkpoint lịch sử). Hai bộ số này chưa so được với kết quả hybrid top-5 ở đây vì khác checkpoint.
+- Việc cần làm: chạy lại notebook 08 với `best_model` V2, thay các file kết quả và cập nhật mọi so sánh với B1 theo cùng một checkpoint.

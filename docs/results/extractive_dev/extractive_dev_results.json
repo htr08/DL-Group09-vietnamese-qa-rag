@@ -36,6 +36,42 @@
     "null_threshold": 0.0,
     "checkpoint": "/kaggle/input/datasets/<kaggle-user>/vi-qa-rag-extractive-rerun/kaggle_rerun_dataset/checkpoint/phobert_qa_lr5e-5_seed12/best_model",
     "real_checkpoint": true,
+    "checkpoint_sha256": {
+      "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+      "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "config.json": "96a398dc1fd0829fdba5c3883c1d32154d2f8e646093c6ea48b908cebf7434ec",
+      "model.safetensors": "9b03a67fd6efc5a648387c86d5166a67d62db6c7fb258f694a0189bb1ba046f4",
+      "qa_config.json": "adea17a0e0e2ad680eabd2a37d4d869fb3076a7696f1953638482a03aeeb48ee",
+      "qa_dropout.pt": "060dfaed0d3cdd05db7c074bb56c3334c1698ecd182e9ecf20f1d89a4787e02a",
+      "qa_head.pt": "1226eccb396915d87342b8b319f5e68c1c5f0fdb6d2c553094b8e6e6f3eae972",
+      "tokenizer_config.json": "e6a9eb7dfcdc2b0f83b8e72f189c9d972fc96d84395992cb60ea2e43da6c8c7f",
+      "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    },
+    "checkpoint_sha256_source": "tính sau lần chạy trên zip gốc A gửi (phobert_qa_lr5e-5_seed12_FULL (2).zip; run_manifest.json: fingerprint 3e04aedb82c6...) và trên bản giải nén dùng để dựng Dataset Kaggle, hai bản khớp từng file; notebook chưa ghi mã băm tại lúc chạy nên chưa kiểm trực tiếp bản trên Kaggle",
+    "checkpoint_vs_official_v2": {
+      "is_official_v2": false,
+      "official_v2_source": "A_QA_V2_FINAL_FOR_C.zip / official_checkpoint.json (A_v2_phobert_lr5e-5_seed12, W&B evaluation j212ro7f)",
+      "official_v2_sha256": {
+        "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+        "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+        "config.json": "5266845f82fee95fd82ab96e762e5ddeaf68ac8b86e55bac905a4f6c320dacb2",
+        "model.safetensors": "91da676e6e344893739a6b65aa251b11d82a390d3617ee12081edfcd4089fbf5",
+        "qa_config.json": "adea17a0e0e2ad680eabd2a37d4d869fb3076a7696f1953638482a03aeeb48ee",
+        "qa_dropout.pt": "060dfaed0d3cdd05db7c074bb56c3334c1698ecd182e9ecf20f1d89a4787e02a",
+        "qa_head.pt": "9d322cc56b09f43526f29e6925db1d6f8950162c6d6b259291f46d4a90c078e3",
+        "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+        "tokenizer_config.json": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+        "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+      },
+      "differing_files": [
+        "config.json",
+        "model.safetensors",
+        "qa_head.pt",
+        "special_tokens_map.json",
+        "tokenizer_config.json"
+      ],
+      "note": "Checkpoint LR 5e-5 seed 12 của đợt huấn luyện lịch sử (W&B i0pttl2l), không phải bản V2 chính thức."
+    },
     "n_chunks": 216
   },
   "load": {
