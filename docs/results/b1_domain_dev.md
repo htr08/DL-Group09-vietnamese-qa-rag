@@ -52,4 +52,7 @@ python scripts/run_b1_domain_dev.py --checkpoint "$CKPT" --top-k 3
 
 Điều kiện: index BM25 **216 chunks** đã tồn tại tại `data/index/domain` và script B1 ở `scripts/`. Không rebuild hay thay checkpoint để làm tài liệu.
 
-Gold và metadata chunk có hash khác giữa lịch sử và V2; không quy toàn bộ chênh lệch EM/F1 cho riêng checkpoint.
+Đã xác minh Gold Dev lịch sử và V2 có cùng nội dung: hash khác do CRLF/LF. BM25 có cùng SHA256. Checkpoint khác nhau; khác biệt decoder cũng cần được xem xét. Chưa có ablation tách riêng ảnh hưởng từng yếu tố. Không kết luận metadata chunk thay đổi nội dung chỉ từ khác biệt hash byte.
+
+
+Hai hash metadata chunk khớp các biến thể line ending của cùng nội dung. SHA256 chuẩn LF: `2ab38bf1d02f1436f86769acbdecc32cef5d878763951b3164463e9b3d3f12fb`.

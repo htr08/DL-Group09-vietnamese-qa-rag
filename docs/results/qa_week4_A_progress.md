@@ -88,24 +88,4 @@ Xem [QA V2](qa_v2/README.md).
 
 ## Đối chiếu các checkpoint lịch sử
 
-| Nguồn | W&B | EM (%) | F1 (%) | Threshold |
-|---|---|---:|---:|---:|
-| Tuần 3 LR 5e-5 | jrduerjp (training history) | 55,78 | 69,94 | -1,489326 |
-| Set 1 re-evaluation | Chưa xác định | 55,23844 | 70,09862 | -0,6444211006164551 |
-| Set 2 re-evaluation | Chưa xác định | 53,61272 | 68,76198 | -0,00926065444946289 |
-| Checkpoint Kaggle lịch sử | i0pttl2l | 56,68 | 70,80 | -1,6078 |
-
-Set 1 QA head SHA256:
-`9cd8c5f92ef9a7af8665b9664801bc58ae8b97b323633321cac8e5ada1ed3e95`.
-
-Set 2 QA head SHA256:
-`7db817d542f9c0021e93a39a540624268ca0ccbbabf8aa572469811690e1be69`.
-
-CSV lịch sử khớp 66/66 ID với Set 2, 3/66 ID với Set 1.
-Chưa xác minh độc lập toàn bộ provenance lịch sử.
-Không gán audit của V2 hoặc i0pttl2l cho CSV Set 2.
-
-W&B training run lịch sử:
-2e-5: w81nmhkx; 3e-5: o977pz63; 5e-5: jrduerjp.
-Các lượt chạy thiếu ID/log được giữ là evidence lịch sử.
-Không suy diễn nguyên nhân chênh lệch giữa các run.
+Xem [bảng provenance tập trung](qa_results_current_2026-11-25.md).

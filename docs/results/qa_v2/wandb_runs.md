@@ -17,15 +17,46 @@ Các ID sau được trích từ evaluation_record.json.
 | A_v2_xlmr_lr5e-5_seed12_nbest20 | 34.5737 | 41.7256 | 1.627282381 | [65osbily](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/65osbily) |
 
 
-## Evidence lịch sử và phần còn thiếu
 
-- Training Tuần 3: w81nmhkx, o977pz63, jrduerjp.
-- Checkpoint Kaggle lịch sử: i0pttl2l.
-- Checkpoint V2 dùng cho báo cáo Dev: evaluation j212ro7f.
-- Training run ID của V2 chưa được liên kết đầy đủ.
-- B1, bootstrap và error analysis có JSON evidence,
-  nhưng chưa xác nhận được W&B run ID tương ứng.
-- Chưa xác định nguyên nhân thiếu log lịch sử sau 21/11.
-- Không tạo ID hoặc log huấn luyện giả.
-- Chênh lệch các run lịch sử cùng cấu hình không phải
-  độ lệch chuẩn của thí nghiệm 3 seed V2.
+## Training, preprocessing va analysis runs
+
+| Experiment | W&B run |
+|---|---|
+| PhoBERT LR 2e-5 seed12 | [s7f3xdj7](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/s7f3xdj7) |
+| PhoBERT LR 3e-5 seed12 | [0m2fob0h](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/0m2fob0h) |
+| PhoBERT LR 5e-5 seed12 | [f14reeji](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/f14reeji) |
+| PhoBERT seed42 | [ni7xpzbg](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/ni7xpzbg) |
+| PhoBERT seed123 | [30stk87j](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/30stk87j) |
+| XLM-R V2 cu training | [eapdlg83](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/eapdlg83) |
+| NoSeg V2 training | [40yy80bv](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/40yy80bv) |
+| XLM-R V2 cu preprocessing | [vbo87dqg](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/vbo87dqg) |
+| NoSeg V2 preprocessing | [v26ubq20](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/v26ubq20) |
+| B1 Domain Dev | [1ooq4uiu](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/1ooq4uiu) |
+| Error analysis | [tosm1v4k](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/tosm1v4k) |
+| Bootstrap | [15jdh81r](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/15jdh81r) |
+| Decoder ablation | [k82psygj](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/k82psygj) |
+| Three-seed aggregation | [zgxrksmk](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/zgxrksmk) |
+| XLM-R subword moi training | [3gynf1gu](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/3gynf1gu) |
+| XLM-R subword moi evaluation | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
+
+Nguon: log notebook V2 goc va W&B API cua lan chay XLM-R moi.
+
+
+Tên run đã được cập nhật trên W&B ngày 29/11/2026.
+
+| Run ID | Display name |
+|---|---|
+| f14reeji | A_phobert_lr5e-5_seed12_train |
+| 40yy80bv | A_phobert_noseg_lr5e-5_seed12_train |
+| eapdlg83 | A_xlmr_wordboundary_lr5e-5_seed12_train |
+| 3gynf1gu | A_xlmr_subword_lr5e-5_seed12_train |
+
+Giữ nguyên run ID, metrics và checkpoint.
+
+
+## Evidence lich su
+
+- Training Tuan 3: w81nmhkx, o977pz63, jrduerjp.
+- Checkpoint Kaggle lich su: i0pttl2l.
+- Official V2: training f14reeji, evaluation j212ro7f.
+- Khong tron metrics cua cac checkpoint khac nhau.

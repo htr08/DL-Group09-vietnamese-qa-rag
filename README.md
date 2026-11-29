@@ -79,34 +79,27 @@ pytest
 | 2 | Huấn luyện PhoBERT ban đầu | **Đã huấn luyện**; số liệu lấy từ bộ evidence ngoài repository (mục 4.2) |
 | 2 | Viết câu hỏi và gán nhãn miền ứng dụng | A viết 33 câu và gán nhãn 33 câu của B. Tập **30 Dev / 70 Test** là bản Gold chính thức, đã có trong repository |
 | 2–3 | B1 (BM25 + PhoBERT) — Domain Dev | **V2: 216 chunks, Top-3, 30 câu; EM 63.33%, F1 78.98% tại threshold 0.** Tuned: EM 66.67%, F1 85.28%. |
-| 3 | Tuning PhoBERT với LR `2e-5`, `3e-5`, `5e-5`; n-best và no-answer threshold | **Đã thực hiện**; kết quả ở mục 4.2 |
+| 3 | Tuning PhoBERT với LR `2e-5`, `3e-5`, `5e-5`; n-best và no-answer threshold | **Đã thực hiện**; xem [LR grid V2](docs/results/qa_v2/README.md#learning-rate-grid) |
 | 3–4 | Phân tích lỗi, ablation và evidence | **V2: 66 mẫu có phân loại lỗi và giải thích; 18 mẫu cần xem xét Gold.** Có XLM-R, NoSeg, n-best và 3 seed. Experiment freeze chưa chốt. |
 
 **Gold miền ứng dụng:** `data/gold/gold_dev.jsonl` (**30 câu**) và `data/gold/gold_test.jsonl` (**70 câu**) là bản chính thức của nhóm. Mỗi câu có nhãn của tác giả và nhãn độc lập của người gán nhãn; bất đồng duy nhất (A04) được xử lý bằng resolution `rewritten` trong `data/gold/drafts/resolutions.jsonl`. Phép chia Dev/Test dùng seed 1102 và không để Khoản nào xuất hiện ở cả hai tập (`data/splits/gold_split.json`).
 
 ## 4. Dữ liệu và kết quả PhoBERT
 
-### Kết quả QA V2 — 26/11/2026
+### Kết quả QA V2 và XLM-R subword
 
-| Thí nghiệm | EM (%) | F1 (%) |
-|---|---:|---:|
-| PhoBERT LR 5e-5, seed 12 | 54.91 | 70.33 |
-| XLM-R | 34.57 | 41.73 |
-| PhoBERT NoSeg | 36.13 | 43.81 |
-| B1 Domain Dev, threshold 0 | 63.33 | 78.98 |
-| B1 Domain Dev, tuned | 66.67 | 85.28 |
+| Model / Seed | EM fixed 0 (%) | F1 fixed 0 (%) | EM tuned (%) | F1 tuned (%) | Threshold | F1 HasAns tuned (%) | F1 NoAns tuned (%) | Bootstrap 95% CI F1 (%) | W&B eval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
+| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | Chưa tính | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
 
-PhoBERT 3 seed (12/42/123):
-EM 55.43 +/- 0.56%;
-F1 70.01 +/- 0.40%.
+PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. 10.000 resamples theo cau hoi, seed 42; threshold da tune duoc giu co dinh khi bootstrap.
 
-W&B evaluation: [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f).
+Ket qua tuned la in-sample tren Dev. B1 Domain Dev: threshold 0 = 63.33/78.98; tuned = 66.67/85.28 (in-sample).
 
-Các kết quả đều trên Dev, không dùng Test để tuning.
+Chi tiet LR grid, seed stability, preprocessing va historical baselines: [QA V2](docs/results/qa_v2/README.md).
 
-Chi tiết: [QA V2](docs/results/qa_v2/README.md).
-
-Các kết quả tại mục 4.2-4.4 là evidence lịch sử.
+PhoBERT 3 seed (12/42/123): EM 55.43 +/- 0.56%; F1 70.01 +/- 0.40%.
 
 ### 4.1. Chia dữ liệu UIT-ViQuAD 2.0
 

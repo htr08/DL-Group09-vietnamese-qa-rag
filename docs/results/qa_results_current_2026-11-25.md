@@ -61,12 +61,13 @@ Nguồn mới: [QA V2](qa_v2/README.md).
 
 ## Đối chiếu các checkpoint lịch sử
 
-| Nguồn | W&B | EM (%) | F1 (%) | Threshold |
-|---|---|---:|---:|---:|
-| Tuần 3 LR 5e-5 | jrduerjp (training history) | 55,78 | 69,94 | -1,489326 |
-| Set 1 re-evaluation | Chưa xác định | 55,23844 | 70,09862 | -0,6444211006164551 |
-| Set 2 re-evaluation | Chưa xác định | 53,61272 | 68,76198 | -0,00926065444946289 |
-| Checkpoint Kaggle lịch sử | i0pttl2l | 56,68 | 70,80 | -1,6078 |
+| Nguồn | W&B | EM (%) | F1 (%) | Threshold | Nguồn số |
+|---|---|---:|---:|---:|---|
+| Tuần 3 training LR 5e-5 | jrduerjp | 54,26 | 69,53 | 0 | W&B training |
+| Tuần 3 re-evaluation LR 5e-5 | Chưa liên kết | 55,78 | 69,94 | -1,489326 | phobert_3lr_clean_dev_EVIDENCE.zip, ngoài repo |
+| Set 1 re-evaluation | Chưa xác định | 55,23844 | 70,09862 | -0,6444211 | Evidence lịch sử Set 1 |
+| Set 2 re-evaluation | Chưa xác định | 53,61272 | 68,76198 | -0,00926065 | Kaggle outputs/week4_phobert_error_analysis, ngoài repo |
+| Checkpoint Kaggle lịch sử | i0pttl2l | 56,68 | 70,80 | -1,6078 | Checkpoint/evaluation lịch sử theo review |
 
 Set 1 QA head SHA256:
 `9cd8c5f92ef9a7af8665b9664801bc58ae8b97b323633321cac8e5ada1ed3e95`.
@@ -74,14 +75,19 @@ Set 1 QA head SHA256:
 Set 2 QA head SHA256:
 `7db817d542f9c0021e93a39a540624268ca0ccbbabf8aa572469811690e1be69`.
 
-CSV lịch sử khớp 66/66 ID với Set 2, 3/66 ID với Set 1.
-Chưa xác minh độc lập toàn bộ provenance lịch sử.
-Không gán audit của V2 hoặc i0pttl2l cho CSV Set 2.
+QA head của i0pttl2l, SHA256: `1226eccb396915d87342b8b319f5e68c1c5f0fdb6d2c553094b8e6e6f3eae972`.
 
-W&B training run lịch sử:
-2e-5: w81nmhkx; 3e-5: o977pz63; 5e-5: jrduerjp.
-Các lượt chạy thiếu ID/log được giữ là evidence lịch sử.
-Không suy diễn nguyên nhân chênh lệch giữa các run.
+Nguồn ngoài repo: `phobert_qa_lr5e-5_seed12_FULL (2).zip`, entry `phobert_qa_lr5e-5_seed12/best_model/qa_head.pt`.
+Hash tính trực tiếp từ ZIP, khớp tiền tố reviewer cung cấp.
 
+Set 2 chưa có summary re-evaluation gốc được commit.
+Không trình bày số Set 2 như kết quả tái lập từ repo.
 
-Phân tích lỗi hiện hành: [CSV V2](viquad_66_error.csv). Nguồn chuẩn: [QA V2](qa_v2/README.md).
+CSV Set 2 khớp 66/66 ID với mẫu Set 2 và 3/66 ID với Set 1.
+Không gán audit V2 hoặc i0pttl2l cho CSV Set 2.
+
+Training IDs lịch sử: w81nmhkx, o977pz63, jrduerjp.
+Không suy diễn nguyên nhân chênh lệch các run.
+
+Phân tích hiện hành: [CSV V2](viquad_66_error.csv).
+Nguồn chuẩn: [QA V2](qa_v2/README.md).

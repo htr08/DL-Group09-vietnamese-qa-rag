@@ -1,0 +1,8 @@
+
+
+# QA evidence: preserve original exported artifact bytes
+docs/results/qa_v2/provenance/** -text
+docs/results/qa_v2/xlmr_subword/** -text
+
+# Canonical LF for the analyzed CSV
+docs/results/viquad_66_error.csv text eol=lf
