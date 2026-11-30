@@ -7,8 +7,10 @@ Sử dụng:
 """
 import argparse
 import json
+import math
 import pickle
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -38,9 +40,10 @@ CI_N_RESAMPLES = 10000
 CI_SEED = 42
 
 
-def paired_ci_info(comparison: str, scores_a: List[float], scores_b: List[float], metric: str = "Recall@5") -> Dict[str, Any]:
+def paired_ci_info(comparison: str, scores_a: List[float], scores_b: List[float],
+                   metric: str = "Recall@5", seed: int = CI_SEED) -> Dict[str, Any]:
     """Bootstrap CI 95% (ghép cặp) của chênh lệch metric giữa hai hệ thống trên cùng danh sách câu hỏi."""
-    ci = paired_bootstrap_diff_ci(scores_a, scores_b, n_resamples=CI_N_RESAMPLES, seed=CI_SEED)
+    ci = paired_bootstrap_diff_ci(scores_a, scores_b, n_resamples=CI_N_RESAMPLES, seed=seed)
     return {
         "comparison": comparison,
         "metric": metric,
@@ -49,7 +52,7 @@ def paired_ci_info(comparison: str, scores_a: List[float], scores_b: List[float]
         "ci_high": round(ci.high, 4),
         "confidence": 0.95,
         "n_resamples": CI_N_RESAMPLES,
-        "seed": CI_SEED,
+        "seed": seed,
         "is_significant": bool(ci.low > 0 or ci.high < 0),
     }
 
@@ -60,6 +63,19 @@ def normalize_text(text: str) -> str:
         return ""
     text = unicodedata.normalize("NFC", text)
     return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text).strip()
+
+
+def git_working_tree_dirty() -> Optional[bool]:
+    try:
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return bool(status.strip())
 
 
 # ---------------------------------------------------------------------------
@@ -260,10 +276,16 @@ def load_samsung_queries() -> List[Dict[str, Any]]:
                 continue
             item = json.loads(line)
             if item.get("in_scope", True):
-                # Hỗ trợ relevant_ids (danh sách các chunk hợp lệ) theo review PR #27 (§Điểm 2)
                 rel_ids = item.get("relevant_ids")
-                if not rel_ids:
-                    rel_ids = [item["relevant_id"]] if "relevant_id" in item else []
+                if rel_ids is None:
+                    rel_id = item.get("relevant_id")
+                    rel_ids = [rel_id] if rel_id is not None else []
+                if isinstance(rel_ids, str):
+                    rel_ids = [rel_ids]
+                if not isinstance(rel_ids, list) or not rel_ids or any(
+                    not isinstance(rel_id, str) or not rel_id.strip() for rel_id in rel_ids
+                ):
+                    raise ValueError(f"Câu {item.get('id', 'N/A')} phải có ít nhất một relevant_id không rỗng.")
                 queries.append({
                     "id": item.get("id"),
                     "question": normalize_text(item["question"]),
@@ -271,6 +293,7 @@ def load_samsung_queries() -> List[Dict[str, Any]]:
                     "relevant_ids": rel_ids,
                     "answerable": True,
                     "token_overlap_level": item.get("token_overlap_level", "unknown"),
+                    "query_latin_term_group": item.get("query_latin_term_group", "unknown"),
                     "answer": item.get("answer", ""),
                 })
     print(f"  Samsung queries: {len(queries)} câu hợp lệ dùng đánh giá")
@@ -280,18 +303,25 @@ def load_samsung_queries() -> List[Dict[str, Any]]:
 def validate_queries_against_index(queries: List[Dict[str, Any]], available_doc_ids: Set[str], corpus_name: str):
     """
     Kiểm tra mọi relevant_id/relevant_ids của các câu hỏi có tồn tại trong index hay không.
-    Theo review PR #27 (§Điểm 7), đảm bảo không có câu hỏi nào nhắm vào chunk không tồn tại.
     """
     if not available_doc_ids:
+        if queries:
+            raise ValueError(f"Index '{corpus_name}' rỗng; không thể kiểm tra relevant_id.")
         return
     missing = []
     for q in queries:
         r_ids = q.get("relevant_ids") or q.get("relevant_id")
         if isinstance(r_ids, str):
             r_ids = [r_ids]
+        if not isinstance(r_ids, (list, tuple)) or not r_ids or any(
+            not isinstance(rid, str) or not rid.strip() for rid in r_ids
+        ):
+            missing.append((q.get("id", "N/A"), ""))
+            continue
         for rid in r_ids:
-            # Kiểm tra khớp chính xác hoặc khớp tiền tố (với chunk sliding window / điều / khoản)
-            if rid not in available_doc_ids and not any(did.startswith(rid) for did in available_doc_ids):
+            if rid not in available_doc_ids and not any(
+                did.startswith(f"{rid}_") for did in available_doc_ids
+            ):
                 missing.append((q.get("id", "N/A"), rid))
     if missing:
         raise ValueError(
@@ -299,6 +329,154 @@ def validate_queries_against_index(queries: List[Dict[str, Any]], available_doc_
             + "\n".join(f"  - Câu {qid}: chunk ID '{rid}'" for qid, rid in missing)
         )
     print(f"  ✓ Kiểm tra toàn vẹn nhãn: Tất cả {len(queries)} câu hỏi đều có relevant_id hợp lệ trong index '{corpus_name}'.")
+
+
+def random_retrieval_baseline(queries: List[Dict[str, Any]], n_chunks: int,
+                              ks: List[int]) -> Dict[str, float]:
+    """Expected hit rate and reciprocal rank for a uniformly random ranking."""
+    if n_chunks <= 0:
+        raise ValueError("n_chunks phải lớn hơn 0.")
+
+    gold_counts = []
+    for query in queries:
+        relevant = query.get("relevant_ids") or query.get("relevant_id")
+        if isinstance(relevant, str):
+            relevant = [relevant]
+        if not isinstance(relevant, (list, tuple)) or not relevant:
+            raise ValueError(f"Câu {query.get('id', 'N/A')} thiếu relevant_id.")
+        count = len(set(relevant))
+        if count > n_chunks:
+            raise ValueError(f"Câu {query.get('id', 'N/A')} có nhiều relevant_id hơn số chunk trong index.")
+        gold_counts.append(count)
+
+    if not gold_counts:
+        return {}
+
+    baseline = {}
+    for k in ks:
+        depth = min(k, n_chunks)
+        hit_probabilities = []
+        for relevant_count in gold_counts:
+            misses = math.comb(n_chunks - relevant_count, depth) if n_chunks - relevant_count >= depth else 0
+            hit_probabilities.append(1 - misses / math.comb(n_chunks, depth))
+        baseline[f"R@{k}"] = round(sum(hit_probabilities) / len(hit_probabilities), 4)
+
+    reciprocal_ranks = []
+    for relevant_count in gold_counts:
+        denominator = math.comb(n_chunks, relevant_count)
+        expected_reciprocal_rank = sum(
+            math.comb(n_chunks - rank, relevant_count - 1) / denominator / rank
+            for rank in range(1, n_chunks - relevant_count + 2)
+        )
+        reciprocal_ranks.append(expected_reciprocal_rank)
+    baseline["MRR@10"] = round(sum(reciprocal_ranks) / len(reciprocal_ranks), 4)
+    return baseline
+
+
+def samsung_stratified_groups(queries: List[Dict[str, Any]]) -> List[tuple]:
+    """Group all queries by Latin terms in the question, not by gold-token overlap."""
+    groups = [
+        ("Không có thuật ngữ Latinh ngoài tên máy", []),
+        ("Có thuật ngữ Latinh khác", []),
+    ]
+    group_map = {"none": groups[0][1], "brand_only": groups[0][1],
+                 "technical_loanword": groups[1][1]}
+    valid_overlap_levels = {"none", "brand_only", "technical_loanword"}
+    for query in queries:
+        if query.get("token_overlap_level") not in valid_overlap_levels:
+            raise ValueError(f"Câu {query.get('id', 'N/A')} thiếu nhãn token_overlap_level hợp lệ.")
+        group = query.get("query_latin_term_group")
+        if group not in group_map:
+            raise ValueError(f"Câu {query.get('id', 'N/A')} thiếu query_latin_term_group hợp lệ.")
+        group_map[group].append(query)
+    if sum(len(group) for _, group in groups) != len(queries):
+        raise ValueError("Phân tầng Samsung không phủ hết danh sách câu hỏi.")
+    if any(not group for _, group in groups):
+        raise ValueError("Phân tầng Samsung có nhóm rỗng.")
+    return groups
+
+
+def render_samsung_results_markdown(output_data: Dict[str, Any]) -> str:
+    """Render result tables and paired confidence intervals from the JSON payload."""
+    result_headers = ["Phương pháp", "R@1", "R@3", "R@5", "R@10", "MRR@10", "Độ trễ (ms)", "N"]
+
+    def format_results(rows: List[Dict[str, Any]]) -> str:
+        lines = [
+            "| " + " | ".join(result_headers) + " |",
+            "| " + " | ".join([":---"] + [":---:"] * (len(result_headers) - 1)) + " |",
+        ]
+        for row in rows:
+            values = [row["method"]]
+            values.extend(f"{row.get(f'R@{k}', 0.0):.4f}" for k in (1, 3, 5, 10))
+            values.extend([
+                f"{row.get('MRR@10', 0.0):.4f}",
+                f"{row.get('Latency (ms)', 0.0):.1f}",
+                str(row.get("n_queries", 0)),
+            ])
+            lines.append("| " + " | ".join(values) + " |")
+        return "\n".join(lines)
+
+    lines = ["### Kết quả tổng thể", "", format_results(output_data.get("results", [])), ""]
+    random_baseline = output_data.get("random_baseline") or {}
+    if random_baseline:
+        lines.extend([
+            "Kỳ vọng khi xếp hạng ngẫu nhiên, tính riêng theo số chunk gold của từng câu: "
+            + ", ".join(f"{key} = {value:.4f}" for key, value in random_baseline.items()),
+            "",
+        ])
+
+    def append_ci_table(title: str, comparisons: Dict[str, Any]) -> None:
+        ci_rows = []
+        for comparison, metrics in comparisons.items():
+            for metric, ci in metrics.items():
+                ci_rows.append(
+                    f"| {ci.get('comparison', comparison)} | {metric} | {ci['estimate']:+.4f} "
+                    f"| [{ci['ci_low']:+.4f}, {ci['ci_high']:+.4f}] "
+                    f"| {ci['seed']} | {ci['n_resamples']} |"
+                )
+        if ci_rows:
+            lines.extend([
+                f"#### {title}",
+                "",
+                "| So sánh (A − B) | Chỉ số | Ước lượng | Paired bootstrap 95% CI | Seed | Lần lấy mẫu |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: |",
+                *ci_rows,
+                "",
+            ])
+
+    append_ci_table("Paired CI tổng thể", output_data.get("bootstrap_ci_detailed") or {})
+
+    for group_name, group_rows in (output_data.get("stratified_results") or {}).items():
+        lines.extend([f"### {group_name}", "", format_results(group_rows), ""])
+        group_baseline = (output_data.get("stratified_random_baselines") or {}).get(group_name)
+        if group_baseline:
+            lines.extend([
+                "Baseline ngẫu nhiên trong nhóm: "
+                + ", ".join(
+                    f"{key} = {value:.4f}"
+                    for key, value in group_baseline.items()
+                    if key in {"R@1", "R@3", "R@5", "MRR@10"}
+                ),
+                "",
+            ])
+        group_ci = (output_data.get("stratified_bootstrap_ci") or {}).get(group_name, {})
+        append_ci_table(f"Paired CI: {group_name}", group_ci.get("comparisons") or {})
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def update_samsung_results_markdown(output_data: Dict[str, Any], report_path: Path) -> None:
+    """Replace the generated results block in the Samsung report."""
+    start_marker = "<!-- BEGIN GENERATED RESULTS -->"
+    end_marker = "<!-- END GENERATED RESULTS -->"
+    report = report_path.read_text(encoding="utf-8")
+    if report.count(start_marker) != 1 or report.count(end_marker) != 1:
+        raise ValueError(f"{report_path} phải có đúng một vùng kết quả được sinh tự động.")
+    before, remainder = report.split(start_marker)
+    generated, after = remainder.split(end_marker)
+    report_path.write_text(
+        before + start_marker + "\n" + render_samsung_results_markdown(output_data) + end_marker + after,
+        encoding="utf-8",
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -500,11 +678,13 @@ def main():
         available_doc_ids.update(dense_ret.doc_ids)
     validate_queries_against_index(queries, available_doc_ids, corpus)
 
-    # Điểm 3: Cảnh báo bão hòa và ngưỡng ngẫu nhiên cho kho nhỏ (Samsung)
-    if args.split == "samsung" and available_doc_ids:
+    random_baseline = None
+    if args.split == "samsung":
         n_c = len(available_doc_ids)
+        random_baseline = random_retrieval_baseline(queries, n_c, ks)
         print(f"\n  [Ghi chú bão hòa & Ngưỡng ngẫu nhiên trên kho {corpus} (N={n_c} chunks)]:")
-        print(f"    - Ngưỡng ngẫu nhiên: R@1 ~ {1/n_c:.3f} ({1}/{n_c}), R@5 ~ {min(5, n_c)/n_c:.3f} ({min(5, n_c)}/{n_c}), R@10 = 1.000 (bão hòa 100%)")
+        print("    - Baseline xếp hạng ngẫu nhiên: "
+              + ", ".join(f"{key}={value:.3f}" for key, value in random_baseline.items()))
         print(f"    - Do R@10 = 1.000 cho mọi phương pháp, chỉ số chính để phân biệt là R@1 và MRR@10.")
 
     # Điểm từng câu cho BM25 và Dense (dùng tính Bootstrap CI)
@@ -535,6 +715,12 @@ def main():
     ci_dict: Dict[str, Any] = {}
     ci_info: Optional[Dict[str, Any]] = None
     rerank_ci_info: Optional[Dict[str, Any]] = None
+    if bm25_r1_scores and dense_r1_scores:
+        ci_dict["dense_vs_bm25"] = {
+            "R@1": paired_ci_info("Dense - BM25", dense_r1_scores, bm25_r1_scores, metric="R@1"),
+            "MRR@10": paired_ci_info("Dense - BM25", dense_mrr_scores, bm25_mrr_scores, metric="MRR@10"),
+            "R@5": paired_ci_info("Dense - BM25", dense_r5_scores, bm25_r5_scores, metric="R@5"),
+        }
 
     if run_hybrid and bm25_ret and dense_ret:
         # Mục 1: Trên tập test, rrf_k phải được chọn từ dev và truyền qua --rrf_k (§3.5c)
@@ -671,32 +857,57 @@ def main():
     print(f"\n--- Kết quả tổng thể ({args.split}) ---")
     print_table(rows, ks)
 
-    # Điểm 4: Phân tầng kết quả theo mức độ trùng lặp từ vựng cho tập Samsung
+    # Phân tầng theo thành phần Latin trong câu hỏi; mức trùng khớp với gold được lưu riêng.
     stratified_results = {}
+    stratified_bootstrap_ci = {}
+    stratified_random_baselines = {}
     if args.split == "samsung":
-        pure_vi_queries = [q for q in queries if q.get("token_overlap_level") in ("none", "brand_only")]
-        loanword_queries = [q for q in queries if q.get("token_overlap_level") == "technical_loanword"]
-
-        print("\n=== Phân tầng kết quả theo mức trùng token (PR #27 §Điểm 4) ===")
-        stratified_groups = [
-            ("Thuần Việt & Chỉ tên máy (none + brand_only)", pure_vi_queries),
-            ("Chứa từ mượn kỹ thuật Latinh (technical_loanwords)", loanword_queries),
-        ]
+        print("\n=== Phân tầng kết quả theo thành phần Latin trong câu hỏi ===")
+        stratified_groups = samsung_stratified_groups(queries)
         best_k = best_rrf_k if best_rrf_k is not None else 60
         for group_name, g_queries in stratified_groups:
             print(f"\n--- Nhóm: {group_name} (n={len(g_queries)}) ---")
+            stratified_random_baselines[group_name] = random_retrieval_baseline(
+                g_queries, len(available_doc_ids), ks
+            )
             g_rows = []
+            group_recalls = {}
             if run_bm25 and bm25_ret:
-                m_b, _ = evaluate_retriever(bm25_ret, g_queries, ks, "BM25")
+                m_b, recalls_b = evaluate_retriever(bm25_ret, g_queries, ks, "BM25")
                 g_rows.append({"method": "BM25", **m_b})
+                group_recalls["BM25"] = recalls_b
             if run_dense and dense_ret:
-                m_d, _ = evaluate_retriever(dense_ret, g_queries, ks, "Dense")
+                m_d, recalls_d = evaluate_retriever(dense_ret, g_queries, ks, "Dense")
                 g_rows.append({"method": "Dense (BGE-M3)", **m_d})
+                group_recalls["Dense"] = recalls_d
             if run_hybrid and bm25_ret and dense_ret:
-                m_h, _ = evaluate_hybrid(bm25_ret, dense_ret, g_queries, ks, rrf_k=best_k)
+                m_h, recalls_h = evaluate_hybrid(bm25_ret, dense_ret, g_queries, ks, rrf_k=best_k)
                 g_rows.append({"method": f"Hybrid (k={best_k})", **m_h})
+                group_recalls["Hybrid"] = recalls_h
             print_table(g_rows, ks)
             stratified_results[group_name] = g_rows
+            comparisons = {}
+            for name_a, name_b, scores_a, scores_b in (
+                ("Dense", "BM25", group_recalls.get("Dense"), group_recalls.get("BM25")),
+                ("Hybrid", "Dense", group_recalls.get("Hybrid"), group_recalls.get("Dense")),
+                ("Hybrid", "BM25", group_recalls.get("Hybrid"), group_recalls.get("BM25")),
+            ):
+                if scores_a is None or scores_b is None:
+                    continue
+                comparisons[f"{name_a} - {name_b}"] = {
+                    metric: paired_ci_info(
+                        f"{name_a} - {name_b}",
+                        scores_a[score_key],
+                        scores_b[score_key],
+                        metric=metric,
+                        seed=0,
+                    )
+                    for metric, score_key in (("R@1", 1), ("MRR@10", "mrr"))
+                }
+            stratified_bootstrap_ci[group_name] = {
+                "n_queries": len(g_queries),
+                "comparisons": comparisons,
+            }
 
     # Mục 2: Lưu đầy đủ commit hash, n_chunks, device, model, rrf_k, rerank_beta, bootstrap CI vào JSON
     beta_used = DEFAULT_TITLE_BETA if (run_hybrid and doc_titles) else None
@@ -721,16 +932,20 @@ def main():
     elif dense_ret and hasattr(dense_ret, "doc_ids"):
         n_chunks = len(dense_ret.doc_ids)
 
-    saturation_note = (
-        f"Kho Samsung có {n_chunks} chunks. R@10 đạt 1.000 (bão hòa hoàn toàn), "
-        f"ngưỡng ngẫu nhiên R@5 là {min(5, n_chunks or 9)/(n_chunks or 9):.3f}. "
-        f"R@1 và MRR@10 là các chỉ số chính dùng để phân biệt phương pháp."
-        if args.split == "samsung" else None
-    )
+    saturation_note = None
+    if args.split == "samsung" and random_baseline:
+        saturation_note = (
+            f"Kho Samsung có {n_chunks} chunks. R@10 đạt 1.000 (bão hòa hoàn toàn); "
+            f"baseline ngẫu nhiên theo số chunk gold: R@1={random_baseline.get('R@1', 0.0):.4f}, "
+            f"R@3={random_baseline.get('R@3', 0.0):.4f}, "
+            f"R@5={random_baseline.get('R@5', 0.0):.4f}, "
+            f"MRR@10={random_baseline.get('MRR@10', 0.0):.4f}."
+        )
 
     output_data = {
         "split": args.split,
         "commit_hash": git_commit_hash(),
+        "working_tree_dirty": git_working_tree_dirty(),
         "n_chunks": n_chunks,
         "device": device_str,
         "model": "BAAI/bge-m3" if (run_dense or run_hybrid) else None,
@@ -738,8 +953,11 @@ def main():
         "rerank_beta": beta_used,
         "ks": ks,
         "saturation_note": saturation_note,
+        "random_baseline": random_baseline,
         "bootstrap_ci": ci_info,
         "bootstrap_ci_detailed": ci_dict,
+        "stratified_bootstrap_ci": stratified_bootstrap_ci if args.split == "samsung" else None,
+        "stratified_random_baselines": stratified_random_baselines if args.split == "samsung" else None,
         "bootstrap_ci_rerank": rerank_ci_info,
         "results": rows,
         "stratified_results": stratified_results if args.split == "samsung" else None,
@@ -747,6 +965,10 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output_data, f, ensure_ascii=False, indent=2)
     print(f"→ Lưu kết quả: {out_path}")
+    if args.split == "samsung" and args.method == "all":
+        report_path = out_dir / "retrieval_samsung.md"
+        update_samsung_results_markdown(output_data, report_path)
+        print(f"→ Cập nhật bảng kết quả: {report_path}")
 
     # Mục 2: Tự động log lên W&B nếu đã đăng nhập và không tắt WANDB_MODE
     if os.environ.get("WANDB_MODE") != "disabled":

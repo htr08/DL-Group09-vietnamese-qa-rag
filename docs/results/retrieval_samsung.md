@@ -1,88 +1,99 @@
-# Đánh giá Truy hồi Lệch ngôn ngữ — Miền phụ Samsung Galaxy S24
+# Đánh giá truy hồi liên ngôn ngữ — Samsung Galaxy S24
 
-Tài liệu này ghi nhận kết quả đánh giá năng lực truy hồi liên ngôn ngữ (Cross-lingual Retrieval: Truy vấn tiếng Việt -> Kho văn bản tiếng Anh) trên miền phụ Samsung Galaxy S24 theo cam kết trong Proposal & Project Plan (§3.1, §4.3 T4) và xử lý đầy đủ các phản biện của Reviewer (PR #27).
+Đánh giá truy vấn tiếng Việt trên kho thông số kỹ thuật tiếng Anh, thuộc thí nghiệm miền phụ ở Project Plan §3.5d. Đây không phải kết quả trên miền chính hay tiêu chí KPI.
 
----
+## 1. Thiết lập và tái lập
 
-## 1. Thông tin thí nghiệm và Quy trình tái lập
+- **Tập câu hỏi:** 27 câu trong `data/gold/samsung_queries.jsonl`.
+- **Kho:** 9 chunks từ hai PDF Samsung S24; dựng bằng `scripts/build_index.py --corpus samsung`.
+- **Dense:** `BAAI/bge-m3` trên CPU/PyTorch; **Hybrid:** RRF với k=15 và k=60.
+- 8 câu có hai chunk gold. Hit được tính nếu kết quả chứa bất kỳ ID nào trong `relevant_ids`.
+- Chạy `python scripts/run_eval.py --split samsung --method all` để dựng lại JSON và tự đồng bộ các bảng trong tài liệu này.
 
-- **Tập dữ liệu:** `data/gold/samsung_queries.jsonl` (27 câu hỏi tiếng Việt, nhãn đã kiểm tra chéo `reviewed`).
-- **Kho văn bản đánh chỉ mục:** 2 tài liệu thông số kỹ thuật PDF tiếng Anh của Samsung Galaxy S24:
-  1. `samsung_galaxy_s24_128gb_device_specs.pdf` (5 trang -> 5 chunks).
-  2. `samsung_galaxy_s24_specifications.pdf` (3 trang -> 4 chunks sau khi áp dụng cửa sổ trượt 200 từ, bước nhảy 180 từ).
-  - **Quy mô kho:** **9 chunks** (chuẩn hóa tái dựng sạch bằng `scripts/build_index.py --corpus samsung`).
-- **Mô hình Dense:** `BAAI/bge-m3` (chạy trên CPU / PyTorch).
-- **Thuật toán Hybrid:** Reciprocal Rank Fusion (RRF), thử nghiệm cả k=15 và k=60.
-- **Đánh giá đa chunk (`relevant_ids`):** 8/27 câu (S09, S10, S11, S12, S13, S25, S26, S27) có thông tin xuất hiện đồng thời ở cả hai tài liệu hoặc nằm trong vùng giao thoa của 2 cửa sổ trượt. Pipeline đánh giá tính trúng đích (Hit) khi truy hồi được bất kỳ chunk nào trong danh sách `relevant_ids`.
+## 2. Kết quả và khoảng tin cậy
 
----
-
-## 2. Kết quả Tổng thể (N = 27)
-
-Bảng kết quả chạy trên kho 9 chunks tái dựng sạch với nhãn đa chunk `relevant_ids`:
+<!-- BEGIN GENERATED RESULTS -->
+### Kết quả tổng thể
 
 | Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) | N |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BM25** | 0.5185 | 0.5926 | 0.9259 | 1.0000 | 0.6370 | 0.1 | 27 |
-| **Dense (BGE-M3)** | **0.5556** | **0.8889** | **0.9630** | 1.0000 | **0.7185** | 132.2 | 27 |
-| **Hybrid RRF (k=60)** | 0.5185 | **0.8889** | 0.9259 | 1.0000 | 0.7121 | 136.9 | 27 |
-| **Hybrid RRF (k=15)** | 0.5185 | **0.8889** | 0.9259 | 1.0000 | 0.7121 | 128.8 | 27 |
+| BM25 | 0.5185 | 0.5926 | 0.9259 | 1.0000 | 0.6370 | 0.1 | 27 |
+| Dense (BGE-M3) | 0.5556 | 0.8889 | 0.9630 | 1.0000 | 0.7185 | 116.0 | 27 |
+| Hybrid RRF (k=60) | 0.5185 | 0.8889 | 0.9259 | 1.0000 | 0.7121 | 117.3 | 27 |
+| Hybrid RRF (k=15) | 0.5185 | 0.8889 | 0.9259 | 1.0000 | 0.7121 | 116.0 | 27 |
 
-> **Về hiện tượng bão hòa và ngưỡng ngẫu nhiên trên kho 9 chunks:**
-> - Do toàn bộ kho chỉ có 9 chunk, **Recall@10 = 1.000 (100%)** với mọi phương pháp một cách hiển nhiên (bão hòa hoàn toàn).
-> - Ngưỡng chọn ngẫu nhiên lý thuyết:
->   Random R@1 ≈ 1/9 ≈ 11.1%, Random R@5 ≈ 5/9 ≈ 55.6%, Random R@10 = 100.0%
-> - Vì vậy, **loại bỏ R@10 khỏi kết luận so sánh**. Hai chỉ số phân biệt chính có ý nghĩa đo lường là **R@1** và **MRR@10**.
+Kỳ vọng khi xếp hạng ngẫu nhiên, tính riêng theo số chunk gold của từng câu: R@1 = 0.1440, R@3 = 0.4074, R@5 = 0.6379, R@10 = 1.0000, R@20 = 1.0000, MRR@10 = 0.3567
 
-### Khoảng tin cậy Bootstrap (Paired Bootstrap CI 95%, 10.000 lần lấy mẫu lại)
+#### Paired CI tổng thể
 
-| So sánh cặp | Chỉ số | Ước lượng | 95% CI | Ý nghĩa thống kê? |
-| :--- | :---: | :---: | :---: | :---: |
-| **Hybrid (k=60) vs Dense** | MRR@10 | -0.0064 | [-0.1336, +0.1273] | Không (0 in CI) |
-| | R@1 | -0.0370 | [-0.2593, +0.2222] | Không (0 in CI) |
-| | R@5 | -0.0370 | [-0.1111, +0.0000] | Không |
-| **Hybrid (k=60) vs BM25** | MRR@10 | +0.0750 | [-0.0198, +0.1654] | Không (0 in CI) |
-| | R@1 | +0.0000 | [-0.1481, +0.1481] | Không (0 in CI) |
-| | R@5 | +0.0000 | [+0.0000, +0.0000] | Không |
+| So sánh (A − B) | Chỉ số | Ước lượng | Paired bootstrap 95% CI | Seed | Lần lấy mẫu |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Dense - BM25 | R@1 | +0.0370 | [-0.2222, +0.2963] | 42 | 10000 |
+| Dense - BM25 | MRR@10 | +0.0815 | [-0.1086, +0.2701] | 42 | 10000 |
+| Dense - BM25 | R@5 | +0.0370 | [+0.0000, +0.1111] | 42 | 10000 |
+| Hybrid (k=60) vs BM25 | R@1 | +0.0000 | [-0.1481, +0.1481] | 42 | 10000 |
+| Hybrid (k=60) vs BM25 | MRR@10 | +0.0750 | [-0.0198, +0.1654] | 42 | 10000 |
+| Hybrid (k=60) vs BM25 | R@5 | +0.0000 | [+0.0000, +0.0000] | 42 | 10000 |
+| Hybrid (k=60) vs Dense | R@1 | -0.0370 | [-0.2593, +0.2222] | 42 | 10000 |
+| Hybrid (k=60) vs Dense | MRR@10 | -0.0064 | [-0.1336, +0.1273] | 42 | 10000 |
+| Hybrid (k=60) vs Dense | R@5 | -0.0370 | [-0.1111, +0.0000] | 42 | 10000 |
 
----
+### Không có thuật ngữ Latinh ngoài tên máy
 
-## 3. Phân tầng kết quả theo mức độ trùng lặp từ vựng (Ablation Study)
+| Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) | N |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| BM25 | 0.0000 | 0.0000 | 0.7778 | 1.0000 | 0.1944 | 0.2 | 9 |
+| Dense (BGE-M3) | 0.5556 | 0.7778 | 0.8889 | 1.0000 | 0.6889 | 119.3 | 9 |
+| Hybrid (k=60) | 0.0000 | 0.6667 | 0.7778 | 1.0000 | 0.3955 | 119.2 | 9 |
 
-Để kiểm chứng nghiêm túc giả thuyết §3.5b của Đề cương ("BM25 suy giảm mạnh trong bài toán lệch ngôn ngữ so với Dense"), 27 câu hỏi được phân tầng thành 2 tập con:
+Baseline ngẫu nhiên trong nhóm: R@1 = 0.1235, R@3 = 0.3611, R@5 = 0.5864, MRR@10 = 0.3302
 
-### Nhóm 1: Thuần Việt & Chỉ trùng tên máy (n = 12)
-*(Gồm 4 câu không trùng bất kỳ từ tiếng Anh nào: S09, S16, S24, S25; và 8 câu chỉ chứa tên định danh thương hiệu `Samsung/Galaxy/S24`: S01, S03, S04, S06, S07, S14, S15, S19).*
+#### Paired CI: Không có thuật ngữ Latinh ngoài tên máy
 
-| Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BM25** | **0.0000** (0/12) | 0.0833 (1/12) | 0.8333 | 1.0000 | **0.2250** | 0.2 |
-| **Dense (BGE-M3)** | **0.5833** (7/12) | **0.8333** | **0.9167** | 1.0000 | **0.7250** | 116.0 |
-| **Hybrid RRF (k=60)** | 0.0833 (1/12) | 0.7500 | 0.8333 | 1.0000 | 0.4494 | 117.7 |
+| So sánh (A − B) | Chỉ số | Ước lượng | Paired bootstrap 95% CI | Seed | Lần lấy mẫu |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Dense - BM25 | R@1 | +0.5556 | [+0.2222, +0.8889] | 0 | 10000 |
+| Dense - BM25 | MRR@10 | +0.4944 | [+0.2648, +0.7194] | 0 | 10000 |
+| Hybrid - Dense | R@1 | -0.5556 | [-0.8889, -0.2222] | 0 | 10000 |
+| Hybrid - Dense | MRR@10 | -0.2934 | [-0.4481, -0.1357] | 0 | 10000 |
+| Hybrid - BM25 | R@1 | +0.0000 | [+0.0000, +0.0000] | 0 | 10000 |
+| Hybrid - BM25 | MRR@10 | +0.2011 | [+0.1112, +0.2779] | 0 | 10000 |
 
-### Nhóm 2: Chứa từ mượn kỹ thuật Latinh (n = 15)
-*(Chứa ít nhất 1 thuật ngữ kỹ thuật viết bằng ký tự Latinh ngoài tên máy: `nits`, `UFS`, `GPU`, `SAR`, `AMOLED`, `FHD`, `DeX`, `camera`, `zoom`, `3.5mm`...: S02, S05, S08, S10, S11, S12, S13, S17, S18, S20, S21, S22, S23, S26, S27).*
+### Có thuật ngữ Latinh khác
 
-| Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BM25** | **0.9333** (14/15) | **1.0000** | **1.0000** | 1.0000 | **0.9667** | 0.2 |
-| **Dense (BGE-M3)** | 0.5333 (8/15) | 0.9333 | **1.0000** | 1.0000 | 0.7133 | 121.5 |
-| **Hybrid RRF (k=60)** | 0.8667 (13/15) | **1.0000** | **1.0000** | 1.0000 | 0.9222 | 117.6 |
+| Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) | N |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| BM25 | 0.7778 | 0.8889 | 1.0000 | 1.0000 | 0.8583 | 0.2 | 18 |
+| Dense (BGE-M3) | 0.5556 | 0.9444 | 1.0000 | 1.0000 | 0.7333 | 116.1 | 18 |
+| Hybrid (k=60) | 0.7778 | 1.0000 | 1.0000 | 1.0000 | 0.8704 | 118.6 | 18 |
 
----
+Baseline ngẫu nhiên trong nhóm: R@1 = 0.1543, R@3 = 0.4306, R@5 = 0.6636, MRR@10 = 0.3699
 
-## 4. Nhận định Khoa học và Thảo luận
+#### Paired CI: Có thuật ngữ Latinh khác
 
-1. **Giả thuyết §3.5b được ủng hộ mạnh mẽ trên tập câu hỏi thuần Việt:**
-   - Khi câu hỏi hoàn toàn bằng tiếng Việt và không chứa các từ khóa kỹ thuật Latinh, **BM25 thất bại hoàn toàn ở Rank 1 (R@1 = 0%, MRR@10 = 0.225)** do không thể bắc cầu qua sự sai khác ngôn ngữ giữa câu hỏi tiếng Việt và tài liệu tiếng Anh.
-   - Ngược lại, **Dense BGE-M3 thể hiện năng lực hiểu liên ngôn ngữ xuất sắc (R@1 = 58.33%, MRR@10 = 0.725)**, vượt trội cách biệt so với BM25.
-   - Ở nhóm này, việc kết hợp Hybrid thậm chí làm giảm hiệu năng của Dense (từ 0.725 xuống 0.449) do BM25 xếp ngẫu nhiên các chunk chỉ chứa tên `Samsung Galaxy` lên đầu bảng xếp hạng.
+| So sánh (A − B) | Chỉ số | Ước lượng | Paired bootstrap 95% CI | Seed | Lần lấy mẫu |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Dense - BM25 | R@1 | -0.2222 | [-0.5556, +0.1111] | 0 | 10000 |
+| Dense - BM25 | MRR@10 | -0.1250 | [-0.3334, +0.0871] | 0 | 10000 |
+| Hybrid - Dense | R@1 | +0.2222 | [+0.0000, +0.4444] | 0 | 10000 |
+| Hybrid - Dense | MRR@10 | +0.1370 | [+0.0000, +0.2778] | 0 | 10000 |
+| Hybrid - BM25 | R@1 | +0.0000 | [-0.2222, +0.2222] | 0 | 10000 |
+| Hybrid - BM25 | MRR@10 | +0.0120 | [-0.1176, +0.1333] | 0 | 10000 |
+<!-- END GENERATED RESULTS -->
 
-2. **Giả thuyết §3.5b KHÔNG được ủng hộ trên nhóm câu hỏi có từ mượn kỹ thuật:**
-   - Khi câu hỏi chứa từ mượn tiếng Anh đặc thù (ví dụ: `AMOLED`, `UFS`, `DeX`, `nits`, `GPU`), **BM25 đạt hiệu năng gần như tuyệt đối (R@1 = 93.33%, MRR@10 = 0.9667)**, vượt xa Dense (R@1 = 53.33%).
-   - Nguyên nhân: Các thuật ngữ kỹ thuật này có tần suất xuất hiện rất hiếm trong kho (IDF cao), giúp BM25 ghim chính xác chunk mục tiêu ở Rank 1 mà không cần hiểu ngữ nghĩa.
+## 3. Phân tầng và diễn giải
 
-3. **Về thứ hạng phương pháp trên toàn bộ tập Samsung (N=27):**
-   - **Thứ hạng thực tế:** Dense (MRR 0.7185) > Hybrid (MRR 0.7121) > BM25 (MRR 0.6370).
-   - **Không kết luận "Hybrid tốt nhất"**: Trên tập dữ liệu này, Dense là phương pháp đạt điểm cao nhất, và Hybrid không đem lại cải thiện so với Dense đơn lẻ.
-   - Do kích thước mẫu khiêm tốn (N=27), tất cả các khoảng tin cậy Bootstrap 95% giữa các phương pháp đều chứa 0 (không có ý nghĩa thống kê ở mức alpha=0.05). Nhóm ghi nhận đây là kết quả định tính phản ánh tính chất của dữ liệu thực tế hơn là một khẳng định thống kê tuyệt đối.
+Các bảng nhóm dùng `query_latin_term_group`: thuật ngữ kỹ thuật, đơn vị và viết tắt trong câu hỏi được phân loại độc lập với việc từ đó có trùng chunk gold hay không. Có 9 câu chỉ chứa tiếng Việt/tên máy và 18 câu có thuật ngữ Latinh khác; định nghĩa cùng danh sách từ được lưu trong `data/gold/samsung_queries.md` và tái tạo bằng `scripts/classify_samsung_queries.py`.
+
+Đây là phân tích khám phá trên các nhóm nhỏ, được xác định sau khi xem benchmark; không chứng minh quan hệ nhân quả hay khả năng tổng quát hóa. Cần đọc cùng `token_overlap_level`, vốn đo giao token thực tế giữa câu hỏi và chunk gold. Ví dụ, S09 (`MicroSD`) và S19 (`USD`) có thuật ngữ Latinh trong câu hỏi nhưng chỉ trùng token tên máy với gold.
+
+Project Plan §3.5d dự đoán BM25 yếu hơn Dense/Hybrid trên truy vấn lệch ngôn ngữ; kết quả cần được mô tả theo số liệu quan sát, không mặc định giả thuyết được ủng hộ. BM25 là tất định: trong nhóm không có thuật ngữ Latinh ngoài tên máy, S01/S03/S04/S06/S25 lặp cùng top-3; S07/S15/S24 lặp một top-3 khác. S16 có điểm BM25 bằng 0 trên cả 9 chunks nên thứ tự theo index; đây không phải xếp hạng ngẫu nhiên.
+
+## 4. Hạn chế và quy ước
+
+- Với 9 chunks, R@10 bão hòa; baseline ngẫu nhiên được tính từ số chunk gold của từng câu (19 câu một gold, 8 câu hai gold), không giả định mỗi câu chỉ có một đáp án.
+- So sánh dùng paired bootstrap trên cùng câu hỏi. Cỡ mẫu nhỏ và phân tầng hậu nghiệm khiến CI chỉ mang tính mô tả; không diễn giải việc CI chạm hoặc chứa 0 như bằng chứng tương đương.
+- k=15 và k=60 hòa nhau theo MRR@10 và R@1 trong lần chạy hiện tại; giữ k=60 theo thứ tự thử nghiệm. Không chọn k dựa trên nhóm con.
+- Độ trễ phụ thuộc phần cứng; lấy trực tiếp từ JSON sinh cùng lần chạy, không chép tay.
+- S23 theo nguồn thông số thiết bị cụ thể; tài liệu tổng quát liệt kê nhiều tốc độ 1080p nhưng không gắn rõ với chế độ slow motion. S27 giữ đáp án `167 g or 168 g` vì hai PDF ghi khác nhau.
+- Nguyễn Thị Hiền Trang (Role C) đối chiếu độc lập bộ nhãn ngày 2026-11-29 với commit `ce64b9c`; 27/27 chunk nguồn khớp. Bốn câu trả lời S09, S18, S25, S26 đã được chuẩn hóa theo phiếu kiểm nhận. Phân tầng token được tính riêng bằng script.
