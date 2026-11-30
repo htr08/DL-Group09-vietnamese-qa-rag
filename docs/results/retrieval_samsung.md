@@ -17,10 +17,10 @@
 
 | Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) | N |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| BM25 | 0.5185 | 0.5926 | 0.9259 | 1.0000 | 0.6370 | 0.1 | 27 |
-| Dense (BGE-M3) | 0.5556 | 0.8889 | 0.9630 | 1.0000 | 0.7185 | 116.0 | 27 |
-| Hybrid RRF (k=60) | 0.5185 | 0.8889 | 0.9259 | 1.0000 | 0.7121 | 117.3 | 27 |
-| Hybrid RRF (k=15) | 0.5185 | 0.8889 | 0.9259 | 1.0000 | 0.7121 | 116.0 | 27 |
+| BM25 | 0.5185 | 0.5926 | 0.9259 | 1.0000 | 0.6370 | 0.2 | 27 |
+| Dense (BGE-M3) | 0.5556 | 0.8889 | 0.9630 | 1.0000 | 0.7185 | 162.5 | 27 |
+| Hybrid RRF (k=60) | 0.5185 | 0.8889 | 0.9259 | 1.0000 | 0.7121 | 163.9 | 27 |
+| Hybrid RRF (k=15) | 0.5185 | 0.8889 | 0.9259 | 1.0000 | 0.7121 | 162.9 | 27 |
 
 Kỳ vọng khi xếp hạng ngẫu nhiên, tính riêng theo số chunk gold của từng câu: R@1 = 0.1440, R@3 = 0.4074, R@5 = 0.6379, R@10 = 1.0000, R@20 = 1.0000, MRR@10 = 0.3567
 
@@ -42,9 +42,9 @@ Kỳ vọng khi xếp hạng ngẫu nhiên, tính riêng theo số chunk gold c�
 
 | Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) | N |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| BM25 | 0.0000 | 0.0000 | 0.7778 | 1.0000 | 0.1944 | 0.2 | 9 |
-| Dense (BGE-M3) | 0.5556 | 0.7778 | 0.8889 | 1.0000 | 0.6889 | 119.3 | 9 |
-| Hybrid (k=60) | 0.0000 | 0.6667 | 0.7778 | 1.0000 | 0.3955 | 119.2 | 9 |
+| BM25 | 0.0000 | 0.0000 | 0.7778 | 1.0000 | 0.1944 | 0.3 | 9 |
+| Dense (BGE-M3) | 0.5556 | 0.7778 | 0.8889 | 1.0000 | 0.6889 | 165.9 | 9 |
+| Hybrid (k=60) | 0.0000 | 0.6667 | 0.7778 | 1.0000 | 0.3955 | 179.8 | 9 |
 
 Baseline ngẫu nhiên trong nhóm: R@1 = 0.1235, R@3 = 0.3611, R@5 = 0.5864, MRR@10 = 0.3302
 
@@ -52,20 +52,20 @@ Baseline ngẫu nhiên trong nhóm: R@1 = 0.1235, R@3 = 0.3611, R@5 = 0.5864, MR
 
 | So sánh (A − B) | Chỉ số | Ước lượng | Paired bootstrap 95% CI | Seed | Lần lấy mẫu |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Dense - BM25 | R@1 | +0.5556 | [+0.2222, +0.8889] | 0 | 10000 |
-| Dense - BM25 | MRR@10 | +0.4944 | [+0.2648, +0.7194] | 0 | 10000 |
-| Hybrid - Dense | R@1 | -0.5556 | [-0.8889, -0.2222] | 0 | 10000 |
-| Hybrid - Dense | MRR@10 | -0.2934 | [-0.4481, -0.1357] | 0 | 10000 |
-| Hybrid - BM25 | R@1 | +0.0000 | [+0.0000, +0.0000] | 0 | 10000 |
-| Hybrid - BM25 | MRR@10 | +0.2011 | [+0.1112, +0.2779] | 0 | 10000 |
+| Dense - BM25 | R@1 | +0.5556 | [+0.2222, +0.8889] | 42 | 10000 |
+| Dense - BM25 | MRR@10 | +0.4944 | [+0.2602, +0.7194] | 42 | 10000 |
+| Hybrid - Dense | R@1 | -0.5556 | [-0.8889, -0.2222] | 42 | 10000 |
+| Hybrid - Dense | MRR@10 | -0.2934 | [-0.4471, -0.1368] | 42 | 10000 |
+| Hybrid - BM25 | R@1 | +0.0000 | [+0.0000, +0.0000] | 42 | 10000 |
+| Hybrid - BM25 | MRR@10 | +0.2011 | [+0.1106, +0.2713] | 42 | 10000 |
 
 ### Có thuật ngữ Latinh khác
 
 | Phương pháp | R@1 | R@3 | R@5 | R@10 | MRR@10 | Độ trễ (ms) | N |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| BM25 | 0.7778 | 0.8889 | 1.0000 | 1.0000 | 0.8583 | 0.2 | 18 |
-| Dense (BGE-M3) | 0.5556 | 0.9444 | 1.0000 | 1.0000 | 0.7333 | 116.1 | 18 |
-| Hybrid (k=60) | 0.7778 | 1.0000 | 1.0000 | 1.0000 | 0.8704 | 118.6 | 18 |
+| BM25 | 0.7778 | 0.8889 | 1.0000 | 1.0000 | 0.8583 | 0.3 | 18 |
+| Dense (BGE-M3) | 0.5556 | 0.9444 | 1.0000 | 1.0000 | 0.7333 | 170.4 | 18 |
+| Hybrid (k=60) | 0.7778 | 1.0000 | 1.0000 | 1.0000 | 0.8704 | 169.8 | 18 |
 
 Baseline ngẫu nhiên trong nhóm: R@1 = 0.1543, R@3 = 0.4306, R@5 = 0.6636, MRR@10 = 0.3699
 
@@ -73,12 +73,12 @@ Baseline ngẫu nhiên trong nhóm: R@1 = 0.1543, R@3 = 0.4306, R@5 = 0.6636, MR
 
 | So sánh (A − B) | Chỉ số | Ước lượng | Paired bootstrap 95% CI | Seed | Lần lấy mẫu |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Dense - BM25 | R@1 | -0.2222 | [-0.5556, +0.1111] | 0 | 10000 |
-| Dense - BM25 | MRR@10 | -0.1250 | [-0.3334, +0.0871] | 0 | 10000 |
-| Hybrid - Dense | R@1 | +0.2222 | [+0.0000, +0.4444] | 0 | 10000 |
-| Hybrid - Dense | MRR@10 | +0.1370 | [+0.0000, +0.2778] | 0 | 10000 |
-| Hybrid - BM25 | R@1 | +0.0000 | [-0.2222, +0.2222] | 0 | 10000 |
-| Hybrid - BM25 | MRR@10 | +0.0120 | [-0.1176, +0.1333] | 0 | 10000 |
+| Dense - BM25 | R@1 | -0.2222 | [-0.5556, +0.1111] | 42 | 10000 |
+| Dense - BM25 | MRR@10 | -0.1250 | [-0.3278, +0.0824] | 42 | 10000 |
+| Hybrid - Dense | R@1 | +0.2222 | [+0.0000, +0.4444] | 42 | 10000 |
+| Hybrid - Dense | MRR@10 | +0.1370 | [+0.0037, +0.2778] | 42 | 10000 |
+| Hybrid - BM25 | R@1 | +0.0000 | [-0.2222, +0.2222] | 42 | 10000 |
+| Hybrid - BM25 | MRR@10 | +0.0120 | [-0.1157, +0.1324] | 42 | 10000 |
 <!-- END GENERATED RESULTS -->
 
 ## 3. Phân tầng và diễn giải
@@ -89,7 +89,7 @@ Các bảng nhóm dùng `query_latin_term_group`: thuật ngữ kỹ thuật, đ
 
 ### Nhận định kết quả
 
-Trên toàn bộ 27 câu, Dense có MRR@10 cao nhất theo điểm ước lượng, tiếp theo là Hybrid và BM25; tuy nhiên, các paired CI 95% của chênh lệch MRR@10 đều chứa 0. Với cỡ mẫu này, chưa có bằng chứng rõ để phân biệt ba phương pháp ở mức tổng thể. Chiều hướng khác nhau giữa các nhóm hậu nghiệm: ở nhóm không có thuật ngữ Latinh ngoài tên máy (n=9), Dense cao hơn BM25 và Hybrid thấp hơn Dense; ở nhóm có thuật ngữ Latinh khác (n=18), BM25 có R@1 cao hơn Dense và Hybrid có MRR@10 cao hơn Dense. Không suy rộng các khác biệt nhóm nhỏ này thành kết luận nhân quả.
+Trên toàn bộ 27 câu, Dense có MRR@10 cao nhất theo điểm ước lượng, tiếp theo là Hybrid và BM25; tuy nhiên, các paired CI 95% của chênh lệch MRR@10 đều chứa 0. Với cỡ mẫu này, chưa có bằng chứng rõ để phân biệt ba phương pháp ở mức tổng thể. Chiều hướng khác nhau giữa các nhóm hậu nghiệm: ở nhóm không có thuật ngữ Latinh ngoài tên máy (n=9), Dense cao hơn BM25 và Hybrid thấp hơn Dense; ở nhóm có thuật ngữ Latinh khác (n=18), BM25 có R@1 cao hơn Dense và Hybrid có MRR@10 cao hơn Dense (Hybrid − Dense: +0.1370, 95% CI [+0.0037, +0.2778], seed 42). Cận dưới nhóm này chỉ nhỉnh hơn 0; cùng với cỡ mẫu nhỏ và việc phân nhóm hậu nghiệm, kết quả chỉ mang tính khám phá, không phải kết luận nhân quả hay tổng quát hóa.
 
 Trong nhóm n=9, BM25 đạt R@1=0.0000 và MRR@10=0.1944, thấp hơn baseline ngẫu nhiên tương ứng (0.1235 và 0.3302). Xếp hạng BM25 là tất định; điểm BM25 có chuẩn hóa theo độ dài tài liệu và các điểm đồng hạng giữ thứ tự index. Vì vậy, kết quả trên kho 9 chunks có thể chịu ảnh hưởng của độ dài chunk và thứ tự xử lý, không thể quy riêng cho mức khớp từ.
 
