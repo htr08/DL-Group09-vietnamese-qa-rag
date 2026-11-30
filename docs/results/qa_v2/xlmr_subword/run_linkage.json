@@ -10,5 +10,10 @@
   "learning_rate": 5e-05,
   "base_code_commit": "1251e4b4ffae6401126abf58be2b9bc10e2c7541",
   "external_preprocessing_source": "experiments/qa_v2/prepare_xlmr_subword.py",
-  "public_test_evaluated": false
+  "public_test_evaluated": false,
+  "preprocessing_source_evidence_path": "preprocessing/prepare_xlmr_subword.py",
+  "preprocessing_source_sha256_lf_normalized": "723deed00cd420be83c9392dfb5ab7f724c7db3e2b6c6e375c4183579c131175",
+  "preprocessing_source_repository_path": "experiments/qa_v2/prepare_xlmr_subword.py",
+  "preprocessing_source_in_base_commit": false,
+  "provenance_note": "The recorded base_code_commit identifies the repository checkout, not the externally supplied preprocessing driver. The driver is preserved in this repository/evidence and must be included to reproduce preprocessing."
 }

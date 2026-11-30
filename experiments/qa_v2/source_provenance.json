@@ -4,5 +4,14 @@
   "original_cell_count": 45,
   "baseline_source_cell_index": 33,
   "notebook_outputs_removed": true,
-  "experiment": "A_QA_FULL_RERUN_V2"
+  "experiment": "A_QA_FULL_RERUN_V2",
+  "source_notebook_filename": "ch-y-l-i-t-t-c-t-u (3).ipynb",
+  "source_notebook_sha256_with_outputs": "5ae860ff1639042f6a9ba100b881afedacbb5fe9ea78b3e2aaba591f2f4d038a",
+  "source_notebook_code_cells": 45,
+  "source_notebook_cells_with_outputs": 36,
+  "source_notebook_execution_counts_present": 40,
+  "repository_clean_notebook_path": "experiments/qa_v2/original_v2.ipynb",
+  "repository_clean_notebook_sha256": "e1fe1e41c59a845ca7a91d8e50f558b56777e02932c92e45c18e47bef3a643af",
+  "repository_clean_notebook_code_cells": 45,
+  "cleaning": "Outputs and execution counts removed; code-cell sources retained."
 }

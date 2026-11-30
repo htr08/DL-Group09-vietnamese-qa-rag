@@ -162,40 +162,51 @@ Nguồn chuẩn mới: [QA V2](docs/results/qa_v2/README.md).
 Audit: [audit_summary.json](docs/results/qa_v2/audit_summary.json).
 
 B1 V2 threshold 0: EM 63.33%, F1 78.98%.
-Các số trước mục này được giữ làm evidence lịch sử.
+Các số liệu ở mục 4.1–4.4 được giữ làm evidence lịch sử; mục 4.5 là kết quả QA rerun V2 hiện hành.
 Chưa chốt experiment freeze.
 
 ## 5. Quy trình chạy lại pipeline QA
 
-Cần Python 3.12, Transformers, `datasets`, Java và tài nguyên VnCoreNLP đặt trong `data/raw/vncorenlp/`. `requirements-ci.txt` chỉ phục vụ unit tests với các thư viện tối thiểu.
+`requirements.txt` cài các thư viện chạy pipeline; `requirements-ci.txt` chỉ phục vụ unit tests tối thiểu. PhoBERT preprocessing cần Java 8+ và VnCoreNLP tại `data/raw/vncorenlp/`.
 
+### 5.1. Cài đặt môi trường và VnCoreNLP
 
 ```bash
-# Tải ViQuAD, tách Train/Dev/Public Test theo title và ghi vào data/raw/viquad/.
-# Khi chỉ một phần tệp đã tồn tại (bản clone mới chỉ có data/splits/viquad_dev_titles.txt),
-# script ném FileExistsError và cần --overwrite. Với --overwrite, danh sách title Dev
-# trùng tệp đã commit (git diff data/splits rỗng).
-# scripts/download_data.py ghi data/raw/viquad_*.jsonl cho phần truy hồi
-# (build_index.py, run_eval.py); luồng QA dùng prepare_viquad_qa.py.
-python scripts/prepare_viquad_qa.py
+python -m pip install -r requirements.txt
+java -version
 
-# Sửa answer_start lệch: data/raw/viquad -> data/processed/viquad; data/raw không bị ghi đè.
-python scripts/fix_answer_start.py
+# Tải VnCoreNLP-1.2.jar và thư mục models vào đúng vị trí mà preprocess_qa.py sử dụng.
+python -c "import py_vncorenlp; py_vncorenlp.download_model(save_dir='data/raw/vncorenlp')"
 
-# Tạo QA features cho Train và Dev nội bộ bằng VnCoreNLP.
-# Không tiền xử lý Public Test trong Tuần 1–3.
-python scripts/preprocess_qa.py --splits train dev
-
-# Ví dụ train PhoBERT, LR 3e-5 (không bảo đảm tái hiện byte-for-byte lịch sử).
-python -m src.train_qa --model_name vinai/phobert-base --epochs 3 --learning_rate 3e-5 --lr_label 3e-5 --seed 12 --output_dir outputs/phobert_qa_lr3e-5
-
-# Chỉ đánh giá trên Dev nội bộ với best_model đã lưu.
-python scripts/eval_qa_nbest.py --split dev --checkpoint outputs/phobert_qa_lr3e-5/best_model --features data/processed/qa_features/dev.jsonl --gold data/processed/viquad/dev.jsonl --output-dir outputs/qa_nbest_clean_dev
+# Xác nhận tài nguyên đã có trước khi preprocessing.
+python -c "from pathlib import Path; p=Path('data/raw/vncorenlp'); assert (p/'VnCoreNLP-1.2.jar').is_file() and (p/'models').is_dir(); print('VnCoreNLP assets: OK')"
 ```
 
-Các thí nghiệm lịch sử được ghi với commit gốc `b202d3dc9fb4bcdd02131d213d4b1b8d26f1dde8`; sau đó mã nguồn có các thay đổi sửa review/CI. Chỉ tuning threshold trên **Dev nội bộ**. Theo plan, **Public Test chỉ được đánh giá một lần trong Tuần 5**, không dùng để tuning.
+Lệnh tải dùng API `py_vncorenlp.download_model(save_dir=...)` theo hướng dẫn chính thức của [VnCoreNLP](https://github.com/vncorenlp/VnCoreNLP#usage-for-python-users). Nếu chỉ chạy XLM-R native subword thì pipeline đó không cần VnCoreNLP.
 
-### 5.1. Tái hiện B1 lịch sử trên Domain Dev (không dựng lại BM25)
+### 5.2. Chuẩn bị dữ liệu và kiểm tra
+
+```bash
+# Tải/chuẩn bị ViQuAD, tạo Train/Dev/Public Test theo title.
+python scripts/prepare_viquad_qa.py --overwrite
+
+# Sửa answer_start lệch; data/raw không bị ghi đè.
+python scripts/fix_answer_start.py
+
+# Tạo QA features Train và Dev nội bộ bằng VnCoreNLP.
+# Không tạo Public Test trong bước tuning.
+python scripts/preprocess_qa.py --splits train dev
+
+python -m pytest -q
+```
+
+### 5.3. Tái lập kết quả QA V2 hiện hành
+
+Không dùng ví dụ huấn luyện LR `3e-5` trong tài liệu lịch sử làm recipe của V2. Runbook chính thức, notebook đã loại outputs và lệnh chạy từng baseline nằm tại [QA V2 reproduction guide](docs/results/qa_v2/README.md). Notebook orchestration là [original_v2.ipynb](experiments/qa_v2/original_v2.ipynb); nó chạy LR grid, 3 seed, bootstrap CI, n-best decoder ablation, error analysis và B1 Domain Dev trên GPU Kaggle.
+
+Chỉ tuning threshold trên **Dev nội bộ**. Theo plan, **Public Test chỉ được đánh giá một lần trong Tuần 5**, không dùng để tuning.
+
+### 5.4. Tái hiện B1 lịch sử trên Domain Dev (không dựng lại BM25)
 
 ```powershell
 $CKPT = "$HOME\Downloads\phobert_5e5_extracted\phobert_qa_lr5e-5_seed12\best_model"

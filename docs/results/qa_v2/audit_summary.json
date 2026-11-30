@@ -41,5 +41,5 @@
   "run_url": "https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f",
   "run_id_type": "evaluation",
   "git_commit": "1251e4b4ffae6401126abf58be2b9bc10e2c7541",
-  "checkpoint_hash_source": "official_checkpoint.json"
+  "checkpoint_hash_source": "metrics/A_v2_phobert_lr5e-5_seed12_nbest20/evaluation_record.json"
 }

@@ -20,25 +20,32 @@ Kết quả chi tiết PhoBERT: `docs/results/qa_week3_A_training_summary.md`. C
 
 Chi tiết các kết quả, nguồn file và caveats ở `docs/results/qa_week4_A_progress.md`.
 
-## Kết quả QA V2 — 26/11/2026
+## Kết quả QA V2 hiện hành — 26/11/2026
 
-| Thí nghiệm | EM (%) | F1 (%) |
-|---|---:|---:|
-| PhoBERT LR 5e-5, seed 12 | 54.91 | 70.33 |
-| XLM-R | 34.57 | 41.73 |
-| PhoBERT NoSeg | 36.13 | 43.81 |
-| B1 Domain Dev, threshold 0 | 63.33 | 78.98 |
-| B1 Domain Dev, tuned | 66.67 | 85.28 |
+| Thí nghiệm | EM (%) | F1 (%) | Vai trò |
+|---|---:|---:|---|
+| PhoBERT V2, LR 5e-5, seed 12 | 54.91 | 70.33 | Kết quả PhoBERT chính |
+| XLM-R native subword, seed 12 | 49.89 | 63.10 | Pipeline XLM-R hiện hành |
+| B1 Domain Dev, threshold 0 | 63.33 | 78.98 | Mốc đối chiếu |
+| B1 Domain Dev, threshold tuned | 66.67 | 85.28 | Dev-tuned, in-sample |
 
 PhoBERT 3 seed (12/42/123):
 EM 55.43 +/- 0.56%;
 F1 70.01 +/- 0.40%.
 
-W&B evaluation: [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f).
+W&B PhoBERT evaluation: [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f). XLM-R native subword evaluation: [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297).
 
-Các kết quả đều trên Dev, không dùng Test để tuning.
+### Baseline lịch sử — không phải kết quả chính hiện hành
 
-Chi tiết: [QA V2](qa_v2/README.md).
+| Pipeline lịch sử | EM (%) | F1 (%) | Ghi chú |
+|---|---:|---:|---|
+| XLM-R V2 cũ, whitespace + word-boundary decoder | 34.57 | 41.73 | Baseline cũ |
+| PhoBERT NoSeg V2, whitespace + word-boundary decoder | 36.13 | 43.81 | Baseline cũ |
+| XLM-R historical subword recipe | 48.48 | 61.82 | Recipe lịch sử, khác pipeline native subword hiện hành |
+
+Các kết quả trên đều thuộc Dev; không dùng Public Test hoặc Domain Test để tuning. XLM-R native subword là pipeline hiện hành, không được đánh đồng với baseline XLM-R whitespace cũ.
+
+Chi tiết, giới hạn và evidence: [QA V2](qa_v2/README.md).
 
 
 Phân tích lỗi hiện hành: [CSV V2](viquad_66_error.csv). Nguồn chuẩn: [QA V2](qa_v2/README.md).

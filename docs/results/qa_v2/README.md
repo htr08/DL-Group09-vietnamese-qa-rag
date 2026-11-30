@@ -43,17 +43,32 @@ Threshold Domain Dev được tune riêng, kết quả tuned là in-sample.
 - Toàn Dev: 725 wrong_span, 218 false_negative, 305 false_positive.
 - Mẫu: 66 câu, seed 12, chia đều 22/22/22.
 - [CSV chính thức](../viquad_66_error.csv): 66 dòng, 10 cột.
-- 8 trường dữ liệu nguồn, taxonomy_label và analysis_note.
-- 66 mẫu có phân loại và giải thích.
+- 8 trường dữ liệu nguồn, `taxonomy_label` và `analysis_note` trong CSV phân tích.
+- Các nhãn phân tích do thành viên A chuẩn bị sau khi xuất mẫu ngày 26/11/2026, có sử dụng ChatGPT hỗ trợ phân loại; chưa có nhật ký gán nhãn theo từng dòng và chưa được xác nhận độc lập.
+- CSV review gốc vẫn có `review_status=PENDING`, `manual_label` và `manual_notes` rỗng ở 66/66 dòng. Đây không phải 66 nhãn manual đã duyệt.
+- Xem [nguồn gốc nhãn và quy trình phân loại](annotation_provenance.md).
 - 18 mẫu cần xem xét Gold; xem [danh sách](gold_checks.md).
-- Nhãn phân tích chưa có xác nhận độc lập.
 - Mẫu không đại diện cho phân bố lỗi toàn Dev.
 - Audit: [audit_summary.json](audit_summary.json).
+
+### Evidence artifacts
+
+- Dev predictions: `provenance/dev_predictions.jsonl`
+  SHA256: `ac2b68e5c170b215ffd661ba048f95f757e80039ed4a82e9abe922640546ec28`.
+- W&B artifact: `A_v2_phobert_lr5e-5_seed12_nbest20:v0`.
+  Artifact được lưu trên W&B, không nằm trong Git repository.
+- CSV export: `provenance/66_dev_errors_to_review.csv`
+  SHA256: `b8b16700d163f16386a347136fc615e2a4d560227d14dfb93801b7d33ebd2e45`.
+- Analysis CSV: `../viquad_66_error.csv`
+  SHA256: `7477a491094462f648a845a782347b63db8220a41dead2f4dcc97d889ffdf926`.
+- Canonical evaluation/summary JSON files: xem [metrics index](metrics/README.md). Các bản JSON trùng byte đã được loại khỏi repository; index trỏ tới bản canonical còn giữ.
+
+CSV export trong ZIP evidence gốc có SHA256 `ddf886965c7bb44854bdff0ed9cf6e91f731dc6b23eeec655d0c333eba3c900f` (UTF-8 BOM + CRLF). Bản trong Git có SHA256 `b8b16700d163f16386a347136fc615e2a4d560227d14dfb93801b7d33ebd2e45` (UTF-8 không BOM + LF). Đã so sánh 66 dòng và toàn bộ giá trị của 11 cột: nội dung bản ghi giống nhau sau chuẩn hóa encoding/line endings; hash byte thô khác nhau do định dạng văn bản.
 
 ### SHA256
 
 - CSV gốc do script xuất: `66_dev_errors_to_review.csv`
-  `ddf886965c7bb44854bdff0ed9cf6e91f731dc6b23eeec655d0c333eba3c900f`
+  `b8b16700d163f16386a347136fc615e2a4d560227d14dfb93801b7d33ebd2e45`
 - CSV phân tích 10 cột, SHA256 trên UTF-8/LF:
   `7477a491094462f648a845a782347b63db8220a41dead2f4dcc97d889ffdf926`
 
@@ -81,6 +96,17 @@ Hash CSV phân tích được tính sau chuẩn hóa LF. Hash artifact gốc v�
 | wrong_time_reference | 2 |
 | **Tổng** | **66** |
 
+### Ánh xạ 14 taxonomy về các nhóm lỗi Extractive QA trong Bảng 5 của plan
+
+| Nhóm lỗi Bảng 5 | Taxonomy được gộp | Số mẫu |
+|---|---|---:|
+| Extractive: sai biên span | `span_extra_clause` (4), `span_extra_modifier` (5), `span_too_short` (5) | 14 |
+| Extractive: nhầm câu không có đáp án | `false_refusal_descriptive` (5), `false_refusal_factoid` (13), `gold_answerability_dispute` (7), `gold_context_ambiguity` (1), `question_premise_mismatch` (6), `question_type_mismatch` (2) | 34 |
+| Extractive: sai số liệu/thực thể | `gold_context_ambiguity` (2), `question_type_mismatch` (1), `wrong_actor_or_entity` (4), `wrong_entity_or_relation` (5), `wrong_event_or_scope` (2), `wrong_event_or_semantics` (2), `wrong_time_reference` (2) | 18 |
+| **Tổng** | **14 taxonomy labels** | **66** |
+
+Đây là ánh xạ thống kê phục vụ Bảng 5, không phải kết luận đã adjudicate từng nhãn. `gold_context_ambiguity` và `question_type_mismatch` được chia giữa hai nhóm theo `error_type`/diễn giải của mẫu; nhóm thứ ba mở rộng mô tả của plan để chứa lỗi ngữ nghĩa liên quan.
+
 Không thay đổi Gold hoặc kết quả đánh giá.
 Không dùng Public Test hoặc Domain Test để tuning.
 Experiment freeze chưa chốt.
@@ -89,8 +115,8 @@ Experiment freeze chưa chốt.
 
 | Model / Seed | EM fixed 0 (%) | F1 fixed 0 (%) | EM tuned (%) | F1 tuned (%) | Threshold | F1 HasAns tuned (%) | F1 NoAns tuned (%) | Bootstrap 95% CI F1 (%) | W&B eval |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
-| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | Chưa tính | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
+| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) · [record](metrics/A_v2_phobert_lr5e-5_seed12_nbest20/evaluation_record.json) · [summary](metrics/A_v2_phobert_lr5e-5_seed12_nbest20/summary.json) |
+| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | Chưa tính | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) · [record](metrics/A_v2_xlmr_lr5e-5_seed12_nbest20/evaluation_record.json) |
 
 PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. 10.000 resamples theo cau hoi, seed 42; threshold da tune duoc giu co dinh khi bootstrap.
 
@@ -114,9 +140,18 @@ nen day la so sanh hai pipeline, khong phai isolated backbone ablation.
 | PhoBERT NoSeg V2 | whitespace_no_vncorenlp; word-boundary decoder | 36.13 | 43.81 |
 | XLM-R lich su | Subword decoder, historical recipe | 48.48 | 61.82 |
 
-XLM-R/NoSeg cu co 1.072/1.886 cau answerable Dev unalignable.
-XLM-R moi con 70/1.886; Train con 727 unalignable va
-1 not_covered. Cac nhan khong align duoc bi ignore trong loss.
+Với XLM-R/NoSeg cũ, chưa có preprocessing report được lưu
+trong repository để xác minh số lượng câu answerable Dev
+không align được. Vì vậy, không sử dụng số liệu này làm
+evidence định lượng.
+
+XLM-R native subword:
+- Dev: 70/1.886 câu answerable unalignable.
+- Train: 727 unalignable và 1 not_covered.
+- Nguồn: `xlmr_subword/preprocessing/features/dev_report.json`
+  và `xlmr_subword/preprocessing/features/train_report.json`.
+
+Các nhãn không align được bị ignore trong loss.
 
 Khong dung hai baseline whitespace cu de ket luan
 uu the cua backbone PhoBERT hay tac dong rieng cua tach tu.
@@ -150,11 +185,12 @@ W&B: [Danh sách evaluation run](wandb_runs.md).
 ## Tái lập thực nghiệm V2
 
 - Commit nền: `1251e4b4ffae6401126abf58be2b9bc10e2c7541`.
-- [Nguồn gốc mã](../../../experiments/qa_v2/source_provenance.json).
-- Import notebook vào Kaggle, bật GPU và Internet trong Settings.
-- Cấu hình secret WANDB_API_KEY, Java, quyền truy cập repo và ít nhất 15 GB trống.
-- Giữ nguyên notebook gốc đã loại bỏ outputs.
-- Chạy từ đầu đến cell xuất evidence chính; bỏ qua các cell tải/chia nhỏ ZIP sau đó.
+- [Nguồn gốc mã và notebook](../../../experiments/qa_v2/source_provenance.json).
+- Notebook orchestration đã loại outputs: [original_v2.ipynb](../../../experiments/qa_v2/original_v2.ipynb) (45 code cells, không lưu outputs/execution counts).
+- Notebook nguồn có outputs SHA256 `5ae860ff1639042f6a9ba100b881afedacbb5fe9ea78b3e2aaba591f2f4d038a`; bản clean trong repository SHA256 `e1fe1e41c59a845ca7a91d8e50f558b56777e02932c92e45c18e47bef3a643af`.
+- Import notebook vào Kaggle, bật GPU và Internet trong Settings; cấu hình secret `WANDB_API_KEY`, Java, quyền truy cập repo và ít nhất 15 GB trống.
+- Notebook tự clone nhánh `feat/extractive-qa-pipeline`, checkout commit nền `1251e4b4ffae6401126abf58be2b9bc10e2c7541`, rồi xác nhận commit trước khi chạy.
+- Notebook chứa driver cho LR grid, 3 seed (12/42/123), bootstrap CI 10.000 resamples, n-best decoder ablation (1/5/10/20), error analysis và B1 Domain Dev. Chạy tuần tự từ đầu; các cell xuất evidence ở cuối không huấn luyện lại.
 
 ### PhoBERT V2
 
@@ -165,8 +201,9 @@ Các lệnh chuẩn bị trong notebook:
     python scripts/prepare_viquad_qa.py --overwrite
     python scripts/fix_answer_start.py
 
-Tải VnCoreNLP theo notebook, sau đó:
+Notebook cell 17 tải VnCoreNLP tự động bằng `py_vncorenlp.download_model(save_dir=...)`. Nếu chạy preprocessing thủ công ngoài notebook, thực hiện:
 
+    python -c "import py_vncorenlp; py_vncorenlp.download_model(save_dir='data/raw/vncorenlp')"
     python scripts/preprocess_qa.py --splits train dev
     python -m pytest -q
 
@@ -177,8 +214,12 @@ và B1 Domain Dev.
 Train: 25.686 câu. Dev: 2.768 câu.
 Không chạy Test trong quá trình tuning.
 
-Baseline whitespace cũ:
-[prepare_baseline_v2.py](../../../experiments/qa_v2/prepare_baseline_v2.py).
+Baseline whitespace cũ dùng helper [prepare_baseline_v2.py](../../../experiments/qa_v2/prepare_baseline_v2.py). Script yêu cầu đủ ba tham số `--root`, `--model`, `--output`; ví dụ chạy từ thư mục gốc repository:
+
+    python experiments/qa_v2/prepare_baseline_v2.py --root . --model xlm-roberta-base --output data/processed/qa_features_xlmr_whitespace
+    python experiments/qa_v2/prepare_baseline_v2.py --root . --model vinai/phobert-base --output data/processed/qa_features_phobert_noseg
+
+Đây là bước tạo features cho các baseline lịch sử, không thay thế pipeline PhoBERT V2 hoặc XLM-R native subword hiện hành.
 
 ### XLM-R native subword
 
@@ -202,6 +243,8 @@ Project: vi-qa-rag.
 Group: A_QA_XLMR_SUBWORD_FIX.
 Training: 3gynf1gu. Evaluation: w5mdb297.
 Lần đánh giá gốc ghi W&B qua driver ngoài script.
+
+**Giới hạn provenance cần giữ rõ:** metadata của run ghi base commit `1251e4b4ffae6401126abf58be2b9bc10e2c7541`, nhưng commit đó không chứa `prepare_xlmr_subword.py`. Driver preprocessing được cung cấp ngoài checkout và lưu trong evidence tại `preprocessing/prepare_xlmr_subword.py`; SHA256 sau chuẩn hóa LF là `723deed00cd420be83c9392dfb5ab7f724c7db3e2b6c6e375c4183579c131175`. Bản hiện có trong repository tại `experiments/qa_v2/prepare_xlmr_subword.py` có nội dung giống sau chuẩn hóa line endings. Vì vậy, chỉ checkout commit `1251e4b` là chưa đủ để tái lập preprocessing XLM-R subword; cần dùng thêm driver đã lưu trong PR này. Chi tiết nằm trong [run linkage](xlmr_subword/run_linkage.json).
 
 Đối chiếu input hashes và kết quả tại
 [xlmr_subword](xlmr_subword/).
