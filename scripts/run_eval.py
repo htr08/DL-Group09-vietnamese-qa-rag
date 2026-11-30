@@ -670,7 +670,7 @@ def main():
         print("Tải Dense index (BGE-M3)...")
         dense_ret = load_dense(corpus)
 
-    # Điểm 7: Kiểm tra tính toàn vẹn nhãn so với index
+    # Kiểm tra mọi ID chunk gold có trong index trước khi chấm điểm.
     available_doc_ids = set()
     if bm25_ret and hasattr(bm25_ret, "doc_ids"):
         available_doc_ids.update(bm25_ret.doc_ids)
@@ -805,7 +805,7 @@ def main():
 
             if bm25_r5_scores and dense_r5_scores:
                 if args.split == "samsung":
-                    # Điểm 3: Trên kho Samsung, dùng MRR@10 làm chỉ số chính vì R@5/R@10 bão hòa
+                    # R@5/R@10 bão hòa trên kho Samsung nhỏ; dùng MRR@10 làm chỉ số chính.
                     single_main = bm25_mrr_scores if mean_metric(bm25_mrr_scores) >= mean_metric(dense_mrr_scores) else dense_mrr_scores
                     hybrid_main = hybrid_mrr_scores
                     main_metric_name = "MRR@10"
@@ -900,7 +900,7 @@ def main():
                         scores_a[score_key],
                         scores_b[score_key],
                         metric=metric,
-                        seed=0,
+                        seed=CI_SEED,
                     )
                     for metric, score_key in (("R@1", 1), ("MRR@10", "mrr"))
                 }

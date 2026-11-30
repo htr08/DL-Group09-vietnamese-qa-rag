@@ -78,6 +78,44 @@ def _run_main(monkeypatch, tmp_path, argv):
     return json.loads((tmp_path / "docs" / "results" / "retrieval_viquad_dev.json").read_text(encoding="utf-8"))
 
 
+def _run_samsung_main(monkeypatch, tmp_path):
+    ids = ["a_1", "b_1"]
+    queries = [
+        {
+            "id": "S01",
+            "question": "q1",
+            "relevant_id": "a_1",
+            "relevant_ids": ["a_1"],
+            "token_overlap_level": "brand_only",
+            "query_latin_term_group": "brand_only",
+        },
+        {
+            "id": "S02",
+            "question": "q2",
+            "relevant_id": "b_1",
+            "relevant_ids": ["b_1"],
+            "token_overlap_level": "technical_loanword",
+            "query_latin_term_group": "technical_loanword",
+        },
+    ]
+    monkeypatch.setenv("WANDB_MODE", "disabled")
+    monkeypatch.setattr(sys, "argv", ["run_eval.py", "--split", "samsung", "--method", "all"])
+    results_dir = tmp_path / "docs" / "results"
+    results_dir.mkdir(parents=True)
+    (results_dir / "retrieval_samsung.md").write_text(
+        "<!-- BEGIN GENERATED RESULTS -->\n<!-- END GENERATED RESULTS -->\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(run_eval, "ROOT", tmp_path)
+    monkeypatch.setattr(run_eval, "load_samsung_queries", lambda: queries)
+    monkeypatch.setattr(run_eval, "load_doc_titles", lambda corpus: {})
+    monkeypatch.setattr(run_eval, "load_bm25", lambda corpus: FakeRetriever(ids))
+    monkeypatch.setattr(run_eval, "load_dense", lambda corpus: FakeRetriever(ids[::-1]))
+    run_eval.main()
+    result_path = tmp_path / "docs" / "results" / "retrieval_samsung.json"
+    return json.loads(result_path.read_text(encoding="utf-8"))
+
+
 def test_main_records_ci_and_rerank_parameters_in_json(monkeypatch, tmp_path):
     result = _run_main(monkeypatch, tmp_path, ["--split", "viquad_dev", "--method", "all"])
 
@@ -89,6 +127,24 @@ def test_main_records_ci_and_rerank_parameters_in_json(monkeypatch, tmp_path):
     rerank_ci = result["bootstrap_ci_rerank"]
     assert rerank_ci["comparison"].startswith("Hybrid + Rerank Title")
     assert rerank_ci["n_resamples"] == run_eval.CI_N_RESAMPLES and rerank_ci["seed"] == run_eval.CI_SEED
+
+
+def test_samsung_main_uses_one_seed_for_overall_and_stratified_ci(monkeypatch, tmp_path):
+    result = _run_samsung_main(monkeypatch, tmp_path)
+
+    seeds = {result["bootstrap_ci"]["seed"]}
+    seeds.update(
+        ci["seed"]
+        for metrics in result["bootstrap_ci_detailed"].values()
+        for ci in metrics.values()
+    )
+    seeds.update(
+        ci["seed"]
+        for comparisons in result["stratified_bootstrap_ci"].values()
+        for metrics in comparisons["comparisons"].values()
+        for ci in metrics.values()
+    )
+    assert seeds == {run_eval.CI_SEED}
 
 
 def test_paired_ci_info_rejects_different_number_of_questions():

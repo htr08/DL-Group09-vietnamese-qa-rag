@@ -87,12 +87,19 @@ Các bảng nhóm dùng `query_latin_term_group`: thuật ngữ kỹ thuật, đ
 
 Đây là phân tích khám phá trên các nhóm nhỏ, được xác định sau khi xem benchmark; không chứng minh quan hệ nhân quả hay khả năng tổng quát hóa. Cần đọc cùng `token_overlap_level`, vốn đo giao token thực tế giữa câu hỏi và chunk gold. Ví dụ, S09 (`MicroSD`) và S19 (`USD`) có thuật ngữ Latinh trong câu hỏi nhưng chỉ trùng token tên máy với gold.
 
-Project Plan §3.5d dự đoán BM25 yếu hơn Dense/Hybrid trên truy vấn lệch ngôn ngữ; kết quả cần được mô tả theo số liệu quan sát, không mặc định giả thuyết được ủng hộ. BM25 là tất định: trong nhóm không có thuật ngữ Latinh ngoài tên máy, S01/S03/S04/S06/S25 lặp cùng top-3; S07/S15/S24 lặp một top-3 khác. S16 có điểm BM25 bằng 0 trên cả 9 chunks nên thứ tự theo index; đây không phải xếp hạng ngẫu nhiên.
+### Nhận định kết quả
+
+Trên toàn bộ 27 câu, Dense có MRR@10 cao nhất theo điểm ước lượng, tiếp theo là Hybrid và BM25; tuy nhiên, các paired CI 95% của chênh lệch MRR@10 đều chứa 0. Với cỡ mẫu này, chưa có bằng chứng rõ để phân biệt ba phương pháp ở mức tổng thể. Chiều hướng khác nhau giữa các nhóm hậu nghiệm: ở nhóm không có thuật ngữ Latinh ngoài tên máy (n=9), Dense cao hơn BM25 và Hybrid thấp hơn Dense; ở nhóm có thuật ngữ Latinh khác (n=18), BM25 có R@1 cao hơn Dense và Hybrid có MRR@10 cao hơn Dense. Không suy rộng các khác biệt nhóm nhỏ này thành kết luận nhân quả.
+
+Trong nhóm n=9, BM25 đạt R@1=0.0000 và MRR@10=0.1944, thấp hơn baseline ngẫu nhiên tương ứng (0.1235 và 0.3302). Xếp hạng BM25 là tất định; điểm BM25 có chuẩn hóa theo độ dài tài liệu và các điểm đồng hạng giữ thứ tự index. Vì vậy, kết quả trên kho 9 chunks có thể chịu ảnh hưởng của độ dài chunk và thứ tự xử lý, không thể quy riêng cho mức khớp từ.
+
+Project Plan §3.5d dự đoán BM25 yếu hơn Dense/Hybrid trên truy vấn lệch ngôn ngữ; kết quả cần được mô tả theo số liệu quan sát, không mặc định giả thuyết được ủng hộ. Nhận định ở trên chỉ mô tả tập truy vấn này, không chứng minh giả thuyết.
 
 ## 4. Hạn chế và quy ước
 
 - Với 9 chunks, R@10 bão hòa; baseline ngẫu nhiên được tính từ số chunk gold của từng câu (19 câu một gold, 8 câu hai gold), không giả định mỗi câu chỉ có một đáp án.
 - So sánh dùng paired bootstrap trên cùng câu hỏi. Cỡ mẫu nhỏ và phân tầng hậu nghiệm khiến CI chỉ mang tính mô tả; không diễn giải việc CI chạm hoặc chứa 0 như bằng chứng tương đương.
+- Dùng cùng seed bootstrap (42) cho CI tổng thể và CI theo nhóm để kết quả có thể tái lập trực tiếp.
 - k=15 và k=60 hòa nhau theo MRR@10 và R@1 trong lần chạy hiện tại; giữ k=60 theo thứ tự thử nghiệm. Không chọn k dựa trên nhóm con.
 - Độ trễ phụ thuộc phần cứng; lấy trực tiếp từ JSON sinh cùng lần chạy, không chép tay.
 - S23 theo nguồn thông số thiết bị cụ thể; tài liệu tổng quát liệt kê nhiều tốc độ 1080p nhưng không gắn rõ với chế độ slow motion. S27 giữ đáp án `167 g or 168 g` vì hai PDF ghi khác nhau.
