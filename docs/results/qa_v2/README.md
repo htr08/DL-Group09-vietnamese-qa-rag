@@ -16,7 +16,7 @@ PhoBERT V2, LR 5e-5, seed 12: Dev EM 54.9133%, F1 70.3350%, threshold 0.24795055
 | PhoBERT LR 3e-5 | 52.31 | 67.04 | 54.01 | 67.98 | -1.430056 | 67.90 | 68.14 | Chưa tính | [4gpwf2ba](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/4gpwf2ba) |
 | PhoBERT LR 5e-5 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
 
-Tat ca ket qua tuned deu la in-sample tren Dev.
+T?t c? k?t qu? tuned ??u l? in-sample tr?n Dev.
 
 ## Seed stability
 
@@ -42,7 +42,7 @@ Threshold Domain Dev được tune riêng, kết quả tuned là in-sample.
 - Tổng lỗi EM: 1248/2768 câu Dev.
 - Toàn Dev: 725 wrong_span, 218 false_negative, 305 false_positive.
 - Mẫu: 66 câu, seed 12, chia đều 22/22/22.
-- [CSV chính thức](../viquad_66_error.csv): 66 dòng, 10 cột.
+- [CSV phân tích (chưa xác nhận độc lập)](../viquad_66_error.csv): 66 dòng, 10 cột.
 - 8 trường dữ liệu nguồn, `taxonomy_label` và `analysis_note` trong CSV phân tích.
 - Các nhãn phân tích do thành viên A chuẩn bị sau khi xuất mẫu ngày 26/11/2026, có sử dụng ChatGPT hỗ trợ phân loại; chưa có nhật ký gán nhãn theo từng dòng và chưa được xác nhận độc lập.
 - CSV review gốc vẫn có `review_status=PENDING`, `manual_label` và `manual_notes` rỗng ở 66/66 dòng. Đây không phải 66 nhãn manual đã duyệt.
@@ -105,6 +105,20 @@ Hash CSV phân tích được tính sau chuẩn hóa LF. Hash artifact gốc v�
 | Extractive: sai số liệu/thực thể | `gold_context_ambiguity` (2), `question_type_mismatch` (1), `wrong_actor_or_entity` (4), `wrong_entity_or_relation` (5), `wrong_event_or_scope` (2), `wrong_event_or_semantics` (2), `wrong_time_reference` (2) | 18 |
 | **Tổng** | **14 taxonomy labels** | **66** |
 
+#### Bảng chéo: error_type × nhóm lỗi Bảng 5
+
+| error_type | Sai biên span | Nhầm câu không có đáp án | Sai số liệu/thực thể hoặc ngữ nghĩa | Tổng |
+|---|---:|---:|---:|---:|
+| `wrong_span` | 14 | 0 | 8 | 22 |
+| `false_negative` | 0 | 22 | 0 | 22 |
+| `false_positive` | 0 | 12 | 10 | 22 |
+| **Tổng** | **14** | **34** | **18** | **66** |
+
+**Tiêu chí gộp:** phân nhóm theo nguyên nhân trội thể hiện qua `taxonomy_label` và `analysis_note`, sau khi đối chiếu question, context, Gold và prediction. `error_type` phản ánh quan hệ giữa prediction và Gold, không tự quyết định nhóm Bảng 5. Vì vậy, cùng một `error_type` có thể xuất hiện ở nhiều nhóm.
+
+Nhóm sai số liệu/thực thể hoặc ngữ nghĩa là phần mở rộng so với mô tả ban đầu của plan, nhằm phản ánh các lỗi ngữ nghĩa và thực thể. Đây là ánh xạ phục vụ phân tích, không phải kết quả adjudication độc lập.
+
+
 Đây là ánh xạ thống kê phục vụ Bảng 5, không phải kết luận đã adjudicate từng nhãn. `gold_context_ambiguity` và `question_type_mismatch` được chia giữa hai nhóm theo `error_type`/diễn giải của mẫu; nhóm thứ ba mở rộng mô tả của plan để chứa lỗi ngữ nghĩa liên quan.
 
 Không thay đổi Gold hoặc kết quả đánh giá.
@@ -113,32 +127,52 @@ Experiment freeze chưa chốt.
 
 ## So sánh mô hình
 
-| Model / Seed | EM fixed 0 (%) | F1 fixed 0 (%) | EM tuned (%) | F1 tuned (%) | Threshold | F1 HasAns tuned (%) | F1 NoAns tuned (%) | Bootstrap 95% CI F1 (%) | W&B eval |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) · [record](metrics/A_v2_phobert_lr5e-5_seed12_nbest20/evaluation_record.json) · [summary](metrics/A_v2_phobert_lr5e-5_seed12_nbest20/summary.json) |
-| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | Chưa tính | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) · [record](metrics/A_v2_xlmr_lr5e-5_seed12_nbest20/evaluation_record.json) |
+| Model / Seed | EM fixed 0 (%) | F1 fixed 0 (%) | EM tuned (%) | F1 tuned (%) | Threshold | F1 HasAns tuned (%) | F1 NoAns tuned (%) | Bootstrap 95% CI EM (%) | Bootstrap 95% CI F1 (%) | W&B eval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 | [53.07; 56.68] | [68.80; 71.83] | [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) · [record](metrics/A_v2_phobert_lr5e-5_seed12_nbest20/evaluation_record.json) · [summary](metrics/A_v2_phobert_lr5e-5_seed12_nbest20/summary.json) |
+| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | [48.01; 51.77] | [61.44; 64.75] | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) · [summary](xlmr_subword/evaluation/summary.json) · [predictions](xlmr_subword/evaluation/dev_predictions.jsonl) · [bootstrap CI](xlmr_subword/evaluation/bootstrap_ci.json) · [run linkage](xlmr_subword/run_linkage.json) |
 
-PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. 10.000 resamples theo cau hoi, seed 42; threshold da tune duoc giu co dinh khi bootstrap.
+PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. 10.000 lần lấy mẫu theo câu hỏi, seed 42; threshold tune trên Dev được giữ cố định.
 
-Ket qua tuned la in-sample tren chinh ViQuAD Dev.
-Threshold 0 la moc doi chieu, khong phai ket qua Test.
+XLM-R native subword: bootstrap 95% CI EM [48.01; 51.77]%, F1 [61.44; 64.75]%. 10.000 lần lấy mẫu percentile theo câu hỏi, seed 42; threshold 0.5627174377441406 được giữ cố định, không tune lại trong bootstrap.
+
+### Bootstrap provenance: XLM-R native subword
+
+- Bootstrap output: `xlmr_subword/evaluation/bootstrap_ci.json`.
+- Bootstrap output SHA256: `77b0b6298414c8d1a19c8cf11af4181f40ae3541685d009a1d6d22824af9bafc`.
+- Script: `../../../experiments/qa_v2/bootstrap_xlmr_ci.py`.
+- Script SHA256: `fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3`.
+- Predictions SHA256 (raw): `004f6741dcea056962b2a7051396fecf86bd9a7f673116f64c9ca0e8d2ddaa7b`.
+- Summary SHA256 (raw): `cf11c04147217cf9024fdb9dcd70cea976d8344de7d66531fc3a8747ec7e46ee`.
+- Gold SHA256 (normalized LF): `738c602183e11e718a736fe37595a43138e0b91dc6426b96bce084fa459b3568`.
+- Gold được đọc từ working copy bên ngoài repository; không lưu đường dẫn máy cá nhân.
+- Commit tại thời điểm tính: `445fc200c02cf1ffc613347d7d21a442afc900bb`.
+
+
+
+
+
+
+
+Kết quả tuned là in-sample trên chính tập Dev của ViQuAD.
+Threshold 0 l? m?c ??i chi?u, kh?ng ph?i k?t qu? Test.
 
 PhoBERT V2: VnCoreNLP word segmentation + PhoBERT BPE.
-XLM-R moi: native fast subword tokenizer, character offsets,
-khong dung VnCoreNLP. Decoder dung metadata theo tung subword.
+XLM-R mới: native fast subword tokenizer, character offsets,
+kh?ng d?ng VnCoreNLP. Decoder d?ng metadata theo t?ng subword.
 
 Hai mo hinh dung cung Train/Dev, LR 5e-5, seed 12,
 3 epoch, batch 8, GA 2, max length 256, stride 128,
-n-best 20. Preprocessing va decoder boundaries van khac nhau,
-nen day la so sanh hai pipeline, khong phai isolated backbone ablation.
+n-best 20. Preprocessing và decoder boundaries vẫn khác nhau,
+n?n ??y l? so s?nh hai pipeline, kh?ng ph?i isolated backbone ablation.
 
-### Baseline V2 cu va gioi han
+### Baseline V2 cũ và giới hạn
 
 | Model | Preprocessing | EM tuned (%) | F1 tuned (%) |
 |---|---|---:|---:|
 | XLM-R V2 cu | whitespace_no_vncorenlp; word-boundary decoder | 34.57 | 41.73 |
 | PhoBERT NoSeg V2 | whitespace_no_vncorenlp; word-boundary decoder | 36.13 | 43.81 |
-| XLM-R lich su | Subword decoder, historical recipe | 48.48 | 61.82 |
+| XLM-R lịch sử (subword decoder) | Subword decoder, historical recipe | 48.48 | 61.82 |
 
 Với XLM-R/NoSeg cũ, chưa có preprocessing report được lưu
 trong repository để xác minh số lượng câu answerable Dev
@@ -153,9 +187,9 @@ XLM-R native subword:
 
 Các nhãn không align được bị ignore trong loss.
 
-Khong dung hai baseline whitespace cu de ket luan
-uu the cua backbone PhoBERT hay tac dong rieng cua tach tu.
-Ket qua XLM-R lich su chi de tham khao.
+Không dùng hai baseline whitespace cũ để kết luận
+ưu thế của backbone PhoBERT hay tác động riêng của tách từ.
+Kết quả XLM-R lịch sử chỉ để tham khảo.
 
 XLM-R native subword: best epoch 3.
 
@@ -222,6 +256,19 @@ Baseline whitespace cũ dùng helper [prepare_baseline_v2.py](../../../experimen
 Đây là bước tạo features cho các baseline lịch sử, không thay thế pipeline PhoBERT V2 hoặc XLM-R native subword hiện hành.
 
 ### XLM-R native subword
+
+**Notebook tái chạy training và evaluation:**
+
+`experiments/qa_v2/xlmr_subword_rerun.ipynb`
+
+Notebook sử dụng feature đã preprocessing và đóng băng trong Kaggle Dataset
+`hihung82/a-xlmr-subword-input`. Trước khi chạy, notebook kiểm tra
+SHA256 của input. Cần bật GPU và cấu hình `WANDB_API_KEY`.
+
+Lưu ý: notebook này tái lập bước training/evaluation từ feature có sẵn,
+không tự thực hiện preprocessing từ dữ liệu UIT-ViQuAD 2.0 gốc.
+Quy trình preprocessing được mô tả riêng trong phần provenance bên dưới.
+
 
 Dùng checkout riêng tại commit nền và chép
 prepare_xlmr_subword.py từ PR vào experiments/qa_v2/.

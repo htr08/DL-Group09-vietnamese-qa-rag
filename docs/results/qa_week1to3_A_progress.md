@@ -48,4 +48,4 @@ Các kết quả trên đều thuộc Dev; không dùng Public Test hoặc Domai
 Chi tiết, giới hạn và evidence: [QA V2](qa_v2/README.md).
 
 
-Phân tích lỗi hiện hành: [CSV V2](viquad_66_error.csv). Nguồn chuẩn: [QA V2](qa_v2/README.md).
+Phân tích lỗi hiện hành: [CSV phân tích V2](viquad_66_error.csv) (ChatGPT hỗ trợ gợi ý taxonomy/diễn giải, A rà soát và điều chỉnh; nhãn chưa được xác nhận độc lập). CSV này phục vụ error analysis, không phải Gold adjudication chính thức. Nguồn chuẩn: [QA V2](qa_v2/README.md).

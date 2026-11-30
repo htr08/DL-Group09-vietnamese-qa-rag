@@ -151,7 +151,7 @@ Nguồn đối chiếu là bộ evidence ngoài repository `phobert_3lr_clean_de
 - **PhoBERT pipeline mới, 3 seed (12/21/42):** F1 lần lượt **69,86% / 69,31% / 69,96%**; mean ± std **69,71 ± 0,35%**. Bootstrap F1 95% CI của trung bình: **[68,33%; 71,16%]**.
 - **PhoBERT Legacy Recipe, 3 seed:** F1 **71,43% / 69,81% / 70,32%**; mean ± std **70,52 ± 0,83%**. Đây là *training recipe khác*, không gộp kết quả với pipeline mới và không đổi checkpoint của B1.
 - **XLM-R:** EM **48,48%**, F1 **61,82%** với subword decoder; **PhoBERT NoSeg GoldBoundary v3:** EM **36,31%**, F1 **43,04%**. NoSeg v3 còn thay cách căn chỉnh/preprocessing, nên **không** quy chênh lệch riêng cho việc không tách từ.
-- **Phân tích lỗi V2:** [66 mẫu, 10 cột](docs/results/viquad_66_error.csv); [các trường hợp cần xem xét Gold](docs/results/qa_v2/gold_checks.md). Set 2 được giữ riêng làm evidence lịch sử.
+- **Phân tích lỗi V2:** [CSV phân tích 66 mẫu, 10 cột](docs/results/viquad_66_error.csv) (ChatGPT hỗ trợ gợi ý taxonomy/diễn giải, A rà soát và điều chỉnh; chưa xác nhận độc lập); [các trường hợp cần xem xét Gold](docs/results/qa_v2/gold_checks.md). Đây không phải Gold adjudication chính thức; Set 2 được giữ riêng làm evidence lịch sử.
 - Bảng kết quả lịch sử ngày 25/11: [`docs/results/qa_results_current_2026-11-25.md`](docs/results/qa_results_current_2026-11-25.md). Chi tiết evidence và các hạn chế: `docs/results/qa_week4_A_progress.md`. **Chưa chạy Public Test hoặc Domain Test để tune.**
 
 ### 4.5. QA rerun V2
@@ -202,7 +202,7 @@ python -m pytest -q
 
 ### 5.3. Tái lập kết quả QA V2 hiện hành
 
-Không dùng ví dụ huấn luyện LR `3e-5` trong tài liệu lịch sử làm recipe của V2. Runbook chính thức, notebook đã loại outputs và lệnh chạy từng baseline nằm tại [QA V2 reproduction guide](docs/results/qa_v2/README.md). Notebook orchestration là [original_v2.ipynb](experiments/qa_v2/original_v2.ipynb); nó chạy LR grid, 3 seed, bootstrap CI, n-best decoder ablation, error analysis và B1 Domain Dev trên GPU Kaggle.
+Không dùng ví dụ huấn luyện LR `3e-5` trong tài liệu lịch sử làm recipe của V2. Runbook chính thức, notebook đã loại outputs và lệnh chạy từng baseline nằm tại [QA V2 reproduction guide](docs/results/qa_v2/README.md). Notebook orchestration là [original_v2.ipynb](experiments/qa_v2/original_v2.ipynb); nó chạy LR grid, 3 seed, bootstrap CI, n-best decoder ablation, error analysis và B1 Domain Dev trên GPU Kaggle. XLM-R native subword có notebook tái chạy riêng được dẫn trong [QA V2 runbook](docs/results/qa_v2/README.md).
 
 Chỉ tuning threshold trên **Dev nội bộ**. Theo plan, **Public Test chỉ được đánh giá một lần trong Tuần 5**, không dùng để tuning.
 

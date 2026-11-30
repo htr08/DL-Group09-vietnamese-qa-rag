@@ -14,11 +14,11 @@ Các ID sau được trích từ evaluation_record.json.
 | A_v2_phobert_lr5e-5_seed12_nbest5 | 54.9133 | 70.3350 | 0.247950554 | [oe245lvr](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/oe245lvr) |
 | A_v2_phobert_lr5e-5_seed42_nbest20 | 55.3468 | 69.5577 | -2.023808718 | [macyyccm](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/macyyccm) |
 | A_v2_phobert_noseg_lr5e-5_seed12_nbest20 | 36.1272 | 43.8055 | 0.948032141 | [fsrcrbhv](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/fsrcrbhv) |
-| A_v2_xlmr_lr5e-5_seed12_nbest20 | 34.5737 | 41.7256 | 1.627282381 | [65osbily](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/65osbily) |
+| A_v2_xlmr_whitespace_lr5e-5_seed12_nbest20 (lịch sử) | 34.5737 | 41.7256 | 1.627282381 | [65osbily](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/65osbily) |
 
 
 
-## Training, preprocessing va analysis runs
+## Các lần chạy huấn luyện, tiền xử lý và phân tích
 
 | Experiment | W&B run |
 |---|---|
@@ -39,7 +39,7 @@ Các ID sau được trích từ evaluation_record.json.
 | XLM-R subword moi training | [3gynf1gu](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/3gynf1gu) |
 | XLM-R subword moi evaluation | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
 
-Nguon: log notebook V2 goc va W&B API cua lan chay XLM-R moi.
+Nguồn: nhật ký notebook V2 gốc và W&B API của lần chạy XLM-R mới.
 
 
 Tên run đã được cập nhật trên W&B ngày 29/11/2026.
@@ -54,9 +54,9 @@ Tên run đã được cập nhật trên W&B ngày 29/11/2026.
 Giữ nguyên run ID, metrics và checkpoint.
 
 
-## Evidence lich su
+## Evidence lịch sử
 
-- Training Tuan 3: w81nmhkx, o977pz63, jrduerjp.
-- Checkpoint Kaggle lich su: i0pttl2l.
+- Training Tuần 3: w81nmhkx, o977pz63, jrduerjp.
+- Checkpoint Kaggle lịch sử: i0pttl2l.
 - Official V2: training f14reeji, evaluation j212ro7f.
-- Khong tron metrics cua cac checkpoint khac nhau.
+- Không trộn metrics của các checkpoint khác nhau.
