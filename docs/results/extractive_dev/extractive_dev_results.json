@@ -12,10 +12,11 @@
   "code_snapshot": {
     "src/__init__.py": "e3b0c44298fc",
     "src/extractive.py": "5aa957ffe313",
-    "src/generate.py": "20fc1bbcd319",
+    "src/generate.py": "f0c3a4d9b1ba",
     "src/gold.py": "76687655cd2b",
+    "src/grading.py": "5698f7b92728",
     "src/metrics.py": "56a3d3529d0c",
-    "src/pipeline.py": "6e686ed80b39",
+    "src/pipeline.py": "136e6aec1b7d",
     "src/preprocessing_qa.py": "53f90c1b5d09",
     "src/qa_metrics.py": "049dd5c5a725",
     "src/qa_nbest.py": "f2e724fe76a7",
@@ -25,21 +26,22 @@
     "src/train_qa.py": "fdbe9b097600",
     "scripts/build_index.py": "a0f5ed2e5de1",
     "scripts/run_eval.py": "3481150e76b7",
-    "app/app.py": "7a9495f4ed20"
+    "scripts/run_rag_final.py": "a6801e2935fb",
+    "app/app.py": "99d0839adefc"
   },
   "gold_dev_sha256_12": "80b434b045f2",
   "config": {
     "retrieval": "hybrid (BM25 + BGE-M3, RRF)",
-    "top_k": 5,
+    "top_k": 3,
     "rrf_k": 60,
     "title_rerank": false,
     "null_threshold": 0.0,
-    "checkpoint": "/kaggle/input/datasets/<kaggle-user>/vi-qa-rag-extractive-rerun/kaggle_rerun_dataset/checkpoint/phobert_qa_lr5e-5_seed12/best_model",
+    "checkpoint": "/kaggle/input/datasets/<kaggle-user>/vi-qa-rag-k3-v2/vi-qa-rag-k3-v2/checkpoint/phobert_qa_lr5e-5_seed12/best_model",
     "real_checkpoint": true,
     "n_chunks": 216
   },
   "load": {
-    "load_seconds": 24.5,
+    "load_seconds": 42.1,
     "vram_allocated_gb": 2.81,
     "max_answer_length": 30
   },
@@ -48,45 +50,44 @@
     "n_items": 30,
     "n_in_scope": 27,
     "n_out_of_scope": 3,
-    "in_scope_refused": 1,
+    "in_scope_refused": 2,
     "out_of_scope_refused": 3,
     "gold_in_top_k": {
-      "top1": 25,
-      "top3": 27,
-      "top5": 27
+      "top1": 24,
+      "top3": 27
     },
-    "source_is_gold": 22,
+    "source_is_gold": 23,
     "scores": {
       "fixed_0": {
         "threshold": 0.0,
         "all": {
           "n": 30,
-          "em": 66.67,
-          "f1": 82.09
+          "em": 63.33,
+          "f1": 79.35
         },
         "in_scope": {
           "n": 27,
-          "em": 62.96,
-          "f1": 80.1
+          "em": 59.26,
+          "f1": 77.06
         },
         "out_of_scope": {
           "n": 3,
           "em": 100.0,
           "f1": 100.0
         },
-        "answered": 26
+        "answered": 25
       },
       "viquad_tuned": {
         "threshold": -1.489326,
         "all": {
           "n": 30,
-          "em": 60.0,
-          "f1": 75.43
+          "em": 63.33,
+          "f1": 77.13
         },
         "in_scope": {
           "n": 27,
-          "em": 55.56,
-          "f1": 72.7
+          "em": 59.26,
+          "f1": 74.59
         },
         "out_of_scope": {
           "n": 3,
@@ -96,10 +97,10 @@
         "answered": 24
       }
     },
-    "median_retrieval_seconds": 0.022,
-    "median_extract_seconds": 0.089,
-    "max_extract_seconds": 0.182,
-    "median_windows": 5.0,
+    "median_retrieval_seconds": 0.021,
+    "median_extract_seconds": 0.056,
+    "max_extract_seconds": 0.136,
+    "median_windows": 3.0,
     "max_vram_peak_gb": 2.83
   },
   "items": [
@@ -114,7 +115,7 @@
       "answer": "4 lần",
       "refusal": false,
       "best_text": "4 lần",
-      "score_diff": -12.198426604270935,
+      "score_diff": -10.797561407089233,
       "source_id": "dieu44_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
@@ -122,13 +123,11 @@
       "sources": [
         "dieu44_khoan1",
         "dieu36_khoan1",
-        "dieu9_khoan1",
-        "dieu16_khoan2",
-        "dieu44_khoan2"
+        "dieu16_khoan2"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.024,
-      "extract_seconds": 0.182,
+      "windows": 3,
+      "retrieval_seconds": 0.03,
+      "extract_seconds": 0.136,
       "vram_peak_gb": 2.83
     },
     {
@@ -141,7 +140,7 @@
       "answer": "giáo viên chủ nhiệm",
       "refusal": false,
       "best_text": "giáo viên chủ nhiệm",
-      "score_diff": -7.489825129508972,
+      "score_diff": -8.130535006523132,
       "source_id": "dieu19_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
@@ -149,13 +148,11 @@
       "sources": [
         "dieu19_khoan1",
         "dieu19_khoan2",
-        "dieu10_khoan3",
-        "dieu35_khoan2",
-        "dieu11_khoan3"
+        "dieu10_khoan3"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.026,
-      "extract_seconds": 0.138,
+      "windows": 3,
+      "retrieval_seconds": 0.028,
+      "extract_seconds": 0.113,
       "vram_peak_gb": 2.83
     },
     {
@@ -168,7 +165,7 @@
       "answer": "Khiển trách",
       "refusal": false,
       "best_text": "Khiển trách",
-      "score_diff": -4.851377010345459,
+      "score_diff": -2.5695319175720215,
       "source_id": "dieu37_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
@@ -176,13 +173,11 @@
       "sources": [
         "dieu37_khoan1",
         "dieu37_khoan2",
-        "dieu37_intro",
-        "dieu32_khoan4_diemc",
-        "dieu37_khoan3"
+        "dieu37_intro"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.022,
-      "extract_seconds": 0.13,
+      "windows": 3,
+      "retrieval_seconds": 0.024,
+      "extract_seconds": 0.079,
       "vram_peak_gb": 2.83
     },
     {
@@ -195,7 +190,7 @@
       "answer": "điều tra khảo sát tại các cơ sở sử dụng người học sau tốt nghiệp",
       "refusal": false,
       "best_text": "điều tra khảo sát tại\ncác cơ sở sử dụng người học sau tốt nghiệp",
-      "score_diff": -5.275455951690674,
+      "score_diff": -4.25797963142395,
       "source_id": "dieu11_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
@@ -203,14 +198,12 @@
       "sources": [
         "dieu11_khoan1",
         "dieu3_khoan2",
-        "dieu11_khoan4",
-        "dieu9_khoan1",
-        "dieu11_khoan2"
+        "dieu11_khoan4"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.022,
-      "extract_seconds": 0.084,
-      "vram_peak_gb": 2.83
+      "windows": 3,
+      "retrieval_seconds": 0.021,
+      "extract_seconds": 0.046,
+      "vram_peak_gb": 2.82
     },
     {
       "id": "A20",
@@ -220,10 +213,10 @@
         "các tạp chí chuyên ngành",
         "tạp chí chuyên ngành"
       ],
-      "answer": "tạp chí chuyên ngành",
+      "answer": "các tạp chí chuyên ngành",
       "refusal": false,
-      "best_text": "tạp chí chuyên ngành",
-      "score_diff": -9.139431118965149,
+      "best_text": "các tạp chí chuyên ngành",
+      "score_diff": -6.249428749084473,
       "source_id": "dieu27_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
@@ -231,13 +224,11 @@
       "sources": [
         "dieu27_khoan1",
         "dieu29_khoan4",
-        "dieu27_intro",
-        "dieu28_khoan1",
-        "dieu29_khoan1"
+        "dieu28_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.104,
+      "windows": 3,
+      "retrieval_seconds": 0.021,
+      "extract_seconds": 0.073,
       "vram_peak_gb": 2.83
     },
     {
@@ -248,24 +239,22 @@
         "mức giải cao nhất",
         "ở mức giải cao nhất"
       ],
-      "answer": "điểm trung bình chung học kỳ, điểm trung bình chung tích lũy",
+      "answer": "chỉ cộng điểm thưởng một lần ở mức giải cao nhất",
       "refusal": false,
-      "best_text": "điểm trung bình chung học kỳ, điểm trung bình\nchung tích lũy",
-      "score_diff": -8.215887427330017,
-      "source_id": "dieu29_khoan1",
-      "source_rank": 1,
-      "source_is_gold": false,
+      "best_text": "chỉ cộng điểm thưởng một lần ở mức giải cao nhất",
+      "score_diff": -7.800027370452881,
+      "source_id": "dieu29_khoan3",
+      "source_rank": 2,
+      "source_is_gold": true,
       "first_gold_rank": 2,
       "sources": [
         "dieu29_khoan1",
         "dieu29_khoan3",
-        "dieu29_khoan2",
-        "dieu29_khoan4",
-        "dieu36_khoan3"
+        "dieu29_khoan2"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.093,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.055,
       "vram_peak_gb": 2.83
     },
     {
@@ -276,24 +265,22 @@
         "Hiệu trưởng trường đại học thành viên",
         "Hiệu trưởng"
       ],
-      "answer": "Giám đốc Đại học Quốc gia Hà Nội",
+      "answer": "Hiệu trưởng",
       "refusal": false,
-      "best_text": "Giám đốc Đại học Quốc gia Hà Nội",
-      "score_diff": -7.2409210205078125,
-      "source_id": "dieu44_khoan2",
-      "source_rank": 2,
-      "source_is_gold": false,
+      "best_text": "Hiệu trưởng",
+      "score_diff": -6.759875059127808,
+      "source_id": "dieu45_khoan2",
+      "source_rank": 1,
+      "source_is_gold": true,
       "first_gold_rank": 1,
       "sources": [
         "dieu45_khoan2",
         "dieu44_khoan2",
-        "dieu45_khoan3",
-        "dieu20_khoan8_diemb",
-        "dieu44_khoan9"
+        "dieu20_khoan8_diemb"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.076,
+      "windows": 3,
+      "retrieval_seconds": 0.019,
+      "extract_seconds": 0.047,
       "vram_peak_gb": 2.82
     },
     {
@@ -307,7 +294,7 @@
       "answer": "2,00",
       "refusal": false,
       "best_text": "2,00",
-      "score_diff": -4.407480478286743,
+      "score_diff": -5.31569766998291,
       "source_id": "dieu33_khoan3_diemc",
       "source_rank": 1,
       "source_is_gold": true,
@@ -315,13 +302,11 @@
       "sources": [
         "dieu33_khoan3_diemc",
         "dieu40_khoan2_w1",
-        "dieu41_khoan1",
-        "dieu5_khoan2",
-        "dieu33_khoan3_diemb"
+        "dieu41_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.022,
-      "extract_seconds": 0.105,
+      "windows": 3,
+      "retrieval_seconds": 0.019,
+      "extract_seconds": 0.072,
       "vram_peak_gb": 2.83
     },
     {
@@ -332,24 +317,22 @@
         "15 ngày làm việc",
         "chậm nhất là 15 ngày làm việc"
       ],
-      "answer": "15 ngày làm việc",
+      "answer": "chậm nhất 7 ngày làm việc",
       "refusal": false,
-      "best_text": "15 ngày làm việc",
-      "score_diff": -1.0147759914398193,
-      "source_id": "dieu35_khoan7",
-      "source_rank": 1,
-      "source_is_gold": true,
+      "best_text": "chậm nhất 7 ngày làm việc",
+      "score_diff": -2.762540102005005,
+      "source_id": "dieu35_khoan1",
+      "source_rank": 2,
+      "source_is_gold": false,
       "first_gold_rank": 1,
       "sources": [
         "dieu35_khoan7",
         "dieu35_khoan1",
-        "dieu35_khoan4",
-        "dieu37_khoan2",
-        "dieu35_khoan8"
+        "dieu35_khoan4"
       ],
-      "windows": 5,
+      "windows": 3,
       "retrieval_seconds": 0.021,
-      "extract_seconds": 0.088,
+      "extract_seconds": 0.069,
       "vram_peak_gb": 2.83
     },
     {
@@ -359,22 +342,20 @@
       "gold_answers": [],
       "answer": "Không tìm thấy thông tin trong tài liệu.",
       "refusal": true,
-      "best_text": "có mã hiệu theo quy định của Đại học Quốc gia Hà Nội",
-      "score_diff": 19.15523099899292,
-      "source_id": "dieu19_khoan1",
-      "source_rank": 4,
+      "best_text": "Chủ nhiệm khoa của khoa trực\nthuộc Đại học Quốc gia Hà Nội (hoặc Chủ nhiệm khoa của khoa thuộc trường\nđại học thành viên) đồng ý, giảng viên tổ chức kiểm tra đánh giá bổ sung cho\nsinh viên",
+      "score_diff": 18.662225008010864,
+      "source_id": "dieu35_khoan1",
+      "source_rank": 2,
       "source_is_gold": false,
       "first_gold_rank": null,
       "sources": [
         "dieu5_khoan2",
         "dieu35_khoan1",
-        "dieu15_intro",
-        "dieu19_khoan1",
-        "dieu2_khoan2"
+        "dieu15_intro"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.021,
-      "extract_seconds": 0.105,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.067,
       "vram_peak_gb": 2.83
     },
     {
@@ -387,7 +368,7 @@
       "answer": "Thủ trưởng đơn vị đào tạo",
       "refusal": false,
       "best_text": "Thủ trưởng đơn vị đào tạo",
-      "score_diff": -7.001691222190857,
+      "score_diff": -8.50286614894867,
       "source_id": "dieu8_khoan2",
       "source_rank": 1,
       "source_is_gold": true,
@@ -395,13 +376,11 @@
       "sources": [
         "dieu8_khoan2",
         "dieu8_khoan1_diemc",
-        "dieu8_khoan1_diemb_w1",
-        "dieu8_khoan1_diema",
-        "dieu8_khoan1_diemb_w0"
+        "dieu8_khoan1_diemb_w1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.021,
-      "extract_seconds": 0.099,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.055,
       "vram_peak_gb": 2.83
     },
     {
@@ -413,10 +392,10 @@
         "trước ngày 30 tháng 6",
         "30 tháng 6"
       ],
-      "answer": "ngày 30 tháng 6",
-      "refusal": false,
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "refusal": true,
       "best_text": "ngày 30 tháng 6",
-      "score_diff": -2.6183245182037354,
+      "score_diff": 0.6538808345794678,
       "source_id": "dieu9_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
@@ -424,13 +403,11 @@
       "sources": [
         "dieu9_khoan1",
         "dieu24_khoan3",
-        "dieu17_khoan7",
-        "dieu9_khoan2",
-        "dieu17_khoan2"
+        "dieu17_khoan7"
       ],
-      "windows": 5,
+      "windows": 3,
       "retrieval_seconds": 0.021,
-      "extract_seconds": 0.073,
+      "extract_seconds": 0.049,
       "vram_peak_gb": 2.83
     },
     {
@@ -445,7 +422,7 @@
       "answer": "2 tuần",
       "refusal": false,
       "best_text": "2 tuần",
-      "score_diff": -8.58166241645813,
+      "score_diff": -6.746050834655762,
       "source_id": "dieu21_khoan2",
       "source_rank": 1,
       "source_is_gold": true,
@@ -453,13 +430,11 @@
       "sources": [
         "dieu21_khoan2",
         "dieu21_khoan1",
-        "dieu21_khoan3",
-        "dieu20_khoan3",
-        "dieu42_khoan1"
+        "dieu21_khoan3"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.089,
+      "windows": 3,
+      "retrieval_seconds": 0.022,
+      "extract_seconds": 0.052,
       "vram_peak_gb": 2.83
     },
     {
@@ -474,7 +449,7 @@
       "answer": "hai bằng",
       "refusal": false,
       "best_text": "hai\nbằng",
-      "score_diff": -3.729048252105713,
+      "score_diff": -2.984790086746216,
       "source_id": "dieu24_khoan4",
       "source_rank": 1,
       "source_is_gold": true,
@@ -482,14 +457,12 @@
       "sources": [
         "dieu24_khoan4",
         "dieu44_khoan6",
-        "dieu43_khoan1_dieme",
-        "dieu24_khoan6",
-        "dieu13_khoan2_dieme"
+        "dieu43_khoan1_dieme"
       ],
-      "windows": 5,
+      "windows": 3,
       "retrieval_seconds": 0.021,
-      "extract_seconds": 0.081,
-      "vram_peak_gb": 2.83
+      "extract_seconds": 0.043,
+      "vram_peak_gb": 2.82
     },
     {
       "id": "B20",
@@ -502,7 +475,7 @@
       "answer": "các học phần được đánh giá loại đạt và không đạt",
       "refusal": false,
       "best_text": "các học phần được đánh giá loại đạt và không đạt",
-      "score_diff": -6.838654518127441,
+      "score_diff": -3.1563732624053955,
       "source_id": "dieu39_khoan4",
       "source_rank": 1,
       "source_is_gold": true,
@@ -510,14 +483,12 @@
       "sources": [
         "dieu39_khoan4",
         "dieu39_khoan3",
-        "dieu39_khoan5",
-        "dieu40_khoan2_w0",
-        "dieu42_khoan2"
+        "dieu39_khoan5"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.089,
-      "vram_peak_gb": 2.83
+      "windows": 3,
+      "retrieval_seconds": 0.022,
+      "extract_seconds": 0.043,
+      "vram_peak_gb": 2.82
     },
     {
       "id": "B21",
@@ -530,21 +501,19 @@
       "answer": "chậm nhất 7 ngày làm việc kể từ sau ngày kiểm tra hoặc ngày nộp tiểu luận, bài tập lớn",
       "refusal": false,
       "best_text": "chậm nhất 7 ngày làm việc kể từ sau ngày kiểm tra hoặc ngày nộp tiểu\nluận, bài tập lớn",
-      "score_diff": -4.080979347229004,
+      "score_diff": -4.443312644958496,
       "source_id": "dieu35_khoan1",
-      "source_rank": 4,
+      "source_rank": 3,
       "source_is_gold": false,
       "first_gold_rank": 1,
       "sources": [
         "dieu35_khoan4",
         "dieu35_khoan2",
-        "dieu20_khoan2_diemb",
-        "dieu35_khoan1",
-        "dieu35_khoan7"
+        "dieu35_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.09,
+      "windows": 3,
+      "retrieval_seconds": 0.021,
+      "extract_seconds": 0.065,
       "vram_peak_gb": 2.83
     },
     {
@@ -555,24 +524,22 @@
         "thang điểm 10",
         "thang điểm 10 (từ 0 đến 10)"
       ],
-      "answer": "Điểm học phần",
+      "answer": "phải được biên soạn cùng với đề kiểm tra đánh giá, đề thi",
       "refusal": false,
-      "best_text": "Điểm học phần",
-      "score_diff": -10.146601393818855,
-      "source_id": "dieu38_khoan2_diemc",
-      "source_rank": 2,
+      "best_text": "phải được biên soạn cùng với đề kiểm tra đánh\ngiá, đề thi",
+      "score_diff": -6.401443004608154,
+      "source_id": "dieu34_khoan6",
+      "source_rank": 3,
       "source_is_gold": false,
       "first_gold_rank": 1,
       "sources": [
         "dieu38_khoan1",
-        "dieu38_khoan2_diemc",
         "dieu34_khoan1",
-        "dieu34_khoan6",
-        "dieu35_khoan8"
+        "dieu34_khoan6"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.022,
-      "extract_seconds": 0.074,
+      "windows": 3,
+      "retrieval_seconds": 0.021,
+      "extract_seconds": 0.042,
       "vram_peak_gb": 2.83
     },
     {
@@ -585,7 +552,7 @@
       "answer": "điểm trung bình chung học kỳ, điểm trung bình chung tích lũy",
       "refusal": false,
       "best_text": "điểm trung bình chung học kỳ, điểm trung bình\nchung tích lũy",
-      "score_diff": -2.102382183074951,
+      "score_diff": -0.7987179756164551,
       "source_id": "dieu29_khoan1",
       "source_rank": 3,
       "source_is_gold": false,
@@ -593,13 +560,11 @@
       "sources": [
         "dieu40_khoan2_w1",
         "dieu42_khoan2",
-        "dieu29_khoan1",
-        "dieu40_khoan2_w0",
-        "dieu21_khoan1"
+        "dieu29_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.098,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.061,
       "vram_peak_gb": 2.83
     },
     {
@@ -614,7 +579,7 @@
       "answer": "một lần",
       "refusal": false,
       "best_text": "một lần",
-      "score_diff": -9.076933741569519,
+      "score_diff": -8.355719089508057,
       "source_id": "dieu44_khoan4",
       "source_rank": 1,
       "source_is_gold": true,
@@ -622,14 +587,12 @@
       "sources": [
         "dieu44_khoan4",
         "dieu44_khoan3",
-        "dieu44_khoan10",
-        "dieu44_khoan1",
-        "dieu44_khoan6"
+        "dieu44_khoan10"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.076,
-      "vram_peak_gb": 2.83
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.037,
+      "vram_peak_gb": 2.82
     },
     {
       "id": "B33",
@@ -639,7 +602,7 @@
       "answer": "Không tìm thấy thông tin trong tài liệu.",
       "refusal": true,
       "best_text": "5 năm",
-      "score_diff": 5.081104278564453,
+      "score_diff": 7.9565417766571045,
       "source_id": "dieu44_khoan10",
       "source_rank": 1,
       "source_is_gold": false,
@@ -647,13 +610,11 @@
       "sources": [
         "dieu44_khoan10",
         "dieu26_khoan3_diemb",
-        "dieu33_khoan3_diemc",
-        "dieu41_khoan2",
         "dieu16_khoan1_diemd"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.021,
-      "extract_seconds": 0.098,
+      "windows": 3,
+      "retrieval_seconds": 0.019,
+      "extract_seconds": 0.054,
       "vram_peak_gb": 2.83
     },
     {
@@ -663,10 +624,10 @@
       "gold_answers": [
         "0,20 điểm"
       ],
-      "answer": "0,20 điểm",
+      "answer": "0,20 điểm Giải nhì: 0,15 điểm Giải ba: 0,10 điểm Giải khuyến khích: 0,07 điểm",
       "refusal": false,
-      "best_text": "0,20 điểm",
-      "score_diff": -2.3584227561950684,
+      "best_text": "0,20 điểm\nGiải nhì: 0,15 điểm\nGiải ba: 0,10 điểm\nGiải khuyến khích: 0,07 điểm",
+      "score_diff": -2.3233230113983154,
       "source_id": "dieu29_khoan2",
       "source_rank": 1,
       "source_is_gold": true,
@@ -674,13 +635,11 @@
       "sources": [
         "dieu29_khoan2",
         "dieu29_khoan3",
-        "dieu29_khoan1",
-        "dieu28_khoan2",
-        "dieu29_khoan4"
+        "dieu29_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.023,
-      "extract_seconds": 0.083,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.046,
       "vram_peak_gb": 2.83
     },
     {
@@ -694,7 +653,7 @@
       "answer": "tổng số tín chỉ của những học phần đã được đánh giá loại đạt, tính từ đầu khóa học",
       "refusal": false,
       "best_text": "tổng số tín chỉ của những học phần\nđã được đánh giá loại đạt, tính từ đầu khóa học",
-      "score_diff": -10.635183691978455,
+      "score_diff": -9.855460941791534,
       "source_id": "dieu39_khoan2",
       "source_rank": 2,
       "source_is_gold": true,
@@ -702,14 +661,12 @@
       "sources": [
         "dieu4_khoan2",
         "dieu39_khoan2",
-        "dieu42_khoan1",
-        "dieu39_khoan1",
-        "dieu29_khoan4"
+        "dieu39_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.021,
-      "extract_seconds": 0.07,
-      "vram_peak_gb": 2.83
+      "windows": 3,
+      "retrieval_seconds": 0.024,
+      "extract_seconds": 0.036,
+      "vram_peak_gb": 2.82
     },
     {
       "id": "C16",
@@ -722,21 +679,19 @@
       "answer": "ngày 30 tháng 5",
       "refusal": false,
       "best_text": "ngày 30\ntháng 5",
-      "score_diff": -7.119854211807251,
+      "score_diff": -6.400147199630737,
       "source_id": "dieu9_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
       "first_gold_rank": 1,
       "sources": [
         "dieu9_khoan1",
-        "dieu24_khoan3",
         "dieu17_khoan2",
-        "dieu17_khoan7",
-        "dieu9_khoan2"
+        "dieu24_khoan3"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.024,
-      "extract_seconds": 0.07,
+      "windows": 3,
+      "retrieval_seconds": 0.021,
+      "extract_seconds": 0.053,
       "vram_peak_gb": 2.83
     },
     {
@@ -751,7 +706,7 @@
       "answer": "bị hạ một hạng",
       "refusal": false,
       "best_text": "bị hạ một hạng",
-      "score_diff": -0.3669872283935547,
+      "score_diff": -2.590013027191162,
       "source_id": "dieu44_khoan7",
       "source_rank": 1,
       "source_is_gold": true,
@@ -759,13 +714,11 @@
       "sources": [
         "dieu44_khoan7",
         "dieu32_khoan4_diemb",
-        "dieu32_khoan4_diemc",
-        "dieu41_khoan1",
-        "dieu32_khoan3"
+        "dieu41_khoan1"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.021,
-      "extract_seconds": 0.097,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.061,
       "vram_peak_gb": 2.83
     },
     {
@@ -781,21 +734,19 @@
       "answer": "bậc 4",
       "refusal": false,
       "best_text": "bậc 4",
-      "score_diff": -4.531283855438232,
-      "source_id": "dieu26_khoan3_diema",
-      "source_rank": 1,
+      "score_diff": -2.0334882736206055,
+      "source_id": "dieu26_khoan3_diemb",
+      "source_rank": 2,
       "source_is_gold": true,
       "first_gold_rank": 1,
       "sources": [
         "dieu26_khoan3_diema",
         "dieu26_khoan3_diemb",
-        "dieu26_khoan2",
-        "dieu12_khoan3",
-        "dieu20_khoan6"
+        "dieu26_khoan2"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.022,
-      "extract_seconds": 0.103,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.076,
       "vram_peak_gb": 2.83
     },
     {
@@ -809,7 +760,7 @@
       "answer": "Không tìm thấy thông tin trong tài liệu.",
       "refusal": true,
       "best_text": "2 chữ số thập phân",
-      "score_diff": 0.18814468383789062,
+      "score_diff": 1.178055763244629,
       "source_id": "dieu40_khoan2_w0",
       "source_rank": 1,
       "source_is_gold": true,
@@ -817,13 +768,11 @@
       "sources": [
         "dieu40_khoan2_w0",
         "dieu40_khoan1",
-        "dieu38_khoan2_diemc",
-        "dieu40_khoan2_w1",
-        "dieu38_khoan2_diemb"
+        "dieu38_khoan2_diemc"
       ],
-      "windows": 5,
+      "windows": 3,
       "retrieval_seconds": 0.02,
-      "extract_seconds": 0.084,
+      "extract_seconds": 0.063,
       "vram_peak_gb": 2.83
     },
     {
@@ -838,21 +787,19 @@
       "answer": "từ 2,00 trở lên",
       "refusal": false,
       "best_text": "từ 2,00 trở lên",
-      "score_diff": -6.177696466445923,
+      "score_diff": -6.801604509353638,
       "source_id": "dieu24_khoan1",
-      "source_rank": 1,
+      "source_rank": 2,
       "source_is_gold": true,
-      "first_gold_rank": 1,
+      "first_gold_rank": 2,
       "sources": [
-        "dieu24_khoan1",
         "dieu23_khoan2",
-        "dieu13_khoan2_diemdd",
-        "dieu39_khoan4",
-        "dieu20_khoan1"
+        "dieu24_khoan1",
+        "dieu13_khoan2_diemdd"
       ],
-      "windows": 5,
+      "windows": 3,
       "retrieval_seconds": 0.02,
-      "extract_seconds": 0.096,
+      "extract_seconds": 0.06,
       "vram_peak_gb": 2.83
     },
     {
@@ -866,21 +813,19 @@
       "answer": "thạc sĩ",
       "refusal": false,
       "best_text": "thạc sĩ",
-      "score_diff": -7.417247653007507,
+      "score_diff": -6.506120443344116,
       "source_id": "dieu31_khoan1",
       "source_rank": 1,
       "source_is_gold": true,
       "first_gold_rank": 1,
       "sources": [
         "dieu31_khoan1",
-        "dieu31_khoan4",
         "dieu31_khoan2",
-        "dieu20_khoan1",
         "dieu31_khoan3"
       ],
-      "windows": 5,
+      "windows": 3,
       "retrieval_seconds": 0.021,
-      "extract_seconds": 0.077,
+      "extract_seconds": 0.045,
       "vram_peak_gb": 2.83
     },
     {
@@ -894,7 +839,7 @@
       "answer": "2 tuần trước khi hết thời hạn nghỉ học tạm thời",
       "refusal": false,
       "best_text": "2 tuần trước khi hết thời hạn nghỉ\nhọc tạm thời",
-      "score_diff": -6.5893391370773315,
+      "score_diff": -5.9089906215667725,
       "source_id": "dieu33_khoan3_diemc",
       "source_rank": 1,
       "source_is_gold": true,
@@ -902,13 +847,11 @@
       "sources": [
         "dieu33_khoan3_diemc",
         "dieu33_khoan3_diemb",
-        "dieu33_khoan3_diema",
-        "dieu41_khoan2",
-        "dieu22_khoan1_diemd"
+        "dieu41_khoan2"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.019,
-      "extract_seconds": 0.086,
+      "windows": 3,
+      "retrieval_seconds": 0.02,
+      "extract_seconds": 0.056,
       "vram_peak_gb": 2.83
     },
     {
@@ -918,8 +861,8 @@
       "gold_answers": [],
       "answer": "Không tìm thấy thông tin trong tài liệu.",
       "refusal": true,
-      "best_text": "sinh viên chưa dự kỳ thi chính vì lý do chính đáng được cơ quan có thẩm\nquyền xác nhận và được Thủ trưởng đơn vị đào tạo cho phép",
-      "score_diff": 7.988629877567291,
+      "best_text": "những\nsinh viên chưa dự kỳ thi chính vì lý do chính đáng được cơ quan có thẩm\nquyền xác nhận và được Thủ trưởng đơn vị đào tạo cho phép",
+      "score_diff": 7.734830617904663,
       "source_id": "dieu35_khoan2",
       "source_rank": 3,
       "source_is_gold": false,
@@ -927,13 +870,11 @@
       "sources": [
         "dieu35_khoan1",
         "dieu32_khoan4_diemb",
-        "dieu35_khoan2",
-        "dieu32_khoan4_diema",
-        "dieu35_khoan9"
+        "dieu35_khoan2"
       ],
-      "windows": 5,
-      "retrieval_seconds": 0.02,
-      "extract_seconds": 0.091,
+      "windows": 3,
+      "retrieval_seconds": 0.021,
+      "extract_seconds": 0.06,
       "vram_peak_gb": 2.83
     }
   ]

@@ -1,28 +1,29 @@
-# RAG v1 trên 30 câu dev (kiểm tra kỹ thuật)
+# RAG v1 trên 30 câu dev, k = 3 (kiểm tra kỹ thuật)
 
-Kết quả của `notebooks/07_kaggle_rag_v1_dev_run.ipynb`, chạy trên Kaggle (Tesla T4) với dataset dựng từ commit `323599d`, tức truy hồi hiện hành của `main` (RRF xếp nhánh dense trước khi đồng điểm, PR #23).
+Kết quả RAG v1 (prompt v1, hybrid BM25 + BGE-M3 với RRF, Qwen2.5-7B-Instruct 4-bit) trên 30 câu dev, với k = 3 là giá trị B chốt sau ablation k ∈ {3, 5, 10} (`docs/results/rag_k_ablation/`). Số liệu lấy từ biến thể `constrained` của `notebooks/09_kaggle_prompt_ablation_dev.ipynb` (Kaggle, Tesla T4, dataset dựng từ mã có mã băm ghi ở `code_snapshot` của file kết quả); biến thể này chính là prompt v1 nên không chạy lại notebook 07.
 
 | File | Nội dung |
 |---|---|
-| `rag_v1_dev_answers.jsonl` | `id`, `answer` của 30 câu dev; đầu vào của `scripts/grading_tool.py export` |
-| `rag_v1_dev_results.json` | môi trường, cấu hình, mã băm mã nguồn và gold, độ trễ, VRAM, từng câu |
+| `rag_v1_dev_answers.jsonl` | `id`, `answer` của 30 câu dev; trùng `prompt_ablation_constrained_answers.jsonl`; đầu vào của `scripts/grading_tool.py export` |
+| `rag_v1_dev_results.json` | môi trường, cấu hình, mã băm mã nguồn và gold, độ trễ, VRAM, từng câu; trường `derived_from` ghi nguồn |
 | `rag_v1_dev_items.csv` | từng câu, mở được bằng bảng tính |
+
+Ba file được trích từ `docs/results/prompt_ablation_dev/` (biến thể `constrained`); `gold_in_top_k` và `median_retrieval_seconds` được tính lại từ `first_gold_rank` và `retrieval_seconds` của từng câu.
 
 Tổng hợp (30 câu: 27 trong phạm vi, 3 ngoài phạm vi):
 
 | Chỉ số | Giá trị |
 |---|---|
-| Khoản đúng nằm trong top-1 / top-3 / top-5 truy hồi (27 câu trong phạm vi) | 25 / 27 / 27 |
+| Khoản đúng nằm trong top-1 / top-3 truy hồi (27 câu trong phạm vi) | 24 / 27 |
 | Câu trong phạm vi bị từ chối | 1 (A20) |
 | Câu ngoài phạm vi bị từ chối | 3/3 |
-| Câu lẫn ký tự CJK, câu phải sinh lại, câu trích dẫn sai | 0, 0, 0 |
-| Độ trễ trung vị: truy hồi / sinh (tối đa khi sinh) | 0,022 s / 2,34 s (4,32 s) |
-| VRAM đỉnh (Qwen 4-bit cùng BGE-M3 trên GPU); thời gian nạp Qwen | 8,36 GB; 109,4 s |
+| Câu lẫn ký tự CJK, câu phải sinh lại, câu trích dẫn ngoài 1..3 | 0, 0, 0 |
+| Độ trễ trung vị: truy hồi / sinh (tối đa khi sinh) | 0,022 s / 1,81 s (3,03 s) |
+| VRAM đỉnh (Qwen 4-bit cùng BGE-M3 trên GPU) | 8,12 GB |
 
 Lưu ý khi dùng:
 
-- Cấu hình truy hồi (`rrf_k = 60`, không xếp hạng lại theo tiêu đề) khớp retrieval v1 do B chốt trên `main` (`docs/results/retrieval_domain_dev.json`: k = 15 và k = 60 cho kết quả bằng nhau trên 30 câu dev, chọn k = 60; xếp hạng lại theo tiêu đề không đổi kết quả). Số đoạn đưa vào LLM (top-5) là giá trị tạm cho đến khi có ablation k ∈ {3, 5, 10}.
-- Lần chạy này thay lần chạy trước (commit `a569936`, RRF xếp BM25 trước khi đồng điểm). Chạy lại truy hồi trên CPU cho thấy đổi tie-break làm top-5 đổi thứ tự ở 21/30 câu và đổi cả tập đoạn ở 15/30 câu; Khoản đúng ở hạng 1 tăng từ 24 lên 25 trên 27 câu. Câu trả lời đổi ở 8/30 câu (cách diễn đạt và số nguồn `[n]`; riêng A05 thêm chi tiết các tháng họp); nhãn từ chối, số câu lẫn CJK và độ phủ top-3, top-5 không đổi.
+- Cấu hình: `top_k = 3`, `rrf_k = 60`, không xếp hạng lại theo tiêu đề, 216 chunk, `max_new_tokens = 256`, `max_retries = 2`, seed 0.
 - Đây là dữ liệu để thử giao thức chấm ảo giác trên dev, chưa có nhãn chấm; không dùng làm kết quả đánh giá cuối trong báo cáo. Các câu dev đã được dùng để thiết kế.
-- Mã băm trong `code_snapshot` và `gold_dev_sha256_12` tính trên file có xuống dòng CRLF (dataset được dựng bằng `git archive` trên Windows). Sau khi chuẩn hóa xuống dòng, nội dung khớp commit `323599d`.
 - `auto_flag = refused` chỉ nghĩa là câu trả lời đúng bằng câu từ chối cố định; nhãn đúng/sai/ảo giác do người chấm gán.
+- Giới hạn của ablation prompt (truy hồi đúng ở 27/27 câu, chỉ 3 câu ngoài phạm vi) xem `docs/results/prompt_ablation_dev/README.md`.

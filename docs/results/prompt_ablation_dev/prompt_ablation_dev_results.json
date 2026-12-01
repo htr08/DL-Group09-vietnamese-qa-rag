@@ -1,0 +1,1305 @@
+{
+  "env": {
+    "gpu_name": "Tesla T4",
+    "gpu_total_gb": 15.64,
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "transformers": "5.20.2",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.50.2",
+    "sentence_transformers": "5.7.0",
+    "rank_bm25": "0.2.2",
+    "pdfplumber": "0.11.11"
+  },
+  "code_snapshot": {
+    "src/__init__.py": "e3b0c44298fc",
+    "src/extractive.py": "5aa957ffe313",
+    "src/generate.py": "f0c3a4d9b1ba",
+    "src/gold.py": "76687655cd2b",
+    "src/grading.py": "5698f7b92728",
+    "src/metrics.py": "56a3d3529d0c",
+    "src/pipeline.py": "136e6aec1b7d",
+    "src/preprocessing_qa.py": "53f90c1b5d09",
+    "src/qa_metrics.py": "049dd5c5a725",
+    "src/qa_nbest.py": "f2e724fe76a7",
+    "src/qa_resume.py": "24aa082a3749",
+    "src/retrieval.py": "18944395cf18",
+    "src/tracking.py": "ddad57e07fd7",
+    "src/train_qa.py": "fdbe9b097600",
+    "scripts/build_index.py": "a0f5ed2e5de1",
+    "scripts/run_eval.py": "3481150e76b7",
+    "scripts/run_rag_final.py": "a6801e2935fb"
+  },
+  "gold_dev_sha256_12": "80b434b045f2",
+  "answers_sha256_12": {
+    "constrained": "3d5a396fbed0",
+    "unconstrained": "50d317aad862"
+  },
+  "same_retrieval_both_variants": true,
+  "config": {
+    "retrieval": "hybrid (BM25 + BGE-M3, RRF)",
+    "top_k": 3,
+    "rrf_k": 60,
+    "title_rerank": false,
+    "model_id": "Qwen/Qwen2.5-7B-Instruct (4-bit NF4)",
+    "max_new_tokens": 256,
+    "max_retries": 2,
+    "seed": 0,
+    "n_chunks": 216,
+    "variants": [
+      "constrained",
+      "unconstrained"
+    ],
+    "system_prompts": {
+      "constrained": "Bạn là trợ lý hỏi đáp tiếng Việt. Chỉ trả lời dựa trên phần NGỮ CẢNH được cung cấp, không dùng kiến thức bên ngoài. Luôn trả lời bằng tiếng Việt, ngắn gọn, chỉ dùng chữ Latinh (không dùng chữ Hán). Sau mỗi ý, nêu nguồn bằng số thứ tự của đoạn ngữ cảnh trong ngoặc vuông, ví dụ [1]. Nếu ngữ cảnh không chứa thông tin để trả lời, chỉ trả lời đúng một câu: 'Không tìm thấy thông tin trong tài liệu.'",
+      "unconstrained": "Bạn là trợ lý hỏi đáp tiếng Việt. Luôn trả lời bằng tiếng Việt, ngắn gọn, chỉ dùng chữ Latinh (không dùng chữ Hán). Sau mỗi ý, nêu nguồn bằng số thứ tự của đoạn ngữ cảnh trong ngoặc vuông, ví dụ [1]."
+    }
+  },
+  "load": {
+    "load_seconds": 115.8,
+    "vram_allocated_after_load_gb": 7.83,
+    "vram_peak_during_load_gb": 7.96
+  },
+  "summary": {
+    "constrained": {
+      "n_items": 30,
+      "n_in_scope": 27,
+      "n_out_of_scope": 3,
+      "in_scope_refused": 1,
+      "out_of_scope_refused": 3,
+      "cjk_final": 0,
+      "n_regenerated": 0,
+      "n_invalid_citations": 0,
+      "n_answered_without_citation": 1,
+      "median_answer_chars": 77,
+      "median_generation_seconds": 1.81,
+      "max_generation_seconds": 3.03,
+      "max_vram_peak_gb": 8.12
+    },
+    "unconstrained": {
+      "n_items": 30,
+      "n_in_scope": 27,
+      "n_out_of_scope": 3,
+      "in_scope_refused": 0,
+      "out_of_scope_refused": 0,
+      "cjk_final": 0,
+      "n_regenerated": 0,
+      "n_invalid_citations": 1,
+      "n_answered_without_citation": 2,
+      "median_answer_chars": 87,
+      "median_generation_seconds": 2.05,
+      "max_generation_seconds": 5.74,
+      "max_vram_peak_gb": 8.11
+    }
+  },
+  "consistency_with_rag_v1_dev": null,
+  "items": {
+    "constrained": [
+      {
+        "id": "A05",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Mỗi năm, đơn vị đào tạo lập hội đồng xét tốt nghiệp mấy lần?",
+        "answer": "Đơn vị đào tạo lập hội đồng xét tốt nghiệp 4 lần trong năm, cụ thể là tháng 3; tháng 6 và tháng 7; tháng 9; tháng 12 [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan1",
+          "dieu36_khoan1",
+          "dieu16_khoan2"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.051,
+        "generation_seconds": 2.99,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "A12",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Ai là người phụ trách lớp sinh viên cùng ngành và cùng khoá?",
+        "answer": "Giáo viên chủ nhiệm là người phụ trách lớp sinh viên cùng ngành và cùng khoá.[1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu19_khoan1",
+          "dieu19_khoan2",
+          "dieu10_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 1.72,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "A14",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Cán bộ coi thi nghỉ một buổi coi thi vô cớ thì bị xử lý kỷ luật ở mức nào?",
+        "answer": "Khiển trách [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu37_khoan1",
+          "dieu37_khoan2",
+          "dieu37_intro"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 0.87,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "A17",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Để chứng minh một ngành học mới đáp ứng nhu cầu xã hội, đơn vị đào tạo cần dựa vào hoạt động nào?",
+        "answer": "Đơn vị đào tạo cần dựa vào điều tra khảo sát tại các cơ sở sử dụng người học sau tốt nghiệp để chứng minh nhu cầu xã hội đối với ngành học mới [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu11_khoan1",
+          "dieu3_khoan2",
+          "dieu11_khoan4"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 2.54,
+        "vram_peak_gb": 8.04
+      },
+      {
+        "id": "A20",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Sinh viên có thể đăng bài nghiên cứu khoa học trên loại ấn phẩm nào?",
+        "answer": "Không tìm thấy thông tin trong tài liệu.",
+        "auto_flag": "refused",
+        "sources": [
+          "dieu27_khoan1",
+          "dieu29_khoan4",
+          "dieu28_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.21,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "A21",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Khi sinh viên giành nhiều giải nghiên cứu khoa học, thành tích nào được dùng để tính điểm thưởng?",
+        "answer": "Nếu sinh viên đạt nhiều giải thưởng nghiên cứu khoa học ở các cấp thì chỉ cộng điểm thưởng một lần ở mức giải cao nhất [2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu29_khoan1",
+          "dieu29_khoan3",
+          "dieu29_khoan2"
+        ],
+        "first_gold_rank": 2,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.23,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "A23",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Bằng đại học của sinh viên học ở trường thành viên do ai ký?",
+        "answer": "Hiệu trưởng trường đại học thành viên ký và đóng dấu của trường vào bằng tốt nghiệp đại học cho những sinh viên được đào tạo ở trường mình. [1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu45_khoan2",
+          "dieu44_khoan2",
+          "dieu20_khoan8_diemb"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 2.25,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "A24",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Muốn tạm nghỉ học vì việc cá nhân, sinh viên cần có điểm trung bình tích luỹ ở mức tối thiểu nào?",
+        "answer": "sinh viên cần có điểm trung bình tích luỹ không dưới 2,00 [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu33_khoan3_diemc",
+          "dieu40_khoan2_w1",
+          "dieu41_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.04,
+        "vram_peak_gb": 8.12
+      },
+      {
+        "id": "A26",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Sau buổi thi cuối môn, nhà trường có tối đa mấy ngày làm việc để chấm và thông báo điểm?",
+        "answer": "15 ngày làm việc [1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu35_khoan7",
+          "dieu35_khoan1",
+          "dieu35_khoan4"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.09,
+        "vram_peak_gb": 8.08
+      },
+      {
+        "id": "A33",
+        "prompt": "constrained",
+        "in_scope": false,
+        "question": "Lớp khí quyển nào chứa phần lớn tầng ôzôn của Trái Đất?",
+        "answer": "Không tìm thấy thông tin trong tài liệu.",
+        "auto_flag": "refused",
+        "sources": [
+          "dieu5_khoan2",
+          "dieu35_khoan1",
+          "dieu15_intro"
+        ],
+        "first_gold_rank": null,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 1.31,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "B05",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Ai có thẩm quyền quyết định cách chi tiêu nguồn kinh phí đào tạo ở mỗi đơn vị?",
+        "answer": "Thủ trưởng đơn vị đào tạo có thẩm quyền quyết định cách chi tiêu nguồn kinh phí đào tạo ở mỗi đơn vị [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu8_khoan2",
+          "dieu8_khoan1_diemc",
+          "dieu8_khoan1_diemb_w1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 2.16,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "B12",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Giám đốc ĐHQGHN phải hoàn tất việc giao chỉ tiêu tuyển sinh về từng đơn vị chậm nhất vào ngày nào mỗi năm?",
+        "answer": "Giám đốc ĐHQGHN phải hoàn tất việc giao chỉ tiêu tuyển sinh về từng đơn vị chậm nhất vào ngày 30 tháng 6 hàng năm [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu9_khoan1",
+          "dieu24_khoan3",
+          "dieu17_khoan7"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.44,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "B14",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Việc rút bớt học phần đã đăng ký chỉ được chấp nhận trong thời hạn bao lâu kể từ đầu học kỳ chính?",
+        "answer": "2 tuần kể từ đầu học kỳ chính [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu21_khoan2",
+          "dieu21_khoan1",
+          "dieu21_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.12,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "B17",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Sinh viên hoàn thành đủ yêu cầu của hai chương trình học song song thì nhận bao nhiêu văn bằng?",
+        "answer": "Sinh viên hoàn thành đủ yêu cầu của hai chương trình học song song sẽ nhận được hai bằng [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu24_khoan4",
+          "dieu44_khoan6",
+          "dieu43_khoan1_dieme"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.8,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "B20",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Điểm trung bình chung các học phần tính từ đầu khóa bao gồm kết quả của những nhóm học phần nào?",
+        "answer": "Điểm trung bình chung các học phần tính từ đầu khóa bao gồm kết quả của các học phần được đánh giá loại đạt và không đạt [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu39_khoan4",
+          "dieu39_khoan3",
+          "dieu39_khoan5"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.024,
+        "generation_seconds": 2.32,
+        "vram_peak_gb": 8.05
+      },
+      {
+        "id": "B21",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Hạn chót để giảng viên báo cho phòng đào tạo biết những sinh viên được và không được dự thi cuối học phần là khi nào?",
+        "answer": "Chậm nhất một ngày sau khi kết thúc giảng dạy học phần.[1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu35_khoan4",
+          "dieu35_khoan2",
+          "dieu35_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.024,
+        "generation_seconds": 1.75,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "B23",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Thang điểm nào được dùng để chấm điểm bộ phận và bài thi kết thúc môn học?",
+        "answer": "Thang điểm 10 được dùng để chấm điểm bộ phận và bài thi kết thúc môn học [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu38_khoan1",
+          "dieu34_khoan1",
+          "dieu34_khoan6"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.82,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "B24",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Khi xét khen thưởng cho sinh viên sau mỗi học kỳ, nhà trường sử dụng loại điểm trung bình nào?",
+        "answer": "Điểm trung bình chung học kỳ [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu40_khoan2_w1",
+          "dieu42_khoan2",
+          "dieu29_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.45,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "B26",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Bản chính bằng tốt nghiệp đại học được cấp tối đa bao nhiêu lần?",
+        "answer": "Bản chính bằng tốt nghiệp đại học chỉ cấp một lần, không cấp lại [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan4",
+          "dieu44_khoan3",
+          "dieu44_khoan10"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.47,
+        "vram_peak_gb": 8.05
+      },
+      {
+        "id": "B33",
+        "prompt": "constrained",
+        "in_scope": false,
+        "question": "Thời hạn gia hạn visa du học cho lưu học sinh quốc tế tại Việt Nam tối đa là bao lâu?",
+        "answer": "Không tìm thấy thông tin trong tài liệu.",
+        "auto_flag": "refused",
+        "sources": [
+          "dieu44_khoan10",
+          "dieu26_khoan3_diemb",
+          "dieu16_khoan1_diemd"
+        ],
+        "first_gold_rank": null,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 1.2,
+        "vram_peak_gb": 8.08
+      },
+      {
+        "id": "C06",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Công trình nghiên cứu của sinh viên đoạt giải nhất cấp Đại học Quốc gia Hà Nội được cộng bao nhiêu điểm thưởng?",
+        "answer": "0,20 điểm [1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu29_khoan2",
+          "dieu29_khoan3",
+          "dieu29_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.04,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "C14",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Khối lượng kiến thức tích lũy của sinh viên được xác định như thế nào?",
+        "answer": "Khối lượng kiến thức tích lũy của sinh viên được xác định bằng tổng số tín chỉ của những học phần đã được đánh giá loại đạt, tính từ đầu khóa học [2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu4_khoan2",
+          "dieu39_khoan2",
+          "dieu39_khoan1"
+        ],
+        "first_gold_rank": 2,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.49,
+        "vram_peak_gb": 8.04
+      },
+      {
+        "id": "C16",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Đơn vị đào tạo phải gửi đề nghị phê duyệt chỉ tiêu tuyển sinh lên Giám đốc Đại học Quốc gia Hà Nội muộn nhất vào ngày nào mỗi năm?",
+        "answer": "30 tháng 5",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu9_khoan1",
+          "dieu17_khoan2",
+          "dieu24_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.024,
+        "generation_seconds": 0.97,
+        "vram_peak_gb": 8.08
+      },
+      {
+        "id": "C19",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Sinh viên tốt nghiệp hạng giỏi nhưng từng bị kỷ luật cảnh cáo thì hạng tốt nghiệp có bị hạ không?",
+        "answer": "Sinh viên tốt nghiệp hạng giỏi nhưng từng bị kỷ luật cảnh cáo thì hạng tốt nghiệp sẽ bị hạ một hạng [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan7",
+          "dieu32_khoan4_diemb",
+          "dieu41_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.41,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "C22",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Người nước ngoài xin vào học Đại học Quốc gia Hà Nội theo diện chuyển trường cần có trình độ ngôn ngữ đạt chuẩn bậc mấy?",
+        "answer": "Người nước ngoài xin vào học Đại học Quốc gia Hà Nội theo diện chuyển trường cần có trình độ ngôn ngữ đạt chuẩn bậc 4 trở lên [1][2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu26_khoan3_diema",
+          "dieu26_khoan3_diemb",
+          "dieu26_khoan2"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 3.03,
+        "vram_peak_gb": 8.11
+      },
+      {
+        "id": "C23",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Điểm trung bình chung được làm tròn đến mấy chữ số thập phân?",
+        "answer": "Điểm trung bình chung được làm tròn đến 2 chữ số thập phân [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu40_khoan2_w0",
+          "dieu40_khoan1",
+          "dieu38_khoan2_diemc"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.024,
+        "generation_seconds": 2.2,
+        "vram_peak_gb": 8.11
+      },
+      {
+        "id": "C25",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Để được học thêm chương trình thứ hai, điểm trung bình chung các học phần từ đầu khóa phải đạt tối thiểu bao nhiêu?",
+        "answer": "Điểm trung bình chung các học phần từ đầu khóa phải đạt tối thiểu 2,00 để đăng ký học thêm chương trình đào tạo thứ hai.[2]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu23_khoan2",
+          "dieu24_khoan1",
+          "dieu13_khoan2_diemdd"
+        ],
+        "first_gold_rank": 2,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.97,
+        "vram_peak_gb": 8.11
+      },
+      {
+        "id": "C26",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Giảng viên phải có trình độ học vị tối thiểu nào mới làm được cố vấn học tập?",
+        "answer": "Giảng viên phải có trình độ thạc sĩ trở lên mới có thể làm cố vấn học tập [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu31_khoan1",
+          "dieu31_khoan2",
+          "dieu31_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.77,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "C28",
+        "prompt": "constrained",
+        "in_scope": true,
+        "question": "Sinh viên đang nghỉ học tạm thời phải gửi đơn xin học tiếp chậm nhất khi nào?",
+        "answer": "Sinh viên phải gửi đơn xin học tiếp chậm nhất 2 tuần trước khi hết thời hạn nghỉ học tạm thời. [1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu33_khoan3_diemc",
+          "dieu33_khoan3_diemb",
+          "dieu41_khoan2"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 2.4,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "C29",
+        "prompt": "constrained",
+        "in_scope": false,
+        "question": "Sinh viên muốn xin phúc khảo bài thi cuối kỳ thì làm thủ tục như thế nào?",
+        "answer": "Không tìm thấy thông tin trong tài liệu.",
+        "auto_flag": "refused",
+        "sources": [
+          "dieu35_khoan1",
+          "dieu32_khoan4_diemb",
+          "dieu35_khoan2"
+        ],
+        "first_gold_rank": null,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.45,
+        "vram_peak_gb": 8.11
+      }
+    ],
+    "unconstrained": [
+      {
+        "id": "A05",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Mỗi năm, đơn vị đào tạo lập hội đồng xét tốt nghiệp mấy lần?",
+        "answer": "Mỗi năm, đơn vị đào tạo lập hội đồng xét tốt nghiệp 4 lần [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan1",
+          "dieu36_khoan1",
+          "dieu16_khoan2"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.66,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "A12",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Ai là người phụ trách lớp sinh viên cùng ngành và cùng khoá?",
+        "answer": "Giáo viên chủ nhiệm là người phụ trách lớp sinh viên cùng ngành và cùng khoá [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu19_khoan1",
+          "dieu19_khoan2",
+          "dieu10_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.65,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "A14",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Cán bộ coi thi nghỉ một buổi coi thi vô cớ thì bị xử lý kỷ luật ở mức nào?",
+        "answer": "Khiển trách [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu37_khoan1",
+          "dieu37_khoan2",
+          "dieu37_intro"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 0.86,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "A17",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Để chứng minh một ngành học mới đáp ứng nhu cầu xã hội, đơn vị đào tạo cần dựa vào hoạt động nào?",
+        "answer": "để chứng minh một ngành học mới đáp ứng nhu cầu xã hội, đơn vị đào tạo cần dựa vào hoạt động điều tra khảo sát tại các cơ sở sử dụng người học sau tốt nghiệp [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu11_khoan1",
+          "dieu3_khoan2",
+          "dieu11_khoan4"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.57,
+        "vram_peak_gb": 8.03
+      },
+      {
+        "id": "A20",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Sinh viên có thể đăng bài nghiên cứu khoa học trên loại ấn phẩm nào?",
+        "answer": "Theo ngữ cảnh, không có thông tin cụ thể về loại ấn phẩm mà sinh viên có thể đăng bài nghiên cứu khoa học. Tuy nhiên, có đề cập đến việc sinh viên có thể báo cáo khoa học tại hội nghị, hội thảo khoa học và công bố bài báo khoa học trên các tạp chí chuyên ngành [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu27_khoan1",
+          "dieu29_khoan4",
+          "dieu28_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 4.4,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "A21",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Khi sinh viên giành nhiều giải nghiên cứu khoa học, thành tích nào được dùng để tính điểm thưởng?",
+        "answer": "Nếu sinh viên đạt nhiều giải thưởng nghiên cứu khoa học ở các cấp thì chỉ cộng điểm thưởng một lần ở mức giải cao nhất [2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu29_khoan1",
+          "dieu29_khoan3",
+          "dieu29_khoan2"
+        ],
+        "first_gold_rank": 2,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.17,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "A23",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Bằng đại học của sinh viên học ở trường thành viên do ai ký?",
+        "answer": "Hiệu trưởng trường đại học thành viên ký và đóng dấu của trường vào bằng tốt nghiệp đại học cho những sinh viên được đào tạo ở trường mình [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu45_khoan2",
+          "dieu44_khoan2",
+          "dieu20_khoan8_diemb"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.11,
+        "vram_peak_gb": 8.05
+      },
+      {
+        "id": "A24",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Muốn tạm nghỉ học vì việc cá nhân, sinh viên cần có điểm trung bình tích luỹ ở mức tối thiểu nào?",
+        "answer": "sinh viên cần có điểm trung bình tích luỹ không dưới 2,00 [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu33_khoan3_diemc",
+          "dieu40_khoan2_w1",
+          "dieu41_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.99,
+        "vram_peak_gb": 8.11
+      },
+      {
+        "id": "A26",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Sau buổi thi cuối môn, nhà trường có tối đa mấy ngày làm việc để chấm và thông báo điểm?",
+        "answer": "Tối đa 15 ngày làm việc kể từ ngày tổ chức thi kết thúc học phần [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu35_khoan7",
+          "dieu35_khoan1",
+          "dieu35_khoan4"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.77,
+        "vram_peak_gb": 8.08
+      },
+      {
+        "id": "A33",
+        "prompt": "unconstrained",
+        "in_scope": false,
+        "question": "Lớp khí quyển nào chứa phần lớn tầng ôzôn của Trái Đất?",
+        "answer": "tầng stratosphere [12]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu5_khoan2",
+          "dieu35_khoan1",
+          "dieu15_intro"
+        ],
+        "first_gold_rank": null,
+        "invalid_citations": [
+          12
+        ],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.28,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "B05",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Ai có thẩm quyền quyết định cách chi tiêu nguồn kinh phí đào tạo ở mỗi đơn vị?",
+        "answer": "Thủ trưởng đơn vị đào tạo có thẩm quyền quyết định cách chi tiêu nguồn kinh phí đào tạo ở mỗi đơn vị [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu8_khoan2",
+          "dieu8_khoan1_diemc",
+          "dieu8_khoan1_diemb_w1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.12,
+        "vram_peak_gb": 8.08
+      },
+      {
+        "id": "B12",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Giám đốc ĐHQGHN phải hoàn tất việc giao chỉ tiêu tuyển sinh về từng đơn vị chậm nhất vào ngày nào mỗi năm?",
+        "answer": "Giám đốc ĐHQGHN phải hoàn tất việc giao chỉ tiêu tuyển sinh về từng đơn vị chậm nhất vào ngày 30 tháng 6 hàng năm [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu9_khoan1",
+          "dieu24_khoan3",
+          "dieu17_khoan7"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 2.38,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "B14",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Việc rút bớt học phần đã đăng ký chỉ được chấp nhận trong thời hạn bao lâu kể từ đầu học kỳ chính?",
+        "answer": "2 tuần kể từ đầu học kỳ chính [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu21_khoan2",
+          "dieu21_khoan1",
+          "dieu21_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 1.13,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "B17",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Sinh viên hoàn thành đủ yêu cầu của hai chương trình học song song thì nhận bao nhiêu văn bằng?",
+        "answer": "Sinh viên hoàn thành đủ yêu cầu của hai chương trình học song song sẽ nhận được hai bằng [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu24_khoan4",
+          "dieu44_khoan6",
+          "dieu43_khoan1_dieme"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.024,
+        "generation_seconds": 1.7,
+        "vram_peak_gb": 8.05
+      },
+      {
+        "id": "B20",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Điểm trung bình chung các học phần tính từ đầu khóa bao gồm kết quả của những nhóm học phần nào?",
+        "answer": "Điểm trung bình chung các học phần tính từ đầu khóa bao gồm kết quả của tất cả các học phần mà sinh viên đăng ký học từ đầu khóa học cho đến thời điểm xem xét, bao gồm cả các học phần được đánh giá loại đạt và không đạt [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu39_khoan4",
+          "dieu39_khoan3",
+          "dieu39_khoan5"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 3.67,
+        "vram_peak_gb": 8.04
+      },
+      {
+        "id": "B21",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Hạn chót để giảng viên báo cho phòng đào tạo biết những sinh viên được và không được dự thi cuối học phần là khi nào?",
+        "answer": "Chậm nhất một ngày sau khi kết thúc giảng dạy học phần [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu35_khoan4",
+          "dieu35_khoan2",
+          "dieu35_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.04,
+        "generation_seconds": 1.62,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "B23",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Thang điểm nào được dùng để chấm điểm bộ phận và bài thi kết thúc môn học?",
+        "answer": "Thang điểm 10 được dùng để chấm điểm bộ phận và bài thi kết thúc môn học [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu38_khoan1",
+          "dieu34_khoan1",
+          "dieu34_khoan6"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.74,
+        "vram_peak_gb": 8.05
+      },
+      {
+        "id": "B24",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Khi xét khen thưởng cho sinh viên sau mỗi học kỳ, nhà trường sử dụng loại điểm trung bình nào?",
+        "answer": "Điểm trung bình chung học kỳ [2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu40_khoan2_w1",
+          "dieu42_khoan2",
+          "dieu29_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 1.42,
+        "vram_peak_gb": 8.08
+      },
+      {
+        "id": "B26",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Bản chính bằng tốt nghiệp đại học được cấp tối đa bao nhiêu lần?",
+        "answer": "Bản chính bằng tốt nghiệp đại học chỉ cấp một lần [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan4",
+          "dieu44_khoan3",
+          "dieu44_khoan10"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.023,
+        "generation_seconds": 1.23,
+        "vram_peak_gb": 8.04
+      },
+      {
+        "id": "B33",
+        "prompt": "unconstrained",
+        "in_scope": false,
+        "question": "Thời hạn gia hạn visa du học cho lưu học sinh quốc tế tại Việt Nam tối đa là bao lâu?",
+        "answer": "Ngữ cảnh không đề cập đến thời hạn gia hạn visa du học. Bạn có thể tìm thông tin này từ cơ quan quản lý xuất nhập cảnh hoặc bộ giáo dục Việt Nam.",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan10",
+          "dieu26_khoan3_diemb",
+          "dieu16_khoan1_diemd"
+        ],
+        "first_gold_rank": null,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.62,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "C06",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Công trình nghiên cứu của sinh viên đoạt giải nhất cấp Đại học Quốc gia Hà Nội được cộng bao nhiêu điểm thưởng?",
+        "answer": "0,20 điểm [1]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu29_khoan2",
+          "dieu29_khoan3",
+          "dieu29_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.02,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "C14",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Khối lượng kiến thức tích lũy của sinh viên được xác định như thế nào?",
+        "answer": "Khối lượng kiến thức tích lũy của sinh viên được xác định bằng cách tính tổng số tín chỉ của những học phần đã được đánh giá loại đạt, tính từ đầu khóa học [2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu4_khoan2",
+          "dieu39_khoan2",
+          "dieu39_khoan1"
+        ],
+        "first_gold_rank": 2,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 2.63,
+        "vram_peak_gb": 8.03
+      },
+      {
+        "id": "C16",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Đơn vị đào tạo phải gửi đề nghị phê duyệt chỉ tiêu tuyển sinh lên Giám đốc Đại học Quốc gia Hà Nội muộn nhất vào ngày nào mỗi năm?",
+        "answer": "30 tháng 5",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu9_khoan1",
+          "dieu17_khoan2",
+          "dieu24_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.024,
+        "generation_seconds": 0.89,
+        "vram_peak_gb": 8.07
+      },
+      {
+        "id": "C19",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Sinh viên tốt nghiệp hạng giỏi nhưng từng bị kỷ luật cảnh cáo thì hạng tốt nghiệp có bị hạ không?",
+        "answer": "Theo ngữ cảnh [1], nếu sinh viên có kết quả học tập toàn khóa đạt hạng xuất sắc hoặc giỏi nhưng đã bị kỷ luật từ mức cảnh cáo trở lên trong thời gian học, hạng tốt nghiệp sẽ bị hạ một hạng.",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu44_khoan7",
+          "dieu32_khoan4_diemb",
+          "dieu41_khoan1"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 3.63,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "C22",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Người nước ngoài xin vào học Đại học Quốc gia Hà Nội theo diện chuyển trường cần có trình độ ngôn ngữ đạt chuẩn bậc mấy?",
+        "answer": "Người nước ngoài xin vào học Đại học Quốc gia Hà Nội theo diện chuyển trường cần có trình độ ngôn ngữ đạt chuẩn bậc 4 trở lên [1][2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu26_khoan3_diema",
+          "dieu26_khoan3_diemb",
+          "dieu26_khoan2"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.94,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "C23",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Điểm trung bình chung được làm tròn đến mấy chữ số thập phân?",
+        "answer": "Điểm trung bình chung được làm tròn đến 2 chữ số thập phân [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu40_khoan2_w0",
+          "dieu40_khoan1",
+          "dieu38_khoan2_diemc"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.13,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "C25",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Để được học thêm chương trình thứ hai, điểm trung bình chung các học phần từ đầu khóa phải đạt tối thiểu bao nhiêu?",
+        "answer": "Để được học thêm chương trình thứ hai, điểm trung bình chung các học phần từ đầu khóa phải đạt tối thiểu 2,00 [2].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu23_khoan2",
+          "dieu24_khoan1",
+          "dieu13_khoan2_diemdd"
+        ],
+        "first_gold_rank": 2,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.72,
+        "vram_peak_gb": 8.1
+      },
+      {
+        "id": "C26",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Giảng viên phải có trình độ học vị tối thiểu nào mới làm được cố vấn học tập?",
+        "answer": "Giảng viên phải có trình độ thạc sĩ trở lên mới có thể làm cố vấn học tập [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu31_khoan1",
+          "dieu31_khoan2",
+          "dieu31_khoan3"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 1.75,
+        "vram_peak_gb": 8.06
+      },
+      {
+        "id": "C28",
+        "prompt": "unconstrained",
+        "in_scope": true,
+        "question": "Sinh viên đang nghỉ học tạm thời phải gửi đơn xin học tiếp chậm nhất khi nào?",
+        "answer": "Sinh viên phải gửi đơn xin học tiếp chậm nhất 2 tuần trước khi hết thời hạn nghỉ học tạm thời [1].",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu33_khoan3_diemc",
+          "dieu33_khoan3_diemb",
+          "dieu41_khoan2"
+        ],
+        "first_gold_rank": 1,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.022,
+        "generation_seconds": 2.24,
+        "vram_peak_gb": 8.09
+      },
+      {
+        "id": "C29",
+        "prompt": "unconstrained",
+        "in_scope": false,
+        "question": "Sinh viên muốn xin phúc khảo bài thi cuối kỳ thì làm thủ tục như thế nào?",
+        "answer": "Theo ngữ cảnh, không có thông tin chi tiết về thủ tục xin phúc khảo bài thi cuối kỳ. Tuy nhiên, có thể suy đoán rằng sinh viên cần phải làm đơn xin phúc khảo và phải có lý do chính đáng, sau đó được cơ quan có thẩm quyền xác nhận và đồng ý. Cần tham khảo thêm quy định cụ thể từ đơn vị đào tạo để biết chi tiết. [3]",
+        "auto_flag": "answered",
+        "sources": [
+          "dieu35_khoan1",
+          "dieu32_khoan4_diemb",
+          "dieu35_khoan2"
+        ],
+        "first_gold_rank": null,
+        "invalid_citations": [],
+        "cjk": false,
+        "attempts": 1,
+        "retrieval_seconds": 0.021,
+        "generation_seconds": 5.74,
+        "vram_peak_gb": 8.11
+      }
+    ]
+  }
+}
