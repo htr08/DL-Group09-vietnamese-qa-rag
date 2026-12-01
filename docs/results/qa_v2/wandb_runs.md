@@ -27,17 +27,17 @@ Các ID sau được trích từ evaluation_record.json.
 | PhoBERT LR 5e-5 seed12 | [f14reeji](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/f14reeji) |
 | PhoBERT seed42 | [ni7xpzbg](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/ni7xpzbg) |
 | PhoBERT seed123 | [30stk87j](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/30stk87j) |
-| XLM-R V2 cu training | [eapdlg83](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/eapdlg83) |
+| XLM-R whitespace (lịch sử) training | [eapdlg83](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/eapdlg83) |
 | NoSeg V2 training | [40yy80bv](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/40yy80bv) |
-| XLM-R V2 cu preprocessing | [vbo87dqg](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/vbo87dqg) |
+| XLM-R whitespace (lịch sử) preprocessing | [vbo87dqg](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/vbo87dqg) |
 | NoSeg V2 preprocessing | [v26ubq20](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/v26ubq20) |
 | B1 Domain Dev | [1ooq4uiu](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/1ooq4uiu) |
 | Error analysis | [tosm1v4k](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/tosm1v4k) |
 | Bootstrap | [15jdh81r](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/15jdh81r) |
 | Decoder ablation | [k82psygj](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/k82psygj) |
 | Three-seed aggregation | [zgxrksmk](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/zgxrksmk) |
-| XLM-R subword moi training | [3gynf1gu](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/3gynf1gu) |
-| XLM-R subword moi evaluation | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
+| XLM-R subword (hiện hành) training | [3gynf1gu](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/3gynf1gu) |
+| XLM-R subword (hiện hành) evaluation | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
 
 Nguồn: nhật ký notebook V2 gốc và W&B API của lần chạy XLM-R mới.
 

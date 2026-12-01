@@ -6,3 +6,8 @@ docs/results/qa_v2/xlmr_subword/** -text
 
 # Canonical LF for the analyzed CSV
 docs/results/viquad_66_error.csv text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.ipynb text eol=lf
+*.csv text eol=lf

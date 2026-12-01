@@ -14,9 +14,9 @@ PhoBERT V2, LR 5e-5, seed 12: Dev EM 54.9133%, F1 70.3350%, threshold 0.24795055
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | PhoBERT LR 2e-5 | 51.05 | 66.17 | 51.19 | 66.23 | -0.076855 | 71.71 | 54.54 | Chưa tính | [y3uf1ks9](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/y3uf1ks9) |
 | PhoBERT LR 3e-5 | 52.31 | 67.04 | 54.01 | 67.98 | -1.430056 | 67.90 | 68.14 | Chưa tính | [4gpwf2ba](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/4gpwf2ba) |
-| PhoBERT LR 5e-5 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
+| PhoBERT LR 5e-5 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 | [68.80; 71.83] | [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
 
-T?t c? k?t qu? tuned ??u l? in-sample tr?n Dev.
+Tất cả kết quả tuned đều là kết quả in-sample trên tập Dev.
 
 ## Seed stability
 
@@ -35,7 +35,7 @@ T?t c? k?t qu? tuned ??u l? in-sample tr?n Dev.
 | 0 | 63.33 | 78.98 |
 | 1.17805576 | 66.67 | 85.28 |
 
-Threshold Domain Dev được tune riêng, kết quả tuned là in-sample.
+Tất cả kết quả tuned đều là kết quả in-sample trên tập Dev.
 
 ## Error analysis
 
@@ -118,8 +118,7 @@ Hash CSV phân tích được tính sau chuẩn hóa LF. Hash artifact gốc v�
 
 Nhóm sai số liệu/thực thể hoặc ngữ nghĩa là phần mở rộng so với mô tả ban đầu của plan, nhằm phản ánh các lỗi ngữ nghĩa và thực thể. Đây là ánh xạ phục vụ phân tích, không phải kết quả adjudication độc lập.
 
-
-Đây là ánh xạ thống kê phục vụ Bảng 5, không phải kết luận đã adjudicate từng nhãn. `gold_context_ambiguity` và `question_type_mismatch` được chia giữa hai nhóm theo `error_type`/diễn giải của mẫu; nhóm thứ ba mở rộng mô tả của plan để chứa lỗi ngữ nghĩa liên quan.
+Quy tắc gộp: `taxonomy_label` là căn cứ chính để xếp nhóm. Riêng `gold_context_ambiguity` và `question_type_mismatch` là các nhãn giao thoa; từng mẫu được phân nhóm theo `error_type` kết hợp `analysis_note`. Nhóm thứ ba (sai thông tin/thực thể/ngữ nghĩa) là phần mở rộng so với cách chia ban đầu của plan, nhằm phản ánh các lỗi về thực thể, quan hệ, sự kiện và thời gian.
 
 Không thay đổi Gold hoặc kết quả đánh giá.
 Không dùng Public Test hoặc Domain Test để tuning.
@@ -139,7 +138,7 @@ XLM-R native subword: bootstrap 95% CI EM [48.01; 51.77]%, F1 [61.44; 64.75]%. 1
 ### Bootstrap provenance: XLM-R native subword
 
 - Bootstrap output: `xlmr_subword/evaluation/bootstrap_ci.json`.
-- Bootstrap output SHA256: `77b0b6298414c8d1a19c8cf11af4181f40ae3541685d009a1d6d22824af9bafc`.
+- Bootstrap output SHA256: `1ac44be54d65b2b2995b2e17c67981083c50a2056f1d072b3e402707e17bd5be`.
 - Script: `../../../experiments/qa_v2/bootstrap_xlmr_ci.py`.
 - Script SHA256: `fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3`.
 - Predictions SHA256 (raw): `004f6741dcea056962b2a7051396fecf86bd9a7f673116f64c9ca0e8d2ddaa7b`.
@@ -148,29 +147,20 @@ XLM-R native subword: bootstrap 95% CI EM [48.01; 51.77]%, F1 [61.44; 64.75]%. 1
 - Gold được đọc từ working copy bên ngoài repository; không lưu đường dẫn máy cá nhân.
 - Commit tại thời điểm tính: `445fc200c02cf1ffc613347d7d21a442afc900bb`.
 
-
-
-
-
-
-
-Kết quả tuned là in-sample trên chính tập Dev của ViQuAD.
-Threshold 0 l? m?c ??i chi?u, kh?ng ph?i k?t qu? Test.
+Tất cả kết quả tuned đều là kết quả in-sample trên tập Dev.
+Ngưỡng 0 là mốc đối chiếu, không phải kết quả Test.
 
 PhoBERT V2: VnCoreNLP word segmentation + PhoBERT BPE.
 XLM-R mới: native fast subword tokenizer, character offsets,
-kh?ng d?ng VnCoreNLP. Decoder d?ng metadata theo t?ng subword.
+không dùng VnCoreNLP. Decoder dùng metadata theo từng subword.
 
-Hai mo hinh dung cung Train/Dev, LR 5e-5, seed 12,
-3 epoch, batch 8, GA 2, max length 256, stride 128,
-n-best 20. Preprocessing và decoder boundaries vẫn khác nhau,
-n?n ??y l? so s?nh hai pipeline, kh?ng ph?i isolated backbone ablation.
+Hai mô hình sử dụng cùng tập Train/Dev, LR 5e-5, seed 12, 3 epoch, batch size 8, gradient accumulation 2 và n-best 20. Theo metadata của run, max length được ghi là 256 và stride là 128; tuy nhiên, hai giá trị này chưa được xác minh độc lập từ `features/*_report.json`. Preprocessing và decoder boundaries vẫn khác nhau; vì vậy, đây là so sánh hai pipeline, không phải phép ablation riêng biệt giữa các backbone.
 
 ### Baseline V2 cũ và giới hạn
 
 | Model | Preprocessing | EM tuned (%) | F1 tuned (%) |
 |---|---|---:|---:|
-| XLM-R V2 cu | whitespace_no_vncorenlp; word-boundary decoder | 34.57 | 41.73 |
+| XLM-R whitespace (lịch sử) | whitespace_no_vncorenlp; word-boundary decoder | 34.57 | 41.73 |
 | PhoBERT NoSeg V2 | whitespace_no_vncorenlp; word-boundary decoder | 36.13 | 43.81 |
 | XLM-R lịch sử (subword decoder) | Subword decoder, historical recipe | 48.48 | 61.82 |
 
@@ -212,16 +202,14 @@ Kết quả n-best 5, 10 và 20 giống nhau trên Dev.
 - Các thí nghiệm lịch sử thiếu log được ghi nhận riêng.
 - Không trộn metrics từ các checkpoint khác nhau.
 
-
 W&B: [Danh sách evaluation run](wandb_runs.md).
-
 
 ## Tái lập thực nghiệm V2
 
 - Commit nền: `1251e4b4ffae6401126abf58be2b9bc10e2c7541`.
 - [Nguồn gốc mã và notebook](../../../experiments/qa_v2/source_provenance.json).
-- Notebook orchestration đã loại outputs: [original_v2.ipynb](../../../experiments/qa_v2/original_v2.ipynb) (45 code cells, không lưu outputs/execution counts).
-- Notebook nguồn có outputs SHA256 `5ae860ff1639042f6a9ba100b881afedacbb5fe9ea78b3e2aaba591f2f4d038a`; bản clean trong repository SHA256 `e1fe1e41c59a845ca7a91d8e50f558b56777e02932c92e45c18e47bef3a643af`.
+- Notebook orchestration đã loại outputs: [original_v2.ipynb](../../../experiments/qa_v2/original_v2.ipynb) (33 code cells, không lưu outputs/execution counts).
+- Notebook nguồn có outputs SHA256 `5ae860ff1639042f6a9ba100b881afedacbb5fe9ea78b3e2aaba591f2f4d038a`; bản clean trong repository SHA256 `e287673268526e7a1fda433d80bccca7d0f562e924879db1975656d482ef330a`.
 - Import notebook vào Kaggle, bật GPU và Internet trong Settings; cấu hình secret `WANDB_API_KEY`, Java, quyền truy cập repo và ít nhất 15 GB trống.
 - Notebook tự clone nhánh `feat/extractive-qa-pipeline`, checkout commit nền `1251e4b4ffae6401126abf58be2b9bc10e2c7541`, rồi xác nhận commit trước khi chạy.
 - Notebook chứa driver cho LR grid, 3 seed (12/42/123), bootstrap CI 10.000 resamples, n-best decoder ablation (1/5/10/20), error analysis và B1 Domain Dev. Chạy tuần tự từ đầu; các cell xuất evidence ở cuối không huấn luyện lại.
@@ -235,7 +223,7 @@ Các lệnh chuẩn bị trong notebook:
     python scripts/prepare_viquad_qa.py --overwrite
     python scripts/fix_answer_start.py
 
-Notebook cell 17 tải VnCoreNLP tự động bằng `py_vncorenlp.download_model(save_dir=...)`. Nếu chạy preprocessing thủ công ngoài notebook, thực hiện:
+Notebook cell 12 tải VnCoreNLP tự động bằng `py_vncorenlp.download_model(save_dir=...)`. Nếu chạy preprocessing thủ công ngoài notebook, thực hiện:
 
     python -c "import py_vncorenlp; py_vncorenlp.download_model(save_dir='data/raw/vncorenlp')"
     python scripts/preprocess_qa.py --splits train dev
@@ -257,6 +245,8 @@ Baseline whitespace cũ dùng helper [prepare_baseline_v2.py](../../../experimen
 
 ### XLM-R native subword
 
+**Giới hạn tái lập:** Notebook sử dụng Kaggle Dataset `hihung82/a-xlmr-subword-input`, trong đó features và Gold đã được tiền xử lý trước. Vì vậy, notebook tái lập bước training/evaluation nhưng không tự tái tạo preprocessing từ UIT-ViQuAD 2.0 gốc. Trên Kaggle, cần thêm dataset này qua mục Add Input. Nếu dựng lại dữ liệu, sử dụng `experiments/qa_v2/prepare_xlmr_subword.py` và đối chiếu `input_hashes.json` trước khi training.
+
 **Notebook tái chạy training và evaluation:**
 
 `experiments/qa_v2/xlmr_subword_rerun.ipynb`
@@ -268,7 +258,6 @@ SHA256 của input. Cần bật GPU và cấu hình `WANDB_API_KEY`.
 Lưu ý: notebook này tái lập bước training/evaluation từ feature có sẵn,
 không tự thực hiện preprocessing từ dữ liệu UIT-ViQuAD 2.0 gốc.
 Quy trình preprocessing được mô tả riêng trong phần provenance bên dưới.
-
 
 Dùng checkout riêng tại commit nền và chép
 prepare_xlmr_subword.py từ PR vào experiments/qa_v2/.
@@ -302,3 +291,29 @@ A_OFFICIAL_PHOBERT_CHECKPOINT.zip.
 Giới hạn: tokenizer revision XLM-R chưa pin.
 Không bảo đảm tái huấn luyện cho trọng số giống từng byte.
 Không commit model weights hoặc feature Train.
+
+### Ghi log W&B cho XLM-R subword evaluation
+
+Notebook tạo `RUN_GROUP` duy nhất theo timestamp cho mỗi lần chạy. Sau Dev evaluation, notebook tạo run riêng với `job_type=evaluation`, ghi các metric từ `summary.json` và lưu ID tại `evaluation/wandb_eval_run.json`. Cell linkage truy vấn đúng group của lần chạy hiện tại, xác minh evaluation run ID và yêu cầu có cả training/evaluation run; không dùng các run có trong group cố định để xác nhận thành công.
+
+Có thể ghi log thủ công từ thư mục gốc repository bằng:
+
+```powershell
+python experiments/qa_v2/log_xlmr_subword_eval.py --summary outputs/xlmr_subword/evaluation/summary.json --predictions outputs/xlmr_subword/evaluation/dev_predictions.jsonl --group YOUR_UNIQUE_RUN_GROUP --output outputs/xlmr_subword/evaluation/wandb_eval_run.json
+```
+
+Lệnh sử dụng cấu hình W&B từ các biến môi trường `WANDB_API_KEY`, `WANDB_BASE_URL`, `WANDB_ENTITY` và `WANDB_PROJECT`.
+
+
+### Hash xác minh artifact (SHA-256)
+
+Quy ước: hash được tính trên byte UTF-8/LF của file. Các loại file
+liên quan được cố định line ending LF bằng `.gitattributes`.
+
+| Artifact | SHA256 | Kích thước notebook |
+|---|---|---|
+| `original_v2.ipynb` | `e287673268526e7a1fda433d80bccca7d0f562e924879db1975656d482ef330a` | 33 code cells / 34 cells |
+| `xlmr_subword_rerun.ipynb` | `91a40282683835993f26236557bd53b2abd691028cacc3603f368686f2fcb3fe` | 6 code cells / 7 cells |
+| `bootstrap_xlmr_ci.py` | `fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3` | |
+| `log_xlmr_subword_eval.py` | `db7dc7ab53d2f477d0cea2b5981c16b4c96954200d2bac4e8a7c550399df54af` | |
+| `bootstrap_ci.json` | `1ac44be54d65b2b2995b2e17c67981083c50a2056f1d072b3e402707e17bd5be` | UTF-8/LF |

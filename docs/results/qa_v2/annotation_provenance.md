@@ -13,10 +13,7 @@
 
 ## Ánh xạ về Bảng 5 của plan
 
-Đây là ánh xạ phục vụ thống kê báo cáo, không phải
-kết luận mọi trường hợp nghi vấn Gold đều là lỗi mô hình.
-Nhóm sai số liệu/thực thể được mở rộng để chứa lỗi ngữ nghĩa.
-`error_type` là nhóm lỗi do bộ phân tích tạo ra; `taxonomy_label` mô tả nguyên nhân định tính. Việc gộp Bảng 5 ưu tiên nguyên nhân chính trong taxonomy, không đồng nhất một-một với `error_type`. Hai taxonomy mơ hồ `gold_context_ambiguity` và `question_type_mismatch` được tách theo `error_type` nguồn như bảng chi tiết bên dưới. Nhóm “Sai số liệu/thực thể hoặc ngữ nghĩa” là nhóm mở rộng để bao quát lỗi thực thể, quan hệ, sự kiện và thời gian; đây không phải tên nhóm nguyên văn trong plan.
+Quy tắc gộp: `taxonomy_label` là căn cứ chính để xếp nhóm. Riêng `gold_context_ambiguity` và `question_type_mismatch` là các nhãn giao thoa; từng mẫu được phân nhóm theo `error_type` kết hợp `analysis_note`. Nhóm thứ ba (sai thông tin/thực thể/ngữ nghĩa) là phần mở rộng so với cách chia ban đầu của plan, nhằm phản ánh các lỗi về thực thể, quan hệ, sự kiện và thời gian.
 
 | Taxonomy | Nhóm báo cáo | Số mẫu |
 |---|---|---:|
@@ -54,8 +51,6 @@ Nhóm sai số liệu/thực thể được mở rộng để chứa lỗi ngữ
 | `false_negative` | 0 | 22 | 0 | 22 |
 | `false_positive` | 0 | 12 | 10 | 22 |
 | **Tổng** | **14** | **34** | **18** | **66** |
-
-Tiêu chí gộp: `span_extra_*` và `span_too_short` thuộc nhóm sai biên span; các nhãn false-refusal, answerability dispute và premise/type mismatch thuộc nhóm nhầm câu không có đáp án; các nhãn `wrong_*` thuộc nhóm sai số liệu/thực thể hoặc ngữ nghĩa. Riêng `gold_context_ambiguity` và `question_type_mismatch` được chia theo `error_type` nguồn để giữ nguyên cách phân loại đã dùng trong bảng taxonomy: các trường hợp `false_negative`/`false_positive` thuộc nhóm nhầm câu không có đáp án, còn `wrong_span` thuộc nhóm sai số liệu/thực thể hoặc ngữ nghĩa. Bảng chéo được tính lại từ 66 dòng CSV phân tích.
 
 Mẫu chia đều 22/22/22, không đại diện cho tần suất lỗi
 của toàn bộ Dev. Các nhóm trên không thay thế danh sách

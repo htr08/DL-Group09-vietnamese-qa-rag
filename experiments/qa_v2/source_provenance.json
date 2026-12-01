@@ -20,5 +20,28 @@
   "native_subword_rerun_notebook_total_cells": 7,
   "native_subword_rerun_notebook_code_cells": 6,
   "native_subword_rerun_scope": "Training and Dev evaluation from hash-verified, preprocessed Kaggle input; raw ViQuAD preprocessing is documented separately and is not executed by this notebook.",
-  "xlmr_whitespace_baseline_cell_index": 32
+  "xlmr_whitespace_baseline_cell_index": 32,
+  "verified_artifacts": {
+    "hash_basis": "SHA-256 over exact UTF-8/LF file bytes",
+    "original_v2.ipynb": {
+      "sha256": "e287673268526e7a1fda433d80bccca7d0f562e924879db1975656d482ef330a",
+      "total_cells": 34,
+      "code_cells": 33
+    },
+    "xlmr_subword_rerun.ipynb": {
+      "sha256": "91a40282683835993f26236557bd53b2abd691028cacc3603f368686f2fcb3fe",
+      "total_cells": 7,
+      "code_cells": 6
+    },
+    "bootstrap_xlmr_ci.py": {
+      "sha256": "fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3"
+    },
+    "log_xlmr_subword_eval.py": {
+      "sha256": "db7dc7ab53d2f477d0cea2b5981c16b4c96954200d2bac4e8a7c550399df54af"
+    },
+    "bootstrap_ci.json": {
+      "sha256": "1ac44be54d65b2b2995b2e17c67981083c50a2056f1d072b3e402707e17bd5be",
+      "line_endings": "LF"
+    }
+  }
 }
