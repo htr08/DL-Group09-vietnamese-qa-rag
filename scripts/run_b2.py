@@ -147,7 +147,18 @@ def _make_llm(st, api_key: str, calls_log: Path | None = None, cur: dict | None 
                     fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
         models.generate_content = logged
-    return llm.bind(automatic_continuation=False)
+    # Model 3.x trả content là danh sách các phần (text + thoughtSignature); mã gốc gọi .strip() trên chuỗi.
+    # Chỉ ghép các phần text thành một chuỗi, không đổi nội dung câu trả lời.
+    from langchain_core.runnables import RunnableLambda
+
+    def _flatten(msg):
+        c = getattr(msg, "content", None)
+        if isinstance(c, list):
+            msg.content = "".join(p if isinstance(p, str) else (p.get("text") or "")
+                                  for p in c if isinstance(p, (str, dict)) and (isinstance(p, str) or p.get("type", "text") == "text"))
+        return msg
+
+    return llm.bind(automatic_continuation=False) | RunnableLambda(_flatten)
 
 
 def main() -> int:
