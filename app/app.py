@@ -31,6 +31,11 @@ def format_result(result: dict, chunk_texts: Mapping[str, str]) -> tuple[str, st
     for rank, source_id in enumerate(result.get("sources", []), start=1):
         snippet = " ".join(chunk_texts.get(source_id, "").split())[:SNIPPET_CHARS]
         lines.append(f"[{rank}] `{source_id}`: {snippet}")
+    if result.get("invalid_citations"):
+        lines.append(f"Cảnh báo: câu trả lời trích dẫn nguồn không có trong danh sách: {result['invalid_citations']}")
+    seconds = (result.get("retrieval_seconds") or 0) + (result.get("seconds") or 0)
+    if seconds:
+        lines.append(f"Thời gian: {seconds:.2f} s (truy hồi {result.get('retrieval_seconds') or 0:.2f} s)")
     return answer, "\n\n".join(lines) or "(không có nguồn)"
 
 

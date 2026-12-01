@@ -33,6 +33,13 @@ def test_format_handles_refusal_without_candidate_and_unknown_source():
     assert demo_app.format_result({"answer": "", "sources": []}, CHUNKS) == ("(rỗng)", "(không có nguồn)")
 
 
+def test_format_shows_latency_and_invalid_citation_warning():
+    result = {"answer": "x [3]", "sources": ["a"], "invalid_citations": [3], "seconds": 2.0, "retrieval_seconds": 0.5}
+    lines = demo_app.format_result(result, CHUNKS)[1].split("\n\n")
+    assert lines[-2].startswith("Cảnh báo") and "[3]" in lines[-2]
+    assert lines[-1] == "Thời gian: 2.50 s (truy hồi 0.50 s)"
+
+
 def test_build_demo_constructs_with_both_modes():
     pytest.importorskip("gradio")
     fns = {demo_app.MODE_GENERATE: lambda q: {"answer": "g", "sources": []},
