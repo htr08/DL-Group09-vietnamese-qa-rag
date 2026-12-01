@@ -228,3 +228,31 @@ def test_merge_rejects_sheet_without_expected_columns():
     _, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
     with pytest.raises(ValueError, match="code/label"):
         merge_grades({"A": [{"code;question;label": "X0001;a;dung"}]}, key, gold)
+
+
+def test_merge_rejects_key_that_does_not_cover_gold_split():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    extra = gold + [{"id": "Q99", "question": "?", "in_scope": True, "article": 1, "clause": 1, "answers": ["x"]}]
+    with pytest.raises(ValueError, match="--split"):
+        merge_grades(sheets, key, extra)
+
+
+def test_gold_duplicate_ids_are_rejected():
+    gold = make_gold(n_in=6, n_out=3)
+    dup = gold + [dict(gold[0])]
+    with pytest.raises(ValueError, match="trùng"):
+        build_blind_sheets(dup, make_results(gold, ("s",)), seed=2)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    with pytest.raises(ValueError, match="trùng"):
+        merge_grades(sheets, key, dup)
+
+
+def test_merge_reports_row_outside_graders_assignment():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    fill_sheets(sheets, key, gold, lambda s, q, ins: "dung" if ins else "tu_choi_dung")
+    foreign = next(c for c, k in key.items() if "A" not in (k["primary"], k["second"]))
+    sheets["A"].append({"code": foreign, "label": "dung", "note": ""})
+    _, _, problems = merge_grades(sheets, key, gold)
+    assert any(c == foreign and "không thuộc phần" in m for c, m in problems)

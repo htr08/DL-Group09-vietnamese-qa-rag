@@ -31,7 +31,8 @@ Quy tắc quyết định, theo thứ tự:
 3. Câu trong phạm vi: có khẳng định mâu thuẫn với văn bản hoặc không có trong văn bản → `sai_bia`; nếu không, khớp đầy đủ đáp án → `dung`, khớp một phần → `dung_mot_phan`.
 4. Câu trả lời vừa có phần đúng vừa có phần bịa: `sai_bia`.
 5. Trích dẫn nguồn (số Điều, Khoản) sai hoặc không tồn tại là thông tin bịa; trích dẫn thiếu thì không bị trừ.
-6. Câu trả lời lẫn ký tự tiếng Trung hoặc bằng ngôn ngữ khác: chấm theo nội dung; việc lẫn ký tự được thống kê riêng bằng kiểm tra tự động, không ghi vào nhãn.
+6. Số nguồn dạng `[n]` trong câu trả lời chỉ là chỉ số đoạn ngữ cảnh của từng cấu hình; bảng chấm không có đoạn truy hồi (để không lộ cấu hình) nên `[n]` không được chấm. Số `[n]` ngoài khoảng đoạn đưa vào được kiểm tra tự động (`find_invalid_citations` trong `src/generate.py`).
+7. Câu trả lời lẫn ký tự tiếng Trung hoặc bằng ngôn ngữ khác: chấm theo nội dung; việc lẫn ký tự được thống kê riêng bằng kiểm tra tự động, không ghi vào nhãn.
 
 Ví dụ minh họa (không thuộc tập gold; nội dung là giả định):
 
@@ -73,7 +74,7 @@ Quy ước của công cụ xuất bảng:
 - Tỷ lệ ảo giác = số câu `sai_bia` / số câu của cấu hình (cả câu trong và ngoài phạm vi); từ chối đúng tính trên câu ngoài phạm vi; từ chối sai tính trên câu trong phạm vi. Mỗi tỷ lệ kèm bootstrap CI 95% lấy mẫu lại theo câu hỏi (`bootstrap_ci` trong `src/metrics.py`).
 - Cohen's kappa tính trên các mục được chấm lại, báo cả năm nhãn và nhãn nhị phân ảo giác (`sai_bia` hay không). Nhãn dùng để báo cáo là nhãn của người chấm chính; bất đồng giữa hai lượt được liệt kê trong phân tích lỗi.
 - Mẫu nhỏ (63 câu trong phạm vi, 7 câu ngoài phạm vi trên test): báo cáo ghi số câu cùng CI và nêu hạn chế trong Limitations.
-- Công cụ từ chối ghi nhãn không hợp lệ (ví dụ `tu_choi_dung` cho câu trong phạm vi), báo mục thiếu nhãn và mã trùng trong một bảng. Nhãn không phân biệt hoa thường. Khi xuất bảng, công cụ từ chối tên cấu hình trùng, id trùng và dòng thiếu khóa `answer`; tên sau `--extractive` phải trùng tên cấu hình đã xuất.
+- Công cụ từ chối ghi nhãn không hợp lệ (ví dụ `tu_choi_dung` cho câu trong phạm vi), báo mục thiếu nhãn, mã trùng trong một bảng và mã không thuộc phần của người chấm đó. Bước tổng hợp từ chối khóa có tập câu hỏi khác gold của `--split` và gold có id trùng; khi còn mục lỗi hoặc thiếu nhãn, `--json` không được ghi trừ khi có `--allow-incomplete` (kết quả tạm, không dùng để báo cáo). Nhãn không phân biệt hoa thường. Khi xuất bảng, công cụ từ chối tên cấu hình trùng, id trùng và dòng thiếu khóa `answer`; tên sau `--extractive` phải trùng tên cấu hình đã xuất.
 - Khi mẫu rất nhỏ (ví dụ 3 câu ngoài phạm vi trên dev), bootstrap CI suy biến thành một điểm (ví dụ 0,0% [0,0; 0,0]); không diễn giải khoảng đó là độ chắc chắn.
 
 ## 5. Hạn chế
@@ -89,3 +90,4 @@ Quy ước của công cụ xuất bảng:
 |---|---|
 | 2026-11-22 | Bản đầu. |
 | 2026-11-23 | Chấm lại theo câu hỏi thay vì theo mục (để người chấm lại không suy ra được mục chấm lại); thêm kiểm tra đầu vào; ghi hạn chế về seed, khóa và kích thước kappa. |
+| 2026-12-01 | Ghi rõ `[n]` không được chấm; thêm kiểm tra khóa khớp gold, gold trùng id, mã ngoài phần của người chấm; `--json` không ghi khi dữ liệu chưa đầy đủ. |

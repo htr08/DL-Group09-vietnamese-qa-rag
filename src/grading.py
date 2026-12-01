@@ -18,6 +18,16 @@ SECOND_GRADER = {"B": "A", "C": "B", "A": "C"}
 RECHECK_FRACTION = 0.3
 
 
+def _gold_by_id(gold: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
+    """Dựng từ điển gold theo id; từ chối id trùng vì dict sẽ âm thầm bỏ một dòng."""
+    by_id: dict[str, Mapping[str, Any]] = {}
+    for g in gold:
+        if g["id"] in by_id:
+            raise ValueError(f"gold có id trùng: {g['id']}")
+        by_id[g["id"]] = g
+    return by_id
+
+
 def assign_questions(question_ids: Iterable[str], seed: int) -> dict[str, str]:
     """Chia câu hỏi cho ba người chấm chính theo vòng tròn sau khi trộn (mỗi người khoảng 1/3)."""
     ids = sorted(set(question_ids))
@@ -47,7 +57,7 @@ def build_blind_sheets(
         trả lời; khóa ánh xạ mã mục -> hệ thống, câu hỏi, người chấm chính, người chấm lại.
     """
     rng = random.Random(seed)
-    gold_by_id = {g["id"]: g for g in gold}
+    gold_by_id = _gold_by_id(gold)
     assignment = assign_questions(gold_by_id, seed)
 
     items: list[dict[str, Any]] = []
@@ -151,7 +161,13 @@ def merge_grades(
     Returns:
         (nhãn chính theo mã mục, cặp nhãn (chính, lần hai) để tính kappa, danh sách cảnh báo/lỗi).
     """
-    in_scope = {g["id"]: bool(g["in_scope"]) for g in gold}
+    in_scope = {i: bool(g["in_scope"]) for i, g in _gold_by_id(gold).items()}
+    key_ids = {k["id"] for k in key.values()}
+    if key_ids != set(in_scope):
+        raise ValueError(
+            f"tập câu hỏi của khóa không khớp gold: khóa thừa {len(key_ids - set(in_scope))}, "
+            f"thiếu {len(set(in_scope) - key_ids)}; kiểm tra --split"
+        )
     primary: dict[str, str] = {}
     second: dict[str, str] = {}
     problems: list[tuple[str, str]] = []
@@ -168,8 +184,9 @@ def merge_grades(
             if k is None:
                 problems.append((code, "mã không có trong khóa"))
                 continue
-            if k["id"] not in in_scope:
-                raise ValueError(f"mã {code} thuộc câu hỏi {k['id']} không có trong gold; kiểm tra --split")
+            if grader not in (k["primary"], k["second"]):
+                problems.append((code, f"mã không thuộc phần của người chấm {grader}"))
+                continue
             if (grader, code) in seen_codes:
                 problems.append((code, f"mã xuất hiện nhiều lần trong bảng của người chấm {grader}"))
                 continue

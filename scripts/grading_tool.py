@@ -114,7 +114,9 @@ def cmd_summarize(args) -> int:
         print(f"  từ chối đúng {f(s['tu_choi_dung'])} | từ chối sai {f(s['tu_choi_sai'])}")
     print(f"\nkappa trên {kappa['n_pairs']} cặp: 5 nhãn = {kappa['kappa_5_labels']}, "
           f"ảo giác (nhị phân) = {kappa['kappa_hallucination']}")
-    if args.json:
+    if args.json and problems and not args.allow_incomplete:
+        print("Không ghi --json vì còn mục lỗi hoặc thiếu nhãn; dùng --allow-incomplete để ghi kết quả tạm.")
+    elif args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps({"systems": summary, "agreement": kappa, "problems": len(problems)},
                                               ensure_ascii=False, indent=2), encoding="utf-8")
@@ -136,6 +138,8 @@ def main(argv=None) -> int:
     s.add_argument("--dir", default=str(ROOT / "data" / "grading"))
     s.add_argument("--extractive", action="append", default=[], help="hệ thống trích xuất (ảo giác: không áp dụng)")
     s.add_argument("--json")
+    s.add_argument("--allow-incomplete", action="store_true",
+                   help="vẫn ghi --json khi còn mục lỗi hoặc thiếu nhãn (kết quả tạm, không dùng để báo cáo)")
     s.add_argument("--gold-dir")
     s.set_defaults(fn=cmd_summarize)
     args = p.parse_args(argv)
