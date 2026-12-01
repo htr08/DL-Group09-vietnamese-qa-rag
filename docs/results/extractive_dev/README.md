@@ -8,7 +8,7 @@ Kết quả của `notebooks/08_kaggle_extractive_dev_run.ipynb`, chạy trên K
 | `extractive_dev_results.json` | môi trường, cấu hình, mã băm mã nguồn và gold, tổng hợp, từng câu (kèm `score_diff`, đoạn nguồn, độ trễ) |
 | `extractive_dev_items.csv` | từng câu, mở được bằng bảng tính |
 
-Cấu hình: truy hồi hybrid (BM25 + BGE-M3, RRF), top-5, `rrf_k = 60`, không xếp hạng lại theo tiêu đề, 216 chunk; ngưỡng từ chối `score_diff <= 0`.
+Cấu hình: truy hồi hybrid (BM25 + BGE-M3, RRF), top-5, `rrf_k = 60`, không xếp hạng lại theo tiêu đề, 216 chunk; trả lời khi `score_diff <= 0`, từ chối khi `score_diff > 0` (`score_diff` = điểm null nhỏ nhất trừ điểm khoảng tốt nhất).
 
 Tổng hợp (30 câu: 27 trong phạm vi, 3 ngoài phạm vi):
 
