@@ -61,7 +61,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--checkpoint", type=Path, required=True, help="thư mục best_model của PhoBERT")
     parser.add_argument("--vncorenlp", type=Path, default=ROOT / "data/raw/vncorenlp")
-    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--rrf-k", type=int, default=60)
     parser.add_argument("--null-threshold", type=float, default=0.0, help="ngưỡng từ chối của chế độ trích xuất")
     parser.add_argument("--no-llm", action="store_true", help="không nạp Qwen")
