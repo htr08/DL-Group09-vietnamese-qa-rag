@@ -232,4 +232,6 @@ def test_main_dry_run_writes_all_artifacts(tmp_path, monkeypatch):
     assert len(summary_json["summaries"]) == 2
     blind_lines = (tmp_path / "blind_items.jsonl").read_text(encoding="utf-8").strip().splitlines()
     assert len(blind_lines) == 4
-    assert "top_k" not in json.loads(blind_lines[0])
+    first_blind = json.loads(blind_lines[0])
+    assert "top_k" not in first_blind
+    assert "sources" not in first_blind

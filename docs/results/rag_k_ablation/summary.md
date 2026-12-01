@@ -13,16 +13,17 @@
 
 ## 2. Kiểm định ghép cặp Paired Bootstrap 95% CI (F1 đã bỏ `[n]`)
 
-| So sánh (A − B) | Chỉ số | Ước lượng (Δ) | 95% CI | Có ý nghĩa (α=0.05)? |
+| So sánh (A − B) | Chỉ số | Ước lượng (Δ) | 95% CI | 95% CI không chứa 0? |
 | :--- | :--- | :---: | :---: | :---: |
-| k=3 - k=5 | F1 (in-scope, stripped [n]) | +0.0839 | [+0.0254, +0.1542] | Có |
-| k=3 - k=10 | F1 (in-scope, stripped [n]) | +0.0850 | [+0.0042, +0.1765] | Có |
-| k=5 - k=10 | F1 (in-scope, stripped [n]) | +0.0012 | [-0.0669, +0.0792] | Không (CI chứa 0) |
+| k=3 - k=5 | F1 (in-scope, stripped [n]) | +0.0839 | [+0.0254, +0.1542] | Không chứa 0 (chưa hiệu chỉnh đa so sánh) |
+| k=3 - k=10 | F1 (in-scope, stripped [n]) | +0.0850 | [+0.0042, +0.1765] | Không chứa 0 (chưa hiệu chỉnh đa so sánh) |
+| k=5 - k=10 | F1 (in-scope, stripped [n]) | +0.0012 | [-0.0669, +0.0792] | Chứa 0 |
 
-> **Nhận xét CI:** Có cặp `k` có khoảng tin cậy 95% không chứa 0.
+> **Nhận xét CI:** Một số cặp có 95% CI không chứa 0 nhưng chưa hiệu chỉnh đa so sánh (3 cặp, `n=27`) và F1 còn chịu ảnh hưởng độ dài câu trả lời, nên chưa dùng kết quả này làm căn cứ kết luận chọn `k` khi chưa có kết quả chấm mù.
 
 ## 3. Lưu ý và giới hạn
 
-- **Ảo giác (chưa đo tự động):** Bảng trên chưa phải kết quả về tỷ lệ ảo giác cho Bảng 4 (`docs/project_plan.md`). Đã xuất `blind_items.jsonl` (ẩn `top_k`) và `blind_key.json` để chấm mù thủ công.
-- **EM/F1 tham khảo:** LLM sinh câu trả lời dài tự nhiên nên EM/F1 (kể cả sau khi bỏ `[n]`) chỉ mang tính tham khảo; cần đọc cùng `Chứa đáp án`.
-- **Recall và từ chối:** `R@k (tiền tố)` bão hòa từ `k=3` (`1.0000` khi đủ 27 câu) và hành vi từ chối không đổi theo `k`, nên khác biệt chính nằm ở độ trễ, nhiễu ngữ cảnh và lỗi trích dẫn.
+- **Ảo giác (chưa đo tự động):** Bảng trên chưa phải kết quả về tỷ lệ ảo giác cho Bảng 4 (`docs/project_plan.md`). Đã xuất `blind_items.jsonl` (ẩn `top_k` và bỏ `sources` để tránh lộ độ dài 3/5/10); `blind_key.json` giữ cục bộ và không commit lên nhánh chung cho tới khi chấm xong.
+- **EM/F1 và độ dài câu trả lời:** LLM sinh câu trả lời dài tự nhiên nên F1 chịu ảnh hưởng trực tiếp bởi độ dài câu trả lời (cùng tỉ lệ `Chứa đáp án` ở mức `0.9630` = 26/27 trên cả 3 mức `k` ở lần chạy chính thức). EM/F1 chỉ mang tính tham khảo.
+- **Recall và từ chối:** `R@k (tiền tố)` bão hòa từ `k=3` (`1.0000` khi đủ 27 câu). Từ chối sai là `0/27` (`k=3`) và `1/27` (`k=5, 10`) — chênh 1 câu trên 27 chưa đủ kết luận; từ chối đúng OOS là `3/3` ở cả ba `k`.
+- **Độ trễ:** `retrieval_seconds` dùng chung một giá trị pool (`pool_k=10`) cho cả ba `k`, nên chênh lệch độ trễ giữa các `k` chỉ phản ánh thời gian sinh câu trả lời của LLM.
