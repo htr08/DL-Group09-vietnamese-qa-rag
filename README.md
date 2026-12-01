@@ -177,3 +177,11 @@ python scripts/run_b1_domain_dev.py --checkpoint "$CKPT" --top-k 3
 ```
 
 B1 nạp cặp `data/index/domain/bm25.pkl` và `chunks_meta.json` của **216 chunks** đã kiểm tra khớp ID/thứ tự. Chỉ chạy **Dev 30 câu**, không chạy lại Train/Test. Cặp index và checkpoint không commit vào Git; chỉ commit script, tài liệu và JSON summary nhỏ.
+
+### 5.2. Ablation số đoạn ngữ cảnh `k ∈ {3, 5, 10}` đưa vào LLM (Domain Dev)
+
+```bash
+python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
+```
+
+Kết quả chạy trên `domain_dev` (30 câu) bằng Hybrid RRF (`rrf_k=60`) + Qwen2.5-7B-Instruct 4-bit và bảng chấm mù ảo giác được lưu tại `docs/results/rag_k_ablation/summary.md` (`summary.json`, `items.jsonl`, `blind_items.jsonl`).
