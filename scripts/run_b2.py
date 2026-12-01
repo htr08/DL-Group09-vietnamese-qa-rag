@@ -15,8 +15,13 @@ Bảo vệ hạn mức (gói miễn phí: sinh văn bản 20 lượt/ngày/dự 
 - Mỗi câu gửi đúng MỘT request sinh: không thử lại (`max_retries=1`), không tự nối tiếp
   (`automatic_continuation=False`), có timeout HTTP thật. Lỗi 429/503 vẫn có thể bị tính vào hạn mức.
 - Gặp bất kỳ lỗi nào thì ghi dòng lỗi và DỪNG cả lần chạy (không sang câu kế).
-- Ngân sách lượt sinh trong ngày được trừ TRƯỚC khi gọi và lưu bền (`<kết_quả>.budget.json`).
-- Mỗi request sinh được ghi vào `<kết_quả>.calls.jsonl` (giờ, câu hỏi, trạng thái, thời gian, token).
+- Ngân sách lượt sinh trong ngày được trừ TRƯỚC khi gọi và lưu bền ở tệp DÙNG CHUNG (`--budget-file`,
+  mặc định ~/.cache/run_b2_budget.json), tính riêng theo (model, ngày hạn mức), có khóa liên tiến trình;
+  hai lần chạy với hai đường dẫn kết quả khác nhau vẫn trừ chung một ngân sách.
+- Mỗi request sinh được ghi vào `<kết_quả>.calls.jsonl` (giờ, câu hỏi, model, trạng thái, thời gian, token).
+- `<kết_quả>.manifest.json` ghi model, cấu hình, SHA-256 của PDF, gold, prompt và chính script, commit của
+  mã gốc (`--base-commit`) và dòng lệnh; chạy tiếp mà manifest không khớp thì dừng (mã thoát 5).
+- Nạp tài liệu không thành công hoàn toàn thì dừng (mã thoát 2), không chạy trên index thiếu chunk.
 - Khóa `<kết_quả>.lock` chặn hai lần chạy chồng nhau; bộ canh giờ kết thúc cả tiến trình nếu một câu treo.
 - Embedding được điều tiết (100 lượt/phút) và lưu ra --embed-cache để lần sau không tốn lại.
 Chỉ lưu kết quả thô, không tính điểm.
@@ -24,7 +29,9 @@ Chỉ lưu kết quả thô, không tính điểm.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
+import hashlib
 import json
 import os
 import sys
@@ -57,16 +64,83 @@ def _quota_day() -> str:
     return str((dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=8)).date())
 
 
-def _spend_generate_budget(path: Path, cap: int) -> int:
-    """Trừ một lượt sinh vào ngân sách trong ngày (lưu bền); dừng khi hết."""
-    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if state.get("day") != _quota_day():
-        state = {"day": _quota_day(), "used": 0}
-    if state["used"] >= cap:
-        raise QuotaStop(f"đã dùng {state['used']}/{cap} lượt sinh trong ngày hạn mức {state['day']}")
-    state["used"] += 1
-    path.write_text(json.dumps(state), encoding="utf-8")
-    return state["used"]
+DEFAULT_BUDGET_FILE = Path.home() / ".cache" / "run_b2_budget.json"
+
+
+@contextlib.contextmanager
+def _file_lock(path: Path, timeout: float = 30.0):
+    """Khóa liên tiến trình bằng tệp tạo độc quyền (dùng cho tệp ngân sách dùng chung)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.time() + timeout
+    while True:
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if time.time() > deadline:
+                raise TimeoutError(f"không lấy được khóa {path}; xóa khóa nếu không còn tiến trình nào giữ")
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        path.unlink(missing_ok=True)
+
+
+def _spend_generate_budget(path: Path, cap: int, model: str) -> int:
+    """Trừ một lượt sinh vào ngân sách của (model, ngày hạn mức); dừng khi hết.
+
+    Tệp ngân sách và khóa dùng chung cho mọi lần chạy (không phụ thuộc đường dẫn kết quả),
+    vì hạn mức là của dự án và model chứ không phải của từng tệp kết quả.
+    """
+    with _file_lock(path.with_suffix(".lock")):
+        state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        day = _quota_day()
+        if state.get("day") != day:
+            state = {"day": day, "used": {}}
+        used = state["used"].get(model, 0)
+        if used >= cap:
+            raise QuotaStop(f"đã dùng {used}/{cap} lượt sinh của {model} trong ngày hạn mức {day}")
+        state["used"][model] = used + 1
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(state), encoding="utf-8")
+        return used + 1
+
+
+class ManifestMismatch(Exception):
+    """Lần chạy tiếp dùng cấu hình hoặc đầu vào khác với lần đã ghi trong manifest."""
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _text_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+# Các khóa của manifest chỉ mang tính ghi chép, không so khi chạy tiếp.
+_MANIFEST_VOLATILE = {"argv", "gen_budget", "created_at"}
+
+
+def _check_manifest(path: Path, new: dict, has_results: bool, allow_missing: bool = False) -> None:
+    """Ghi manifest ở lần chạy đầu; chạy tiếp thì bắt buộc khớp mọi khóa định danh."""
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))
+        diff = sorted(k for k in (set(old) | set(new)) - _MANIFEST_VOLATILE if old.get(k) != new.get(k))
+        if diff:
+            raise ManifestMismatch(
+                "lần chạy tiếp khác manifest ở: " + ", ".join(f"{k} ({old.get(k)!r} -> {new.get(k)!r})" for k in diff))
+        return
+    if has_results and not allow_missing:
+        raise ManifestMismatch(f"đã có kết quả nhưng chưa có manifest {path}; dùng --allow-no-manifest nếu chấp nhận "
+                               "không kiểm được cấu hình của các câu đã chạy")
+    path.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _ingest_ok(result) -> bool:
+    """Chỉ chạy tiếp khi nạp tài liệu thành công hoàn toàn: index thiếu chunk làm sai kết quả."""
+    return result.status == "success"
 
 
 def _throttle_embeddings(cache_path: Path, max_per_minute: int = 80, slice_size: int = 40) -> None:
@@ -131,7 +205,8 @@ def _make_llm(st, api_key: str, calls_log: Path | None = None, cur: dict | None 
         orig = models.generate_content
 
         def logged(*a, **kw):
-            rec, t0 = {"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "qid": (cur or {}).get("qid")}, time.time()
+            rec, t0 = ({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "qid": (cur or {}).get("qid"),
+                        "model": st.GEMINI_CHAT_MODEL}, time.time())
             try:
                 r = orig(*a, **kw)
                 u = getattr(r, "usage_metadata", None)
@@ -170,7 +245,13 @@ def main() -> int:
     ap.add_argument("--sleep", type=float, default=7.0, help="giây nghỉ giữa hai câu")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--timeout", type=float, default=120, help="giây chờ tối đa cho request sinh (timeout HTTP thật)")
-    ap.add_argument("--gen-budget", type=int, default=18, help="số lượt sinh tối đa mỗi ngày hạn mức (hạn mức thật là 20)")
+    ap.add_argument("--gen-budget", type=int, default=18, help="số lượt sinh tối đa mỗi (model, ngày hạn mức) (hạn mức thật là 20)")
+    ap.add_argument("--budget-file", default=str(DEFAULT_BUDGET_FILE),
+                    help="tệp ngân sách dùng chung cho mọi lần chạy, khóa kèm theo cùng thư mục")
+    ap.add_argument("--base-commit", default=os.environ.get("B2_BASE_COMMIT"),
+                    help="commit mà thư mục --base-dir được xuất ra (ghi vào manifest)")
+    ap.add_argument("--allow-no-manifest", action="store_true",
+                    help="cho chạy tiếp trên tệp kết quả cũ chưa có manifest")
     ap.add_argument("--embed-cache", required=True, help="tệp pickle lưu embedding đã gọi (dùng lại khi chạy tiếp)")
     args = ap.parse_args()
 
@@ -212,24 +293,46 @@ def _run(args, api_key: str, out: Path) -> int:
     t0 = time.time()
     result = engine.processor.process_document(file_path=args.pdf, filename=Path(args.pdf).name)
     print(f"[ingest] status={result.status} chunks={result.chunks_count} msg={result.message} ({time.time() - t0:.0f}s)")
-    if result.status != "success" and not result.chunks_count:
+    if not _ingest_ok(result):
+        print("[ingest] không thành công hoàn toàn: dừng, không chạy trên index thiếu chunk", file=sys.stderr)
         return 2
 
     questions = []
+    gold_hash = hashlib.sha256()
     for split in ("dev", "test"):
-        with open(Path(args.gold_dir) / f"gold_{split}.jsonl", encoding="utf-8") as f:
+        gold_path = Path(args.gold_dir) / f"gold_{split}.jsonl"
+        gold_hash.update(gold_path.read_bytes())
+        with open(gold_path, encoding="utf-8") as f:
             questions += [json.loads(line) | {"split": split} for line in f if line.strip()]
     questions.sort(key=lambda x: x["id"])
     if args.limit:
         questions = questions[: args.limit]
 
+    st = engine.settings
+    manifest = {
+        "chat_model": st.GEMINI_CHAT_MODEL, "embedding_model": st.GEMINI_EMBEDDING_MODEL,
+        "rrf_k": st.RRF_K, "top_k": st.DEFAULT_TOP_K, "chunk_size": st.CHUNK_SIZE,
+        "chunk_overlap": st.CHUNK_OVERLAP, "temperature": st.GEMINI_TEMPERATURE,
+        "max_output_tokens": st.GEMINI_MAX_OUTPUT_TOKENS, "max_retries": 1, "automatic_continuation": False,
+        "pdf_sha256": _sha256(Path(args.pdf)), "gold_sha256": gold_hash.hexdigest(),
+        "prompt_sha256": _text_sha256(repr(engine.generator.prompt)),
+        "runner_sha256": _sha256(Path(__file__)), "base_commit": args.base_commit,
+        "argv": sys.argv[1:], "gen_budget": args.gen_budget,
+        "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    }
     done: set[str] = set()
+    has_results = out.exists() and out.stat().st_size > 0
+    try:
+        _check_manifest(out.with_suffix(".manifest.json"), manifest, has_results, args.allow_no_manifest)
+    except ManifestMismatch as exc:
+        print(f"[manifest] {exc}", file=sys.stderr)
+        return 5
     if out.exists():  # chạy tiếp: giữ các câu đã có câu trả lời, bỏ các dòng lỗi để chạy lại
         kept = [line for line in open(out, encoding="utf-8") if line.strip() and not json.loads(line).get("error")]
         out.write_text("".join(kept), encoding="utf-8")
         done = {json.loads(line)["id"] for line in kept}
     top_k = engine.settings.DEFAULT_TOP_K
-    budget_file = out.with_suffix(".budget.json")
+    budget_file = Path(args.budget_file)
     watchdog_s = args.timeout + 180  # truy hồi (embedding) + sinh; quá giờ thì kết thúc cả tiến trình
 
     with open(out, "a", encoding="utf-8", newline="\n") as f:
@@ -254,7 +357,7 @@ def _run(args, api_key: str, out: Path) -> int:
             try:
                 docs = _call_once(engine.retriever.retrieve, question=q["question"], top_k=top_k)
                 t_ret = time.time() - start
-                used = _spend_generate_budget(budget_file, args.gen_budget)
+                used = _spend_generate_budget(budget_file, args.gen_budget, engine.settings.GEMINI_CHAT_MODEL)
                 resp = engine.generator.generate(question=q["question"], documents=docs)
             except Exception as exc:  # noqa: BLE001
                 timer.cancel()
