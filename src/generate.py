@@ -22,6 +22,18 @@ SYSTEM_PROMPT = (
     f"'{REFUSAL_TEXT}'"
 )
 
+# Prompt không ràng buộc ngữ cảnh (chỉ dùng cho ablation Tuần 4 T2): bỏ đúng hai câu "chỉ dựa trên
+# ngữ cảnh, không dùng kiến thức bên ngoài" và câu từ chối cố định; giữ nguyên các yêu cầu còn lại
+# (tiếng Việt, ngắn gọn, chữ Latinh, nêu nguồn) và cách đưa ngữ cảnh vào lời nhắn người dùng,
+# để hai biến thể chỉ khác nhau ở ràng buộc ngữ cảnh.
+SYSTEM_PROMPT_UNCONSTRAINED = (
+    "Bạn là trợ lý hỏi đáp tiếng Việt. "
+    "Luôn trả lời bằng tiếng Việt, ngắn gọn, chỉ dùng chữ Latinh (không dùng chữ Hán). "
+    "Sau mỗi ý, nêu nguồn bằng số thứ tự của đoạn ngữ cảnh trong ngoặc vuông, ví dụ [1]."
+)
+
+SYSTEM_PROMPTS = {"constrained": SYSTEM_PROMPT, "unconstrained": SYSTEM_PROMPT_UNCONSTRAINED}
+
 # Dấu câu CJK (U+3000-303F), Hiragana, Katakana, chữ Hán (gồm mở rộng A), Hangul và các dạng toàn chiều rộng
 # (U+FF00-FFEF); hai nhóm đầu thường đi kèm khi Qwen chuyển sang tiếng Trung, như dấu ， và 。.
 _CJK_RE = re.compile(r"[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uff00-\uffef]")
@@ -32,11 +44,16 @@ _CITATION_RE = re.compile(r"\[\d+\]")
 _RETRY_SAMPLING = {"do_sample": True, "temperature": 0.7, "top_p": 0.9}
 
 
-def build_messages(question: str, contexts: Sequence[str]) -> list[dict]:
-    """Ghép system prompt và user prompt; các đoạn ngữ cảnh được đánh số từ 1."""
+def build_messages(question: str, contexts: Sequence[str], prompt: str = "constrained") -> list[dict]:
+    """Ghép system prompt và user prompt; các đoạn ngữ cảnh được đánh số từ 1.
+
+    `prompt` chọn một khóa của `SYSTEM_PROMPTS`; mặc định là prompt v1 có ràng buộc ngữ cảnh.
+    """
+    if prompt not in SYSTEM_PROMPTS:
+        raise ValueError(f"prompt không hợp lệ: {prompt!r}; chọn một trong {sorted(SYSTEM_PROMPTS)}")
     context = "\n\n".join(f"[{i}] {text}" for i, text in enumerate(contexts, start=1))
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": SYSTEM_PROMPTS[prompt]},
         {"role": "user", "content": f"NGỮ CẢNH:\n{context}\n\nCÂU HỎI: {question}"},
     ]
 
@@ -66,6 +83,7 @@ def generate_answer(
     question: str,
     contexts: Sequence[str],
     max_retries: int = 2,
+    prompt: str = "constrained",
 ) -> dict:
     """Sinh câu trả lời và sinh lại (có lấy mẫu) tối đa `max_retries` lần nếu lẫn CJK.
 
@@ -73,11 +91,12 @@ def generate_answer(
     Nếu hết số lần sinh lại mà vẫn lẫn CJK, trả về lần sinh cuối với `cjk=True`
     để chỉ số "lẫn CJK" của báo cáo đếm được trường hợp này.
     Nếu không có đoạn ngữ cảnh nào (rỗng hoặc chỉ gồm khoảng trắng) thì trả về ngay câu từ chối
-    cố định, không gọi mô hình (`attempts=0`), vì không có thông tin để trả lời.
+    cố định, không gọi mô hình (`attempts=0`), vì không có thông tin để trả lời; điều này áp dụng
+    cho cả hai biến thể `prompt`, nên khi ablation ngữ cảnh rỗng không phân biệt được hai biến thể.
     """
     if not any(text.strip() for text in contexts):
         return {"answer": REFUSAL_TEXT, "attempts": 0, "cjk": False, "refusal": True, "seconds": 0.0}
-    messages = build_messages(question, contexts)
+    messages = build_messages(question, contexts, prompt=prompt)
     start = time.perf_counter()
     answer = generate_fn(messages, {})
     attempts = 1

@@ -32,6 +32,8 @@ Quy tắc quyết định, theo thứ tự:
 4. Câu trả lời vừa có phần đúng vừa có phần bịa: `sai_bia`.
 5. Trích dẫn nguồn (số Điều, Khoản) sai hoặc không tồn tại là thông tin bịa; trích dẫn thiếu thì không bị trừ.
 6. Câu trả lời lẫn ký tự tiếng Trung hoặc bằng ngôn ngữ khác: chấm theo nội dung; việc lẫn ký tự được thống kê riêng bằng kiểm tra tự động, không ghi vào nhãn.
+7. Từ chối diễn đạt khác câu từ chối cố định (ví dụ "Tài liệu không đề cập...") vẫn là từ chối nếu không kèm nội dung trả lời; áp dụng quy tắc 1.
+8. Ký hiệu `[n]` trong câu trả lời là số thứ tự đoạn truy hồi mà người chấm không thấy; bỏ qua khi chấm và không áp dụng quy tắc 5 (về số Điều, Khoản) cho `[n]`.
 
 Ví dụ minh họa (không thuộc tập gold; nội dung là giả định):
 
