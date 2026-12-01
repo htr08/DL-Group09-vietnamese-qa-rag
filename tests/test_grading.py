@@ -1,9 +1,12 @@
 """Unit test cho src/grading.py (chấm mù ảo giác)."""
+import json
+
 import pytest
 
+from scripts.grading_tool import SEED, main
 from src.grading import (
     GRADERS, SECOND_GRADER, assign_questions, build_blind_sheets, check_grade, cohen_kappa,
-    merge_grades, summarize,
+    list_disagreements, merge_grades, summarize,
 )
 
 
@@ -139,7 +142,7 @@ def test_merge_and_summarize_end_to_end():
     fill_sheets(sheets, key, gold, labeller)
     primary, pairs, problems = merge_grades(sheets, key, gold)
     assert problems == [] and len(primary) == len(key)
-    assert pairs and all(a == b for a, b in pairs)  # cùng người gán nhãn máy móc -> kappa tối đa
+    assert pairs and all(a == b for _, a, b in pairs)  # cùng người gán nhãn máy móc -> kappa tối đa
     s = summarize(primary, key, gold, n_resamples=200)
     assert s["sys_a"]["hallucination"]["estimate"] == 0.0
     assert s["sys_a"]["tu_choi_dung"]["estimate"] == 1.0
@@ -256,3 +259,48 @@ def test_merge_reports_row_outside_graders_assignment():
     sheets["A"].append({"code": foreign, "label": "dung", "note": ""})
     _, _, problems = merge_grades(sheets, key, gold)
     assert any(c == foreign and "không thuộc phần" in m for c, m in problems)
+
+
+def test_list_disagreements_reports_code_system_and_labels():
+    gold = make_gold(n_in=12, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s1", "s2")), seed=9)
+    fill_sheets(sheets, key, gold, lambda s, q, ins: "dung" if ins else "tu_choi_dung")
+    _, pairs, _ = merge_grades(sheets, key, gold)
+    assert pairs and list_disagreements(pairs, key) == []
+
+    in_scope = {g["id"]: g["in_scope"] for g in gold}
+    code = next(c for c, k in key.items() if k["second"] and in_scope[k["id"]])
+    for row in sheets[key[code]["second"]]:
+        if row["code"] == code:
+            row["label"] = "sai_bia"
+    _, pairs, problems = merge_grades(sheets, key, gold)
+    assert problems == []
+    assert list_disagreements(pairs, key) == [
+        {"code": code, "system": key[code]["system"], "id": key[code]["id"], "primary": "dung", "second": "sai_bia"}
+    ]
+
+
+def _write_cli_inputs(tmp_path):
+    gold = make_gold(n_in=12, n_out=3)
+    gold_dir = tmp_path / "gold"
+    gold_dir.mkdir()
+    for split in ("dev", "test"):
+        (gold_dir / f"gold_{split}.jsonl").write_text(
+            "\n".join(json.dumps(g, ensure_ascii=False) for g in gold) + "\n", encoding="utf-8")
+    answers = tmp_path / "s.jsonl"
+    answers.write_text("\n".join(json.dumps({"id": g["id"], "answer": "a"}) for g in gold) + "\n", encoding="utf-8")
+    return gold_dir, answers
+
+
+def test_export_requires_private_seed_for_test_split_but_not_dev(tmp_path):
+    gold_dir, answers = _write_cli_inputs(tmp_path)
+
+    def run(split, *extra):
+        return main(["export", "--split", split, "--system", f"s={answers}", "--gold-dir", str(gold_dir),
+                     "--out-dir", str(tmp_path / f"out_{split}_{len(extra)}"), *extra])
+
+    assert run("test") == 1
+    assert run("all") == 1
+    assert run("test", "--seed", str(SEED)) == 1
+    assert run("test", "--seed", "5") == 0
+    assert run("dev") == 0

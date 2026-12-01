@@ -54,7 +54,7 @@ B1 và chế độ trích xuất trả về span nằm trong đoạn truy hồi 
 | Bước | Việc | Người thực hiện |
 |---|---|---|
 | 1 | Mọi cấu hình chạy xong trên cùng danh sách câu hỏi và lưu kết quả thô (JSON Lines, khóa `id`, `answer`). Không chạy lại hay chỉnh prompt sau khi đã xuất bảng chấm | Người chạy cấu hình |
-| 2 | `python scripts/grading_tool.py export --split test --system ten=duong_dan ... --out-dir data/grading` | C |
+| 2 | `python scripts/grading_tool.py export --split test --seed <seed riêng> --system ten=duong_dan ... --out-dir data/grading` | C |
 | 3 | Gửi `sheet_A.csv`, `sheet_B.csv`, `sheet_C.csv` cho từng người; `key.json` giữ riêng, không mở và không gửi | C |
 | 4 | Mỗi người điền cột `label` (một trong năm nhãn) và cột `note` khi cần; không trao đổi về các mục cụ thể trong lúc chấm | A, B, C |
 | 5 | Thu ba bảng, chạy `python scripts/grading_tool.py summarize --split test --dir data/grading --extractive b1 --extractive extractive_mode` | C |
@@ -66,13 +66,13 @@ Quy ước của công cụ xuất bảng:
 - Tất cả câu trả lời của mọi cấu hình cho cùng một câu hỏi thuộc cùng một người chấm chính.
 - Chọn câu chấm lại theo câu hỏi: câu được chọn xuất hiện trong bảng của người chấm chính và của người chấm lại với cùng mã mục và đủ câu trả lời của mọi cấu hình. Mọi câu hỏi trong bảng của một người đều có cùng số dòng, nên người chấm không phân biệt được câu nào là chấm lại.
 - Bảng có câu hỏi, đáp án gold, mã đoạn nguồn và câu trả lời. Bảng không có đoạn truy hồi, tên cấu hình hay độ trễ.
-- Cùng đầu vào và cùng seed cho cùng bảng chấm và cùng khóa. Seed mặc định (2026) được ghi công khai, nên khi chạy chính thức C đặt `--seed` riêng và không công bố; ai có file kết quả của các cấu hình và biết seed đều dựng lại được khóa.
+- Cùng đầu vào và cùng seed cho cùng bảng chấm và cùng khóa. Seed mặc định (2026) công khai nên chỉ dùng cho `--split dev`; với `--split test` hoặc `all`, công cụ bắt buộc `--seed` và từ chối seed 2026. Seed riêng của C không được công bố hay lưu trong repo: ai có file kết quả của các cấu hình và biết seed đều dựng lại được khóa.
 - `key.json` nằm trong `--out-dir` (mặc định `data/grading/`, đã được `.gitignore` chặn). Chỉ gửi các `sheet_*.csv`, không gửi cả thư mục.
 
 ## 4. Tổng hợp và báo cáo
 
 - Tỷ lệ ảo giác = số câu `sai_bia` / số câu của cấu hình (cả câu trong và ngoài phạm vi); từ chối đúng tính trên câu ngoài phạm vi; từ chối sai tính trên câu trong phạm vi. Mỗi tỷ lệ kèm bootstrap CI 95% lấy mẫu lại theo câu hỏi (`bootstrap_ci` trong `src/metrics.py`).
-- Cohen's kappa tính trên các mục được chấm lại, báo cả năm nhãn và nhãn nhị phân ảo giác (`sai_bia` hay không). Nhãn dùng để báo cáo là nhãn của người chấm chính; bất đồng giữa hai lượt được liệt kê trong phân tích lỗi.
+- Cohen's kappa tính trên các mục được chấm lại, báo cả năm nhãn và nhãn nhị phân ảo giác (`sai_bia` hay không). Nhãn dùng để báo cáo là nhãn của người chấm chính; bất đồng giữa hai lượt (mã mục, hệ thống, id câu hỏi, hai nhãn) được `summarize` in ra và ghi vào mục `disagreements` của `--json`, để đưa vào phân tích lỗi.
 - Mẫu nhỏ (63 câu trong phạm vi, 7 câu ngoài phạm vi trên test): báo cáo ghi số câu cùng CI và nêu hạn chế trong Limitations.
 - Công cụ từ chối ghi nhãn không hợp lệ (ví dụ `tu_choi_dung` cho câu trong phạm vi), báo mục thiếu nhãn, mã trùng trong một bảng và mã không thuộc phần của người chấm đó. Bước tổng hợp từ chối khóa có tập câu hỏi khác gold của `--split` và gold có id trùng; khi còn mục lỗi hoặc thiếu nhãn, `--json` không được ghi trừ khi có `--allow-incomplete` (kết quả tạm, không dùng để báo cáo). Nhãn không phân biệt hoa thường. Khi xuất bảng, công cụ từ chối tên cấu hình trùng, id trùng và dòng thiếu khóa `answer`; tên sau `--extractive` phải trùng tên cấu hình đã xuất.
 - Khi mẫu rất nhỏ (ví dụ 3 câu ngoài phạm vi trên dev), bootstrap CI suy biến thành một điểm (ví dụ 0,0% [0,0; 0,0]); không diễn giải khoảng đó là độ chắc chắn.
@@ -90,4 +90,4 @@ Quy ước của công cụ xuất bảng:
 |---|---|
 | 2026-11-22 | Bản đầu. |
 | 2026-11-23 | Chấm lại theo câu hỏi thay vì theo mục (để người chấm lại không suy ra được mục chấm lại); thêm kiểm tra đầu vào; ghi hạn chế về seed, khóa và kích thước kappa. |
-| 2026-12-01 | Ghi rõ `[n]` không được chấm; thêm kiểm tra khóa khớp gold, gold trùng id, mã ngoài phần của người chấm; `--json` không ghi khi dữ liệu chưa đầy đủ. |
+| 2026-12-01 | `--seed` bắt buộc (và khác 2026) với split test/all; `summarize` liệt kê các mục bất đồng. Ghi rõ `[n]` không được chấm; thêm kiểm tra khóa khớp gold, gold trùng id, mã ngoài phần của người chấm; `--json` không ghi khi dữ liệu chưa đầy đủ. |

@@ -155,11 +155,12 @@ def merge_grades(
     sheets: Mapping[str, Sequence[Mapping[str, Any]]],
     key: Mapping[str, Mapping[str, Any]],
     gold: Sequence[Mapping[str, Any]],
-) -> tuple[dict[str, str], list[tuple[str, str]], list[tuple[str, str]]]:
+) -> tuple[dict[str, str], list[tuple[str, str, str]], list[tuple[str, str]]]:
     """Gộp nhãn đã điền của các bảng.
 
     Returns:
-        (nhãn chính theo mã mục, cặp nhãn (chính, lần hai) để tính kappa, danh sách cảnh báo/lỗi).
+        (nhãn chính theo mã mục, các bộ ba (mã mục, nhãn chính, nhãn lần hai) để tính kappa và liệt kê
+        bất đồng, danh sách cảnh báo/lỗi).
     """
     in_scope = {i: bool(g["in_scope"]) for i, g in _gold_by_id(gold).items()}
     key_ids = {k["id"] for k in key.values()}
@@ -208,8 +209,18 @@ def merge_grades(
             problems.append((code, "thiếu nhãn của người chấm chính"))
         if k["second"] and code not in second:
             problems.append((code, "thiếu nhãn của người chấm lại"))
-    pairs = [(primary[c], second[c]) for c in second if c in primary]
+    pairs = [(c, primary[c], second[c]) for c in sorted(second) if c in primary]
     return primary, pairs, problems
+
+
+def list_disagreements(
+    pairs: Iterable[tuple[str, str, str]], key: Mapping[str, Mapping[str, Any]],
+) -> list[dict[str, str]]:
+    """Các mục mà nhãn chính và nhãn lần hai khác nhau, kèm hệ thống và id câu hỏi lấy từ khóa."""
+    return [
+        {"code": code, "system": key[code]["system"], "id": key[code]["id"], "primary": a, "second": b}
+        for code, a, b in pairs if a != b
+    ]
 
 
 def summarize(
