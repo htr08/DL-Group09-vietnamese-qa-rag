@@ -1,0 +1,9 @@
+{
+  "gold/train.jsonl": "c351254c84273fa14033974bb09b4f9e773463a75aebc87afbc22beaf315c8f2",
+  "gold/dev.jsonl": "738c602183e11e718a736fe37595a43138e0b91dc6426b96bce084fa459b3568",
+  "features/train.jsonl": "de66430d997c7ad79f72851a3bac49a96fa0a67c0396971ae0d2c90ff91c8935",
+  "features/dev.jsonl": "ce6d32da24fa25e9fed460ac822ac32c89a2252a1e3c54309b669b183dd13a0a",
+  "features/train_report.json": "51b3d5c7b1a061d85ce21e77148941389ec5b6fac09eb20ebe5acc29affa8fa1",
+  "features/dev_report.json": "dc02525a6aee556f92b92d2db019a1762df66490ba32d5f81f20960aa8a3ddb5",
+  "prepare_xlmr_subword.py": "723deed00cd420be83c9392dfb5ab7f724c7db3e2b6c6e375c4183579c131175"
+}

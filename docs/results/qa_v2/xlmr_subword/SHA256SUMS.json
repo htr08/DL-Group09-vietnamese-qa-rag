@@ -1,0 +1,19 @@
+{
+  "best_model/special_tokens_map.json": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+  "best_model/qa_config.json": "adea17a0e0e2ad680eabd2a37d4d869fb3076a7696f1953638482a03aeeb48ee",
+  "best_model/qa_dropout.pt": "060dfaed0d3cdd05db7c074bb56c3334c1698ecd182e9ecf20f1d89a4787e02a",
+  "best_model/qa_head.pt": "e0b3bdd98ce87c9c802347c3fea3443e61cd2e73a61ade67ba35c606732d74c1",
+  "best_model/model.safetensors": "731d55c536935c65af6e7db24dc343ff9f2605e64116a92b3a1a3308d9fdc4d3",
+  "best_model/config.json": "ac7aff5828f41e25b0a7bd9f950424e6d3dd9bb08c6142cb892e81a638156ca9",
+  "best_model/tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+  "best_model/tokenizer_config.json": "ccf223ba3d5b3cc7fa6c3bf451f3bb40557a5c92b0aa33f63d17802ff1a96fd9",
+  "best_model/sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+  "evaluation/nbest_dev.jsonl": "c99e5fcfc4860515baf68d41d6fcfcd312d32746b9434512ad55dab28cd44cf5",
+  "evaluation/summary.json": "cf11c04147217cf9024fdb9dcd70cea976d8344de7d66531fc3a8747ec7e46ee",
+  "evaluation/dev_predictions.jsonl": "004f6741dcea056962b2a7051396fecf86bd9a7f673116f64c9ca0e8d2ddaa7b",
+  "training/history.json": "44bb20340bb2de6781f816047dc6f0da1f41695197cff0787aad9ce33c4a2acb",
+  "preprocessing/prepare_xlmr_subword.py": "723deed00cd420be83c9392dfb5ab7f724c7db3e2b6c6e375c4183579c131175",
+  "preprocessing/input_hashes.json": "087026e7613b4f70070f575b5ede2019bde57d2a28dd0cc580a38cc0a812d98f",
+  "preprocessing/features/train_report.json": "51b3d5c7b1a061d85ce21e77148941389ec5b6fac09eb20ebe5acc29affa8fa1",
+  "preprocessing/features/dev_report.json": "dc02525a6aee556f92b92d2db019a1762df66490ba32d5f81f20960aa8a3ddb5"
+}

@@ -1,0 +1,41 @@
+{
+  "experiment": "XLM-R Native Subword",
+  "eval_split": "ViQuAD title-held-out Dev",
+  "n_questions": 2768,
+  "threshold": {
+    "value": 0.5627174377441406,
+    "description": "Fixed tuned-on-Dev threshold; not retuned during bootstrap"
+  },
+  "bootstrap": {
+    "method": "percentile",
+    "sampling_unit": "question",
+    "n_resamples": 10000,
+    "confidence": 0.95,
+    "seed": 42
+  },
+  "metrics": {
+    "em": {
+      "point_estimate": 0.49891618497109824,
+      "ci_low": 0.48013005780346824,
+      "ci_high": 0.5177023121387283
+    },
+    "f1": {
+      "point_estimate": 0.6310314133685414,
+      "ci_low": 0.6144327656195996,
+      "ci_high": 0.6475146246244731
+    }
+  },
+  "hashes": {
+    "gold_normalized_lf_sha256": "738c602183e11e718a736fe37595a43138e0b91dc6426b96bce084fa459b3568",
+    "predictions_raw_sha256": "004f6741dcea056962b2a7051396fecf86bd9a7f673116f64c9ca0e8d2ddaa7b",
+    "summary_raw_sha256": "cf11c04147217cf9024fdb9dcd70cea976d8344de7d66531fc3a8747ec7e46ee"
+  },
+  "git_commit_before_bootstrap": "445fc200c02cf1ffc613347d7d21a442afc900bb",
+  "bootstrap_script_sha256": "f3c7246603669a0da6c17501e621c03dc12e9718a12ceead4f542b5fec686c89",
+  "source_files": {
+    "gold": "external working copy: data/processed/viquad/dev.jsonl",
+    "gold_path_note": "Absolute machine-specific path omitted; verified by normalized-LF SHA256.",
+    "predictions": "docs\\results\\qa_v2\\xlmr_subword\\evaluation\\dev_predictions.jsonl",
+    "summary": "docs\\results\\qa_v2\\xlmr_subword\\evaluation\\summary.json"
+  }
+}
