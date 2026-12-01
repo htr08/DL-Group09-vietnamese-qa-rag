@@ -13,7 +13,7 @@
 
 ## Ánh xạ về Bảng 5 của plan
 
-Quy tắc gộp: `taxonomy_label` là căn cứ chính để xếp nhóm. Riêng `gold_context_ambiguity` và `question_type_mismatch` là các nhãn giao thoa; từng mẫu được phân nhóm theo `error_type` kết hợp `analysis_note`. Nhóm thứ ba (sai thông tin/thực thể/ngữ nghĩa) là phần mở rộng so với cách chia ban đầu của plan, nhằm phản ánh các lỗi về thực thể, quan hệ, sự kiện và thời gian.
+Quy tắc gộp thống nhất được trình bày trong [README QA V2](README.md), ngay sau bảng chéo Bảng 5.
 
 | Taxonomy | Nhóm báo cáo | Số mẫu |
 |---|---|---:|

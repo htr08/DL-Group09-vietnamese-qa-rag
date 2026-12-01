@@ -90,14 +90,14 @@ pytest
 
 | Model / Seed | EM fixed 0 (%) | F1 fixed 0 (%) | EM tuned (%) | F1 tuned (%) | Threshold | F1 HasAns tuned (%) | F1 NoAns tuned (%) | Bootstrap 95% CI F1 (%) | W&B eval |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 |[68.80; 71.83]| [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
-| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | Chưa tính | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
+| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 | [68.80; 71.83] | [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
+| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | [61.44; 64.75] | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
 
-PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. 10.000 resamples theo cau hoi, seed 42; threshold da tune duoc giu co dinh khi bootstrap.
+PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. XLM-R native subword: EM [48.01; 51.77]%, F1 [61.44; 64.75]%. Cả hai dùng 10.000 lần lấy mẫu lại theo câu hỏi, seed 42; ngưỡng đã tune trên Dev được giữ cố định.
 
-Ket qua tuned la in-sample tren Dev. B1 Domain Dev: threshold 0 = 63.33/78.98; tuned = 66.67/85.28 (in-sample).
+Kết quả tuned là in-sample trên Dev. B1 Domain Dev: threshold 0 = 63.33/78.98; tuned = 66.67/85.28 (in-sample).
 
-Chi tiet LR grid, seed stability, preprocessing va historical baselines: [QA V2](docs/results/qa_v2/README.md).
+Chi tiết LR grid, độ ổn định theo seed, tiền xử lý và các baseline lịch sử: [QA V2](docs/results/qa_v2/README.md).
 
 PhoBERT 3 seed (12/42/123): EM 55.43 +/- 0.56%; F1 70.01 +/- 0.40%.
 

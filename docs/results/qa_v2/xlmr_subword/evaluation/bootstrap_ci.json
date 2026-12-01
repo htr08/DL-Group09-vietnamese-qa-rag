@@ -31,7 +31,7 @@
     "summary_raw_sha256": "cf11c04147217cf9024fdb9dcd70cea976d8344de7d66531fc3a8747ec7e46ee"
   },
   "git_commit_before_bootstrap": "445fc200c02cf1ffc613347d7d21a442afc900bb",
-  "bootstrap_script_sha256": "fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3",
+  "bootstrap_script_sha256": "f3c7246603669a0da6c17501e621c03dc12e9718a12ceead4f542b5fec686c89",
   "source_files": {
     "gold": "external working copy: data/processed/viquad/dev.jsonl",
     "gold_path_note": "Absolute machine-specific path omitted; verified by normalized-LF SHA256.",

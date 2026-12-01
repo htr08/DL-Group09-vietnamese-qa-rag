@@ -11,36 +11,36 @@
   "source_notebook_cells_with_outputs": 36,
   "source_notebook_execution_counts_present": 40,
   "repository_clean_notebook_path": "experiments/qa_v2/original_v2.ipynb",
-  "repository_clean_notebook_sha256": "aa62982a084c98766ffbc16cbf99355a539b137930b62da7df6d106c21c618e1",
-  "repository_clean_notebook_code_cells": 35,
+  "repository_clean_notebook_sha256": "e287673268526e7a1fda433d80bccca7d0f562e924879db1975656d482ef330a",
+  "repository_clean_notebook_code_cells": 33,
   "cleaning": "Outputs and execution counts removed; unused TRAIN_CONFIG/register_checkpoint cells, premature duplicate evidence export, manual ZIP download/chunking cells and placeholder print cells removed; W&B Forge base URL, entity and project fixed explicitly; XLM-R whitespace baseline labelled historical; native-subword training/evaluation assigned to separate rerun notebook.",
-  "repository_clean_notebook_total_cells": 36,
+  "repository_clean_notebook_total_cells": 34,
   "native_subword_rerun_notebook_path": "experiments/qa_v2/xlmr_subword_rerun.ipynb",
-  "native_subword_rerun_notebook_sha256": "05e36eadba79f0bd67131ece5d3f24be489416ccfe588f967a78b0549f8c4a56",
+  "native_subword_rerun_notebook_sha256": "ea60090a367cd7ddb75ede2f30843882436dd39d6fff802b3aea834db25d0ee2",
   "native_subword_rerun_notebook_total_cells": 7,
   "native_subword_rerun_notebook_code_cells": 6,
   "native_subword_rerun_scope": "Training and Dev evaluation from hash-verified, preprocessed Kaggle input; raw ViQuAD preprocessing is documented separately and is not executed by this notebook.",
   "xlmr_whitespace_baseline_cell_index": 32,
   "verified_artifacts": {
-    "hash_basis": "SHA-256 over exact UTF-8/LF file bytes",
+    "hash_basis": "SHA-256 over UTF-8 file bytes with LF line endings",
     "original_v2.ipynb": {
       "sha256": "e287673268526e7a1fda433d80bccca7d0f562e924879db1975656d482ef330a",
       "total_cells": 34,
       "code_cells": 33
     },
     "xlmr_subword_rerun.ipynb": {
-      "sha256": "91a40282683835993f26236557bd53b2abd691028cacc3603f368686f2fcb3fe",
+      "sha256": "ea60090a367cd7ddb75ede2f30843882436dd39d6fff802b3aea834db25d0ee2",
       "total_cells": 7,
       "code_cells": 6
     },
     "bootstrap_xlmr_ci.py": {
-      "sha256": "fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3"
+      "sha256": "f3c7246603669a0da6c17501e621c03dc12e9718a12ceead4f542b5fec686c89"
     },
     "log_xlmr_subword_eval.py": {
-      "sha256": "db7dc7ab53d2f477d0cea2b5981c16b4c96954200d2bac4e8a7c550399df54af"
+      "sha256": "424fd963185a4fdf9f48cc61df1cc9e1310ecde89b65262e9041e45eae90f22f"
     },
     "bootstrap_ci.json": {
-      "sha256": "1ac44be54d65b2b2995b2e17c67981083c50a2056f1d072b3e402707e17bd5be",
+      "sha256": "b923b92e31bfa7a57694e621b5ea70ffbfad6cc3f58164cd74841a186b37a7ca",
       "line_endings": "LF"
     }
   }

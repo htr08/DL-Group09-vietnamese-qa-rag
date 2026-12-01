@@ -114,11 +114,7 @@ Hash CSV phân tích được tính sau chuẩn hóa LF. Hash artifact gốc v�
 | `false_positive` | 0 | 12 | 10 | 22 |
 | **Tổng** | **14** | **34** | **18** | **66** |
 
-**Tiêu chí gộp:** phân nhóm theo nguyên nhân trội thể hiện qua `taxonomy_label` và `analysis_note`, sau khi đối chiếu question, context, Gold và prediction. `error_type` phản ánh quan hệ giữa prediction và Gold, không tự quyết định nhóm Bảng 5. Vì vậy, cùng một `error_type` có thể xuất hiện ở nhiều nhóm.
-
-Nhóm sai số liệu/thực thể hoặc ngữ nghĩa là phần mở rộng so với mô tả ban đầu của plan, nhằm phản ánh các lỗi ngữ nghĩa và thực thể. Đây là ánh xạ phục vụ phân tích, không phải kết quả adjudication độc lập.
-
-Quy tắc gộp: `taxonomy_label` là căn cứ chính để xếp nhóm. Riêng `gold_context_ambiguity` và `question_type_mismatch` là các nhãn giao thoa; từng mẫu được phân nhóm theo `error_type` kết hợp `analysis_note`. Nhóm thứ ba (sai thông tin/thực thể/ngữ nghĩa) là phần mở rộng so với cách chia ban đầu của plan, nhằm phản ánh các lỗi về thực thể, quan hệ, sự kiện và thời gian.
+**Tiêu chí gộp Bảng 5:** Xếp theo `taxonomy_label`: các nhãn `span_extra_*` và `span_too_short` thuộc nhóm sai biên span; `false_refusal_*`, `gold_answerability_dispute` và `question_premise_mismatch` thuộc nhóm nhầm câu không có đáp án; các nhãn `wrong_*` thuộc nhóm sai số liệu/thực thể hoặc ngữ nghĩa. Riêng 6 mẫu mang nhãn `gold_context_ambiguity` hoặc `question_type_mismatch`, dùng `error_type` kết hợp `analysis_note`: 3 mẫu `wrong_span` vào nhóm sai số liệu/thực thể hoặc ngữ nghĩa, 2 mẫu `false_positive` và 1 mẫu `false_negative` vào nhóm nhầm câu không có đáp án. Nhóm thứ ba là phần mở rộng so với plan. Đây là ánh xạ phục vụ thống kê, không phải xác nhận nhãn độc lập.
 
 Không thay đổi Gold hoặc kết quả đánh giá.
 Không dùng Public Test hoặc Domain Test để tuning.
@@ -138,9 +134,9 @@ XLM-R native subword: bootstrap 95% CI EM [48.01; 51.77]%, F1 [61.44; 64.75]%. 1
 ### Bootstrap provenance: XLM-R native subword
 
 - Bootstrap output: `xlmr_subword/evaluation/bootstrap_ci.json`.
-- Bootstrap output SHA256: `1ac44be54d65b2b2995b2e17c67981083c50a2056f1d072b3e402707e17bd5be`.
+- Bootstrap output SHA256: `b923b92e31bfa7a57694e621b5ea70ffbfad6cc3f58164cd74841a186b37a7ca`.
 - Script: `../../../experiments/qa_v2/bootstrap_xlmr_ci.py`.
-- Script SHA256: `fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3`.
+- Script SHA256: `f3c7246603669a0da6c17501e621c03dc12e9718a12ceead4f542b5fec686c89`.
 - Predictions SHA256 (raw): `004f6741dcea056962b2a7051396fecf86bd9a7f673116f64c9ca0e8d2ddaa7b`.
 - Summary SHA256 (raw): `cf11c04147217cf9024fdb9dcd70cea976d8344de7d66531fc3a8747ec7e46ee`.
 - Gold SHA256 (normalized LF): `738c602183e11e718a736fe37595a43138e0b91dc6426b96bce084fa459b3568`.
@@ -154,7 +150,7 @@ PhoBERT V2: VnCoreNLP word segmentation + PhoBERT BPE.
 XLM-R mới: native fast subword tokenizer, character offsets,
 không dùng VnCoreNLP. Decoder dùng metadata theo từng subword.
 
-Hai mô hình sử dụng cùng tập Train/Dev, LR 5e-5, seed 12, 3 epoch, batch size 8, gradient accumulation 2 và n-best 20. Theo metadata của run, max length được ghi là 256 và stride là 128; tuy nhiên, hai giá trị này chưa được xác minh độc lập từ `features/*_report.json`. Preprocessing và decoder boundaries vẫn khác nhau; vì vậy, đây là so sánh hai pipeline, không phải phép ablation riêng biệt giữa các backbone.
+Hai mô hình sử dụng cùng tập Train/Dev, LR 5e-5, seed 12, 3 epoch, batch size 8, gradient accumulation 2 và n-best 20. Hai báo cáo [Train](xlmr_subword/preprocessing/features/train_report.json) và [Dev](xlmr_subword/preprocessing/features/dev_report.json) xác nhận `max_length=256` và `doc_stride=128` của XLM-R native subword. Riêng metadata run `3gynf1gu` ghi `preprocessing_config_source: legacy_constants_unverified_by_feature_reports`; đây là giới hạn của metadata run gốc, không phủ nhận thông tin trong hai báo cáo. Preprocessing và decoder boundaries khác nhau, nên đây là so sánh hai pipeline, không phải ablation riêng biệt giữa các backbone.
 
 ### Baseline V2 cũ và giới hạn
 
@@ -259,8 +255,7 @@ Lưu ý: notebook này tái lập bước training/evaluation từ feature có s
 không tự thực hiện preprocessing từ dữ liệu UIT-ViQuAD 2.0 gốc.
 Quy trình preprocessing được mô tả riêng trong phần provenance bên dưới.
 
-Dùng checkout riêng tại commit nền và chép
-prepare_xlmr_subword.py từ PR vào experiments/qa_v2/.
+Chạy từ checkout hiện hành đã có `experiments/qa_v2/prepare_xlmr_subword.py`. Nếu cần tái tạo đúng môi trường mã nguồn lịch sử, giữ checkout hiện hành để truy cập driver và dùng checkout riêng của commit nền; commit nền không chứa driver này.
 
     python experiments/qa_v2/prepare_xlmr_subword.py --self-test
 
@@ -294,12 +289,12 @@ Không commit model weights hoặc feature Train.
 
 ### Ghi log W&B cho XLM-R subword evaluation
 
-Notebook tạo `RUN_GROUP` duy nhất theo timestamp cho mỗi lần chạy. Sau Dev evaluation, notebook tạo run riêng với `job_type=evaluation`, ghi các metric từ `summary.json` và lưu ID tại `evaluation/wandb_eval_run.json`. Cell linkage truy vấn đúng group của lần chạy hiện tại, xác minh evaluation run ID và yêu cầu có cả training/evaluation run; không dùng các run có trong group cố định để xác nhận thành công.
+Notebook tạo `RUN_GROUP` và thư mục output riêng cho mỗi lần chạy. Cell 4 chỉ gọi một lần `log_xlmr_subword_eval.py` (lấy từ nhánh PR hoặc `main`, đối chiếu SHA256 trước khi chạy; có thể chỉ định `QA_DRIVER_REF` nếu cần). Script tạo đúng một evaluation run và artifact có hậu tố run ID, lưu ID vào `evaluation/wandb_eval_run.json`. Cell 5 xác minh trực tiếp evaluation run ID và đúng một training run đã hoàn tất trong group hiện tại. Không ghi vào group hoặc artifact lịch sử.
 
 Có thể ghi log thủ công từ thư mục gốc repository bằng:
 
 ```powershell
-python experiments/qa_v2/log_xlmr_subword_eval.py --summary outputs/xlmr_subword/evaluation/summary.json --predictions outputs/xlmr_subword/evaluation/dev_predictions.jsonl --group YOUR_UNIQUE_RUN_GROUP --output outputs/xlmr_subword/evaluation/wandb_eval_run.json
+python experiments/qa_v2/log_xlmr_subword_eval.py --summary outputs/xlmr_subword/evaluation/summary.json --predictions outputs/xlmr_subword/evaluation/dev_predictions.jsonl --group A_QA_XLMR_SUBWORD_FIX_YOUR_UNIQUE_TIMESTAMP --output outputs/xlmr_subword/evaluation/wandb_eval_run.json
 ```
 
 Lệnh sử dụng cấu hình W&B từ các biến môi trường `WANDB_API_KEY`, `WANDB_BASE_URL`, `WANDB_ENTITY` và `WANDB_PROJECT`.
@@ -313,7 +308,7 @@ liên quan được cố định line ending LF bằng `.gitattributes`.
 | Artifact | SHA256 | Kích thước notebook |
 |---|---|---|
 | `original_v2.ipynb` | `e287673268526e7a1fda433d80bccca7d0f562e924879db1975656d482ef330a` | 33 code cells / 34 cells |
-| `xlmr_subword_rerun.ipynb` | `91a40282683835993f26236557bd53b2abd691028cacc3603f368686f2fcb3fe` | 6 code cells / 7 cells |
-| `bootstrap_xlmr_ci.py` | `fd6c30f6a57e5f8ba0fdd10394a49f35a89c6888f8d090c7b4ea5744f73ffea3` | |
-| `log_xlmr_subword_eval.py` | `db7dc7ab53d2f477d0cea2b5981c16b4c96954200d2bac4e8a7c550399df54af` | |
-| `bootstrap_ci.json` | `1ac44be54d65b2b2995b2e17c67981083c50a2056f1d072b3e402707e17bd5be` | UTF-8/LF |
+| `xlmr_subword_rerun.ipynb` | `ea60090a367cd7ddb75ede2f30843882436dd39d6fff802b3aea834db25d0ee2` | 6 code cells / 7 cells |
+| `bootstrap_xlmr_ci.py` | `f3c7246603669a0da6c17501e621c03dc12e9718a12ceead4f542b5fec686c89` | |
+| `log_xlmr_subword_eval.py` | `424fd963185a4fdf9f48cc61df1cc9e1310ecde89b65262e9041e45eae90f22f` | |
+| `bootstrap_ci.json` | `b923b92e31bfa7a57694e621b5ea70ffbfad6cc3f58164cd74841a186b37a7ca` | UTF-8/LF |
