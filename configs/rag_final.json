@@ -1,0 +1,14 @@
+{
+  "_comment": "Cấu hình RAG cuối do C chốt ngày 1/12/2026 (T5 Tuần 4): k = 3 theo ablation của B, prompt constrained, ngưỡng trích xuất 0, không LoRA. frozen = true: không đổi giá trị nào sau khi có kết quả test; scripts/run_rag_final.py vẫn từ chối chạy test khi thiếu --confirm-single-test-run hoặc khi thư mục đầu ra đã có kết quả.",
+  "frozen": true,
+  "retrieval": {"top_k": 3, "rrf_k": 60, "title_rerank": false},
+  "generation": {
+    "prompt": "constrained",
+    "max_new_tokens": 256,
+    "max_retries": 2,
+    "seed": 0
+  },
+  "extractive": {
+    "null_threshold": 0.0
+  }
+}
