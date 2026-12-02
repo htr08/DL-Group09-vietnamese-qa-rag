@@ -1,6 +1,6 @@
 # RAG v1 trên 30 câu dev (kiểm tra kỹ thuật)
 
-Kết quả của `notebooks/07_kaggle_rag_v1_dev_run.ipynb`, chạy trên Kaggle (Tesla T4) với dataset dựng từ commit `323599d`, tức truy hồi hiện hành của `main` (RRF xếp nhánh dense trước khi đồng điểm, PR #23).
+Kết quả của `notebooks/07_kaggle_rag_v1_dev_run.ipynb`, chạy trên Kaggle (Tesla T4) với dataset dựng từ commit `323599d`, có truy hồi trùng `main` (RRF xếp nhánh dense trước khi đồng điểm, PR #23: `retrieval.py`, `build_index.py` giống nhau). `323599d` là commit cục bộ chưa push; mã băm các file của nó trùng với đầu nhánh `rag/extractive-mode` (`pipeline.py` có thêm `answer_question_extractive`; `run_eval.py` cũ hơn `main`), nên Dataset dựng từ nhánh đó.
 
 | File | Nội dung |
 |---|---|
