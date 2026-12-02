@@ -82,3 +82,55 @@ def test_manifest_missing_with_existing_results(tmp_path):
         run_b2._check_manifest(path, _manifest(), has_results=True)
     run_b2._check_manifest(path, _manifest(), has_results=True, allow_missing=True)
     assert path.exists()
+
+
+def test_embed_cache_roundtrip_and_model_mismatch(tmp_path):
+    path = tmp_path / "emb.pkl"
+    assert run_b2._load_embed_cache(path, "model-a") == {}  # chưa có đệm
+    run_b2._save_embed_cache(path, "model-a", {"x": [1.0, 2.0]})
+    assert run_b2._load_embed_cache(path, "model-a") == {"x": [1.0, 2.0]}
+    # đổi model embedding mà dùng lại đệm cũ: phải dừng
+    with pytest.raises(run_b2.CacheMismatch, match="model-a"):
+        run_b2._load_embed_cache(path, "model-b")
+
+
+def test_legacy_embed_cache_requires_explicit_opt_in(tmp_path):
+    import pickle
+
+    path = tmp_path / "old.pkl"
+    pickle.dump({"x": [1.0]}, open(path, "wb"))  # định dạng cũ: không ghi model
+    with pytest.raises(run_b2.CacheMismatch):
+        run_b2._load_embed_cache(path, "model-a")
+    assert run_b2._load_embed_cache(path, "model-a", allow_legacy=True) == {"x": [1.0]}
+
+
+def test_embed_rate_limit_is_shared_through_the_file(tmp_path):
+    rate = tmp_path / "rate.json"
+    # hai "tiến trình" cùng dùng một tệp: tổng lượt không được vượt giới hạn
+    assert run_b2._acquire_embed_slots(rate, 60, 80, now=1000.0) == 0.0
+    assert run_b2._acquire_embed_slots(rate, 20, 80, now=1001.0) == 0.0
+    delay = run_b2._acquire_embed_slots(rate, 1, 80, now=1002.0)
+    assert delay > 0
+    # sau khi các mốc đầu hết hạn (60 giây) thì lấy được
+    assert run_b2._acquire_embed_slots(rate, 1, 80, now=1000.0 + 61) == 0.0
+    assert not rate.with_suffix(".lock").exists()
+
+
+def test_embed_rate_delay_matches_oldest_expiry(tmp_path):
+    rate = tmp_path / "rate.json"
+    run_b2._acquire_embed_slots(rate, 80, 80, now=1000.0)
+    delay = run_b2._acquire_embed_slots(rate, 1, 80, now=1010.0)
+    assert 50 <= delay <= 51.5  # mốc cũ nhất hết hạn sau ~50 giây (+0,5 giây dự phòng)
+
+
+def test_library_versions_reports_missing_as_none(monkeypatch):
+    monkeypatch.setattr(run_b2, "_LIBRARIES", ("pytest", "thu-vien-khong-ton-tai-xyz"))
+    v = run_b2._library_versions()
+    assert v["pytest"] and v["thu-vien-khong-ton-tai-xyz"] is None
+
+
+def test_manifest_rejects_library_version_change(tmp_path):
+    path = tmp_path / "out.manifest.json"
+    run_b2._check_manifest(path, _manifest(libraries={"langchain-google-genai": "1.0"}), has_results=False)
+    with pytest.raises(run_b2.ManifestMismatch, match="libraries"):
+        run_b2._check_manifest(path, _manifest(libraries={"langchain-google-genai": "2.0"}), has_results=True)

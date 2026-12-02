@@ -22,6 +22,10 @@ Bảo vệ hạn mức (gói miễn phí: sinh văn bản 20 lượt/ngày/dự 
 - `<kết_quả>.manifest.json` ghi model, cấu hình, SHA-256 của PDF, gold, prompt và chính script, commit của
   mã gốc (`--base-commit`) và dòng lệnh; chạy tiếp mà manifest không khớp thì dừng (mã thoát 5).
 - Nạp tài liệu không thành công hoàn toàn thì dừng (mã thoát 2), không chạy trên index thiếu chunk.
+- Manifest và đệm embedding được kiểm TRƯỚC khi nạp tài liệu; đệm gắn với model embedding (khác model thì
+  dừng, mã thoát 6). Bộ giới hạn embedding dùng chung mọi tiến trình qua tệp cạnh `--budget-file`.
+- Manifest ghi phiên bản các thư viện đã cài (`libraries`, `python`); chạy tiếp với phiên bản khác thì dừng.
+  Phiên bản không được ghim trong script: ghim bằng requirements riêng của venv chạy B2 rồi để manifest xác nhận.
 - Khóa `<kết_quả>.lock` chặn hai lần chạy chồng nhau; bộ canh giờ kết thúc cả tiến trình nếu một câu treo.
 - Embedding được điều tiết (100 lượt/phút) và lưu ra --embed-cache để lần sau không tốn lại.
 Chỉ lưu kết quả thô, không tính điểm.
@@ -143,43 +147,112 @@ def _ingest_ok(result) -> bool:
     return result.status == "success"
 
 
-def _throttle_embeddings(cache_path: Path, max_per_minute: int = 80, slice_size: int = 40) -> None:
+class CacheMismatch(Exception):
+    """Đệm embedding thuộc model khác hoặc không ghi model."""
+
+
+def _load_embed_cache(path: Path, model: str, allow_legacy: bool = False) -> dict:
+    """Đọc đệm embedding; từ chối đệm của model khác (vector của model cũ làm sai truy hồi)."""
+    import pickle
+
+    if not path.exists():
+        return {}
+    with open(path, "rb") as fh:
+        obj = pickle.load(fh)
+    if isinstance(obj, dict) and set(obj) == {"model", "vectors"}:
+        if obj["model"] != model:
+            raise CacheMismatch(f"đệm {path} thuộc model {obj['model']!r}, đang chạy {model!r}; dùng --embed-cache khác")
+        return obj["vectors"]
+    if allow_legacy:
+        return obj
+    raise CacheMismatch(f"đệm {path} ở định dạng cũ, không ghi model; xóa đệm hoặc dùng --allow-legacy-embed-cache "
+                        "nếu chắc chắn nó thuộc đúng model đang chạy")
+
+
+def _save_embed_cache(path: Path, model: str, vectors: dict) -> None:
+    import pickle
+
+    with open(path, "wb") as fh:
+        pickle.dump({"model": model, "vectors": vectors}, fh)
+
+
+def _acquire_embed_slots(path: Path, n: int, max_per_minute: int, now: float | None = None) -> float:
+    """Lấy `n` lượt embedding trong cửa sổ 60 giây dùng chung mọi tiến trình (tệp + khóa).
+
+    Trả về 0 nếu đã lấy được; ngược lại trả về số giây cần chờ trước khi thử lại.
+    """
+    with _file_lock(path.with_suffix(".lock")):
+        t = time.time() if now is None else now
+        stamps = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        stamps = [s for s in stamps if t - s <= 60]
+        if len(stamps) + n <= max_per_minute:
+            stamps += [t] * n
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(stamps), encoding="utf-8")
+            return 0.0
+        drop = len(stamps) + n - max_per_minute  # số mốc cũ nhất phải hết hạn
+        return max(1.0, 60 - (t - stamps[min(drop, len(stamps)) - 1]) + 0.5)
+
+
+_LIBRARIES = ("langchain-google-genai", "google-genai", "langchain-core", "langchain-text-splitters",
+              "qdrant-client", "markitdown", "pdfplumber", "pymupdf", "pydantic-settings")
+
+
+def _library_versions() -> dict:
+    """Phiên bản đã cài của các thư viện runner can thiệp hoặc phụ thuộc; None nếu chưa cài."""
+    from importlib import metadata
+
+    out = {}
+    for name in _LIBRARIES:
+        try:
+            out[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            out[name] = None
+    return out
+
+
+def _throttle_embeddings(cache_path: Path, model_getter, rate_path: Path, allow_legacy_cache: bool = False,
+                         max_per_minute: int = 80, slice_size: int = 40) -> None:
     """Điều tiết và lưu đệm lời gọi embedding để không vượt hạn mức miễn phí (100 lượt/phút).
 
     Chỉ thay cách gọi, không đổi kết quả: embedding của cùng một văn bản là xác định, nên
     văn bản đã gọi được dùng lại (tiêu đề chunk lặp lại nhiều lần trong bước xếp hạng lại).
+    Đệm gắn với model embedding (đọc muộn qua `model_getter`, khi engine đã có) và bộ giới hạn tốc độ
+    dùng chung mọi tiến trình qua `rate_path`.
     """
-    import pickle
-
     from legacy.rag.embeddings import gemini as g
 
     cls = g.GeminiEmbeddingService
     orig_docs, orig_query = cls.embed_documents, cls.embed_query
-    cache: dict[str, list[float]] = pickle.load(open(cache_path, "rb")) if cache_path.exists() else {}
-    print(f"[embed] đệm trên đĩa: {len(cache)} văn bản", flush=True)
-    window: list[float] = []
+    state: dict = {}
+
+    def cache() -> dict:
+        if "vectors" not in state:
+            state["model"] = model_getter()
+            state["vectors"] = _load_embed_cache(cache_path, state["model"], allow_legacy_cache)
+            print(f"[embed] đệm trên đĩa: {len(state['vectors'])} văn bản ({state['model']})", flush=True)
+        return state["vectors"]
 
     def wait(n: int) -> None:
         while True:
-            now = time.time()
-            while window and now - window[0] > 60:
-                window.pop(0)
-            if len(window) + n <= max_per_minute:
-                window.extend([now] * n)
+            delay = _acquire_embed_slots(rate_path, n, max_per_minute)
+            if delay <= 0:
                 return
-            time.sleep(max(1.0, 60 - (now - window[0]) + 0.5))
+            time.sleep(delay)
 
     def embed_documents(self, texts):
-        missing = list(dict.fromkeys(t for t in texts if t not in cache))
+        vectors = cache()
+        missing = list(dict.fromkeys(t for t in texts if t not in vectors))
         for i in range(0, len(missing), slice_size):
             part = missing[i : i + slice_size]
             wait(len(part))
             vecs = _call_once(orig_docs, self, part)
-            cache.update(zip(part, vecs))
-            pickle.dump(cache, open(cache_path, "wb"))
-        return [cache[t] for t in texts]
+            vectors.update(zip(part, vecs))
+            _save_embed_cache(cache_path, state["model"], vectors)
+        return [vectors[t] for t in texts]
 
     def embed_query(self, text):
+        cache()  # kiểm tra đệm khớp model trước khi gọi API
         wait(1)
         return _call_once(orig_query, self, text)
 
@@ -252,7 +325,10 @@ def main() -> int:
                     help="commit mà thư mục --base-dir được xuất ra (ghi vào manifest)")
     ap.add_argument("--allow-no-manifest", action="store_true",
                     help="cho chạy tiếp trên tệp kết quả cũ chưa có manifest")
-    ap.add_argument("--embed-cache", required=True, help="tệp pickle lưu embedding đã gọi (dùng lại khi chạy tiếp)")
+    ap.add_argument("--embed-cache", required=True, help="tệp pickle lưu embedding đã gọi (dùng lại khi chạy tiếp); "
+                    "gắn với model embedding, khác model thì dừng (mã thoát 6)")
+    ap.add_argument("--allow-legacy-embed-cache", action="store_true",
+                    help="cho dùng đệm cũ không ghi model (chỉ khi chắc chắn thuộc đúng model đang chạy)")
     args = ap.parse_args()
 
     api_key = os.environ.get("GEMINI_API_KEY", "")
@@ -283,19 +359,15 @@ def _run(args, api_key: str, out: Path) -> int:
 
     from legacy.rag.pipeline import MarketingRAGEngine
 
-    _throttle_embeddings(Path(args.embed_cache))
+    engine = None  # gán bên dưới; đệm embedding đọc model từ engine ở lần gọi đầu tiên
+    _throttle_embeddings(Path(args.embed_cache), lambda: engine.settings.GEMINI_EMBEDDING_MODEL,
+                         Path(args.budget_file).with_name("run_b2_embed_rate.json"),
+                         allow_legacy_cache=args.allow_legacy_embed_cache)
 
     engine = MarketingRAGEngine(qdrant_client=QdrantClient(":memory:"))
     cur: dict = {"qid": None}
     calls_log = out.with_suffix(".calls.jsonl")
     engine.generator.llm = _make_llm(engine.settings, api_key, calls_log, cur, timeout=args.timeout)
-
-    t0 = time.time()
-    result = engine.processor.process_document(file_path=args.pdf, filename=Path(args.pdf).name)
-    print(f"[ingest] status={result.status} chunks={result.chunks_count} msg={result.message} ({time.time() - t0:.0f}s)")
-    if not _ingest_ok(result):
-        print("[ingest] không thành công hoàn toàn: dừng, không chạy trên index thiếu chunk", file=sys.stderr)
-        return 2
 
     questions = []
     gold_hash = hashlib.sha256()
@@ -317,16 +389,34 @@ def _run(args, api_key: str, out: Path) -> int:
         "pdf_sha256": _sha256(Path(args.pdf)), "gold_sha256": gold_hash.hexdigest(),
         "prompt_sha256": _text_sha256(repr(engine.generator.prompt)),
         "runner_sha256": _sha256(Path(__file__)), "base_commit": args.base_commit,
+        "libraries": _library_versions(), "python": sys.version.split()[0],
         "argv": sys.argv[1:], "gen_budget": args.gen_budget,
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
     done: set[str] = set()
     has_results = out.exists() and out.stat().st_size > 0
+    # Kiểm manifest và đệm embedding TRƯỚC khi nạp tài liệu: không tiêu tốn embedding nếu không khớp.
     try:
         _check_manifest(out.with_suffix(".manifest.json"), manifest, has_results, args.allow_no_manifest)
     except ManifestMismatch as exc:
         print(f"[manifest] {exc}", file=sys.stderr)
         return 5
+    try:
+        _load_embed_cache(Path(args.embed_cache), st.GEMINI_EMBEDDING_MODEL, args.allow_legacy_embed_cache)
+    except CacheMismatch as exc:
+        print(f"[embed] {exc}", file=sys.stderr)
+        return 6
+
+    t0 = time.time()
+    try:
+        result = engine.processor.process_document(file_path=args.pdf, filename=Path(args.pdf).name)
+    except CacheMismatch as exc:
+        print(f"[embed] {exc}", file=sys.stderr)
+        return 6
+    print(f"[ingest] status={result.status} chunks={result.chunks_count} msg={result.message} ({time.time() - t0:.0f}s)")
+    if not _ingest_ok(result):
+        print("[ingest] không thành công hoàn toàn: dừng, không chạy trên index thiếu chunk", file=sys.stderr)
+        return 2
     if out.exists():  # chạy tiếp: giữ các câu đã có câu trả lời, bỏ các dòng lỗi để chạy lại
         kept = [line for line in open(out, encoding="utf-8") if line.strip() and not json.loads(line).get("error")]
         out.write_text("".join(kept), encoding="utf-8")
