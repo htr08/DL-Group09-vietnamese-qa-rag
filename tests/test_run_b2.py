@@ -134,3 +134,39 @@ def test_manifest_rejects_library_version_change(tmp_path):
     run_b2._check_manifest(path, _manifest(libraries={"langchain-google-genai": "1.0"}), has_results=False)
     with pytest.raises(run_b2.ManifestMismatch, match="libraries"):
         run_b2._check_manifest(path, _manifest(libraries={"langchain-google-genai": "2.0"}), has_results=True)
+
+
+CFG = {"chat_model": "m", "top_k": 5}
+QS = [{"id": "A01", "question": "q1"}, {"id": "A02", "question": "q2"}]
+
+
+def _row(qid="A01", **kw):
+    r = {"id": qid, "question": {"A01": "q1", "A02": "q2"}.get(qid, "x"), "answer": "a", "config": CFG, "error": None}
+    r.update(kw)
+    return json.dumps(r)
+
+
+def _write(tmp_path, *lines):
+    p = tmp_path / "out.jsonl"
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return p
+
+
+def test_resume_keeps_valid_rows_and_drops_error_rows(tmp_path):
+    p = _write(tmp_path, _row("A01"), _row("A02", answer=None, error="Timeout"))
+    kept = run_b2._load_resume_rows(p, QS, CFG)
+    assert [json.loads(k)["id"] for k in kept] == ["A01"]
+
+
+@pytest.mark.parametrize("bad, expect", [
+    (lambda: [_row("A01"), _row("A01")], "trùng"),
+    (lambda: [_row("A01", answer="  ")], "rỗng"),
+    (lambda: [_row("A01", question="khác")], "câu hỏi khác"),
+    (lambda: [_row("A01", config={"chat_model": "other", "top_k": 5})], "config khác"),
+    (lambda: [_row("A99")], "không có trong gold"),
+    (lambda: [_row("A01"), "{hỏng"], "JSON hỏng"),
+])
+def test_resume_rejects_inconsistent_results(tmp_path, bad, expect):
+    p = _write(tmp_path, *bad())
+    with pytest.raises(run_b2.ResumeInvalid, match=expect):
+        run_b2._load_resume_rows(p, QS, CFG)

@@ -147,6 +147,50 @@ def _ingest_ok(result) -> bool:
     return result.status == "success"
 
 
+class ResumeInvalid(Exception):
+    """Tệp kết quả cũ không dùng để chạy tiếp được (JSON hỏng, id trùng, câu trả lời rỗng, khác gold hoặc khác cấu hình)."""
+
+
+def _load_resume_rows(path: Path, questions: list[dict], config: dict) -> list[str]:
+    """Đọc tệp kết quả cũ để chạy tiếp; trả về các dòng hợp lệ (đã bỏ dòng lỗi) hoặc nêu ResumeInvalid.
+
+    Dòng có `error` bị bỏ để chạy lại. Mọi dòng còn lại phải: là JSON, có id thuộc gold và không trùng,
+    có `question` khớp gold, `answer` không rỗng và `config` bằng cấu hình đang chạy.
+    """
+    by_id = {q["id"]: q for q in questions}
+    kept: list[str] = []
+    seen: set[str] = set()
+    problems: list[str] = []
+    for n, line in enumerate(open(path, encoding="utf-8"), start=1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            problems.append(f"dòng {n}: JSON hỏng ({exc.msg})")
+            continue
+        if row.get("error"):
+            continue
+        qid = row.get("id")
+        if qid not in by_id:
+            problems.append(f"dòng {n}: id {qid!r} không có trong gold đang chạy")
+            continue
+        if qid in seen:
+            problems.append(f"dòng {n}: id {qid} trùng")
+            continue
+        seen.add(qid)
+        if row.get("question") != by_id[qid]["question"]:
+            problems.append(f"dòng {n}: {qid} có câu hỏi khác gold")
+        if not isinstance(row.get("answer"), str) or not row["answer"].strip():
+            problems.append(f"dòng {n}: {qid} có câu trả lời rỗng")
+        if row.get("config") != config:
+            problems.append(f"dòng {n}: {qid} có config khác lần chạy hiện tại ({row.get('config')} so với {config})")
+        kept.append(line if line.endswith("\n") else line + "\n")
+    if problems:
+        raise ResumeInvalid("; ".join(problems[:10]) + (f" (và {len(problems) - 10} lỗi khác)" if len(problems) > 10 else ""))
+    return kept
+
+
 class CacheMismatch(Exception):
     """Đệm embedding thuộc model khác hoặc không ghi model."""
 
@@ -377,6 +421,7 @@ def _run(args, api_key: str, out: Path) -> int:
         with open(gold_path, encoding="utf-8") as f:
             questions += [json.loads(line) | {"split": split} for line in f if line.strip()]
     questions.sort(key=lambda x: x["id"])
+    all_questions = list(questions)
     if args.limit:
         questions = questions[: args.limit]
 
@@ -417,11 +462,19 @@ def _run(args, api_key: str, out: Path) -> int:
     if not _ingest_ok(result):
         print("[ingest] không thành công hoàn toàn: dừng, không chạy trên index thiếu chunk", file=sys.stderr)
         return 2
-    if out.exists():  # chạy tiếp: giữ các câu đã có câu trả lời, bỏ các dòng lỗi để chạy lại
-        kept = [line for line in open(out, encoding="utf-8") if line.strip() and not json.loads(line).get("error")]
+    top_k = engine.settings.DEFAULT_TOP_K
+    row_config = {"chat_model": engine.settings.GEMINI_CHAT_MODEL, "rrf_k": engine.settings.RRF_K,
+                  "top_k": top_k, "chunk_size": engine.settings.CHUNK_SIZE,
+                  "temperature": engine.settings.GEMINI_TEMPERATURE,
+                  "max_retries": 1, "automatic_continuation": False}
+    if out.exists():  # chạy tiếp: giữ các câu đã có câu trả lời hợp lệ, bỏ các dòng lỗi để chạy lại
+        try:
+            kept = _load_resume_rows(out, all_questions, row_config)
+        except ResumeInvalid as exc:
+            print(f"[resume] {exc}", file=sys.stderr)
+            return 7
         out.write_text("".join(kept), encoding="utf-8")
         done = {json.loads(line)["id"] for line in kept}
-    top_k = engine.settings.DEFAULT_TOP_K
     budget_file = Path(args.budget_file)
     watchdog_s = args.timeout + 180  # truy hồi (embedding) + sinh; quá giờ thì kết thúc cả tiến trình
 
@@ -431,10 +484,7 @@ def _run(args, api_key: str, out: Path) -> int:
                 continue
             cur["qid"] = q["id"]
             row = {"id": q["id"], "split": q["split"], "question": q["question"], "system": "B2_original_chunks",
-                   "config": {"chat_model": engine.settings.GEMINI_CHAT_MODEL, "rrf_k": engine.settings.RRF_K,
-                              "top_k": top_k, "chunk_size": engine.settings.CHUNK_SIZE,
-                              "temperature": engine.settings.GEMINI_TEMPERATURE,
-                              "max_retries": 1, "automatic_continuation": False}}
+                   "config": row_config}
             start = time.time()
 
             def _kill():
@@ -466,6 +516,15 @@ def _run(args, api_key: str, out: Path) -> int:
             f.flush()
             print(f"{q['id']} ok {row['total_s']}s (lượt sinh hôm nay: {used})", flush=True)
             time.sleep(args.sleep)
+    if not args.limit:  # chạy đủ: kiểm lại toàn bộ tệp kết quả (id duy nhất, không rỗng, cùng cấu hình, đủ số câu)
+        try:
+            final = _load_resume_rows(out, all_questions, row_config)
+        except ResumeInvalid as exc:
+            print(f"[kiểm cuối] {exc}", file=sys.stderr)
+            return 8
+        if len(final) != len(all_questions):
+            print(f"[kiểm cuối] có {len(final)}/{len(all_questions)} câu", file=sys.stderr)
+            return 8
     return 0
 
 
