@@ -5,6 +5,7 @@ import pytest
 
 from scripts.grading_tool import SEED, main
 from src.grading import (
+    agreement_by_group,
     GRADERS, SECOND_GRADER, assign_questions, build_blind_sheets, check_grade, cohen_kappa,
     list_disagreements, merge_grades, summarize,
 )
@@ -304,3 +305,33 @@ def test_export_requires_private_seed_for_test_split_but_not_dev(tmp_path):
     assert run("test", "--seed", str(SEED)) == 1
     assert run("test", "--seed", "5") == 0
     assert run("dev") == 0
+
+
+def test_merge_flags_sheet_rows_edited_after_export():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    fill_sheets(sheets, key, gold, lambda s, q, ins: "dung" if ins else "tu_choi_dung")
+    # Khoảng trắng đầu/cuối và xuống dòng CRLF (do bảng tính lưu lại) không bị coi là sửa nội dung.
+    sheets["A"][0]["answer"] = " " + sheets["A"][0]["answer"].replace("\n", "\r\n") + " "
+    _, _, problems = merge_grades(sheets, key, gold)
+    assert problems == []
+
+    edited = sheets["B"][0]["code"]
+    for field in ("question", "gold_answers", "source", "answer"):
+        sheets["B"][0][field] += " đã sửa"
+        _, _, problems = merge_grades(sheets, key, gold)
+        assert any(code == edited and "khác lúc xuất" in msg for code, msg in problems), field
+        sheets["B"][0][field] = sheets["B"][0][field][: -len(" đã sửa")]
+
+
+def test_agreement_by_group_separates_generative_and_extractive():
+    key = {
+        "X1": {"system": "gen", "id": "Q1"}, "X2": {"system": "gen", "id": "Q2"},
+        "X3": {"system": "ext", "id": "Q1"}, "X4": {"system": "ext", "id": "Q2"},
+    }
+    pairs = [("X1", "dung", "dung"), ("X2", "sai_bia", "dung"), ("X3", "sai_bia", "sai_bia"), ("X4", "dung", "dung")]
+    out = agreement_by_group(pairs, key, extractive_systems=["ext"])
+    assert out["all"]["n_pairs"] == 4
+    assert out["generative"]["n_pairs"] == 2 and out["extractive"]["n_pairs"] == 2
+    assert "kappa_hallucination" in out["generative"] and "kappa_hallucination" not in out["extractive"]
+    assert out["extractive"]["kappa_5_labels"] == 1.0

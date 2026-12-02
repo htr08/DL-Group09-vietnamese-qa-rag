@@ -5,6 +5,7 @@ chọn khoảng 30% câu trả lời để người kế chấm lại, sau đó 
 """
 from __future__ import annotations
 
+import hashlib
 import random
 from collections import Counter
 from typing import Any, Iterable, Mapping, Sequence
@@ -110,12 +111,19 @@ def build_blind_sheets(
             "label": "",
             "note": "",
         }
+        k["digest"] = row_digest(row["question"], row["gold_answers"], row["source"], row["answer"])
         sheets[k["primary"]].append(row)
         if k["second"]:
             sheets[k["second"]].append(dict(row))
     for rows in sheets.values():
         rng.shuffle(rows)
     return sheets, key
+
+
+def row_digest(question: Any, gold_answers: Any, source: Any, answer: Any) -> str:
+    """Mã băm nội dung một dòng phiếu (câu hỏi, đáp án gold, nguồn, câu trả lời), để phát hiện phiếu bị sửa sau khi xuất."""
+    parts = [(p if isinstance(p, str) else "").replace("\r\n", "\n").strip() for p in (question, gold_answers, source, answer)]
+    return hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 def _source_code(g: Mapping[str, Any]) -> str:
@@ -191,6 +199,12 @@ def merge_grades(
             if (grader, code) in seen_codes:
                 problems.append((code, f"mã xuất hiện nhiều lần trong bảng của người chấm {grader}"))
                 continue
+            digest = k.get("digest")
+            if digest is not None and digest != row_digest(
+                row.get("question"), row.get("gold_answers"), row.get("source"), row.get("answer")
+            ):
+                problems.append((code, f"nội dung phiếu của người chấm {grader} khác lúc xuất (question, gold_answers, source hoặc answer bị sửa)"))
+                continue
             seen_codes.add((grader, code))
             if not label:
                 problems.append((code, f"người chấm {grader} chưa điền nhãn"))
@@ -221,6 +235,31 @@ def list_disagreements(
         {"code": code, "system": key[code]["system"], "id": key[code]["id"], "primary": a, "second": b}
         for code, a, b in pairs if a != b
     ]
+
+
+def agreement_by_group(
+    pairs: Sequence[tuple[str, str, str]],
+    key: Mapping[str, Mapping[str, Any]],
+    extractive_systems: Iterable[str] = (),
+) -> dict[str, dict[str, Any]]:
+    """Cohen's kappa theo nhóm cấu hình.
+
+    `sai_bia` của cấu hình trích xuất nghĩa là trả lời sai (span nằm trong đoạn truy hồi), không phải ảo giác,
+    nên kappa nhị phân ảo giác chỉ tính cho cấu hình sinh.
+    """
+    extractive = set(extractive_systems)
+    gen = [p for p in pairs if key[p[0]]["system"] not in extractive]
+    ext = [p for p in pairs if key[p[0]]["system"] in extractive]
+
+    def five(ps):
+        return {"n_pairs": len(ps), "kappa_5_labels": cohen_kappa([a for _, a, _ in ps], [b for _, _, b in ps])}
+
+    return {
+        "all": five(list(pairs)),
+        "generative": {**five(gen), "kappa_hallucination": cohen_kappa(
+            [str(a == "sai_bia") for _, a, _ in gen], [str(b == "sai_bia") for _, _, b in gen])},
+        "extractive": five(ext),
+    }
 
 
 def summarize(

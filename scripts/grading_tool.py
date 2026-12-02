@@ -25,7 +25,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
 from src.grading import (  # noqa: E402
-    GRADERS, build_blind_sheets, cohen_kappa, list_disagreements, merge_grades, summarize,
+    GRADERS, build_blind_sheets, agreement_by_group, list_disagreements, merge_grades, summarize,
 )
 
 GOLD_DIR = ROOT / "data" / "gold"
@@ -115,12 +115,7 @@ def cmd_summarize(args) -> int:
     if problems:
         print(f"{len(problems)} vấn đề; bỏ qua các mục lỗi khi tổng hợp.")
     summary = summarize(primary, key, gold, extractive_systems=args.extractive)
-    kappa = {
-        "n_pairs": len(pairs),
-        "kappa_5_labels": cohen_kappa([a for _, a, _ in pairs], [b for _, _, b in pairs]),
-        "kappa_hallucination": cohen_kappa([str(a == "sai_bia") for _, a, _ in pairs],
-                                           [str(b == "sai_bia") for _, _, b in pairs]),
-    }
+    kappa = agreement_by_group(pairs, key, extractive_systems=args.extractive)
     disagreements = list_disagreements(pairs, key)
     for system, s in summary.items():
         def f(x):
@@ -129,8 +124,10 @@ def cmd_summarize(args) -> int:
         print(f"  đúng {f(s['dung'])} | đúng một phần {f(s['dung_mot_phan'])}")
         print(f"  ảo giác {f(s['hallucination'])}" + (f" (số câu sai: {s['wrong_count']})" if 'wrong_count' in s else ""))
         print(f"  từ chối đúng {f(s['tu_choi_dung'])} | từ chối sai {f(s['tu_choi_sai'])}")
-    print(f"\nkappa trên {kappa['n_pairs']} cặp: 5 nhãn = {kappa['kappa_5_labels']}, "
-          f"ảo giác (nhị phân) = {kappa['kappa_hallucination']}")
+    print(f"\nkappa 5 nhãn trên {kappa['all']['n_pairs']} cặp: {kappa['all']['kappa_5_labels']}")
+    print(f"  cấu hình sinh ({kappa['generative']['n_pairs']} cặp): 5 nhãn = {kappa['generative']['kappa_5_labels']}, "
+          f"ảo giác (nhị phân) = {kappa['generative']['kappa_hallucination']}")
+    print(f"  cấu hình trích xuất ({kappa['extractive']['n_pairs']} cặp): 5 nhãn = {kappa['extractive']['kappa_5_labels']}")
     print(f"{len(disagreements)}/{len(pairs)} mục bất đồng giữa lượt chính và lượt hai:")
     for d in disagreements:
         print(f"  {d['code']} ({d['system']}, {d['id']}): chính = {d['primary']}, lần hai = {d['second']}")

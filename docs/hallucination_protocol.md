@@ -47,7 +47,7 @@ Ví dụ minh họa (không thuộc tập gold; nội dung là giả định):
 
 ## 2. Cấu hình trích xuất
 
-B1 và chế độ trích xuất trả về span nằm trong đoạn truy hồi nên theo định nghĩa không có ảo giác (bảng 3 của kế hoạch ghi "không áp dụng"). Các cấu hình này vẫn được chấm bằng cùng bảng nhãn; câu trả lời sai được gắn `sai_bia` trong bảng chấm, và bước tổng hợp báo số câu sai (`wrong_count`) thay cho tỷ lệ ảo giác (`--extractive`).
+B1 và chế độ trích xuất trả về span nằm trong đoạn truy hồi nên theo định nghĩa không có ảo giác (bảng 3 của kế hoạch ghi "không áp dụng"). Các cấu hình này vẫn được chấm bằng cùng bảng nhãn; câu trả lời sai (kể cả span nằm nguyên văn trong đoạn nhưng không trả lời đúng câu hỏi) được gắn `sai_bia` trong bảng chấm. Với các cấu hình này `sai_bia` nghĩa là trả lời sai, không phải ảo giác: bước tổng hợp báo số câu sai (`wrong_count`) thay cho tỷ lệ ảo giác (`--extractive`), và không so `wrong_count` với tỷ lệ ảo giác của cấu hình sinh. Kappa báo riêng theo nhóm (sinh, trích xuất); kappa nhị phân ảo giác chỉ tính cho cấu hình sinh. Giao thức giữ năm nhãn của kế hoạch (mục 3.4); chưa tách thành hai trục (đúng đắn, mức được văn bản hỗ trợ).
 
 ## 3. Quy trình
 
@@ -82,6 +82,7 @@ Quy ước của công cụ xuất bảng:
 - Ẩn tên cấu hình không che hết phong cách trả lời (ví dụ cách trích dẫn nguồn, độ dài, biểu tượng); người chấm có thể đoán cấu hình. Giao thức giảm chứ không loại bỏ thiên lệch này.
 - Người viết prompt và dựng RAG cũng là người chấm; chia việc chấm cho cả ba người và chấm lại 30% là biện pháp hạn chế thiên lệch.
 - C vừa xuất bảng, giữ `key.json` vừa chấm một phần câu hỏi, nên C biết khóa; việc chấm của C chỉ mù trên thực tế khi C không mở `key.json` trước khi nộp nhãn.
+- `key.json` lưu mã băm của câu hỏi, đáp án gold, nguồn và câu trả lời lúc xuất; `summarize` ghi mục có nội dung bị sửa vào danh sách vấn đề và bỏ qua mục đó. Khóa tạo bằng bản công cụ cũ (không có mã băm) thì không được kiểm tra này.
 - Kappa được tính trên khoảng 20 câu hỏi chấm lại nhân số cấu hình (khoảng 120 mục với sáu cấu hình trên test; khoảng 9 câu hỏi nhân số cấu hình trên dev). Các mục cùng một câu hỏi không độc lập với nhau, nên khoảng tin cậy rộng hơn số mục gợi ý.
 
 ## 6. Lịch sử chỉnh sửa
@@ -91,3 +92,4 @@ Quy ước của công cụ xuất bảng:
 | 2026-11-22 | Bản đầu. |
 | 2026-11-23 | Chấm lại theo câu hỏi thay vì theo mục (để người chấm lại không suy ra được mục chấm lại); thêm kiểm tra đầu vào; ghi hạn chế về seed, khóa và kích thước kappa. |
 | 2026-12-01 | `--seed` bắt buộc (và khác 2026) với split test/all; `summarize` liệt kê các mục bất đồng. Ghi rõ `[n]` không được chấm; thêm kiểm tra khóa khớp gold, gold trùng id, mã ngoài phần của người chấm; `--json` không ghi khi dữ liệu chưa đầy đủ. |
+| 2026-12-02 | `summarize` kiểm nội dung phiếu không bị sửa sau khi xuất; kappa báo riêng cho cấu hình sinh và trích xuất; ghi rõ nghĩa của `sai_bia` ở cấu hình trích xuất. |
