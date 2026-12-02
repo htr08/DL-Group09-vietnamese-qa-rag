@@ -47,4 +47,5 @@ Mã băm SHA-256 từng file nằm ở `extractive_dev_results.json`, mục `con
 
 - Mã băm của lần chạy này được tính sau đó trên zip gốc A gửi (`phobert_qa_lr5e-5_seed12_FULL (2).zip`) và trên bản giải nén dùng để dựng Dataset Kaggle; hai bản khớp từng file. Notebook 08 lúc chạy chưa ghi mã băm nên chưa kiểm trực tiếp bản trên Kaggle. Từ bản notebook hiện tại, mã băm và kết quả so với V2 được ghi ngay lúc chạy.
 - V2 đạt EM 54,91 / F1 70,34 trên ViQuAD Dev (ngưỡng 0,2480, tinh chỉnh trên Dev); checkpoint lịch sử có F1 69,93 ở epoch 3 (`history.json`, ngưỡng và cách đo khác nên không so trực tiếp). B1 của chính V2 trên 30 câu dev (BM25 top-3, ngưỡng 0) là EM 63,33 / F1 78,98, thấp hơn B1 ở mục "Lưu ý" trên (70,00 / 86,73, checkpoint lịch sử). Hai bộ số này chưa so được với kết quả hybrid top-5 ở đây vì khác checkpoint.
+- Ngưỡng trên dòng "tinh chỉnh trên ViQuAD Dev" của bảng tổng hợp (-1,489326) thuộc checkpoint lịch sử. Notebook 08 hiện hành dùng ngưỡng của V2 (0,2479505539, `docs/results/qa_v2`), nên dòng này đổi khi chạy lại.
 - Việc cần làm: chạy lại notebook 08 với `best_model` V2, thay các file kết quả và cập nhật mọi so sánh với B1 theo cùng một checkpoint.
