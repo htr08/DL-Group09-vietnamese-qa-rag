@@ -335,3 +335,20 @@ def test_agreement_by_group_separates_generative_and_extractive():
     assert out["generative"]["n_pairs"] == 2 and out["extractive"]["n_pairs"] == 2
     assert "kappa_hallucination" in out["generative"] and "kappa_hallucination" not in out["extractive"]
     assert out["extractive"]["kappa_5_labels"] == 1.0
+
+
+def test_export_rejects_empty_or_error_answers_unless_allowed(tmp_path):
+    gold_dir, answers = _write_cli_inputs(tmp_path)
+    rows = [json.loads(line) for line in answers.read_text(encoding="utf-8").splitlines()]
+    rows[0]["answer"] = ""
+    rows[1]["answer"] = None
+    rows[2]["error"] = "TimeoutError()"
+    answers.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+    def run(*extra):
+        return main(["export", "--split", "dev", "--system", f"s={answers}", "--gold-dir", str(gold_dir),
+                     "--out-dir", str(tmp_path / f"out{len(extra)}"), *extra])
+
+    assert run() == 1
+    assert not (tmp_path / "out0" / "key.json").exists()
+    assert run("--allow-empty") == 0

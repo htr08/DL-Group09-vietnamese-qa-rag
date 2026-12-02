@@ -73,9 +73,14 @@ def cmd_export(args) -> int:
             return 1
         ids = {g["id"] for g in gold}
         results[name] = [r for r in read_jsonl(path) if r["id"] in ids]
-        n_empty = sum(1 for r in results[name] if not (r.get("answer") or "").strip())
-        if n_empty:
-            print(f"[cảnh báo] {name}: {n_empty} câu trả lời rỗng hoặc thiếu", file=sys.stderr)
+        # Câu từ chối thật có văn bản cố định; rỗng hoặc có `error` là lần chạy lỗi, không phải từ chối.
+        bad = sorted(r["id"] for r in results[name] if not (r.get("answer") or "").strip() or r.get("error"))
+        if bad:
+            msg = f"{name}: {len(bad)} câu trả lời rỗng hoặc có trường error ({', '.join(bad[:10])}{'...' if len(bad) > 10 else ''})"
+            if not args.allow_empty:
+                print(f"[lỗi] {msg}; chạy lại các câu này trước khi xuất (hoặc --allow-empty, kết quả tạm)", file=sys.stderr)
+                return 1
+            print(f"[cảnh báo] {msg}", file=sys.stderr)
     sheets, key = build_blind_sheets(gold, results, seed=seed)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -150,6 +155,8 @@ def main(argv=None) -> int:
     e.add_argument("--out-dir", default=str(ROOT / "data" / "grading"))
     e.add_argument("--seed", type=int, default=None,
                    help=f"bắt buộc với split test/all (không dùng {SEED}, seed công khai); dev mặc định {SEED}")
+    e.add_argument("--allow-empty", action="store_true",
+                   help="cho xuất khi có câu trả lời rỗng hoặc có error (kết quả tạm, không dùng để báo cáo)")
     e.add_argument("--gold-dir")
     e.set_defaults(fn=cmd_export)
     s = sub.add_parser("summarize")
