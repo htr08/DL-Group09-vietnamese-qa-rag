@@ -62,9 +62,10 @@ def _drop_parentheses(s):
 
 
 def formal_only(a, b):
-    """Hai đáp án chỉ khác cách diễn đạt: bỏ phần trong ngoặc của một bên thì hai bên có cùng tập token.
+    """Gợi ý: bỏ phần trong ngoặc của một bên thì hai bên có cùng tập token.
 
-    Việc một bên là tập con của bên kia không đủ: bên dài hơn có thể mang thêm thông tin quan trọng.
+    Chỉ là gợi ý cho người xem, không dùng để loại cặp khỏi danh sách: phần trong ngoặc có thể mang
+    thông tin thật (ví dụ "No (eSIM supported)" so với "No").
     """
     ta, tb = set(toks(a)), set(toks(b))
     if not ta or not tb:
@@ -98,7 +99,7 @@ def analyze(rows, gold, cmap):
         if g is None:
             problems.append((qid, "id không có trong nhãn của B"))
             continue
-        flags, notes = [], []
+        flags = []
         if norm_text(question) != norm_text(g.get("question", "")):
             flags.append(f"cột cau_hoi khác câu hỏi của gold: phiếu='{question}' | gold='{g.get('question')}'")
             stats["cau_hoi_lech"] += 1
@@ -144,19 +145,17 @@ def analyze(rows, gold, cmap):
         if answer:
             stats["answer_f1_sum_n"] += 1
             stats["answer_f1_sum"] += score
-            if score < 0.5:
-                if formal_only(answer, g["answer"]):
-                    notes.append(f"khác hình thức (F1={score:.2f}): C='{answer}' | B='{g['answer']}'")
-                    stats["answer_hinh_thuc"] += 1
-                else:
-                    flags.append(f"đáp án khác nội dung (F1={score:.2f}): C='{answer}' | B='{g['answer']}'")
-                    stats["answer_khac"] += 1
+            if norm_text(answer) != norm_text(g["answer"]):
+                # Mọi cặp khác nhau đều phải được người xem; không dùng ngưỡng F1 để bỏ qua.
+                hint = "; chỉ khác phần trong ngoặc, vẫn cần người xác nhận" if formal_only(answer, g["answer"]) else ""
+                flags.append(f"đáp án khác nhau (F1={score:.2f}{hint}): C='{answer}' | B='{g['answer']}'")
+                stats["answer_khac"] += 1
         else:
             flags.append("chưa điền đáp án")
             stats["chua_dien"] += 1
         if note:
             flags.append("ghi chú C: " + note)
-        detail.append((qid, question, flags, notes, g))
+        detail.append((qid, question, flags, g))
         if flags:
             stats["cau_co_van_de"] += 1
     return stats, detail, problems
@@ -176,23 +175,16 @@ def render(stats, detail, problems, n, commit, ref, sheet_name):
     if stats["answer_f1_sum_n"]:
         out.append(f"| F1 token đáp án trung bình (C so với B) | "
                    f"{stats['answer_f1_sum'] / stats['answer_f1_sum_n']:.3f} |\n")
-    out.append(f"| Đáp án khác nội dung (cần B xem lại) | {stats['answer_khac']} |\n")
-    out.append(f"| Đáp án chỉ khác hình thức (F1 < 0.5; bỏ phần trong ngoặc thì cùng tập token) | "
-               f"{stats['answer_hinh_thuc']} |\n")
+    out.append(f"| Đáp án có văn bản khác nhau (người xác nhận khác hình thức hay khác nội dung) | {stats['answer_khac']} |\n")
     out.append(f"| Câu có ít nhất một điểm cần B xem lại | {stats['cau_co_van_de']}/{n} |\n\n")
     if stats["cau_co_van_de"]:
         out.append("## Các câu cần B xem lại\n\n")
-        for qid, question, flags, notes, g in detail:
+        for qid, question, flags, g in detail:
             if flags:
                 out.append(f"### {qid}\n\n- Câu hỏi: {question}\n- Nhãn B: `{', '.join(g['relevant_ids'])}`; "
                            f"đáp án: {g['answer']}\n")
                 out.extend(f"- {fl}\n" for fl in flags)
                 out.append("\n")
-    if any(nt for *_, nt, _ in detail):
-        out.append("## Khác biệt chỉ về hình thức (không cần B sửa)\n\n")
-        for qid, question, flags, notes, g in detail:
-            out.extend(f"- {qid}: {nt}\n" for nt in notes)
-        out.append("\n")
     if problems:
         out.append("## Lỗi đầu vào\n\n" + "\n".join(f"- {a}: {b}" for a, b in problems) + "\n")
     return "".join(out)

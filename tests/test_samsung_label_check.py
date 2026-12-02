@@ -60,20 +60,27 @@ def test_chunk_comparison_classes():
     assert cmp.analyze([row(chunk="C1")], g, CMAP)[0]["b_thua_chunk"] == 1
 
 
-def test_formal_only_requires_same_tokens_after_dropping_parentheses():
+def test_formal_only_is_only_a_hint_for_parenthetical_difference():
     assert cmp.formal_only("No", "No (Card slot No)")
-    assert not cmp.formal_only("No", "No, nhưng có eSIM")  # bên dài thêm thông tin thật
+    assert not cmp.formal_only("No", "No, nhưng có eSIM")
     assert not cmp.formal_only("2024", "2023")
 
 
-def test_formal_difference_not_counted_as_content_difference():
-    stats, detail, _ = cmp.analyze([row(ans="No")], gold(answer="No (Card slot No)"), CMAP)
-    assert stats["answer_hinh_thuc"] == 1 and stats["answer_khac"] == 0 and stats["cau_co_van_de"] == 0
+def test_any_different_answer_is_flagged_regardless_of_f1():
+    # F1 = 0,67 và 0,5: trước đây dưới ngưỡng 0,5 mới được kiểm nên bị bỏ qua.
+    for ans, ref in (("240fps", "240fps @FHD"), ("No", "No (eSIM supported)"), ("AKG", "Tuned by AKG")):
+        stats, detail, _ = cmp.analyze([row(ans=ans)], gold(answer=ref), CMAP)
+        assert stats["answer_khac"] == 1 and stats["cau_co_van_de"] == 1, (ans, ref)
 
 
-def test_extra_information_is_a_content_difference():
-    stats, detail, _ = cmp.analyze([row(ans="No")], gold(answer="No, nhưng có eSIM"), CMAP)
-    assert stats["answer_khac"] == 1 and stats["cau_co_van_de"] == 1
+def test_parenthetical_difference_is_flagged_with_hint_not_exempted():
+    stats, detail, _ = cmp.analyze([row(ans="No")], gold(answer="No (eSIM supported)"), CMAP)
+    assert stats["cau_co_van_de"] == 1 and "trong ngoặc" in " ".join(detail[0][2])
+
+
+def test_identical_after_normalization_is_not_flagged():
+    stats, _, _ = cmp.analyze([row(ans="  Phát   hành 2024 ")], gold(answer="phát hành 2024"), CMAP)
+    assert stats["answer_khac"] == 0 and stats["cau_co_van_de"] == 0
 
 
 def test_scope_mismatch_is_counted():
