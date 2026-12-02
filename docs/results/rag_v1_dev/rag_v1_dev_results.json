@@ -30,6 +30,25 @@
     "scripts/run_eval.py": "3481150e76b7"
   },
   "gold_dev_sha256_12": "80b434b045f2",
+  "hash_eol_recorded": "CRLF",
+  "code_snapshot_lf": {
+    "src/__init__.py": "e3b0c44298fc",
+    "src/extractive.py": "3ced27a366fb",
+    "src/generate.py": "addad1752b4b",
+    "src/gold.py": "589440ffd463",
+    "src/metrics.py": "36867cbc8ee6",
+    "src/pipeline.py": "f63e0d2f85bd",
+    "src/preprocessing_qa.py": "068fdd0bcab3",
+    "src/qa_metrics.py": "3c37f10cc6c4",
+    "src/qa_nbest.py": "f88aac8f08f3",
+    "src/qa_resume.py": "20e89f0b4fd3",
+    "src/retrieval.py": "0528eb60d464",
+    "src/tracking.py": "e907467973c3",
+    "src/train_qa.py": "db4394cd70f4",
+    "scripts/build_index.py": "0b4dd087f8b6",
+    "scripts/run_eval.py": "b812262ee569"
+  },
+  "gold_dev_sha256_12_lf": "2abab76b57a4",
   "config": {
     "retrieval": "hybrid (BM25 + BGE-M3, RRF)",
     "top_k": 5,
