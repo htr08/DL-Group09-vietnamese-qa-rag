@@ -1,6 +1,6 @@
 # Báo cáo kiểm nhãn bộ 27 câu Samsung S24
 
-So với nhãn của B ở commit `0dafce6` (`origin/main`). Phiếu: `phieu_kiem_nhan.csv`.
+So với nhãn của B ở commit `0592602` (`origin/main`). Phiếu: `phieu_kiem_nhan.csv`.
 
 ## Tổng hợp
 
@@ -15,6 +15,6 @@ So với nhãn của B ở commit `0dafce6` (`origin/main`). Phiếu: `phieu_kie
 | C đánh dấu câu hỏi mơ hồ | 0 |
 | F1 token đáp án trung bình (C so với B) | 0.960 |
 | Đáp án khác nội dung (cần B xem lại) | 0 |
-| Đáp án chỉ khác hình thức (F1 < 0.5, token của một bên nằm trong bên kia) | 0 |
+| Đáp án chỉ khác hình thức (F1 < 0.5; bỏ phần trong ngoặc thì cùng tập token) | 0 |
 | Câu có ít nhất một điểm cần B xem lại | 0/27 |
 

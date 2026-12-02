@@ -5,6 +5,10 @@ Chạy từ thư mục gốc repo:
 REF là commit hoặc nhánh chứa nhãn của B (mặc định origin/main); mã băm commit đã giải
 quyết được ghi vào báo cáo. Mặc định đọc phieu_kiem_nhan.csv và ghi bao_cao_kiem_nhan.md
 cùng thư mục với script. chunk_map.json ánh xạ mã chunk ngắn của phiếu (C1..C9) sang id chunk.
+
+Trước khi tạo báo cáo, script kiểm tra phiếu có đủ và đúng tập id của gold (không thiếu, không trùng,
+không thừa), cột `cau_hoi` khớp câu hỏi của gold và các cột bắt buộc đã được điền. Có lỗi đầu vào thì
+thoát với mã 2 và không ghi báo cáo. Test: tests/test_samsung_label_check.py.
 """
 import csv
 import json
@@ -37,6 +41,10 @@ def toks(s):
     return re.findall(r"\w+", (s or "").lower())
 
 
+def norm_text(s):
+    return " ".join(toks(s))
+
+
 def f1(a, b):
     ta, tb = toks(a), toks(b)
     if not ta or not tb:
@@ -49,31 +57,40 @@ def f1(a, b):
     return 2 * p * r / (p + r)
 
 
+def _drop_parentheses(s):
+    return re.sub(r"\([^)]*\)", " ", s or "")
+
+
 def formal_only(a, b):
-    """Hai đáp án chỉ khác cách diễn đạt: tập token của một bên nằm trọn trong bên kia."""
+    """Hai đáp án chỉ khác cách diễn đạt: bỏ phần trong ngoặc của một bên thì hai bên có cùng tập token.
+
+    Việc một bên là tập con của bên kia không đủ: bên dài hơn có thể mang thêm thông tin quan trọng.
+    """
     ta, tb = set(toks(a)), set(toks(b))
-    return bool(ta) and bool(tb) and (ta <= tb or tb <= ta)
+    if not ta or not tb:
+        return False
+    return ta == set(toks(_drop_parentheses(b))) or tb == set(toks(_drop_parentheses(a)))
 
 
-def main():
-    args = sys.argv[1:]
-    ref = "origin/main"
-    if "--ref" in args:
-        i = args.index("--ref")
-        ref = args[i + 1]
-        del args[i:i + 2]
-    sheet = Path(args[0]) if len(args) > 0 else HERE / "phieu_kiem_nhan.csv"
-    out = Path(args[1]) if len(args) > 1 else HERE / "bao_cao_kiem_nhan.md"
-    commit = subprocess.run(["git", "rev-parse", "--short=7", ref], cwd=ROOT, capture_output=True,
-                            check=True, text=True).stdout.strip()
-    cmap = json.load(open(HERE / "chunk_map.json", encoding="utf-8"))
-    raw = subprocess.run(["git", "show", f"{commit}:data/gold/samsung_queries.jsonl"],
-                         cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
-    gold = {q["id"]: q for q in (json.loads(l) for l in raw.splitlines() if l.strip())}
+def check_ids(rows, gold):
+    """Đối chiếu tập id của phiếu với gold; trả về danh sách lỗi (thiếu, trùng, thừa)."""
+    ids = [r[0].strip() for r in rows if r and r[0].strip()]
+    dup = sorted(i for i, c in Counter(ids).items() if c > 1)
+    missing = sorted(set(gold) - set(ids))
+    extra = sorted(set(ids) - set(gold))
+    errors = []
+    if missing:
+        errors.append(f"phiếu thiếu id của gold: {missing}")
+    if dup:
+        errors.append(f"phiếu có id trùng: {dup}")
+    if extra:
+        errors.append(f"phiếu có id không có trong gold: {extra}")
+    return errors
 
-    rows = list(csv.reader(open(sheet, encoding="utf-8-sig", newline="")))[1:]
-    problems, stats = [], Counter()
-    detail = []
+
+def analyze(rows, gold, cmap):
+    """Trả về (stats, detail, problems). `rows` là các dòng CSV (không gồm tiêu đề)."""
+    problems, stats, detail = [], Counter(), []
     for r in rows:
         r = (r + [""] * 7)[:7]
         qid, question, ans_ok, chunks, answer, clear, note = [x.strip() for x in r]
@@ -82,6 +99,9 @@ def main():
             problems.append((qid, "id không có trong nhãn của B"))
             continue
         flags, notes = [], []
+        if norm_text(question) != norm_text(g.get("question", "")):
+            flags.append(f"cột cau_hoi khác câu hỏi của gold: phiếu='{question}' | gold='{g.get('question')}'")
+            stats["cau_hoi_lech"] += 1
         codes = {c.strip().upper() for c in re.split(r"[;,\s]+", chunks) if c.strip()}
         bad = [c for c in codes if c not in cmap]
         if not chunks:
@@ -108,11 +128,16 @@ def main():
                 stats["chunk_khac"] += 1
         yn = yes_no(ans_ok)
         if yn is None:
-            flags.append("chưa điền cột trả lời được từ tài liệu")
+            flags.append("chưa điền cột tra_loi_duoc_tu_tai_lieu")
+            stats["chua_dien"] += 1
         elif yn != bool(g.get("in_scope", True)):
             flags.append(f"cột tra_loi_duoc_tu_tai_lieu lệch với in_scope của B: C={yn} B={g.get('in_scope')}")
             stats["in_scope_lech"] += 1
-        if yes_no(clear) is False:
+        cl = yes_no(clear)
+        if cl is None:
+            flags.append("chưa điền cột cau_hoi_ro_nghia")
+            stats["chua_dien"] += 1
+        elif cl is False:
             flags.append("C: câu hỏi chưa rõ nghĩa / mơ hồ")
             stats["cau_mo_ho"] += 1
         score = f1(answer, g["answer"]) if answer else None
@@ -126,48 +151,79 @@ def main():
                 else:
                     flags.append(f"đáp án khác nội dung (F1={score:.2f}): C='{answer}' | B='{g['answer']}'")
                     stats["answer_khac"] += 1
-        elif chunks:
+        else:
             flags.append("chưa điền đáp án")
+            stats["chua_dien"] += 1
         if note:
             flags.append("ghi chú C: " + note)
         detail.append((qid, question, flags, notes, g))
         if flags:
             stats["cau_co_van_de"] += 1
+    return stats, detail, problems
 
-    n = len(rows)
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(f"# Báo cáo kiểm nhãn bộ 27 câu Samsung S24\n\nSo với nhãn của B ở commit `{commit}` (`{ref}`). Phiếu: `{sheet.name}`.\n\n")
-        f.write("## Tổng hợp\n\n| Chỉ số | Giá trị |\n|---|---|\n")
-        f.write(f"| Số câu trong phiếu | {n} |\n")
-        f.write(f"| Chunk trùng hoàn toàn với B | {stats['chunk_trung']}/{n} |\n")
-        f.write(f"| B ghi thừa chunk (C tìm ít hơn) | {stats['b_thua_chunk']} |\n")
-        f.write(f"| B ghi thiếu chunk (C tìm nhiều hơn) | {stats['b_thieu_chunk']} |\n")
-        f.write(f"| Chunk giao một phần / khác hẳn | {stats['chunk_giao']} / {stats['chunk_khac']} |\n")
-        f.write(f"| Cột `tra_loi_duoc_tu_tai_lieu` (C) lệch với `in_scope` (B) | {stats['in_scope_lech']} |\n")
-        f.write(f"| C đánh dấu câu hỏi mơ hồ | {stats['cau_mo_ho']} |\n")
-        if stats["answer_f1_sum_n"]:
-            f.write(f"| F1 token đáp án trung bình (C so với B) | {stats['answer_f1_sum'] / stats['answer_f1_sum_n']:.3f} |\n")
-        f.write(f"| Đáp án khác nội dung (cần B xem lại) | {stats['answer_khac']} |\n")
-        f.write(f"| Đáp án chỉ khác hình thức (F1 < 0.5, token của một bên nằm trong bên kia) | {stats['answer_hinh_thuc']} |\n")
-        f.write(f"| Câu có ít nhất một điểm cần B xem lại | {stats['cau_co_van_de']}/{n} |\n\n")
-        if stats["cau_co_van_de"]:
-            f.write("## Các câu cần B xem lại\n\n")
-            for qid, question, flags, notes, g in detail:
-                if flags:
-                    f.write(f"### {qid}\n\n- Câu hỏi: {question}\n- Nhãn B: `{', '.join(g['relevant_ids'])}`; đáp án: {g['answer']}\n")
-                    for fl in flags:
-                        f.write(f"- {fl}\n")
-                    f.write("\n")
-        if any(nt for *_, nt, _ in detail):
-            f.write("## Khác biệt chỉ về hình thức (không cần B sửa)\n\n")
-            for qid, question, flags, notes, g in detail:
-                for nt in notes:
-                    f.write(f"- {qid}: {nt}\n")
-            f.write("\n")
-        if problems:
-            f.write("## Lỗi đầu vào\n\n" + "\n".join(f"- {a}: {b}" for a, b in problems) + "\n")
-    print(f"Ghi {out}; {stats['cau_co_van_de']}/{n} câu cần xem lại")
+
+def render(stats, detail, problems, n, commit, ref, sheet_name):
+    out = [f"# Báo cáo kiểm nhãn bộ 27 câu Samsung S24\n\nSo với nhãn của B ở commit `{commit}` (`{ref}`). "
+           f"Phiếu: `{sheet_name}`.\n\n",
+           "## Tổng hợp\n\n| Chỉ số | Giá trị |\n|---|---|\n",
+           f"| Số câu trong phiếu | {n} |\n",
+           f"| Chunk trùng hoàn toàn với B | {stats['chunk_trung']}/{n} |\n",
+           f"| B ghi thừa chunk (C tìm ít hơn) | {stats['b_thua_chunk']} |\n",
+           f"| B ghi thiếu chunk (C tìm nhiều hơn) | {stats['b_thieu_chunk']} |\n",
+           f"| Chunk giao một phần / khác hẳn | {stats['chunk_giao']} / {stats['chunk_khac']} |\n",
+           f"| Cột `tra_loi_duoc_tu_tai_lieu` (C) lệch với `in_scope` (B) | {stats['in_scope_lech']} |\n",
+           f"| C đánh dấu câu hỏi mơ hồ | {stats['cau_mo_ho']} |\n"]
+    if stats["answer_f1_sum_n"]:
+        out.append(f"| F1 token đáp án trung bình (C so với B) | "
+                   f"{stats['answer_f1_sum'] / stats['answer_f1_sum_n']:.3f} |\n")
+    out.append(f"| Đáp án khác nội dung (cần B xem lại) | {stats['answer_khac']} |\n")
+    out.append(f"| Đáp án chỉ khác hình thức (F1 < 0.5; bỏ phần trong ngoặc thì cùng tập token) | "
+               f"{stats['answer_hinh_thuc']} |\n")
+    out.append(f"| Câu có ít nhất một điểm cần B xem lại | {stats['cau_co_van_de']}/{n} |\n\n")
+    if stats["cau_co_van_de"]:
+        out.append("## Các câu cần B xem lại\n\n")
+        for qid, question, flags, notes, g in detail:
+            if flags:
+                out.append(f"### {qid}\n\n- Câu hỏi: {question}\n- Nhãn B: `{', '.join(g['relevant_ids'])}`; "
+                           f"đáp án: {g['answer']}\n")
+                out.extend(f"- {fl}\n" for fl in flags)
+                out.append("\n")
+    if any(nt for *_, nt, _ in detail):
+        out.append("## Khác biệt chỉ về hình thức (không cần B sửa)\n\n")
+        for qid, question, flags, notes, g in detail:
+            out.extend(f"- {qid}: {nt}\n" for nt in notes)
+        out.append("\n")
+    if problems:
+        out.append("## Lỗi đầu vào\n\n" + "\n".join(f"- {a}: {b}" for a, b in problems) + "\n")
+    return "".join(out)
+
+
+def main():
+    args = sys.argv[1:]
+    ref = "origin/main"
+    if "--ref" in args:
+        i = args.index("--ref")
+        ref = args[i + 1]
+        del args[i:i + 2]
+    sheet = Path(args[0]) if len(args) > 0 else HERE / "phieu_kiem_nhan.csv"
+    out = Path(args[1]) if len(args) > 1 else HERE / "bao_cao_kiem_nhan.md"
+    commit = subprocess.run(["git", "rev-parse", "--short=7", ref], cwd=ROOT, capture_output=True,
+                            check=True, text=True).stdout.strip()
+    cmap = json.load(open(HERE / "chunk_map.json", encoding="utf-8"))
+    raw = subprocess.run(["git", "show", f"{commit}:data/gold/samsung_queries.jsonl"],
+                         cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
+    gold = {q["id"]: q for q in (json.loads(l) for l in raw.splitlines() if l.strip())}
+
+    rows = list(csv.reader(open(sheet, encoding="utf-8-sig", newline="")))[1:]
+    errors = check_ids(rows, gold)
+    if errors:
+        print("Lỗi đầu vào, không ghi báo cáo:\n- " + "\n- ".join(errors), file=sys.stderr)
+        return 2
+    stats, detail, problems = analyze(rows, gold, cmap)
+    out.write_text(render(stats, detail, problems, len(rows), commit, ref, sheet.name), encoding="utf-8")
+    print(f"Ghi {out}; {stats['cau_co_van_de']}/{len(rows)} câu cần xem lại")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
