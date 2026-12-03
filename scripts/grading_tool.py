@@ -25,7 +25,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
 from src.grading import (  # noqa: E402
-    GRADERS, build_blind_sheets, cohen_kappa, merge_grades, summarize,
+    GRADERS, build_blind_sheets, agreement_by_group, list_disagreements, merge_grades, summarize,
 )
 
 GOLD_DIR = ROOT / "data" / "gold"
@@ -44,7 +44,23 @@ def load_gold(split: str, gold_dir: str | None = None):
     return [r for s in splits for r in read_jsonl(base / f"gold_{s}.jsonl")]
 
 
+def resolve_seed(seed, split):
+    """Seed mặc định (SEED) công khai nên chỉ dùng cho split dev; split có test cần `--seed` riêng, không công bố."""
+    if split == "dev":
+        return SEED if seed is None else seed
+    if seed is None:
+        raise ValueError(f"split {split} cần --seed riêng (không công bố); không có giá trị mặc định")
+    if seed == SEED:
+        raise ValueError(f"seed {SEED} là seed mặc định công khai; chọn --seed khác cho split {split}")
+    return seed
+
+
 def cmd_export(args) -> int:
+    try:
+        seed = resolve_seed(args.seed, args.split)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
     gold = load_gold(args.split, args.gold_dir)
     results = {}
     for spec in args.system:
@@ -57,10 +73,15 @@ def cmd_export(args) -> int:
             return 1
         ids = {g["id"] for g in gold}
         results[name] = [r for r in read_jsonl(path) if r["id"] in ids]
-        n_empty = sum(1 for r in results[name] if not (r.get("answer") or "").strip())
-        if n_empty:
-            print(f"[cảnh báo] {name}: {n_empty} câu trả lời rỗng hoặc thiếu", file=sys.stderr)
-    sheets, key = build_blind_sheets(gold, results, seed=args.seed)
+        # Câu từ chối thật có văn bản cố định; rỗng hoặc có `error` là lần chạy lỗi, không phải từ chối.
+        bad = sorted(r["id"] for r in results[name] if not (r.get("answer") or "").strip() or r.get("error"))
+        if bad:
+            msg = f"{name}: {len(bad)} câu trả lời rỗng hoặc có trường error ({', '.join(bad[:10])}{'...' if len(bad) > 10 else ''})"
+            if not args.allow_empty:
+                print(f"[lỗi] {msg}; chạy lại các câu này trước khi xuất (hoặc --allow-empty, kết quả tạm)", file=sys.stderr)
+                return 1
+            print(f"[cảnh báo] {msg}", file=sys.stderr)
+    sheets, key = build_blind_sheets(gold, results, seed=seed)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for grader, rows in sheets.items():
@@ -99,12 +120,8 @@ def cmd_summarize(args) -> int:
     if problems:
         print(f"{len(problems)} vấn đề; bỏ qua các mục lỗi khi tổng hợp.")
     summary = summarize(primary, key, gold, extractive_systems=args.extractive)
-    kappa = {
-        "n_pairs": len(pairs),
-        "kappa_5_labels": cohen_kappa([a for a, _ in pairs], [b for _, b in pairs]),
-        "kappa_hallucination": cohen_kappa([str(a == "sai_bia") for a, _ in pairs],
-                                           [str(b == "sai_bia") for _, b in pairs]),
-    }
+    kappa = agreement_by_group(pairs, key, extractive_systems=args.extractive)
+    disagreements = list_disagreements(pairs, key)
     for system, s in summary.items():
         def f(x):
             return "n/a" if x is None else f"{100 * x['estimate']:.1f}% [{100 * x['low']:.1f}, {100 * x['high']:.1f}]"
@@ -112,11 +129,19 @@ def cmd_summarize(args) -> int:
         print(f"  đúng {f(s['dung'])} | đúng một phần {f(s['dung_mot_phan'])}")
         print(f"  ảo giác {f(s['hallucination'])}" + (f" (số câu sai: {s['wrong_count']})" if 'wrong_count' in s else ""))
         print(f"  từ chối đúng {f(s['tu_choi_dung'])} | từ chối sai {f(s['tu_choi_sai'])}")
-    print(f"\nkappa trên {kappa['n_pairs']} cặp: 5 nhãn = {kappa['kappa_5_labels']}, "
-          f"ảo giác (nhị phân) = {kappa['kappa_hallucination']}")
-    if args.json:
+    print(f"\nkappa 5 nhãn trên {kappa['all']['n_pairs']} cặp: {kappa['all']['kappa_5_labels']}")
+    print(f"  cấu hình sinh ({kappa['generative']['n_pairs']} cặp): 5 nhãn = {kappa['generative']['kappa_5_labels']}, "
+          f"ảo giác (nhị phân) = {kappa['generative']['kappa_hallucination']}")
+    print(f"  cấu hình trích xuất ({kappa['extractive']['n_pairs']} cặp): 5 nhãn = {kappa['extractive']['kappa_5_labels']}")
+    print(f"{len(disagreements)}/{len(pairs)} mục bất đồng giữa lượt chính và lượt hai:")
+    for d in disagreements:
+        print(f"  {d['code']} ({d['system']}, {d['id']}): chính = {d['primary']}, lần hai = {d['second']}")
+    if args.json and problems and not args.allow_incomplete:
+        print("Không ghi --json vì còn mục lỗi hoặc thiếu nhãn; dùng --allow-incomplete để ghi kết quả tạm.")
+    elif args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.json).write_text(json.dumps({"systems": summary, "agreement": kappa, "problems": len(problems)},
+        Path(args.json).write_text(json.dumps({"systems": summary, "agreement": kappa, "disagreements": disagreements,
+                                               "problems": len(problems)},
                                               ensure_ascii=False, indent=2), encoding="utf-8")
     return 1 if problems else 0
 
@@ -128,7 +153,10 @@ def main(argv=None) -> int:
     e.add_argument("--split", choices=["dev", "test", "all"], default="test")
     e.add_argument("--system", action="append", required=True, metavar="TEN=DUONG_DAN")
     e.add_argument("--out-dir", default=str(ROOT / "data" / "grading"))
-    e.add_argument("--seed", type=int, default=SEED)
+    e.add_argument("--seed", type=int, default=None,
+                   help=f"bắt buộc với split test/all (không dùng {SEED}, seed công khai); dev mặc định {SEED}")
+    e.add_argument("--allow-empty", action="store_true",
+                   help="cho xuất khi có câu trả lời rỗng hoặc có error (kết quả tạm, không dùng để báo cáo)")
     e.add_argument("--gold-dir")
     e.set_defaults(fn=cmd_export)
     s = sub.add_parser("summarize")
@@ -136,6 +164,8 @@ def main(argv=None) -> int:
     s.add_argument("--dir", default=str(ROOT / "data" / "grading"))
     s.add_argument("--extractive", action="append", default=[], help="hệ thống trích xuất (ảo giác: không áp dụng)")
     s.add_argument("--json")
+    s.add_argument("--allow-incomplete", action="store_true",
+                   help="vẫn ghi --json khi còn mục lỗi hoặc thiếu nhãn (kết quả tạm, không dùng để báo cáo)")
     s.add_argument("--gold-dir")
     s.set_defaults(fn=cmd_summarize)
     args = p.parse_args(argv)
