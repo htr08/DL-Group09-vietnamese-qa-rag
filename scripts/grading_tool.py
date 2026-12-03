@@ -129,7 +129,8 @@ def cmd_summarize(args) -> int:
         print(f"  đúng {f(s['dung'])} | đúng một phần {f(s['dung_mot_phan'])}")
         print(f"  ảo giác {f(s['hallucination'])}" + (f" (số câu sai: {s['wrong_count']})" if 'wrong_count' in s else ""))
         print(f"  từ chối đúng {f(s['tu_choi_dung'])} | từ chối sai {f(s['tu_choi_sai'])}")
-    print(f"\nkappa 5 nhãn trên {kappa['all']['n_pairs']} cặp: {kappa['all']['kappa_5_labels']}")
+    print(f"\nkappa 5 nhãn trên {kappa['all']['n_pairs']} cặp: {kappa['all']['kappa_5_labels']}"
+          + (" (gộp hai nhóm có nghĩa `sai_bia` khác nhau; diễn giải theo từng nhóm bên dưới)" if args.extractive else ""))
     print(f"  cấu hình sinh ({kappa['generative']['n_pairs']} cặp): 5 nhãn = {kappa['generative']['kappa_5_labels']}, "
           f"ảo giác (nhị phân) = {kappa['generative']['kappa_hallucination']}")
     print(f"  cấu hình trích xuất ({kappa['extractive']['n_pairs']} cặp): 5 nhãn = {kappa['extractive']['kappa_5_labels']}")

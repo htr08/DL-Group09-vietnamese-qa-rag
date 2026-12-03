@@ -242,6 +242,23 @@ def test_merge_rejects_key_that_does_not_cover_gold_split():
         merge_grades(sheets, key, extra)
 
 
+def test_merge_rejects_key_where_one_system_misses_a_question():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s1", "s2")), seed=2)
+    dropped = next(c for c, k in key.items() if k["system"] == "s2")
+    partial = {c: k for c, k in key.items() if c != dropped}  # s1 vẫn đủ nên hợp id vẫn khớp gold
+    with pytest.raises(ValueError, match="s2: thừa 0, thiếu 1"):
+        merge_grades(sheets, partial, gold)
+
+
+def test_merge_rejects_duplicate_system_question_pair():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    key["X9999"] = dict(next(iter(key.values())))
+    with pytest.raises(ValueError, match="trùng"):
+        merge_grades(sheets, key, gold)
+
+
 def test_gold_duplicate_ids_are_rejected():
     gold = make_gold(n_in=6, n_out=3)
     dup = gold + [dict(gold[0])]
