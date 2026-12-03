@@ -1,0 +1,17 @@
+{
+  "model": "xlm-roberta-base",
+  "tokenizer": "native_fast_subword_offsets",
+  "revision": null,
+  "segmentation": "no_external_word_segmentation",
+  "split": "train",
+  "max_length": 256,
+  "doc_stride": 128,
+  "statistics": {
+    "questions": 25686,
+    "features": 36480,
+    "aligned": 16624,
+    "impossible": 8334,
+    "unalignable": 727,
+    "not_covered": 1
+  }
+}

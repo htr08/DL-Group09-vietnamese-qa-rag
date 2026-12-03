@@ -36,7 +36,7 @@ pip install -r requirements.txt
 
 ### 2.1. Theo dõi thí nghiệm (Weights & Biases)
 
-Mọi lần chạy tạo số liệu cho báo cáo (huấn luyện, đánh giá, dựng index) được ghi vào project W&B dùng chung: team `nhom09-vi-qa-rag`, project `vi-qa-rag`. Tên run theo dạng `<vai trò>_<mô hình>_<cấu hình>_seed<k>`.
+Theo quy định, mọi lần chạy tạo số liệu cho báo cáo (huấn luyện, đánh giá, dựng index) phải được ghi vào project W&B dùng chung: team `nhom09-vi-qa-rag`, project `vi-qa-rag`. Tên run theo dạng `<vai trò>_<mô hình>_<cấu hình>_seed<k>`.
 
 ```bash
 pip install wandb==0.31.0
@@ -71,20 +71,35 @@ pytest
 
 ### 3.1. Công việc đã thực hiện và còn lại
 
-| Tuần | Nhiệm vụ của A | Tình trạng cập nhật ngày 25/11/2026 |
+| Tuần | Nhiệm vụ của A | Tình trạng cập nhật V2 ngày 27/11/2026 |
 |---|---|---|
 | 1 | Chia ViQuAD theo tiêu đề bài viết (title), chống trùng Train/Dev | **Hoàn thành:** seed `42`, 13 title Dev, 125 title Train, 0 context trùng; xem `data/splits/viquad_split_meta.json` |
 | 1 | Kiểm tra môi trường tách từ và tokenizer | Smoke test VnCoreNLP + PhoBERT đạt 10/10 mẫu; xem `docs/qa_week2_A_eda_reproduced.md` |
 | 2 | Tải ViQuAD, EDA, EM/F1, sliding window, offsets, lớp QA head | **Đã triển khai và có tests**; xem `notebooks/01_eda_viquad_A.ipynb` và `docs/qa_week2_A_evidence.md` |
 | 2 | Huấn luyện PhoBERT ban đầu | **Đã huấn luyện**; số liệu lấy từ bộ evidence ngoài repository (mục 4.2) |
 | 2 | Viết câu hỏi và gán nhãn miền ứng dụng | A viết 33 câu và gán nhãn 33 câu của B. Tập **30 Dev / 70 Test** là bản Gold chính thức, đã có trong repository |
-| 2–3 | B1 (BM25 + PhoBERT) — Domain Dev | **Đã chạy local** với index **216 chunks**, Top-3, 30 câu Dev: **EM 70,00%, F1 86,73%** (threshold 0). Có `summary.json` và checksum |
-| 3 | Tuning PhoBERT với LR `2e-5`, `3e-5`, `5e-5`; n-best và no-answer threshold | **Đã thực hiện**; kết quả ở mục 4.2 |
-| 3–4 | Phân tích lỗi, ablation và evidence | **66 mẫu lỗi ViQuAD có nhãn sơ bộ; chưa xác minh ít nhất 50 mẫu được duyệt final**; có kết quả XLM-R, PhoBERT NoSeg, 3 seed của hai recipe. Milestone và experiment freeze chưa xác minh; xem `docs/results/qa_week4_A_progress.md` |
+| 2–3 | B1 (BM25 + PhoBERT) — Domain Dev | **V2: 216 chunks, Top-3, 30 câu; EM 63.33%, F1 78.98% tại threshold 0.** Tuned: EM 66.67%, F1 85.28%. |
+| 3 | Tuning PhoBERT với LR `2e-5`, `3e-5`, `5e-5`; n-best và no-answer threshold | **Đã thực hiện**; xem [LR grid V2](docs/results/qa_v2/README.md#learning-rate-grid) |
+| 3–4 | Phân tích lỗi, ablation và evidence | **V2: 66 mẫu có phân loại lỗi và giải thích; 18 mẫu cần xem xét Gold.** Có XLM-R, NoSeg, n-best và 3 seed. Experiment freeze chưa chốt. |
 
 **Gold miền ứng dụng:** `data/gold/gold_dev.jsonl` (**30 câu**) và `data/gold/gold_test.jsonl` (**70 câu**) là bản chính thức của nhóm. Mỗi câu có nhãn của tác giả và nhãn độc lập của người gán nhãn; bất đồng duy nhất (A04) được xử lý bằng resolution `rewritten` trong `data/gold/drafts/resolutions.jsonl`. Phép chia Dev/Test dùng seed 1102 và không để Khoản nào xuất hiện ở cả hai tập (`data/splits/gold_split.json`).
 
 ## 4. Dữ liệu và kết quả PhoBERT
+
+### Kết quả QA V2 và XLM-R subword
+
+| Model / Seed | EM fixed 0 (%) | F1 fixed 0 (%) | EM tuned (%) | F1 tuned (%) | Threshold | F1 HasAns tuned (%) | F1 NoAns tuned (%) | Bootstrap 95% CI F1 (%) | W&B eval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| PhoBERT V2 | 54.88 | 70.12 | 54.91 | 70.33 | 0.247951 | 72.63 | 65.42 | [68.80; 71.83] | [j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f) |
+| XLM-R native subword | 50.04 | 62.59 | 49.89 | 63.10 | 0.562717 | 66.00 | 56.92 | [61.44; 64.75] | [w5mdb297](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/w5mdb297) |
+
+PhoBERT V2 seed 12: bootstrap 95% CI EM [53.07; 56.68]%, F1 [68.80; 71.83]%. XLM-R native subword: EM [48.01; 51.77]%, F1 [61.44; 64.75]%. Cả hai dùng 10.000 lần lấy mẫu lại theo câu hỏi, seed 42; ngưỡng đã tune trên Dev được giữ cố định.
+
+Kết quả tuned là in-sample trên Dev. B1 Domain Dev: threshold 0 = 63.33/78.98; tuned = 66.67/85.28 (in-sample).
+
+Chi tiết LR grid, độ ổn định theo seed, tiền xử lý và các baseline lịch sử: [QA V2](docs/results/qa_v2/README.md).
+
+PhoBERT 3 seed (12/42/123): EM 55.43 +/- 0.56%; F1 70.01 +/- 0.40%.
 
 ### 4.1. Chia dữ liệu UIT-ViQuAD 2.0
 
@@ -119,57 +134,79 @@ Trong **nhóm ba learning rate lịch sử**, cấu hình tốt nhất theo Dev 
 
 Nguồn đối chiếu là bộ evidence ngoài repository `phobert_3lr_clean_dev_EVIDENCE.zip` (không commit dữ liệu lớn hoặc checkpoint). Bản tóm tắt nhỏ nằm tại `docs/results/qa_week3_A_training_summary.md`.
 
-### 4.3. Đánh giá lại checkpoint và B1 — Dev (25/11/2026)
+### 4.3. Đánh giá lại checkpoint và B1 lịch sử — Dev (25/11/2026)
 
 | Thí nghiệm | Tập | EM | F1 | Diễn giải |
 |---|---|---:|---:|---|
 | PhoBERT LR 5e-5 seed 12, đánh giá lại checkpoint lịch sử | ViQuAD Clean Dev (2.768 câu) | 55,24% | 70,10% | N-best, Dev-tuned threshold ≈ −0,64443; **chưa xác định** nguyên nhân chênh kết quả với lịch sử 55,78/69,94 |
-| **B1: BM25 216 chunks + cùng checkpoint PhoBERT**, Top-3, threshold 0 | Domain Dev (30 câu) | **70,00%** | **86,73%** | 27 câu in-scope / 3 out-of-scope; tuned threshold −0,477434 **không cải thiện** |
+| **B1: BM25 216 chunks + checkpoint PhoBERT lịch sử**, Top-3, threshold 0 | Domain Dev (30 câu) | **70,00%** | **86,73%** | 27 câu in-scope / 3 out-of-scope; tuned threshold −0,477434 **không cải thiện** |
 
 - **Nguồn B1 local:** `outputs/b1_domain_dev/summary.json` (đã chạy trên máy) và bản evidence nhỏ `docs/results/b1_domain_dev/summary.json` để commit. Hash Gold, BM25, chunks và QA head nằm trong summary.
-- B1 hiện tại chỉ sử dụng kết quả từ **index 216 chunks**; các đánh giá với index không đồng nhất trước đây không được coi là baseline.
+- B1 lịch sử trong mục này sử dụng kết quả từ **index 216 chunks**; các đánh giá với index không đồng nhất trước đây không được coi là baseline.
 - Hai bộ Dev khác nhau; không so EM/F1 của ViQuAD với Domain như cùng benchmark.
 - B1 chưa phải kết quả Test; đây là kết quả trên Domain Dev (30 câu) của bộ Gold chính thức.
 
-### 4.4. Kết quả ablation Tuần 4
+### 4.4. Kết quả ablation Tuần 4 (lịch sử)
 
 - **PhoBERT pipeline mới, 3 seed (12/21/42):** F1 lần lượt **69,86% / 69,31% / 69,96%**; mean ± std **69,71 ± 0,35%**. Bootstrap F1 95% CI của trung bình: **[68,33%; 71,16%]**.
 - **PhoBERT Legacy Recipe, 3 seed:** F1 **71,43% / 69,81% / 70,32%**; mean ± std **70,52 ± 0,83%**. Đây là *training recipe khác*, không gộp kết quả với pipeline mới và không đổi checkpoint của B1.
 - **XLM-R:** EM **48,48%**, F1 **61,82%** với subword decoder; **PhoBERT NoSeg GoldBoundary v3:** EM **36,31%**, F1 **43,04%**. NoSeg v3 còn thay cách căn chỉnh/preprocessing, nên **không** quy chênh lệch riêng cho việc không tách từ.
-- **Phân tích lỗi:** 66 câu ViQuAD đã có nhãn **sơ bộ** (`PRELIMINARY_MANUAL_REVIEW`); chưa có bằng chứng xác nhận `FINAL_REVIEWED` tối thiểu 50 mẫu.
-- Bảng kết quả dùng để báo cáo hiện tại: [`docs/results/qa_results_current_2026-11-25.md`](docs/results/qa_results_current_2026-11-25.md). Chi tiết evidence và các hạn chế: `docs/results/qa_week4_A_progress.md`. **Chưa chạy Public Test hoặc Domain Test để tune.**
+- **Phân tích lỗi V2:** [CSV phân tích 66 mẫu, 10 cột](docs/results/viquad_66_error.csv) (ChatGPT hỗ trợ gợi ý taxonomy/diễn giải, A rà soát và điều chỉnh; chưa xác nhận độc lập); [các trường hợp cần xem xét Gold](docs/results/qa_v2/gold_checks.md). Đây không phải Gold adjudication chính thức; Set 2 được giữ riêng làm evidence lịch sử.
+- Bảng kết quả lịch sử ngày 25/11: [`docs/results/qa_results_current_2026-11-25.md`](docs/results/qa_results_current_2026-11-25.md). Chi tiết evidence và các hạn chế: `docs/results/qa_week4_A_progress.md`. **Chưa chạy Public Test hoặc Domain Test để tune.**
+
+### 4.5. QA rerun V2
+
+PhoBERT V2, LR 5e-5, seed 12: Dev EM 54.9133%, F1 70.3350%, threshold 0.2479505539; [W&B evaluation j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f).
+
+Nguồn chuẩn mới: [QA V2](docs/results/qa_v2/README.md).
+Audit: [audit_summary.json](docs/results/qa_v2/audit_summary.json).
+
+B1 V2 threshold 0: EM 63.33%, F1 78.98%.
+Các số liệu ở mục 4.1–4.4 được giữ làm evidence lịch sử; mục 4.5 là kết quả QA rerun V2 hiện hành.
+Chưa chốt experiment freeze.
 
 ## 5. Quy trình chạy lại pipeline QA
 
-Cần Python 3.12, Transformers, `datasets`, Java và tài nguyên VnCoreNLP đặt trong `data/raw/vncorenlp/`. `requirements-ci.txt` chỉ phục vụ unit tests với các thư viện tối thiểu.
+`requirements.txt` cài các thư viện chạy pipeline; `requirements-ci.txt` chỉ phục vụ unit tests tối thiểu. PhoBERT preprocessing cần Java 8+ và VnCoreNLP tại `data/raw/vncorenlp/`.
 
+### 5.1. Cài đặt môi trường và VnCoreNLP
 
 ```bash
-# Tải ViQuAD, tách Train/Dev/Public Test theo title và ghi vào data/raw/viquad/.
-# Khi chỉ một phần tệp đã tồn tại (bản clone mới chỉ có data/splits/viquad_dev_titles.txt),
-# script ném FileExistsError và cần --overwrite. Với --overwrite, danh sách title Dev
-# trùng tệp đã commit (git diff data/splits rỗng).
-# scripts/download_data.py ghi data/raw/viquad_*.jsonl cho phần truy hồi
-# (build_index.py, run_eval.py); luồng QA dùng prepare_viquad_qa.py.
-python scripts/prepare_viquad_qa.py
+python -m pip install -r requirements.txt
+java -version
 
-# Sửa answer_start lệch: data/raw/viquad -> data/processed/viquad; data/raw không bị ghi đè.
-python scripts/fix_answer_start.py
+# Tải VnCoreNLP-1.2.jar và thư mục models vào đúng vị trí mà preprocess_qa.py sử dụng.
+python -c "import py_vncorenlp; py_vncorenlp.download_model(save_dir='data/raw/vncorenlp')"
 
-# Tạo QA features cho Train và Dev nội bộ bằng VnCoreNLP.
-# Không tiền xử lý Public Test trong Tuần 1–3.
-python scripts/preprocess_qa.py --splits train dev
-
-# Ví dụ train PhoBERT, LR 3e-5 (không bảo đảm tái hiện byte-for-byte lịch sử).
-python -m src.train_qa --model_name vinai/phobert-base --epochs 3 --learning_rate 3e-5 --lr_label 3e-5 --seed 12 --output_dir outputs/phobert_qa_lr3e-5
-
-# Chỉ đánh giá trên Dev nội bộ với best_model đã lưu.
-python scripts/eval_qa_nbest.py --split dev --checkpoint outputs/phobert_qa_lr3e-5/best_model --features data/processed/qa_features/dev.jsonl --gold data/processed/viquad/dev.jsonl --output-dir outputs/qa_nbest_clean_dev
+# Xác nhận tài nguyên đã có trước khi preprocessing.
+python -c "from pathlib import Path; p=Path('data/raw/vncorenlp'); assert (p/'VnCoreNLP-1.2.jar').is_file() and (p/'models').is_dir(); print('VnCoreNLP assets: OK')"
 ```
 
-Các thí nghiệm lịch sử được ghi với commit gốc `b202d3dc9fb4bcdd02131d213d4b1b8d26f1dde8`; sau đó mã nguồn có các thay đổi sửa review/CI. Chỉ tuning threshold trên **Dev nội bộ**. Theo plan, **Public Test chỉ được đánh giá một lần trong Tuần 5**, không dùng để tuning.
+Lệnh tải dùng API `py_vncorenlp.download_model(save_dir=...)` theo hướng dẫn chính thức của [VnCoreNLP](https://github.com/vncorenlp/VnCoreNLP#usage-for-python-users). Nếu chỉ chạy XLM-R native subword thì pipeline đó không cần VnCoreNLP.
 
-### 5.1. Tái hiện B1 trên Domain Dev (không dựng lại BM25)
+### 5.2. Chuẩn bị dữ liệu và kiểm tra
+
+```bash
+# Tải/chuẩn bị ViQuAD, tạo Train/Dev/Public Test theo title.
+python scripts/prepare_viquad_qa.py --overwrite
+
+# Sửa answer_start lệch; data/raw không bị ghi đè.
+python scripts/fix_answer_start.py
+
+# Tạo QA features Train và Dev nội bộ bằng VnCoreNLP.
+# Không tạo Public Test trong bước tuning.
+python scripts/preprocess_qa.py --splits train dev
+
+python -m pytest -q
+```
+
+### 5.3. Tái lập kết quả QA V2 hiện hành
+
+Không dùng ví dụ huấn luyện LR `3e-5` trong tài liệu lịch sử làm recipe của V2. Runbook chính thức, notebook đã loại outputs và lệnh chạy từng baseline nằm tại [QA V2 reproduction guide](docs/results/qa_v2/README.md). Notebook orchestration là [original_v2.ipynb](experiments/qa_v2/original_v2.ipynb); nó chạy LR grid, 3 seed, bootstrap CI, n-best decoder ablation, error analysis và B1 Domain Dev trên GPU Kaggle. XLM-R native subword có notebook tái chạy riêng được dẫn trong [QA V2 runbook](docs/results/qa_v2/README.md).
+
+Chỉ tuning threshold trên **Dev nội bộ**. Theo plan, **Public Test chỉ được đánh giá một lần trong Tuần 5**, không dùng để tuning.
+
+### 5.4. Tái hiện B1 lịch sử trên Domain Dev (không dựng lại BM25)
 
 ```powershell
 $CKPT = "$HOME\Downloads\phobert_5e5_extracted\phobert_qa_lr5e-5_seed12\best_model"
@@ -177,3 +214,11 @@ python scripts/run_b1_domain_dev.py --checkpoint "$CKPT" --top-k 3
 ```
 
 B1 nạp cặp `data/index/domain/bm25.pkl` và `chunks_meta.json` của **216 chunks** đã kiểm tra khớp ID/thứ tự. Chỉ chạy **Dev 30 câu**, không chạy lại Train/Test. Cặp index và checkpoint không commit vào Git; chỉ commit script, tài liệu và JSON summary nhỏ.
+
+### 5.2. Ablation số đoạn ngữ cảnh `k ∈ {3, 5, 10}` đưa vào LLM (Domain Dev)
+
+```bash
+python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
+```
+
+Kết quả chạy trên `domain_dev` (30 câu) bằng Hybrid RRF (`rrf_k=60`) + Qwen2.5-7B-Instruct 4-bit và bảng chấm mù ảo giác được lưu tại `docs/results/rag_k_ablation/summary.md` (`summary.json`, `items.jsonl`, `blind_items.jsonl`).

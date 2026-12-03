@@ -1,5 +1,7 @@
 # Tuần 3 — A: PhoBERT trên tập ViQuAD Dev nội bộ sạch
 
+> **Cập nhật 26/11/2026:** Các kết quả trước đợt V2 được giữ làm evidence lịch sử. Nguồn kết quả mới: [QA V2](qa_v2/README.md).
+
 **Phạm vi và nguồn bằng chứng.** Tài liệu tổng hợp kết quả thực nghiệm lịch sử từ `phobert_3lr_clean_dev_EVIDENCE.zip` (15 tệp, gồm lịch sử huấn luyện, tóm tắt huấn luyện, manifest từng lần chạy và kết quả n-best). Gói bằng chứng này được lưu **ngoài repository**; tài liệu không bao gồm trọng số mô hình hoặc bộ dữ liệu huấn luyện.
 
 - **Dữ liệu:** ViQuAD Dev nội bộ tách theo `title`, gồm **2.768 câu hỏi**, 13 title và 3.155 features; 1.886 câu có đáp án / 882 câu không có đáp án. Quá trình tiền xử lý sạch không bỏ qua câu nào; giữ lại 29 trường hợp không căn chỉnh được nhãn (`unalignable`) để đánh giá.
@@ -78,3 +80,9 @@ Các bằng chứng Tuần 4 (đều trên Dev) cho thấy:
 Các cấu hình trên sử dụng **training recipe/decoder khác nhau**, vì vậy không được diễn giải chúng như những phép so sánh nhân quả chỉ thay đổi một yếu tố. Chi tiết xem `docs/results/qa_week4_A_progress.md`.
 
 **Trạng thái lựa chọn mô hình:** checkpoint seed 42 có F1 cao nhất **trong nhóm pipeline mới**; Legacy Recipe seed 12 có F1 71,43% trong **nhóm recipe riêng**. Chưa có biên bản so sánh/freeze cuối cùng; B1 vẫn dùng checkpoint seed 12 lịch sử. Xem `docs/results/qa_results_current_2026-11-25.md`.
+
+
+
+## Đối chiếu các checkpoint lịch sử
+
+Xem [bảng provenance tập trung](qa_results_current_2026-11-25.md).

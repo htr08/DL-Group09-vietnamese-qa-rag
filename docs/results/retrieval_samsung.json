@@ -1,0 +1,544 @@
+{
+  "split": "samsung",
+  "commit_hash": "4303a9b",
+  "working_tree_dirty": false,
+  "n_chunks": 9,
+  "device": "cpu",
+  "model": "BAAI/bge-m3",
+  "rrf_k": 60,
+  "rerank_beta": null,
+  "ks": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "saturation_note": "Kho Samsung có 9 chunks. R@10 đạt 1.000 (bão hòa hoàn toàn); baseline ngẫu nhiên theo số chunk gold: R@1=0.1440, R@3=0.4074, R@5=0.6379, MRR@10=0.3567.",
+  "random_baseline": {
+    "R@1": 0.144,
+    "R@3": 0.4074,
+    "R@5": 0.6379,
+    "R@10": 1.0,
+    "R@20": 1.0,
+    "MRR@10": 0.3567
+  },
+  "bootstrap_ci": {
+    "comparison": "Hybrid (k=60) vs Dense",
+    "metric": "MRR@10",
+    "estimate": -0.0064,
+    "ci_low": -0.1336,
+    "ci_high": 0.1273,
+    "confidence": 0.95,
+    "n_resamples": 10000,
+    "seed": 42,
+    "is_significant": false,
+    "detailed": {
+      "dense_vs_bm25": {
+        "R@1": {
+          "comparison": "Dense - BM25",
+          "metric": "R@1",
+          "estimate": 0.037,
+          "ci_low": -0.2222,
+          "ci_high": 0.2963,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        },
+        "MRR@10": {
+          "comparison": "Dense - BM25",
+          "metric": "MRR@10",
+          "estimate": 0.0815,
+          "ci_low": -0.1086,
+          "ci_high": 0.2701,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        },
+        "R@5": {
+          "comparison": "Dense - BM25",
+          "metric": "R@5",
+          "estimate": 0.037,
+          "ci_low": 0.0,
+          "ci_high": 0.1111,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        }
+      },
+      "hybrid_vs_bm25": {
+        "R@1": {
+          "comparison": "Hybrid (k=60) vs BM25",
+          "metric": "R@1",
+          "estimate": 0.0,
+          "ci_low": -0.1481,
+          "ci_high": 0.1481,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        },
+        "MRR@10": {
+          "comparison": "Hybrid (k=60) vs BM25",
+          "metric": "MRR@10",
+          "estimate": 0.075,
+          "ci_low": -0.0198,
+          "ci_high": 0.1654,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        },
+        "R@5": {
+          "comparison": "Hybrid (k=60) vs BM25",
+          "metric": "R@5",
+          "estimate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        }
+      },
+      "hybrid_vs_dense": {
+        "R@1": {
+          "comparison": "Hybrid (k=60) vs Dense",
+          "metric": "R@1",
+          "estimate": -0.037,
+          "ci_low": -0.2593,
+          "ci_high": 0.2222,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        },
+        "MRR@10": {
+          "comparison": "Hybrid (k=60) vs Dense",
+          "metric": "MRR@10",
+          "estimate": -0.0064,
+          "ci_low": -0.1336,
+          "ci_high": 0.1273,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        },
+        "R@5": {
+          "comparison": "Hybrid (k=60) vs Dense",
+          "metric": "R@5",
+          "estimate": -0.037,
+          "ci_low": -0.1111,
+          "ci_high": 0.0,
+          "confidence": 0.95,
+          "n_resamples": 10000,
+          "seed": 42,
+          "is_significant": false
+        }
+      }
+    }
+  },
+  "bootstrap_ci_detailed": {
+    "dense_vs_bm25": {
+      "R@1": {
+        "comparison": "Dense - BM25",
+        "metric": "R@1",
+        "estimate": 0.037,
+        "ci_low": -0.2222,
+        "ci_high": 0.2963,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      },
+      "MRR@10": {
+        "comparison": "Dense - BM25",
+        "metric": "MRR@10",
+        "estimate": 0.0815,
+        "ci_low": -0.1086,
+        "ci_high": 0.2701,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      },
+      "R@5": {
+        "comparison": "Dense - BM25",
+        "metric": "R@5",
+        "estimate": 0.037,
+        "ci_low": 0.0,
+        "ci_high": 0.1111,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      }
+    },
+    "hybrid_vs_bm25": {
+      "R@1": {
+        "comparison": "Hybrid (k=60) vs BM25",
+        "metric": "R@1",
+        "estimate": 0.0,
+        "ci_low": -0.1481,
+        "ci_high": 0.1481,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      },
+      "MRR@10": {
+        "comparison": "Hybrid (k=60) vs BM25",
+        "metric": "MRR@10",
+        "estimate": 0.075,
+        "ci_low": -0.0198,
+        "ci_high": 0.1654,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      },
+      "R@5": {
+        "comparison": "Hybrid (k=60) vs BM25",
+        "metric": "R@5",
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      }
+    },
+    "hybrid_vs_dense": {
+      "R@1": {
+        "comparison": "Hybrid (k=60) vs Dense",
+        "metric": "R@1",
+        "estimate": -0.037,
+        "ci_low": -0.2593,
+        "ci_high": 0.2222,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      },
+      "MRR@10": {
+        "comparison": "Hybrid (k=60) vs Dense",
+        "metric": "MRR@10",
+        "estimate": -0.0064,
+        "ci_low": -0.1336,
+        "ci_high": 0.1273,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      },
+      "R@5": {
+        "comparison": "Hybrid (k=60) vs Dense",
+        "metric": "R@5",
+        "estimate": -0.037,
+        "ci_low": -0.1111,
+        "ci_high": 0.0,
+        "confidence": 0.95,
+        "n_resamples": 10000,
+        "seed": 42,
+        "is_significant": false
+      }
+    }
+  },
+  "stratified_bootstrap_ci": {
+    "Không có thuật ngữ Latinh ngoài tên máy": {
+      "n_queries": 9,
+      "comparisons": {
+        "Dense - BM25": {
+          "R@1": {
+            "comparison": "Dense - BM25",
+            "metric": "R@1",
+            "estimate": 0.5556,
+            "ci_low": 0.2222,
+            "ci_high": 0.8889,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": true
+          },
+          "MRR@10": {
+            "comparison": "Dense - BM25",
+            "metric": "MRR@10",
+            "estimate": 0.4944,
+            "ci_low": 0.2602,
+            "ci_high": 0.7194,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": true
+          }
+        },
+        "Hybrid - Dense": {
+          "R@1": {
+            "comparison": "Hybrid - Dense",
+            "metric": "R@1",
+            "estimate": -0.5556,
+            "ci_low": -0.8889,
+            "ci_high": -0.2222,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": true
+          },
+          "MRR@10": {
+            "comparison": "Hybrid - Dense",
+            "metric": "MRR@10",
+            "estimate": -0.2934,
+            "ci_low": -0.4471,
+            "ci_high": -0.1368,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": true
+          }
+        },
+        "Hybrid - BM25": {
+          "R@1": {
+            "comparison": "Hybrid - BM25",
+            "metric": "R@1",
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": false
+          },
+          "MRR@10": {
+            "comparison": "Hybrid - BM25",
+            "metric": "MRR@10",
+            "estimate": 0.2011,
+            "ci_low": 0.1106,
+            "ci_high": 0.2713,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": true
+          }
+        }
+      }
+    },
+    "Có thuật ngữ Latinh khác": {
+      "n_queries": 18,
+      "comparisons": {
+        "Dense - BM25": {
+          "R@1": {
+            "comparison": "Dense - BM25",
+            "metric": "R@1",
+            "estimate": -0.2222,
+            "ci_low": -0.5556,
+            "ci_high": 0.1111,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": false
+          },
+          "MRR@10": {
+            "comparison": "Dense - BM25",
+            "metric": "MRR@10",
+            "estimate": -0.125,
+            "ci_low": -0.3278,
+            "ci_high": 0.0824,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": false
+          }
+        },
+        "Hybrid - Dense": {
+          "R@1": {
+            "comparison": "Hybrid - Dense",
+            "metric": "R@1",
+            "estimate": 0.2222,
+            "ci_low": 0.0,
+            "ci_high": 0.4444,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": false
+          },
+          "MRR@10": {
+            "comparison": "Hybrid - Dense",
+            "metric": "MRR@10",
+            "estimate": 0.137,
+            "ci_low": 0.0037,
+            "ci_high": 0.2778,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": true
+          }
+        },
+        "Hybrid - BM25": {
+          "R@1": {
+            "comparison": "Hybrid - BM25",
+            "metric": "R@1",
+            "estimate": 0.0,
+            "ci_low": -0.2222,
+            "ci_high": 0.2222,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": false
+          },
+          "MRR@10": {
+            "comparison": "Hybrid - BM25",
+            "metric": "MRR@10",
+            "estimate": 0.012,
+            "ci_low": -0.1157,
+            "ci_high": 0.1324,
+            "confidence": 0.95,
+            "n_resamples": 10000,
+            "seed": 42,
+            "is_significant": false
+          }
+        }
+      }
+    }
+  },
+  "stratified_random_baselines": {
+    "Không có thuật ngữ Latinh ngoài tên máy": {
+      "R@1": 0.1235,
+      "R@3": 0.3611,
+      "R@5": 0.5864,
+      "R@10": 1.0,
+      "R@20": 1.0,
+      "MRR@10": 0.3302
+    },
+    "Có thuật ngữ Latinh khác": {
+      "R@1": 0.1543,
+      "R@3": 0.4306,
+      "R@5": 0.6636,
+      "R@10": 1.0,
+      "R@20": 1.0,
+      "MRR@10": 0.3699
+    }
+  },
+  "bootstrap_ci_rerank": null,
+  "results": [
+    {
+      "method": "BM25",
+      "R@1": 0.5185,
+      "R@3": 0.5926,
+      "R@5": 0.9259,
+      "R@10": 1.0,
+      "R@20": 1.0,
+      "MRR@10": 0.637,
+      "Latency (ms)": 0.2,
+      "n_queries": 27
+    },
+    {
+      "method": "Dense (BGE-M3)",
+      "R@1": 0.5556,
+      "R@3": 0.8889,
+      "R@5": 0.963,
+      "R@10": 1.0,
+      "R@20": 1.0,
+      "MRR@10": 0.7185,
+      "Latency (ms)": 162.5,
+      "n_queries": 27
+    },
+    {
+      "method": "Hybrid RRF (k=60)",
+      "R@1": 0.5185,
+      "R@3": 0.8889,
+      "R@5": 0.9259,
+      "R@10": 1.0,
+      "R@20": 1.0,
+      "MRR@10": 0.7121,
+      "Latency (ms)": 163.9,
+      "n_queries": 27
+    },
+    {
+      "method": "Hybrid RRF (k=15)",
+      "R@1": 0.5185,
+      "R@3": 0.8889,
+      "R@5": 0.9259,
+      "R@10": 1.0,
+      "R@20": 1.0,
+      "MRR@10": 0.7121,
+      "Latency (ms)": 162.9,
+      "n_queries": 27
+    }
+  ],
+  "stratified_results": {
+    "Không có thuật ngữ Latinh ngoài tên máy": [
+      {
+        "method": "BM25",
+        "R@1": 0.0,
+        "R@3": 0.0,
+        "R@5": 0.7778,
+        "R@10": 1.0,
+        "R@20": 1.0,
+        "MRR@10": 0.1944,
+        "Latency (ms)": 0.3,
+        "n_queries": 9
+      },
+      {
+        "method": "Dense (BGE-M3)",
+        "R@1": 0.5556,
+        "R@3": 0.7778,
+        "R@5": 0.8889,
+        "R@10": 1.0,
+        "R@20": 1.0,
+        "MRR@10": 0.6889,
+        "Latency (ms)": 165.9,
+        "n_queries": 9
+      },
+      {
+        "method": "Hybrid (k=60)",
+        "R@1": 0.0,
+        "R@3": 0.6667,
+        "R@5": 0.7778,
+        "R@10": 1.0,
+        "R@20": 1.0,
+        "MRR@10": 0.3955,
+        "Latency (ms)": 179.8,
+        "n_queries": 9
+      }
+    ],
+    "Có thuật ngữ Latinh khác": [
+      {
+        "method": "BM25",
+        "R@1": 0.7778,
+        "R@3": 0.8889,
+        "R@5": 1.0,
+        "R@10": 1.0,
+        "R@20": 1.0,
+        "MRR@10": 0.8583,
+        "Latency (ms)": 0.3,
+        "n_queries": 18
+      },
+      {
+        "method": "Dense (BGE-M3)",
+        "R@1": 0.5556,
+        "R@3": 0.9444,
+        "R@5": 1.0,
+        "R@10": 1.0,
+        "R@20": 1.0,
+        "MRR@10": 0.7333,
+        "Latency (ms)": 170.4,
+        "n_queries": 18
+      },
+      {
+        "method": "Hybrid (k=60)",
+        "R@1": 0.7778,
+        "R@3": 1.0,
+        "R@5": 1.0,
+        "R@10": 1.0,
+        "R@20": 1.0,
+        "MRR@10": 0.8704,
+        "Latency (ms)": 169.8,
+        "n_queries": 18
+      }
+    ]
+  }
+}
