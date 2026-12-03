@@ -175,3 +175,36 @@ def test_preflight_reports_only_failing_chunks():
 
     failed = preflight.check_chunks(extract, [{"id": "ok", "text": "a"}, {"id": "bad", "text": "b"}])
     assert [f[0] for f in failed] == ["bad"]
+
+
+def test_test_split_rejects_changed_config_values(tmp_path):
+    changed = cfg(True)
+    changed["retrieval"]["top_k"] = 5
+    with pytest.raises(RuntimeError, match="retrieval"):
+        rrf.check_run_allowed("test", changed, tmp_path, True, False)
+    rrf.check_run_allowed("dev", changed, tmp_path, False, False)  # dev vẫn thử được giá trị khác
+
+
+def test_check_checkpoint_reports_missing_and_changed_files(tmp_path):
+    import hashlib
+
+    (tmp_path / "a.bin").write_bytes(b"a")
+    manifest = tmp_path / "m.json"
+    manifest.write_text(json.dumps({"sha256": {"a.bin": hashlib.sha256(b"a").hexdigest(), "b.bin": "0" * 64}}),
+                        encoding="utf-8")
+    assert rrf.check_checkpoint(tmp_path, manifest)[1] == ["b.bin"]
+    (tmp_path / "a.bin").write_bytes(b"x")
+    assert rrf.check_checkpoint(tmp_path, manifest)[1] == ["a.bin", "b.bin"]
+
+
+def test_gold_test_must_match_pinned_hash(tmp_path):
+    rrf.check_gold_test(ROOT / "data" / "gold" / "gold_test.jsonl")
+    (tmp_path / "g.jsonl").write_text("{}", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="đã chốt"):
+        rrf.check_gold_test(tmp_path / "g.jsonl")
+
+
+def test_repo_checkpoint_manifest_exists_and_lists_model_files():
+    expected = json.loads(rrf.CHECKPOINT_MANIFEST.read_text(encoding="utf-8"))["sha256"]
+    assert {"model.safetensors", "qa_head.pt", "vocab.txt"} <= set(expected)
+    assert all(len(v) == 64 for v in expected.values())

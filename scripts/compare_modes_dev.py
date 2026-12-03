@@ -79,6 +79,8 @@ def compare_modes(gold: list[dict], generation: list[dict], extractive: list[dic
         g, gen, ext = gold_by_id[qid], gen_by_id[qid], ext_by_id[qid]
         if bool(g["in_scope"]) != bool(gen["in_scope"]) or bool(g["in_scope"]) != bool(ext["in_scope"]):
             raise ValueError(f"{qid}: in_scope không khớp giữa gold và kết quả")
+        if not (gen.get("question") == ext.get("question") == g["question"]):
+            raise ValueError(f"{qid}: câu hỏi không khớp giữa gold và kết quả")
         if gen["sources"] != ext["sources"]:
             raise ValueError(f"{qid}: hai chế độ nhận danh sách đoạn truy hồi khác nhau")
         gen_answer = gen["answer"]

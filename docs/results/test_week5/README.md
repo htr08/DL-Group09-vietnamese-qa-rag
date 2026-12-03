@@ -12,15 +12,21 @@
 
 ## Bảng 3
 
-| Cấu hình | EM | F1 | Đúng | Đúng một phần | Ảo giác | Từ chối đúng | Từ chối sai | Lẫn CJK | Độ trễ trung vị |
-|---|---|---|---|---|---|---|---|---|---|
-| B1: BM25 + PhoBERT | 57,14 | 67,38 | 65,1% | 4,8% | không áp dụng (7 câu sai) | 7/7 | 19,0% | không áp dụng | 0,05 s |
-| B2: hệ thống nền | 0,00 | 24,02 | 58,7% | 11,1% | 11,4% [4,3; 20,0] | 5/7 | 20,6% | 0 | 4,96 s (gọi API) |
-| Qwen2.5-7B, prompt cơ bản | 14,29 | 56,44 | 87,3% | 4,8% | 7,1% [1,4; 14,3] | 6/7 | 1,6% | 0 | 2,29 s |
-| Qwen2.5-7B, prompt ràng buộc (cuối) | 20,63 | 59,73 | 93,7% | 1,6% | 2,9% [0,0; 7,1] | 7/7 | 1,6% | 0 | 2,11 s |
-| Chế độ trích xuất | 60,32 | 72,45 | 68,3% | 1,6% | không áp dụng (11 câu sai) | 7/7 | 12,7% | không áp dụng | 0,08 s |
+| Cấu hình | EM | F1 | Đúng | Đúng một phần | Ảo giác | Từ chối đúng | Từ chối sai | Lẫn CJK | `[n]` ngoài danh sách | Độ trễ trung vị |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B1: BM25 + PhoBERT | 57,14 | 67,38 | 65,1% | 4,8% | không áp dụng (7 câu sai) | 7/7 | 19,0% | không áp dụng | không áp dụng | 0,05 s |
+| B2: hệ thống nền | 0,00 | 24,02 | 58,7% | 11,1% | 11,4% [4,3; 20,0] | 5/7 | 20,6% | 0 | không áp dụng | 4,96 s (gọi API) |
+| Qwen2.5-7B, prompt cơ bản | 14,29 | 56,44 | 87,3% | 4,8% | 7,1% [1,4; 14,3] | 6/7 | 1,6% | 0 | 2 câu (A08, B07) | 2,29 s |
+| Qwen2.5-7B, prompt ràng buộc (cuối) | 20,63 | 59,73 | 93,7% | 1,6% | 2,9% [0,0; 7,1] | 7/7 | 1,6% | 0 | 1 câu (A08) | 2,11 s |
+| Chế độ trích xuất | 60,32 | 72,45 | 68,3% | 1,6% | không áp dụng (11 câu sai) | 7/7 | 12,7% | không áp dụng | không áp dụng | 0,08 s |
 
 EM, F1, đúng, đúng một phần và từ chối sai tính trên 63 câu trong phạm vi; ảo giác tính trên 70 câu. EM/F1 của câu sinh bằng LLM chỉ để tham khảo. VRAM đỉnh 8,17 GB, đo chung cho bốn cấu hình chạy trên T4.
+
+Cột `[n]` ngoài danh sách đếm tự động số câu trích số đoạn không có trong ngữ cảnh (`n_invalid_citation_answers`); cấu hình trích xuất không sinh trích dẫn và câu trả lời của B2 không dùng dạng `[n]`. Theo quy tắc 8 của giao thức, lỗi này không vào nhãn chấm tay: cả ba câu trên được chấm `dung`.
+
+## Bằng chứng về số lần chạy test
+
+Trên W&B của nhóm (kiểm ngày 3/12/2026) có một run đánh giá split test, `qqbpqz91` (commit `7378688`); `iyzlcrmf` chỉ tải đáp án lên. Mã băm bốn file đáp án ghi ở hai run trùng với file trong thư mục này. Runner không tự chặn chạy lại ở thư mục hoặc phiên khác, và lần chạy không bật `--wandb` không để lại log; việc chỉ chạy một lần là cam kết quy trình, không phải bảo đảm kỹ thuật.
 
 ## Chênh lệch ghép cặp (bootstrap theo câu hỏi, 10 000 lần, CI 95%, điểm phần trăm)
 

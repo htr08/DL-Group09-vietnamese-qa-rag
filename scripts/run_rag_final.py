@@ -18,7 +18,10 @@ Dùng cho lần chạy test duy nhất (Tuần 5, T2) và cho lần chạy thử
 Ghi vào `--out-dir`: `rag_final_<split>_<chế độ>_answers.jsonl` (khóa `id`, `answer`; đầu vào của
 `scripts/grading_tool.py export`) và `rag_final_<split>_results.json` (cấu hình, mã băm, từng câu, độ trễ).
 Không chạy lại trên test: script từ chối khi cấu hình chưa `frozen`, khi thiếu `--confirm-single-test-run`
-hoặc khi `--out-dir` đã có kết quả của split đó.
+hoặc khi `--out-dir` đã có kết quả của split đó. Chốt cuối chỉ chống chạy lại vào cùng thư mục: đổi `--out-dir`
+hoặc mở phiên khác vẫn chạy được, nên việc test chỉ chạy một lần được kiểm soát theo quy trình, script không tự
+bảo đảm. Trên test, script còn từ chối khi giá trị cấu hình khác bản đã
+chốt (`FROZEN_CONFIG`), gold test khác bản đã chốt, hoặc checkpoint khác `configs/phobert_v2_checkpoint.json`.
 
 `--wandb` ghi một run lên W&B (entity/project của nhóm, `src/tracking.py`): cấu hình, mã băm, tổng hợp độ trễ
 và, riêng với dev, các file đáp án dưới
@@ -43,6 +46,11 @@ GOLD_DIR = ROOT / "data" / "gold"
 SPLIT_FILE = ROOT / "data" / "splits" / "gold_split.json"
 MODES = ("generation", "basic", "extractive", "b1")
 BASIC_PROMPT = "unconstrained"
+CHECKPOINT_MANIFEST = ROOT / "configs" / "phobert_v2_checkpoint.json"
+FROZEN_CONFIG = {"retrieval": {"top_k": 3, "rrf_k": 60, "title_rerank": False},
+                 "generation": {"prompt": "constrained", "max_new_tokens": 256, "max_retries": 2, "seed": 0},
+                 "extractive": {"null_threshold": 0.0}}
+GOLD_TEST_SHA256 = "43a0aa1b8ee585d8c9cd7e35cc8a876adea6d37f04377b7d4ed56315fdea693a"  # tính trên byte LF
 CONFIG_KEYS = {"retrieval": {"top_k", "rrf_k", "title_rerank"},
                "generation": {"prompt", "max_new_tokens", "max_retries", "seed"},
                "extractive": {"null_threshold"}}
@@ -66,6 +74,26 @@ def load_config(path: Path) -> dict:
     return cfg
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def check_checkpoint(checkpoint: Path, manifest: Path = CHECKPOINT_MANIFEST) -> tuple[dict, list[str]]:
+    """SHA-256 từng file của checkpoint và danh sách file thiếu hoặc khác manifest."""
+    expected = json.loads(Path(manifest).read_text(encoding="utf-8"))["sha256"]
+    actual = {name: sha256_file(Path(checkpoint) / name) for name in expected if (Path(checkpoint) / name).is_file()}
+    return actual, sorted(name for name in expected if actual.get(name) != expected[name])
+
+
+def check_gold_test(path: Path, expected: str = GOLD_TEST_SHA256) -> None:
+    if hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != expected:
+        raise RuntimeError(f"{path} khác bản gold test đã chốt")
+
+
 def output_paths(out_dir: Path, split: str) -> dict:
     paths = {m: Path(out_dir) / f"rag_final_{split}_{m}_answers.jsonl" for m in MODES}
     paths["results"] = Path(out_dir) / f"rag_final_{split}_results.json"
@@ -78,6 +106,9 @@ def check_run_allowed(split: str, cfg: dict, out_dir: Path, confirm_test: bool, 
     if split == "test":
         if not cfg["frozen"]:
             raise RuntimeError("cấu hình chưa frozen: chỉ đặt frozen = true sau khi cả nhóm chốt ở experiment freeze")
+        changed = [s for s, values in FROZEN_CONFIG.items() if cfg.get(s) != values]
+        if changed:
+            raise RuntimeError(f"cấu hình khác bản đã chốt ở mục {changed}; không chạy test")
         if not confirm_test:
             raise RuntimeError("test chỉ được chạy một lần: thêm --confirm-single-test-run")
         if existing:
@@ -210,7 +241,15 @@ def main(argv=None) -> int:
 
     cfg = load_config(args.config)
     check_run_allowed(args.split, cfg, args.out_dir, args.confirm_single_test_run, args.overwrite)
+    if args.split == "test":
+        check_gold_test(GOLD_DIR / "gold_test.jsonl")
     items = load_items(args.split)
+    checkpoint_sha, differing = check_checkpoint(args.checkpoint)
+    if differing:
+        message = f"checkpoint khác PhoBERT V2 chính thức ở: {', '.join(differing)}"
+        if args.split == "test":
+            raise RuntimeError(message)
+        print(f"CẢNH BÁO: {message}", file=sys.stderr)
     if args.wandb and not os.environ.get("WANDB_API_KEY") and os.environ.get("WANDB_MODE") != "offline":
         raise RuntimeError("--wandb cần WANDB_API_KEY (Kaggle: Add-ons > Secrets) trước khi chạy mô hình")
 
@@ -253,7 +292,8 @@ def main(argv=None) -> int:
     rows = run_items(items, answer_fns)
     meta = {"split": args.split, "git_commit": resolve_commit(), "config": cfg, "config_sha256_12": sha12(args.config),
             "gold_sha256_12": gold_sha, "n_chunks": len(chunk_texts),
-            "checkpoint": str(args.checkpoint),
+            "checkpoint": str(args.checkpoint), "checkpoint_sha256": checkpoint_sha,
+            "checkpoint_is_official_v2": not differing,
             "checkpoint_qa_head_sha256_12": qa_head_sha, "model_id": MODEL_ID,
             "system_prompt": SYSTEM_PROMPTS[gen["prompt"]], "system_prompt_basic": SYSTEM_PROMPTS[BASIC_PROMPT],
             "env": environment(torch)}

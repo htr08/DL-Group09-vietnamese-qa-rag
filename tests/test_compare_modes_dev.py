@@ -12,12 +12,12 @@ GOLD = [
 
 
 def gen(qid, answer, in_scope=True):
-    return {"id": qid, "in_scope": in_scope, "answer": answer, "sources": ["a", "b"],
+    return {"id": qid, "question": "q" + qid[-1], "in_scope": in_scope, "answer": answer, "sources": ["a", "b"],
             "first_gold_rank": 1 if in_scope else None, "retrieval_seconds": 0.02, "generation_seconds": 2.0}
 
 
 def ext(qid, answer, refusal=False, in_scope=True):
-    return {"id": qid, "in_scope": in_scope, "answer": answer, "refusal": refusal, "sources": ["a", "b"],
+    return {"id": qid, "question": "q" + qid[-1], "in_scope": in_scope, "answer": answer, "refusal": refusal, "sources": ["a", "b"],
             "first_gold_rank": 1 if in_scope else None, "source_is_gold": True if in_scope else None,
             "retrieval_seconds": 0.02, "extract_seconds": 0.1}
 
@@ -65,6 +65,13 @@ def test_compare_modes_rejects_different_retrieval_lists():
         compare_modes(GOLD, GEN, bad)
 
 
+def test_compare_modes_rejects_different_question_text():
+    for gen_rows, ext_rows in (([{**GEN[0], "question": "khác"}, *GEN[1:]], EXT),
+                               (GEN, [{**EXT[0], "question": "khác"}, *EXT[1:]])):
+        with pytest.raises(ValueError, match="câu hỏi không khớp"):
+            compare_modes(GOLD, gen_rows, ext_rows)
+
+
 def test_compare_modes_rejects_scope_mismatch():
     bad = [dict(g) for g in GEN]
     bad[0]["in_scope"] = False
@@ -82,7 +89,7 @@ def test_load_generation_items_handles_both_result_layouts():
 
 
 def test_refusal_sentence_gets_zero_f1_even_if_tokens_overlap_gold():
-    gold = [{"id": "A01", "question": "q", "in_scope": True, "answers": ["Không tìm thấy thông tin"]}]
+    gold = [{"id": "A01", "question": "q1", "in_scope": True, "answers": ["Không tìm thấy thông tin"]}]
     out = compare_modes(gold, [gen("A01", REFUSAL_TEXT)], [ext("A01", REFUSAL_TEXT, refusal=True)])
     row = out["items"][0]
     assert row["generation_f1"] == 0.0 and row["extractive_f1"] == 0.0 and row["extractive_em"] is False

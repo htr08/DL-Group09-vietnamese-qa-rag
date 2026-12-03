@@ -28,11 +28,11 @@ PhoBERT V2: LR 5e-5, seed 12 (`docs/results/qa_v2/README.md`). Ngưỡng 0 là m
 bash scripts/build_kaggle_dataset_test.sh <thư_mục_đích> <best_model_V2_của_A>
 ```
 
-Upload thư mục thành Dataset **Private** (có `gold_test.jsonl`), import notebook 16, chọn GPU T4, bật Internet, gắn secret `WANDB_API_KEY`. Chạy từng ô; đổi `RUN_TEST = True` sau khi cổng dev đạt. Kết quả: `rag_test_week5.zip`.
+Upload thư mục thành Dataset **Private** (có `gold_test.jsonl`; runner đọc file này nhưng chỉ truyền câu hỏi vào mô hình), import notebook 16, chọn GPU T4, bật Internet, gắn secret `WANDB_API_KEY`. Chạy từng ô; đổi `RUN_TEST = True` sau khi cổng dev đạt. Kết quả: `rag_test_week5.zip`.
 
 Run W&B của lần chạy test chỉ ghi cấu hình, mã băm và tổng hợp độ trễ; file đáp án được tải lên W&B và commit vào repo sau khi thu đủ ba phiếu. Tải zip về trước khi dừng phiên Kaggle.
 
-"Chạy một lần" chỉ được script chặn trong phạm vi một phiên Kaggle. Đã có `rag_final_test_results.json` thì không chạy lại ở phiên khác. Nếu có câu trả lời rỗng, `export` từ chối; cách xử lý (chạy lại riêng câu đó hay chấm là lỗi) do nhóm quyết định và ghi vào báo cáo.
+Script chỉ chặn chạy lại vào cùng `--out-dir`; đổi thư mục hoặc mở phiên khác vẫn chạy được, nên "chạy một lần" được kiểm soát theo quy trình. Đã có `rag_final_test_results.json` thì không chạy lại ở phiên khác. Nếu có câu trả lời rỗng, `export` từ chối; cách xử lý (chạy lại riêng câu đó hay chấm là lỗi) do nhóm quyết định và ghi vào báo cáo.
 
 ## 4. Xuất phiếu chấm mù
 
