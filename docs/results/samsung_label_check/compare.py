@@ -73,13 +73,22 @@ def formal_only(a, b):
     return ta == set(toks(_drop_parentheses(b))) or tb == set(toks(_drop_parentheses(a)))
 
 
+def is_blank(row):
+    """Dòng trống hoàn toàn (bảng tính thường để lại ở cuối file) được bỏ qua."""
+    return not any(c.strip() for c in row)
+
+
 def check_ids(rows, gold):
-    """Đối chiếu tập id của phiếu với gold; trả về danh sách lỗi (thiếu, trùng, thừa)."""
+    """Đối chiếu tập id của phiếu với gold; trả về danh sách lỗi (id rỗng, thiếu, trùng, thừa)."""
+    # Số dòng tính theo file CSV (dòng 1 là tiêu đề).
+    no_id = [n for n, r in enumerate(rows, start=2) if not is_blank(r) and not r[0].strip()]
     ids = [r[0].strip() for r in rows if r and r[0].strip()]
     dup = sorted(i for i, c in Counter(ids).items() if c > 1)
     missing = sorted(set(gold) - set(ids))
     extra = sorted(set(ids) - set(gold))
     errors = []
+    if no_id:
+        errors.append(f"phiếu có dòng có nội dung nhưng id rỗng: dòng {no_id}")
     if missing:
         errors.append(f"phiếu thiếu id của gold: {missing}")
     if dup:
@@ -161,7 +170,7 @@ def analyze(rows, gold, cmap):
     return stats, detail, problems
 
 
-def render(stats, detail, problems, n, commit, ref, sheet_name):
+def render(stats, detail, n, commit, ref, sheet_name):
     out = [f"# Báo cáo kiểm nhãn bộ 27 câu Samsung S24\n\nSo với nhãn của B ở commit `{commit}` (`{ref}`). "
            f"Phiếu: `{sheet_name}`.\n\n",
            "## Tổng hợp\n\n| Chỉ số | Giá trị |\n|---|---|\n",
@@ -185,8 +194,6 @@ def render(stats, detail, problems, n, commit, ref, sheet_name):
                            f"đáp án: {g['answer']}\n")
                 out.extend(f"- {fl}\n" for fl in flags)
                 out.append("\n")
-    if problems:
-        out.append("## Lỗi đầu vào\n\n" + "\n".join(f"- {a}: {b}" for a, b in problems) + "\n")
     return "".join(out)
 
 
@@ -208,11 +215,15 @@ def main():
 
     rows = list(csv.reader(open(sheet, encoding="utf-8-sig", newline="")))[1:]
     errors = check_ids(rows, gold)
+    rows = [r for r in rows if not is_blank(r)]
     if errors:
         print("Lỗi đầu vào, không ghi báo cáo:\n- " + "\n- ".join(errors), file=sys.stderr)
         return 2
     stats, detail, problems = analyze(rows, gold, cmap)
-    out.write_text(render(stats, detail, problems, len(rows), commit, ref, sheet.name), encoding="utf-8")
+    if problems:
+        print("Lỗi đầu vào, không ghi báo cáo:\n- " + "\n- ".join(f"{a}: {b}" for a, b in problems), file=sys.stderr)
+        return 2
+    out.write_text(render(stats, detail, len(rows), commit, ref, sheet.name), encoding="utf-8")
     print(f"Ghi {out}; {stats['cau_co_van_de']}/{len(rows)} câu cần xem lại")
     return 0
 

@@ -1,4 +1,7 @@
+import csv
 import importlib.util
+import json
+import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +33,41 @@ def test_check_ids_reports_missing_duplicate_and_extra():
     assert any("thiếu" in e and "S02" in e for e in cmp.check_ids([row()], g))
     assert any("trùng" in e and "S01" in e for e in cmp.check_ids([row(), row(), row(id="S02")], g))
     assert any("không có trong gold" in e for e in cmp.check_ids([row(), row(id="S02"), row(id="S99")], g))
+
+
+def test_row_with_content_but_empty_id_is_an_error():
+    errors = cmp.check_ids([row(), row(id="  ")], gold())
+    assert len(errors) == 1 and "id rỗng" in errors[0] and "[3]" in errors[0]
+
+
+def test_fully_blank_rows_are_ignored():
+    assert cmp.check_ids([row(), [""] * 7, []], gold()) == []
+
+
+def _run_main(tmp_path, monkeypatch, rows):
+    """Chạy main() với phiếu tạm; gold lấy từ lệnh git giả, không cần origin/main."""
+    sheet, report = tmp_path / "phieu.csv", tmp_path / "bao_cao.md"
+    with open(sheet, "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows([["id"] * 7, *rows])
+
+    def fake_git(args, **kw):
+        out = "abc1234\n" if args[1] == "rev-parse" else json.dumps(gold()["S01"]).encode("utf-8")
+        return types.SimpleNamespace(stdout=out)
+
+    monkeypatch.setattr(cmp.subprocess, "run", fake_git)
+    monkeypatch.setattr(cmp.json, "load", lambda f: CMAP)
+    monkeypatch.setattr(cmp.sys, "argv", ["compare.py", str(sheet), str(report)])
+    return cmp.main(), report
+
+
+def test_main_writes_no_report_when_a_row_has_no_id(tmp_path, monkeypatch):
+    code, report = _run_main(tmp_path, monkeypatch, [row(), row(id="")])
+    assert code == 2 and not report.exists()
+
+
+def test_main_ignores_trailing_blank_rows_in_the_count(tmp_path, monkeypatch):
+    code, report = _run_main(tmp_path, monkeypatch, [row(), [""] * 7])
+    assert code == 0 and "| Số câu trong phiếu | 1 |" in report.read_text(encoding="utf-8")
 
 
 def test_clean_row_has_no_flags():
