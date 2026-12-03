@@ -46,7 +46,7 @@ def _run_with_fake_engine(tmp_path, monkeypatch, old_results: str):
     args = types.SimpleNamespace(
         base_dir=str(tmp_path), pdf=str(tmp_path / "doc.pdf"), gold_dir=str(tmp_path), limit=0,
         embed_cache=str(tmp_path / "emb.pkl"), budget_file=str(tmp_path / "budget.json"), timeout=1,
-        gen_budget=1, base_commit=None, allow_no_manifest=True, allow_legacy_embed_cache=False)
+        gen_budget=1, embed_budget=950, allow_no_manifest=True, allow_legacy_embed_cache=False)
     return run_b2._run(args, "key", out), len(ingested), out
 
 
@@ -65,27 +65,27 @@ def test_failed_ingestion_leaves_old_results_untouched(tmp_path, monkeypatch):
 
 def test_budget_is_shared_across_callers_and_stops_at_cap(tmp_path):
     budget = tmp_path / "budget.json"
-    assert run_b2._spend_generate_budget(budget, 2, "m") == 1
-    assert run_b2._spend_generate_budget(budget, 2, "m") == 2
+    assert run_b2._spend_budget(budget, 2, "m") == 1
+    assert run_b2._spend_budget(budget, 2, "m") == 2
     with pytest.raises(run_b2.QuotaStop):
-        run_b2._spend_generate_budget(budget, 2, "m")
+        run_b2._spend_budget(budget, 2, "m")
     assert not budget.with_suffix(".lock").exists()
 
 
 def test_budget_is_per_model(tmp_path):
     budget = tmp_path / "budget.json"
-    run_b2._spend_generate_budget(budget, 1, "a")
-    assert run_b2._spend_generate_budget(budget, 1, "b") == 1
+    run_b2._spend_budget(budget, 1, "a")
+    assert run_b2._spend_budget(budget, 1, "b") == 1
     with pytest.raises(run_b2.QuotaStop):
-        run_b2._spend_generate_budget(budget, 1, "a")
+        run_b2._spend_budget(budget, 1, "a")
 
 
 def test_budget_resets_on_new_quota_day(tmp_path, monkeypatch):
     budget = tmp_path / "budget.json"
     monkeypatch.setattr(run_b2, "_quota_day", lambda: "2026-12-01")
-    run_b2._spend_generate_budget(budget, 1, "m")
+    run_b2._spend_budget(budget, 1, "m")
     monkeypatch.setattr(run_b2, "_quota_day", lambda: "2026-12-02")
-    assert run_b2._spend_generate_budget(budget, 1, "m") == 1
+    assert run_b2._spend_budget(budget, 1, "m") == 1
 
 
 def test_file_lock_blocks_second_holder(tmp_path):
@@ -220,3 +220,48 @@ def test_resume_rejects_inconsistent_results(tmp_path, bad, expect):
     p = _write(tmp_path, *bad())
     with pytest.raises(run_b2.ResumeInvalid, match=expect):
         run_b2._load_resume_rows(p, QS, CFG)
+
+
+def test_base_digest_ignores_line_endings_and_pycache_but_not_content(tmp_path):
+    legacy = tmp_path / "legacy"
+    (legacy / "rag").mkdir(parents=True)
+    (legacy / "rag" / "a.py").write_bytes(b"x = 1\n")
+    ref = run_b2._base_digest(tmp_path)
+    (legacy / "rag" / "a.py").write_bytes(b"x = 1\r\n")
+    (legacy / "__pycache__").mkdir()
+    (legacy / "__pycache__" / "a.pyc").write_bytes(b"0")
+    assert run_b2._base_digest(tmp_path) == ref
+    (legacy / "rag" / "a.py").write_bytes(b"x = 2\n")
+    assert run_b2._base_digest(tmp_path) != ref
+    (legacy / "rag" / "a.py").write_bytes(b"x = 1\n")
+    (legacy / "extra.py").write_bytes(b"")
+    assert run_b2._base_digest(tmp_path) != ref
+
+
+def test_main_stops_when_base_code_differs(tmp_path, monkeypatch):
+    out = tmp_path / "out.jsonl"
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(sys, "argv", ["run_b2.py", "--base-dir", str(tmp_path), "--pdf", "p", "--gold-dir", "g",
+                                      "--out", str(out), "--embed-cache", str(tmp_path / "e.pkl")])
+    assert run_b2.main() == 9
+    assert not out.with_suffix(".lock").exists()
+
+
+def test_embedding_day_budget_counts_batches(tmp_path):
+    budget = tmp_path / "embed_day.json"
+    assert run_b2._spend_budget(budget, 100, "e", 60, "embedding") == 60
+    with pytest.raises(run_b2.QuotaStop, match="embedding"):
+        run_b2._spend_budget(budget, 100, "e", 41, "embedding")
+    assert run_b2._spend_budget(budget, 100, "e", 40, "embedding") == 100
+
+
+def test_watchdog_removes_result_lock_before_exit(tmp_path):
+    import os
+
+    lock = tmp_path / "out.lock"
+    release = run_b2._lock_releaser(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY), lock)
+    codes = []
+    run_b2._watchdog_kill("A01", 1.0, release, exit_fn=lambda code: codes.append((code, lock.exists())))
+    assert codes == [(4, False)]
+    release()  # khối finally của main gọi lại: không lỗi
+

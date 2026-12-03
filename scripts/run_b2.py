@@ -14,20 +14,25 @@ Chạy (cấu hình giữ nguyên bản gốc: RRF_K = 15, top_k = 5, nhiệt đ
 Bảo vệ hạn mức (gói miễn phí: sinh văn bản 20 lượt/ngày/dự án/model, embedding 1000 lượt/ngày):
 - Mỗi câu gửi đúng MỘT request sinh: không thử lại (`max_retries=1`), không tự nối tiếp
   (`automatic_continuation=False`), có timeout HTTP thật. Lỗi 429/503 vẫn có thể bị tính vào hạn mức.
+- `--base-dir` được đối chiếu với mã gốc ở commit cố định (SHA-256 của mọi file trong `legacy/`, bỏ qua
+  `__pycache__` và khác biệt xuống dòng); thừa, thiếu hoặc khác nội dung thì dừng (mã thoát 9).
+- Lượt embedding cũng được trừ trước khi gọi vào ngân sách theo (model, ngày hạn mức), tệp
+  `run_b2_embed_day.json` cạnh `--budget-file` (`--embed-budget`, mặc định 950).
 - Gặp bất kỳ lỗi nào thì ghi dòng lỗi và DỪNG cả lần chạy (không sang câu kế).
 - Ngân sách lượt sinh trong ngày được trừ TRƯỚC khi gọi và lưu bền ở tệp DÙNG CHUNG (`--budget-file`,
   mặc định ~/.cache/run_b2_budget.json), tính riêng theo (model, ngày hạn mức), có khóa liên tiến trình;
   hai lần chạy với hai đường dẫn kết quả khác nhau vẫn trừ chung một ngân sách.
 - Mỗi request sinh được ghi vào `<kết_quả>.calls.jsonl` (giờ, câu hỏi, model, trạng thái, thời gian, token).
-- `<kết_quả>.manifest.json` ghi model, cấu hình, SHA-256 của PDF, gold, prompt và chính script, commit của
-  mã gốc (`--base-commit`) và dòng lệnh; chạy tiếp mà manifest không khớp thì dừng (mã thoát 5).
+- `<kết_quả>.manifest.json` ghi model, cấu hình, SHA-256 của PDF, gold, prompt và chính script, commit và
+  mã băm của mã gốc đã đối chiếu, và dòng lệnh; chạy tiếp mà manifest không khớp thì dừng (mã thoát 5).
 - Nạp tài liệu không thành công hoàn toàn thì dừng (mã thoát 2), không chạy trên index thiếu chunk.
 - Manifest, đệm embedding và tệp kết quả cũ được kiểm TRƯỚC khi nạp tài liệu; đệm gắn với model embedding
   (khác model thì dừng, mã thoát 6). Tệp kết quả chỉ được ghi lại sau khi nạp thành công. Bộ giới hạn embedding dùng chung mọi tiến trình qua tệp cạnh `--budget-file`.
 - Manifest ghi phiên bản các thư viện đã cài (`libraries`, `python`); chạy tiếp với phiên bản khác thì dừng.
   Phiên bản không được ghim trong script: ghim bằng requirements riêng của venv chạy B2 rồi để manifest xác nhận.
-- Khóa `<kết_quả>.lock` chặn hai lần chạy chồng nhau; bộ canh giờ kết thúc cả tiến trình nếu một câu treo.
-- Embedding được điều tiết (100 lượt/phút) và lưu ra --embed-cache để lần sau không tốn lại.
+- Khóa `<kết_quả>.lock` chặn hai lần chạy chồng nhau; bộ canh giờ gỡ khóa rồi kết thúc cả tiến trình nếu
+  một câu treo.
+- Embedding được điều tiết (80 lượt/phút, hạn mức 100) và lưu ra --embed-cache để lần sau không tốn lại.
 Chỉ lưu kết quả thô, không tính điểm.
 """
 from __future__ import annotations
@@ -70,6 +75,21 @@ def _quota_day() -> str:
 
 DEFAULT_BUDGET_FILE = Path.home() / ".cache" / "run_b2_budget.json"
 
+# Mã gốc của hệ thống nền (docs/reuse_vs_new.md): 52 file trong `legacy/`, mã băm blob trùng bản sao ở `ec633c1`.
+BASE_COMMIT = "718631f371be011bb7d96f1bd27214f368dfa12e"
+BASE_DIGEST = "25c6cc8c56713c5687e18c1254701ceec71e95d83e395fae3a911412a8b369e9"
+
+
+def _base_digest(base_dir: Path) -> str:
+    """Mã băm của mọi file trong `<base_dir>/legacy` (đường dẫn và nội dung đã chuẩn hóa LF)."""
+    base = Path(base_dir)
+    lines = []
+    for path in (base / "legacy").rglob("*"):
+        if path.is_file() and "__pycache__" not in path.parts:
+            content = path.read_bytes().replace(b"\r\n", b"\n")
+            lines.append(f"{path.relative_to(base).as_posix()} {hashlib.sha256(content).hexdigest()}\n")
+    return hashlib.sha256("".join(sorted(lines)).encode("utf-8")).hexdigest()
+
 
 @contextlib.contextmanager
 def _file_lock(path: Path, timeout: float = 30.0):
@@ -91,8 +111,8 @@ def _file_lock(path: Path, timeout: float = 30.0):
         path.unlink(missing_ok=True)
 
 
-def _spend_generate_budget(path: Path, cap: int, model: str) -> int:
-    """Trừ một lượt sinh vào ngân sách của (model, ngày hạn mức); dừng khi hết.
+def _spend_budget(path: Path, cap: int, model: str, n: int = 1, unit: str = "sinh") -> int:
+    """Trừ `n` lượt (sinh hoặc embedding) vào ngân sách của (model, ngày hạn mức); dừng khi vượt.
 
     Tệp ngân sách và khóa dùng chung cho mọi lần chạy (không phụ thuộc đường dẫn kết quả),
     vì hạn mức là của dự án và model chứ không phải của từng tệp kết quả.
@@ -103,12 +123,12 @@ def _spend_generate_budget(path: Path, cap: int, model: str) -> int:
         if state.get("day") != day:
             state = {"day": day, "used": {}}
         used = state["used"].get(model, 0)
-        if used >= cap:
-            raise QuotaStop(f"đã dùng {used}/{cap} lượt sinh của {model} trong ngày hạn mức {day}")
-        state["used"][model] = used + 1
+        if used + n > cap:
+            raise QuotaStop(f"đã dùng {used}/{cap} lượt {unit} của {model} trong ngày hạn mức {day}")
+        state["used"][model] = used + n
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(state), encoding="utf-8")
-        return used + 1
+        return used + n
 
 
 class ManifestMismatch(Exception):
@@ -256,7 +276,7 @@ def _library_versions() -> dict:
 
 
 def _throttle_embeddings(cache_path: Path, model_getter, rate_path: Path, allow_legacy_cache: bool = False,
-                         max_per_minute: int = 80, slice_size: int = 40) -> None:
+                         max_per_minute: int = 80, slice_size: int = 40, day_cap: int = 950) -> None:
     """Điều tiết và lưu đệm lời gọi embedding để không vượt hạn mức miễn phí (100 lượt/phút).
 
     Chỉ thay cách gọi, không đổi kết quả: embedding của cùng một văn bản là xác định, nên
@@ -281,8 +301,9 @@ def _throttle_embeddings(cache_path: Path, model_getter, rate_path: Path, allow_
         while True:
             delay = _acquire_embed_slots(rate_path, n, max_per_minute)
             if delay <= 0:
-                return
+                break
             time.sleep(delay)
+        _spend_budget(rate_path.with_name("run_b2_embed_day.json"), day_cap, state["model"], n, "embedding")
 
     def embed_documents(self, texts):
         vectors = cache()
@@ -368,8 +389,8 @@ def main() -> int:
     ap.add_argument("--gen-budget", type=int, default=18, help="số lượt sinh tối đa mỗi (model, ngày hạn mức) (hạn mức thật là 20)")
     ap.add_argument("--budget-file", default=str(DEFAULT_BUDGET_FILE),
                     help="tệp ngân sách dùng chung cho mọi lần chạy, khóa kèm theo cùng thư mục")
-    ap.add_argument("--base-commit", default=os.environ.get("B2_BASE_COMMIT"),
-                    help="commit mà thư mục --base-dir được xuất ra (ghi vào manifest)")
+    ap.add_argument("--embed-budget", type=int, default=950,
+                    help="số lượt embedding tối đa mỗi (model, ngày hạn mức) (hạn mức thật là 1000)")
     ap.add_argument("--allow-no-manifest", action="store_true",
                     help="cho chạy tiếp trên tệp kết quả cũ chưa có manifest")
     ap.add_argument("--embed-cache", required=True, help="tệp pickle lưu embedding đã gọi (dùng lại khi chạy tiếp); "
@@ -382,6 +403,10 @@ def main() -> int:
     if not api_key:
         print("Thiếu GEMINI_API_KEY", file=sys.stderr)
         return 1
+    if _base_digest(Path(args.base_dir)) != BASE_DIGEST:
+        print(f"[mã gốc] {args.base_dir}/legacy không khớp commit {BASE_COMMIT}; xuất lại bằng git archive",
+              file=sys.stderr)
+        return 9
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     lock = out.with_suffix(".lock")
@@ -391,14 +416,36 @@ def main() -> int:
         print(f"Đã có phiên chạy khác hoặc phiên trước chưa dọn khóa: {lock}. Kiểm tra không còn tiến trình "
               "run_b2.py rồi xóa khóa.", file=sys.stderr)
         return 1
+    release = _lock_releaser(lock_fd, lock)
     try:
-        return _run(args, api_key, out)
+        return _run(args, api_key, out, release)
     finally:
-        os.close(lock_fd)
-        lock.unlink(missing_ok=True)
+        release()
 
 
-def _run(args, api_key: str, out: Path) -> int:
+def _lock_releaser(fd: int, path: Path):
+    """Hàm đóng và xóa khóa kết quả, gọi nhiều lần vẫn an toàn (Windows không xóa được file đang mở)."""
+    done = []
+
+    def release() -> None:
+        if not done:
+            done.append(True)
+            os.close(fd)
+            path.unlink(missing_ok=True)
+
+    return release
+
+
+def _watchdog_kill(qid: str, seconds: float, release, exit_fn=os._exit) -> None:
+    """`os._exit` không chạy khối `finally`, nên khóa phải được gỡ trước."""
+    print(f"[canh giờ] {qid} quá {seconds:.0f}s: kết thúc tiến trình", flush=True)
+    try:
+        release()
+    finally:
+        exit_fn(4)
+
+
+def _run(args, api_key: str, out: Path, release=lambda: None) -> int:
     sys.path.insert(0, args.base_dir)
     _install_settings_stub(api_key)
 
@@ -409,7 +456,8 @@ def _run(args, api_key: str, out: Path) -> int:
     engine = None  # gán bên dưới; đệm embedding đọc model từ engine ở lần gọi đầu tiên
     _throttle_embeddings(Path(args.embed_cache), lambda: engine.settings.GEMINI_EMBEDDING_MODEL,
                          Path(args.budget_file).with_name("run_b2_embed_rate.json"),
-                         allow_legacy_cache=args.allow_legacy_embed_cache)
+                         allow_legacy_cache=args.allow_legacy_embed_cache,
+                         day_cap=args.embed_budget)
 
     engine = MarketingRAGEngine(qdrant_client=QdrantClient(":memory:"))
     cur: dict = {"qid": None}
@@ -436,7 +484,7 @@ def _run(args, api_key: str, out: Path) -> int:
         "max_output_tokens": st.GEMINI_MAX_OUTPUT_TOKENS, "max_retries": 1, "automatic_continuation": False,
         "pdf_sha256": _sha256(Path(args.pdf)), "gold_sha256": gold_hash.hexdigest(),
         "prompt_sha256": _text_sha256(repr(engine.generator.prompt)),
-        "runner_sha256": _sha256(Path(__file__)), "base_commit": args.base_commit,
+        "runner_sha256": _sha256(Path(__file__)), "base_commit": BASE_COMMIT, "base_digest": BASE_DIGEST,
         "libraries": _library_versions(), "python": sys.version.split()[0],
         "argv": sys.argv[1:], "gen_budget": args.gen_budget,
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -471,6 +519,9 @@ def _run(args, api_key: str, out: Path) -> int:
     except CacheMismatch as exc:
         print(f"[embed] {exc}", file=sys.stderr)
         return 6
+    except QuotaStop as exc:
+        print(f"[hạn mức] {exc}", file=sys.stderr)
+        return 3
     print(f"[ingest] status={result.status} chunks={result.chunks_count} msg={result.message} ({time.time() - t0:.0f}s)")
     if not _ingest_ok(result):
         print("[ingest] không thành công hoàn toàn: dừng, không chạy trên index thiếu chunk", file=sys.stderr)
@@ -490,17 +541,13 @@ def _run(args, api_key: str, out: Path) -> int:
                    "config": row_config}
             start = time.time()
 
-            def _kill():
-                print(f"[canh giờ] {q['id']} quá {watchdog_s:.0f}s: kết thúc tiến trình", flush=True)
-                os._exit(4)
-
-            timer = threading.Timer(watchdog_s, _kill)
+            timer = threading.Timer(watchdog_s, _watchdog_kill, args=(q["id"], watchdog_s, release))
             timer.daemon = True
             timer.start()
             try:
                 docs = _call_once(engine.retriever.retrieve, question=q["question"], top_k=top_k)
                 t_ret = time.time() - start
-                used = _spend_generate_budget(budget_file, args.gen_budget, engine.settings.GEMINI_CHAT_MODEL)
+                used = _spend_budget(budget_file, args.gen_budget, engine.settings.GEMINI_CHAT_MODEL)
                 resp = engine.generator.generate(question=q["question"], documents=docs)
             except Exception as exc:  # noqa: BLE001
                 timer.cancel()
