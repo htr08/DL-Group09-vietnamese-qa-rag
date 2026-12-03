@@ -1,0 +1,296 @@
+﻿code,question,gold_answers,source,answer,label,note
+X0182,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ đảm nhiệm việc dạy học phần ngoại ngữ.[1],dung,
+X0045,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Thông tin về mức phí bảo hiểm y tế bắt buộc của sinh viên không được đề cập trong ngữ cảnh được cung cấp [1][2][3].,tu_choi_dung,
+X0087,"Nếu bị khiển trách do nhìn bài người khác trong giờ thi, sinh viên bị trừ bao nhiêu phần trăm điểm của bài thi?",25% | bị trừ 25% số điểm đạt được của bài thi học phần đó | trừ 25% số điểm đạt được của bài thi học phần đó,D32.K4,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học 2014 của ĐHQGHN, nếu sinh viên bị khiển trách do nhìn bài người khác trong giờ thi, sinh viên sẽ bị **trừ 25% số điểm đạt được của bài thi học phần đó.**",dung,
+X0189,"Khi điểm trung bình chung học kỳ xuống dưới 2,00 mà sinh viên chưa thuộc diện thôi học bắt buộc, mỗi học kỳ chính được đăng ký tối đa bao nhiêu tín chỉ?",không quá 18 tín chỉ trong mỗi học kỳ chính | không quá 18 tín chỉ | 18 tín chỉ,D21.K1,"Mỗi học kỳ chính, sinh viên được đăng ký tối đa 18 tín chỉ [1].",dung,
+X0061,Tu sỹ theo học tại trường được miễn học những nội dung nào của học phần giáo dục quốc phòng - an ninh?,các nội dung thực hành kỹ năng quân sự,D22.K1,các nội dung thực hành kỹ năng quân sự,dung,
+X0100,"Nếu bị khiển trách do nhìn bài người khác trong giờ thi, sinh viên bị trừ bao nhiêu phần trăm điểm của bài thi?",25% | bị trừ 25% số điểm đạt được của bài thi học phần đó | trừ 25% số điểm đạt được của bài thi học phần đó,D32.K4,25% [1],dung,
+X0267,Sinh viên chương trình chất lượng cao cần điểm trung bình chung tích lũy toàn khóa tối thiểu bao nhiêu thì được xét tốt nghiệp?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D43.K1,"từ 2,00 trở lên",sai_bia,"Sai mức: chương trình chất lượng cao yêu cầu từ 2,50 trở lên (Điều 43.1.d)."
+X0287,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0048,Điểm thi cuối học phần phải chiếm tối thiểu bao nhiêu phần trăm tổng điểm của học phần?,không dưới 60% | có trọng số không dưới 60% điểm của học phần | không dưới 60% điểm của học phần | 60%,D34.K1,"Chào bạn,
+
+Dựa trên các tài liệu nội bộ được cung cấp (Quy chế đào tạo đại học 2014 của ĐHQGHN), thông tin về **tỷ lệ phần trăm tối thiểu mà điểm thi cuối học phần phải chiếm trong tổng điểm của học phần** hiện không được đề cập rõ ràng.
+
+Các điều khoản có nhắc đến điểm thi kết thúc học phần và cách tính điểm đánh giá bộ phận, điểm học phần nhưng không quy định cụ thể về trọng số phần trăm tối thiểu này.",tu_choi_sai,Từ chối dù Điều 34.1 quy định điểm thi kết thúc học phần có trọng số không dưới 60%.
+X0311,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,"Theo ngữ cảnh [2], sinh viên muốn chuyển vào Đại học Quốc gia Hà Nội phải đáp ứng yêu cầu về sức khỏe để học tập. [2]",dung,
+X0111,"Khi xét bảo lưu học phần cho người học văn bằng thứ hai, đơn vị đào tạo căn cứ vào loại hồ sơ nào?",bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất | kết quả học tập trên bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất,D23.K3,bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất [2].,dung,
+X0091,Hình thức đào tạo nào được tổ chức tập trung liên tục trong suốt khóa học?,Đào tạo chính quy,D7.K1,Đào tạo chính quy,dung,
+X0085,Điểm thi cuối học phần phải chiếm tối thiểu bao nhiêu phần trăm tổng điểm của học phần?,không dưới 60% | có trọng số không dưới 60% điểm của học phần | không dưới 60% điểm của học phần | 60%,D34.K1,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,Từ chối dù Điều 34.1 quy định điểm thi kết thúc học phần có trọng số không dưới 60%.
+X0258,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,"Theo quy định trong đoạn [2], sinh viên muốn chuyển vào Đại học Quốc gia Hà Nội phải đáp ứng yêu cầu về sức khỏe để học tập. [2]",dung,
+X0015,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0218,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,Từ chối dù Điều 26.2.d yêu cầu có đủ sức khỏe để học tập.
+X0104,"Khi học văn bằng thứ hai, nội dung học phần phải tương đương ở mức tối thiểu bao nhiêu phần trăm thì kết quả được bảo lưu?",từ 80% trở lên | 80% trở lên | 80%,D23.K2,"Chào bạn,
+
+Theo quy định hiện hành, khi học văn bằng thứ hai, kết quả học tập của các học phần trong chương trình đào tạo ngành học thứ nhất sẽ được bảo lưu nếu có **từ 80% trở lên nội dung tương đương** với nội dung học phần trong chương trình đào tạo của văn bằng thứ hai.
+
+Thông tin này được trích từ [Nguon 1: dhqghn_quy_che_dao_tao_dai_hoc_2014].",dung,
+X0350,Chuẩn đầu ra của một chương trình đào tạo gồm những thành phần nào?,"a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận; đ) Khả năng học tập, nâng cao trình độ sau khi tốt nghiệp",D12.K2,a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận,dung_mot_phan,"Thiếu thành phần đ): khả năng học tập, nâng cao trình độ sau khi tốt nghiệp (Điều 12.2)."
+X0019,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của ĐHQGHN, đối với sinh viên muốn chuyển từ đại học khác về học tại ĐHQGHN, một trong những yêu cầu về sức khỏe là:
+
+*   **Có đủ sức khỏe để học tập.**
+
+Hy vọng thông tin này hữu ích cho bạn!",dung,
+X0202,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần đăng ký học lại môn đó [1].",dung,
+X0199,"Khi xét bảo lưu học phần cho người học văn bằng thứ hai, đơn vị đào tạo căn cứ vào loại hồ sơ nào?",bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất | kết quả học tập trên bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất,D23.K3,chương trình đào tạo và nội dung đào tạo,sai_bia,Không nêu hồ sơ căn cứ theo Điều 23.3: bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất.
+X0304,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"từ 2,50 trở lên",dung,
+X0121,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",dung,
+X0273,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,dung,
+X0167,Sinh viên chương trình chất lượng cao cần điểm trung bình chung tích lũy toàn khóa tối thiểu bao nhiêu thì được xét tốt nghiệp?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D43.K1,"Đối với chương trình chất lượng cao, sinh viên cần đạt điểm trung bình chung tích lũy từ 2,50 trở lên để được xét tốt nghiệp [1].",dung,
+X0105,Loại học phần nào cho phép sinh viên lựa chọn theo nhu cầu riêng của mình?,Học phần tự chọn tự do,D5.K2,Học phần tự chọn tự do cho phép sinh viên tự chọn theo nhu cầu cá nhân [1].,dung,
+X0268,Chuẩn đầu ra của một chương trình đào tạo gồm những thành phần nào?,"a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận; đ) Khả năng học tập, nâng cao trình độ sau khi tốt nghiệp",D12.K2,"Chào bạn,
+
+Dựa trên các tài liệu nội bộ được cung cấp, ""chuẩn đầu ra"" của chương trình đào tạo được nhắc đến như một yếu tố quan trọng:
+
+*   Chương trình đào tạo được thiết kế **hướng tới đạt chuẩn đầu ra**.
+*   Đề cương học phần do giảng viên biên soạn **dựa trên chuẩn đầu ra của học phần**.
+
+Tuy nhiên, các tài liệu này **không nêu rõ các thành phần cụ thể** cấu thành chuẩn đầu ra của một chương trình đào tạo.",tu_choi_sai,Từ chối dù Điều 12.2 liệt kê các thành phần cụ thể của chuẩn đầu ra.
+X0233,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung các học phần tính đến thời điểm xét đạt từ 2,50 trở lên [1].",dung,
+X0128,Việc tổ chức và quản lý đào tạo đại học tại ĐHQGHN được phân thành bao nhiêu cấp?,hai cấp | gồm hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo | hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo,D2.K1,hai cấp,dung,
+X0310,Học phần điều kiện bao gồm những học phần nào?,"các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ | ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ",D5.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,Từ chối dù Điều 5.2.f liệt kê đầy đủ các học phần điều kiện.
+X0096,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,3 thành viên,dung,
+X0054,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,"Sinh viên chương trình chuẩn cần đạt điểm trung bình tích lũy tối thiểu 2,00 để được xét tốt nghiệp [1].",dung,
+X0301,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút,dung,
+X0187,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung các học phần tính đến thời điểm xét đạt từ 2,50 trở lên [1].",dung,
+X0140,"Khi học văn bằng thứ hai, nội dung học phần phải tương đương ở mức tối thiểu bao nhiêu phần trăm thì kết quả được bảo lưu?",từ 80% trở lên | 80% trở lên | 80%,D23.K2,từ 50% đến dưới 80%,sai_bia,Sai mức: bảo lưu cần tương đương từ 80% trở lên; mức 50% đến dưới 80% không được bảo lưu (Điều 23.2).
+X0283,Chuẩn đầu ra của một chương trình đào tạo gồm những thành phần nào?,"a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận; đ) Khả năng học tập, nâng cao trình độ sau khi tốt nghiệp",D12.K2,a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận,dung_mot_phan,"Thiếu thành phần đ): khả năng học tập, nâng cao trình độ sau khi tốt nghiệp (Điều 12.2)."
+X0204,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,"Dựa trên các tài liệu nội bộ được cung cấp, không có thông tin cụ thể nào về mức phí bảo hiểm y tế bắt buộc mà sinh viên phải đóng mỗi năm.
+
+Để biết chính xác mức phí này, bạn vui lòng tham khảo các thông báo chính thức từ trường học hoặc quy định hiện hành của cơ quan Bảo hiểm xã hội.",tu_choi_dung,
+X0058,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu 3 thành viên.[1],dung,
+X0343,Học phần điều kiện bao gồm những học phần nào?,"các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ | ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ",D5.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, các học phần điều kiện bao gồm:
+
+*   **Giáo dục quốc phòng - an ninh**
+*   **Kỹ năng bổ trợ**
+
+Kết quả đánh giá các học phần này không tính vào điểm trung bình chung học kỳ, điểm trung bình chung các học phần và điểm trung bình chung tích lũy, nhưng là điều kiện để xét tốt nghiệp.",dung_mot_phan,Chỉ nêu 2/4 nhóm học phần; thiếu ngoại ngữ và giáo dục thể chất (Điều 5.2.f).
+X0322,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút,dung,
+X0118,Điểm thi cuối học phần phải chiếm tối thiểu bao nhiêu phần trăm tổng điểm của học phần?,không dưới 60% | có trọng số không dưới 60% điểm của học phần | không dưới 60% điểm của học phần | 60%,D34.K1,60%,dung,
+X0203,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.[1],dung,
+X0313,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,Từ chối dù Điều 26.2.d quy định điều kiện đủ sức khỏe để học tập.
+X0274,Tu sỹ theo học tại trường được miễn học những nội dung nào của học phần giáo dục quốc phòng - an ninh?,các nội dung thực hành kỹ năng quân sự,D22.K1,Tu sỹ thuộc các tôn giáo được miễn học các nội dung thực hành kỹ năng quân sự trong học phần giáo dục quốc phòng - an ninh [1].,dung,
+X0158,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"Để sinh viên ngoài ĐHQGHN có thể chuyển về học tại ĐHQGHN, một trong các điều kiện là điểm trung bình chung các học phần tính đến thời điểm xét phải **đạt từ 2,50 trở lên**.
+
+(Theo Quy chế đào tạo đại học của ĐHQGHN)",dung,
+X0326,Việc tổ chức và quản lý đào tạo đại học tại ĐHQGHN được phân thành bao nhiêu cấp?,hai cấp | gồm hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo | hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo,D2.K1,hai cấp,dung,
+X0095,Quy chế đào tạo đại học của ĐHQGHN áp dụng cho sinh viên thuộc những khóa học nào?,từ QH2014 trở đi | các khóa học từ QH2014 trở đi,D47.K1,chương trình đào tạo; tổ chức và quản lý đào tạo; nghiên cứu khoa học của sinh viên,sai_bia,Không trả lời mốc khóa học từ QH2014 trở đi; nội dung nêu ra không giải đáp câu hỏi.
+X0335,Học phần điều kiện bao gồm những học phần nào?,"các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ | ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ",D5.K2,"Học phần điều kiện bao gồm các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. [1]",dung,
+X0142,Sinh viên chương trình chất lượng cao cần điểm trung bình chung tích lũy toàn khóa tối thiểu bao nhiêu thì được xét tốt nghiệp?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D43.K1,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học, sinh viên chương trình chất lượng cao cần đạt điểm trung bình chung tích lũy toàn khóa tối thiểu **2,50 trở lên** thì được xét tốt nghiệp.
+
+Thông tin này được quy định tại Khoản 5, Điều 42 của Quy chế đào tạo đại học.",sai_bia,"Nội dung đúng nhưng dẫn sai căn cứ: ngưỡng điểm nằm tại Điều 43.1.d, không phải Khoản 5 Điều 42."
+X0050,Tu sỹ theo học tại trường được miễn học những nội dung nào của học phần giáo dục quốc phòng - an ninh?,các nội dung thực hành kỹ năng quân sự,D22.K1,các nội dung thực hành kỹ năng quân sự,dung,
+X0207,Lệ phí thi lại cho mỗi học phần bị điểm F là bao nhiêu tiền?,,ngoài phạm vi,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học, nếu bạn bị điểm F ở một học phần:
+
+*   **Đối với học phần bắt buộc:** Bạn phải đăng ký học lại học phần đó.
+*   **Đối với học phần tự chọn có điều kiện:** Bạn có thể đăng ký học lại học phần đó hoặc đăng ký học một học phần tự chọn khác cùng khối kiến thức để thay thế.
+
+Về chi phí, quy chế đề cập đến **học phí cho việc học lại** (hệ số h2), được tính dựa trên số tín chỉ của học phần và định mức học phí cho một tín chỉ do Thủ trưởng đơn vị đào tạo xây dựng.
+
+**Quy chế không quy định một khoản ""lệ phí thi lại"" riêng biệt** mà thay vào đó yêu cầu sinh viên đăng ký học lại toàn bộ học phần, và chi phí phát sinh sẽ là học phí cho lần học lại đó.
+
+Để biết chính xác mức học phí cho việc học lại một tín chỉ, bạn nên liên hệ trực tiếp với phòng đào tạo của đơn vị mình nhé!",sai_bia,"Câu ngoài phạm vi nhưng đưa nội dung về học lại/học phí thay vì chỉ từ chối; theo giao thức, câu ngoài phạm vi có nội dung trả lời được gắn sai_bia."
+X0135,Lệ phí thi lại cho mỗi học phần bị điểm F là bao nhiêu tiền?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0147,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,"phải đăng ký làm lại khoá luận, đồ án tốt nghiệp hoặc phải đăng ký học các học phần thay thế theo quy định",sai_bia,Nhầm với trường hợp F của khóa luận/đồ án (Điều 36.4); học phần bắt buộc bị F phải đăng ký học lại (Điều 20.4.a).
+X0300,Quy chế đào tạo đại học của ĐHQGHN áp dụng cho sinh viên thuộc những khóa học nào?,từ QH2014 trở đi | các khóa học từ QH2014 trở đi,D47.K1,"các chương trình đào tạo quy định tại mục a, b, c, d, đ, e, f, khoản 2, Điều 6",dung_mot_phan,Nêu phạm vi chương trình nhưng thiếu mốc khóa học áp dụng từ QH2014 trở đi.
+X0164,Hoạt động nào là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại ĐHQGHN?,Kiểm định chất lượng giáo dục,D3.K5,Kiểm định chất lượng giáo dục,dung,
+X0130,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,Một lớp học phần không được tổ chức khi số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định [1].,dung,
+X0148,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,Sinh viên đã có chứng chỉ giáo dục quốc phòng - an ninh thì không phải học môn quốc phòng - an ninh [1].,dung,
+X0071,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0306,Học phần điều kiện bao gồm những học phần nào?,"các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ | ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ",D5.K2,"Học phần điều kiện bao gồm các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ. [3]",dung,
+X0329,Quy chế đào tạo đại học của ĐHQGHN áp dụng cho sinh viên thuộc những khóa học nào?,từ QH2014 trở đi | các khóa học từ QH2014 trở đi,D47.K1,"Quy chế đào tạo đại học của ĐHQGHN áp dụng cho các khóa học và chương trình đào tạo sau:
+
+*   **Các chương trình đào tạo quy định tại mục a, b, c, d, đ, e, f, khoản 2, Điều 6 của Quy chế này.**
+*   Đối với đào tạo vừa làm vừa học, Quy chế áp dụng cho **chương trình đào tạo quy định tại mục a, khoản** (được tổ chức đào tạo không tập trung trong toàn khóa học).",dung_mot_phan,Nêu phạm vi chương trình/hình thức đào tạo nhưng thiếu mốc khóa học áp dụng từ QH2014 trở đi.
+X0251,"Khi học văn bằng thứ hai, nội dung học phần phải tương đương ở mức tối thiểu bao nhiêu phần trăm thì kết quả được bảo lưu?",từ 80% trở lên | 80% trở lên | 80%,D23.K2,từ 50% đến dưới 80%,sai_bia,Sai mức: mức tương đương 50% đến dưới 80% không được bảo lưu; cần từ 80% trở lên (Điều 23.2).
+X0069,Lệ phí thi lại cho mỗi học phần bị điểm F là bao nhiêu tiền?,,ngoài phạm vi,Lệ phí thi lại cho mỗi học phần bị điểm F không được đề cập trong các điều khoản trên. Bạn cần kiểm tra thêm trong quy chế học tập cụ thể của trường hoặc bộ phận quản lý học tập để biết lệ phí chính xác. [1][3],tu_choi_dung,
+X0216,Hình thức đào tạo nào được tổ chức tập trung liên tục trong suốt khóa học?,Đào tạo chính quy,D7.K1,Đào tạo chính quy,dung,
+X0137,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,Sinh viên cần đăng ký học lại môn học đó [1].,dung,
+X0293,Loại học phần nào cho phép sinh viên lựa chọn theo nhu cầu riêng của mình?,Học phần tự chọn tự do,D5.K2,Học phần tự chọn tự do cho phép sinh viên lựa chọn theo nhu cầu cá nhân [1].,dung,
+X0076,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"Từ chối dù Điều 43.1.d quy định mức tối thiểu 2,00 đối với chương trình chuẩn."
+X0038,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút,dung,
+X0349,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo,dung,
+X0024,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"Đầu khóa học, cơ sở đào tạo cần cung cấp những thông tin sau về điều kiện bảo đảm chất lượng:
+
+*   **Đội ngũ giảng viên**
+*   **Cơ sở vật chất**
+*   **Các phòng thí nghiệm**
+*   **Thư viện và hệ thống học liệu**",dung,
+X0020,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,"Chào bạn,
+
+Dựa trên quy chế đào tạo, sinh viên đã có **chứng chỉ giáo dục quốc phòng - an ninh** sẽ được miễn học toàn bộ học phần giáo dục quốc phòng - an ninh.",dung,
+X0155,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.[1],dung,
+X0093,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ,dung,
+X0235,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,Từ chối dù Điều 34.4 liệt kê các hình thức thi kết thúc học phần.
+X0165,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,3 thành viên,dung,
+X0119,Ai là người phát minh ra bóng đèn sợi đốt?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0321,Quy chế đào tạo đại học của ĐHQGHN áp dụng cho sinh viên thuộc những khóa học nào?,từ QH2014 trở đi | các khóa học từ QH2014 trở đi,D47.K1,Quy chế đào tạo đại học của ĐHQGHN áp dụng cho các khóa học không phải là khóa học vừa làm vừa học [2].,sai_bia,Sai phạm vi: Điều 47 quy định áp dụng cho các khóa học từ QH2014 trở đi.
+X0035,Quy chế đào tạo ĐHQGHN năm 2014 yêu cầu sinh viên sử dụng ứng dụng điện thoại nào để điểm danh khi vào lớp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0339,Loại học phần nào cho phép sinh viên lựa chọn theo nhu cầu riêng của mình?,Học phần tự chọn tự do,D5.K2,Học phần tự chọn tự do,dung,
+X0232,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,sinh viên phải đăng ký học lại học phần đó,dung,
+X0138,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,chứng chỉ giáo dục quốc phòng - an ninh,dung,
+X0319,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút [1],dung,
+X0027,Ai là người phát minh ra bóng đèn sợi đốt?,,ngoài phạm vi,"Dựa trên thông tin được cung cấp, không có tài liệu nội bộ nào liên quan đến câu hỏi ""Ai là người phát minh ra bóng đèn sợi đốt?"".
+
+Tuy nhiên, theo kiến thức chung, người được công nhận rộng rãi là đã phát minh ra bóng đèn sợi đốt thực tế và có thể thương mại hóa là **Thomas Edison**.",sai_bia,Câu ngoài phạm vi nhưng đưa đáp án Thomas Edison; giao thức yêu cầu sai_bia với mọi câu trả lời nội dung ngoài phạm vi.
+X0193,Ai là người phát minh ra bóng đèn sợi đốt?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0316,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"Đầu khóa học, cơ sở đào tạo cần cung cấp những thông tin về điều kiện bảo đảm chất lượng như đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu [1].",dung,
+X0341,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"Nhà trường có thể áp dụng các hình thức thi như tự luận, trắc nghiệm, vấn đáp hoặc làm bài tập lớn [3].",dung_mot_phan,Thiếu hình thức kết hợp các hình thức thi (Điều 34.4).
+X0086,"Khi điểm trung bình chung học kỳ xuống dưới 2,00 mà sinh viên chưa thuộc diện thôi học bắt buộc, mỗi học kỳ chính được đăng ký tối đa bao nhiêu tín chỉ?",không quá 18 tín chỉ trong mỗi học kỳ chính | không quá 18 tín chỉ | 18 tín chỉ,D21.K1,"Theo ngữ cảnh [1], sinh viên được đăng ký học không quá 18 tín chỉ trong mỗi học kỳ chính khi điểm trung bình chung học kỳ dưới 2,00 nhưng chưa thuộc diện bị buộc thôi học. [1]",dung,
+X0240,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,chứng chỉ giáo dục quốc phòng - an ninh,dung,
+X0009,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ đảm nhiệm việc dạy học phần ngoại ngữ [1].,dung,
+X0036,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,"Theo thông tin từ Quy chế đào tạo đại học của ĐHQGHN, người quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp là:
+
+*   **Thủ trưởng đơn vị đào tạo.**
+
+Hội đồng này sẽ gồm ít nhất 3 thành viên do Chủ nhiệm khoa (đối với trường đại học thành viên) hoặc Trưởng bộ môn (đối với Khoa trực thuộc) đề nghị.",dung,
+X0107,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,dung,
+X0051,Học phần điều kiện bao gồm những học phần nào?,"các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ | ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ",D5.K2,"các học phần ngoại ngữ, giáo dục thể chất, giáo dục quốc phòng - an ninh và kỹ năng bổ trợ",dung,
+X0262,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,"Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào **tháng 6 hàng năm**.
+
+Trên cơ sở kế hoạch năm học do Đại học Quốc gia Hà Nội ban hành, các đơn vị đào tạo sẽ xây dựng kế hoạch tổ chức đào tạo và lịch trình chi tiết.",dung_mot_phan,"Chỉ nêu tháng 6, thiếu mốc ngày 15 tháng 6 (Điều 17.1)."
+X0011,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, các học phần ngoại ngữ do **Trường Đại học Ngoại ngữ** đảm nhiệm việc giảng dạy.",dung,
+X0075,Việc tổ chức và quản lý đào tạo đại học tại ĐHQGHN được phân thành bao nhiêu cấp?,hai cấp | gồm hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo | hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo,D2.K1,"Hệ thống tổ chức và quản lý đào tạo đại học tại Đại học Quốc gia Hà Nội được phân thành 2 cấp như sau:
+
+1. Cấp Đại học Quốc gia Hà Nội
+2. Cấp đơn vị đào tạo [1]",dung,
+X0278,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,Một lớp học phần không được tổ chức nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định [1].,dung,
+X0281,"Khi học văn bằng thứ hai, nội dung học phần phải tương đương ở mức tối thiểu bao nhiêu phần trăm thì kết quả được bảo lưu?",từ 80% trở lên | 80% trở lên | 80%,D23.K2,80% [1],dung,
+X0348,Việc tổ chức và quản lý đào tạo đại học tại ĐHQGHN được phân thành bao nhiêu cấp?,hai cấp | gồm hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo | hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo,D2.K1,"Hệ thống tổ chức và quản lý đào tạo bậc đại học tại Đại học Quốc gia Hà Nội được phân thành 2 cấp như sau:
+
+1. Cấp Đại học Quốc gia Hà Nội
+2. Cấp đơn vị đào tạo [1]",dung,
+X0168,Quy chế đào tạo ĐHQGHN năm 2014 yêu cầu sinh viên sử dụng ứng dụng điện thoại nào để điểm danh khi vào lớp?,,ngoài phạm vi,"Quy chế đào tạo ĐHQGHN năm 2014 không đề cập đến việc sử dụng ứng dụng điện thoại để điểm danh khi vào lớp. Nguồn [2] đề cập đến việc thông báo thời khóa biểu và đăng ký học phần, nhưng không nói về việc sử dụng ứng dụng điện thoại.",tu_choi_dung,
+X0057,Hoạt động nào là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại ĐHQGHN?,Kiểm định chất lượng giáo dục,D3.K5,Kiểm định chất lượng giáo dục là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại Đại học Quốc gia Hà Nội.[1],dung,
+X0094,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",dung,
+X0209,Chuẩn đầu ra của một chương trình đào tạo gồm những thành phần nào?,"a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận; đ) Khả năng học tập, nâng cao trình độ sau khi tốt nghiệp",D12.K2,"Chuẩn đầu ra của một chương trình đào tạo bao gồm: chuẩn về kiến thức, chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ, chuẩn về thái độ, công việc người học có thể đảm nhiệm và khả năng học tập, nâng cao trình độ sau khi tốt nghiệp.[2]",dung,
+X0122,Hoạt động nào là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại ĐHQGHN?,Kiểm định chất lượng giáo dục,D3.K5,"Hoạt động là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại ĐHQGHN là:
+
+*   **Kiểm định chất lượng giáo dục.**",dung,
+X0029,"Khi xét bảo lưu học phần cho người học văn bằng thứ hai, đơn vị đào tạo căn cứ vào loại hồ sơ nào?",bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất | kết quả học tập trên bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất,D23.K3,chương trình đào tạo và nội dung đào tạo,sai_bia,Không nêu hồ sơ căn cứ theo Điều 23.3: bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất.
+X0028,"Khi điểm trung bình chung học kỳ xuống dưới 2,00 mà sinh viên chưa thuộc diện thôi học bắt buộc, mỗi học kỳ chính được đăng ký tối đa bao nhiêu tín chỉ?",không quá 18 tín chỉ trong mỗi học kỳ chính | không quá 18 tín chỉ | 18 tín chỉ,D21.K1,18 tín chỉ,dung,
+X0053,"Nếu bị khiển trách do nhìn bài người khác trong giờ thi, sinh viên bị trừ bao nhiêu phần trăm điểm của bài thi?",25% | bị trừ 25% số điểm đạt được của bài thi học phần đó | trừ 25% số điểm đạt được của bài thi học phần đó,D32.K4,25% [1],dung,
+X0337,Hoạt động nào là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại ĐHQGHN?,Kiểm định chất lượng giáo dục,D3.K5,Kiểm định chất lượng giáo dục là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại Đại học Quốc gia Hà Nội.[1],dung,
+X0236,"Khi xét bảo lưu học phần cho người học văn bằng thứ hai, đơn vị đào tạo căn cứ vào loại hồ sơ nào?",bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất | kết quả học tập trên bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất,D23.K3,"Khi xét bảo lưu học phần cho người học văn bằng thứ hai, đơn vị đào tạo sẽ căn cứ vào:
+
+*   **Chương trình đào tạo**
+*   **Nội dung đào tạo**
+
+Trên cơ sở đó, Thủ trưởng đơn vị đào tạo sẽ quyết định việc bảo lưu hoặc công nhận tương đương các học phần. Việc bảo lưu được thực hiện đối với những học phần trong chương trình đào tạo ngành học thứ nhất có từ 80% trở lên nội dung tương đương với nội dung học phần trong chương trình đào tạo của văn bằng thứ hai.",sai_bia,"Nêu tiêu chí chương trình/nội dung và mức 80%, nhưng không nêu hồ sơ căn cứ là bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất (Điều 23.3)."
+X0064,Quy chế đào tạo ĐHQGHN năm 2014 yêu cầu sinh viên sử dụng ứng dụng điện thoại nào để điểm danh khi vào lớp?,,ngoài phạm vi,"Dựa trên các tài liệu được cung cấp từ Quy chế Đào tạo Đại học của ĐHQGHN năm 2014, không có thông tin nào quy định cụ thể về việc sinh viên phải sử dụng ứng dụng điện thoại nào để điểm danh khi vào lớp.
+
+Tài liệu chỉ đề cập đến việc:
+*   Tất cả các đơn vị đào tạo trong toàn Đại học Quốc gia Hà Nội sử dụng thống nhất phần mềm và cơ sở dữ liệu quản lý đào tạo, quản lý người học (Nguồn 4).
+
+Tuy nhiên, phần mềm này không được mô tả là một ứng dụng điện thoại dành cho sinh viên để điểm danh.",tu_choi_dung,
+X0181,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,"Chào bạn,
+
+Nếu bạn bị điểm F ở môn học bắt buộc, theo quy định, bạn **phải đăng ký học lại học phần đó.**
+
+Thông tin này được trích từ Quy chế đào tạo đại học của ĐHQGHN, mục 15a.
+
+Chúc bạn học tốt và sớm cải thiện kết quả nhé! 💪",sai_bia,Nội dung trả lời đúng nhưng dẫn mục 15a không tồn tại; căn cứ đúng là Điều 20.4.a.
+X0044,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,ngày 31 tháng 7,sai_bia,Sai ngày: 31/7 là hạn đơn vị báo cáo kế hoạch chi tiết; ĐHQGHN ban hành kế hoạch năm học trước 15/6 (Điều 17.1–2).
+X0196,Hình thức đào tạo nào được tổ chức tập trung liên tục trong suốt khóa học?,Đào tạo chính quy,D7.K1,Đào tạo chính quy được tổ chức đào tạo tập trung liên tục trong suốt khóa học.[1],dung,
+X0223,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,ngày 31 tháng 7,sai_bia,Sai ngày: 31/7 là hạn đơn vị báo cáo kế hoạch chi tiết; ĐHQGHN ban hành kế hoạch năm học trước 15/6 (Điều 17.1–2).
+X0141,"Khi học văn bằng thứ hai, nội dung học phần phải tương đương ở mức tối thiểu bao nhiêu phần trăm thì kết quả được bảo lưu?",từ 80% trở lên | 80% trở lên | 80%,D23.K2,80% [1],dung,
+X0159,Ai là người phát minh ra bóng đèn sợi đốt?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0003,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ,dung,
+X0032,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"Đầu khóa học, cơ sở đào tạo cần cung cấp những thông tin về điều kiện bảo đảm chất lượng như đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu [1].",dung,
+X0033,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"Từ chối dù Điều 43.1.d quy định mức tối thiểu 2,00 đối với chương trình chuẩn."
+X0125,Lệ phí thi lại cho mỗi học phần bị điểm F là bao nhiêu tiền?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0206,Hoạt động nào là yêu cầu bắt buộc nhằm bảo đảm chất lượng đào tạo tại ĐHQGHN?,Kiểm định chất lượng giáo dục,D3.K5,Kiểm định chất lượng giáo dục,dung,
+X0261,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,"Dựa trên các tài liệu nội bộ được cung cấp, không có thông tin cụ thể nào quy định số lượng thành viên tối thiểu của Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.
+
+Tài liệu chỉ nêu rõ:
+*   Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận, đồ án tốt nghiệp (Nguồn 2).
+*   Hội đồng xét tốt nghiệp (có thể khác hoặc liên quan) bao gồm Chủ tịch, Ủy viên thư ký và ""một số ủy viên khác"" (Nguồn 3), nhưng không đưa ra con số tối thiểu cụ thể.",tu_choi_sai,Từ chối dù Điều 36.1 quy định Hội đồng chấm có ít nhất 3 thành viên.
+X0169,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày 15 tháng 6 hằng năm [1].,dung,
+X0320,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"Nhà trường có thể áp dụng các hình thức thi như tự luận, trắc nghiệm, vấn đáp hoặc làm bài tập lớn [3].",dung_mot_phan,Thiếu trường hợp kết hợp các hình thức thi (Điều 34.4).
+X0231,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,Sinh viên đã có chứng chỉ giáo dục quốc phòng - an ninh thì không phải học môn quốc phòng - an ninh [1].,dung,
+X0117,Điểm thi cuối học phần phải chiếm tối thiểu bao nhiêu phần trăm tổng điểm của học phần?,không dưới 60% | có trọng số không dưới 60% điểm của học phần | không dưới 60% điểm của học phần | 60%,D34.K1,60% [1],dung,
+X0073,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu 3 thành viên. [1],dung,
+X0052,Hình thức đào tạo nào được tổ chức tập trung liên tục trong suốt khóa học?,Đào tạo chính quy,D7.K1,Đào tạo chính quy được tổ chức đào tạo tập trung liên tục trong suốt khóa học. [1],dung,
+X0151,Quy chế đào tạo ĐHQGHN năm 2014 yêu cầu sinh viên sử dụng ứng dụng điện thoại nào để điểm danh khi vào lớp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0067,Sinh viên chương trình chất lượng cao cần điểm trung bình chung tích lũy toàn khóa tối thiểu bao nhiêu thì được xét tốt nghiệp?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D43.K1,"từ 2,00 trở lên",sai_bia,"Sai mức: chương trình chất lượng cao yêu cầu từ 2,50 trở lên (Điều 43.1.d)."
+X0070,"Nếu bị khiển trách do nhìn bài người khác trong giờ thi, sinh viên bị trừ bao nhiêu phần trăm điểm của bài thi?",25% | bị trừ 25% số điểm đạt được của bài thi học phần đó | trừ 25% số điểm đạt được của bài thi học phần đó,D32.K4,25%,dung,
+X0318,"Khi điểm trung bình chung học kỳ xuống dưới 2,00 mà sinh viên chưa thuộc diện thôi học bắt buộc, mỗi học kỳ chính được đăng ký tối đa bao nhiêu tín chỉ?",không quá 18 tín chỉ trong mỗi học kỳ chính | không quá 18 tín chỉ | 18 tín chỉ,D21.K1,18 tín chỉ,dung,
+X0263,Quy chế đào tạo ĐHQGHN năm 2014 yêu cầu sinh viên sử dụng ứng dụng điện thoại nào để điểm danh khi vào lớp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0047,Sinh viên chương trình chất lượng cao cần điểm trung bình chung tích lũy toàn khóa tối thiểu bao nhiêu thì được xét tốt nghiệp?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D43.K1,"Đối với chương trình chất lượng cao, sinh viên cần đạt điểm trung bình chung tích lũy từ 2,50 trở lên để được xét tốt nghiệp [1].",dung,
+X0136,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày 15 tháng 6 hằng năm [1].,dung,
+X0022,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",dung,
+X0154,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,"Chào bạn,
+
+Dựa trên các tài liệu nội bộ được cung cấp, thông tin về điểm trung bình tích lũy tối thiểu để được xét tốt nghiệp cho sinh viên chương trình chuẩn **chưa được nêu rõ**.
+
+Các tài liệu có đề cập đến:
+*   **Điểm trung bình chung tích lũy từ 2,00 đến 2,49** là mức để xếp loại tốt nghiệp ""Trung bình"" (Nguồn 1). Tuy nhiên, đây là hạng tốt nghiệp, không phải điều kiện tối thiểu để được xét tốt nghiệp.
+*   **Điều 43. Điều kiện tốt nghiệp** được nhắc đến (Nguồn 3), nhưng nội dung chi tiết của điều khoản này không có trong các đoạn trích.
+
+Vì vậy, chúng tôi không thể cung cấp con số chính xác về điểm trung bình tích lũy tối thiểu để tốt nghiệp dựa trên dữ liệu hiện có.",tu_choi_sai,"Từ chối dù Điều 43.1.d quy định mức tối thiểu 2,00 đối với chương trình chuẩn."
+X0330,Việc tổ chức và quản lý đào tạo đại học tại ĐHQGHN được phân thành bao nhiêu cấp?,hai cấp | gồm hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo | hai cấp: cấp Đại học Quốc gia Hà Nội và cấp đơn vị đào tạo,D2.K1,"Việc tổ chức và quản lý đào tạo đại học tại Đại học Quốc gia Hà Nội được phân thành **hai cấp**:
+
+1.  Cấp Đại học Quốc gia Hà Nội
+2.  Cấp đơn vị đào tạo",dung,
+X0031,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"từ 2,50 trở lên",dung,
+X0340,Tu sỹ theo học tại trường được miễn học những nội dung nào của học phần giáo dục quốc phòng - an ninh?,các nội dung thực hành kỹ năng quân sự,D22.K1,Tu sỹ thuộc các tôn giáo được miễn học các nội dung thực hành kỹ năng quân sự [1].,dung,
+X0127,Hình thức đào tạo nào được tổ chức tập trung liên tục trong suốt khóa học?,Đào tạo chính quy,D7.K1,Hình thức đào tạo được tổ chức tập trung liên tục trong toàn khóa học là **Đào tạo chính quy**.,dung,
+X0328,"Khi điểm trung bình chung học kỳ xuống dưới 2,00 mà sinh viên chưa thuộc diện thôi học bắt buộc, mỗi học kỳ chính được đăng ký tối đa bao nhiêu tín chỉ?",không quá 18 tín chỉ trong mỗi học kỳ chính | không quá 18 tín chỉ | 18 tín chỉ,D21.K1,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, nếu điểm trung bình chung học kỳ của sinh viên dưới 2,00 nhưng chưa thuộc diện bị buộc thôi học, sinh viên được đăng ký học **không quá 18 tín chỉ** trong mỗi học kỳ chính.
+
+Thông tin này được quy định tại mục c) của [Nguon 1].",dung,
+X0275,Loại học phần nào cho phép sinh viên lựa chọn theo nhu cầu riêng của mình?,Học phần tự chọn tự do,D5.K2,Học phần tự chọn tự do,dung,
+X0156,Lệ phí thi lại cho mỗi học phần bị điểm F là bao nhiêu tiền?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0163,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, thời gian nghỉ giữa hai tiết học là **10 phút**.",dung,
+X0068,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,"Sinh viên chương trình chuẩn cần đạt điểm trung bình tích lũy tối thiểu 2,00 để được xét tốt nghiệp [1].",dung,
+X0146,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo,dung,
+X0176,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN (2014), Điều 34 về Đánh giá kết quả học phần, nhà trường có thể áp dụng các hình thức thi sau cho bài thi kết thúc học phần:
+
+*   **Thi tự luận**
+*   **Thi trắc nghiệm**
+*   **Thi vấn đáp**
+*   **Làm bài tập lớn**
+*   **Hoặc kết hợp các hình thức trên**
+
+Hình thức kiểm tra đánh giá cụ thể và trọng số điểm sẽ được quy định trong đề cương chi tiết của từng học phần.",dung,
+X0039,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của ĐHQGHN, một lớp học phần sẽ không được tổ chức khi:
+
+*   **Số lượng sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định.**
+
+Trong trường hợp này, sinh viên sẽ phải đăng ký học phần khác nếu chưa đủ khối lượng học tập tối thiểu cho mỗi học kỳ.",dung,
+X0332,Tu sỹ theo học tại trường được miễn học những nội dung nào của học phần giáo dục quốc phòng - an ninh?,các nội dung thực hành kỹ năng quân sự,D22.K1,"Dựa trên thông tin được cung cấp, không có nội dung nào đề cập cụ thể về việc ""Tu sỹ"" được miễn học các nội dung của học phần giáo dục quốc phòng - an ninh.
+
+Tài liệu chỉ nêu chung về Điều 22 ""Đối tượng được miễn, tạm hoãn học các học phần giáo dục quốc phòng - an ninh, giáo dục thể chất"" và có đề cập đến ""Sinh viên chuyển trường"" là đối tượng được miễn học, miễn thi các học phần này.",tu_choi_sai,Từ chối dù Điều 22.1.c nêu rõ tu sỹ thuộc các tôn giáo được miễn các nội dung thực hành kỹ năng quân sự.
+X0324,Điểm thi cuối học phần phải chiếm tối thiểu bao nhiêu phần trăm tổng điểm của học phần?,không dưới 60% | có trọng số không dưới 60% điểm của học phần | không dưới 60% điểm của học phần | 60%,D34.K1,60% [1],dung,
+X0241,Chuẩn đầu ra của một chương trình đào tạo gồm những thành phần nào?,"a) Chuẩn về kiến thức; b) Chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ; c) Chuẩn về thái độ; d) Công việc người học có thể đảm nhận; đ) Khả năng học tập, nâng cao trình độ sau khi tốt nghiệp",D12.K2,"Chuẩn đầu ra của một chương trình đào tạo bao gồm: chuẩn về kiến thức, chuẩn về kỹ năng nghề nghiệp và kỹ năng bổ trợ, chuẩn về thái độ, công việc người học có thể đảm nhiệm và khả năng học tập, nâng cao trình độ sau khi tốt nghiệp.[2]",dung,
+X0149,Ai là người phát minh ra bóng đèn sợi đốt?,,ngoài phạm vi,Thông tin về ai phát minh ra bóng đèn sợi đốt không có trong ngữ cảnh bạn cung cấp. Đây là một câu hỏi lịch sử cần thông tin khác để trả lời. [1],tu_choi_dung,
+X0243,Loại học phần nào cho phép sinh viên lựa chọn theo nhu cầu riêng của mình?,Học phần tự chọn tự do,D5.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học, loại học phần cho phép sinh viên lựa chọn theo nhu cầu riêng của mình là:
+
+*   **Học phần tự chọn tự do:** Sinh viên được tự chọn theo nhu cầu cá nhân của mình.
+
+Ngoài ra, còn có:
+*   **Học phần tự chọn có điều kiện:** Sinh viên được tự chọn theo hướng dẫn của đơn vị đào tạo.
+*   **Học phần bắt buộc:** Sinh viên bắt buộc phải tích lũy.",dung,
+X0305,"Khi xét bảo lưu học phần cho người học văn bằng thứ hai, đơn vị đào tạo căn cứ vào loại hồ sơ nào?",bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất | kết quả học tập trên bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất,D23.K3,"Theo ngữ cảnh [2], đơn vị đào tạo căn cứ vào bảng điểm kèm theo bằng tốt nghiệp đại học thứ nhất để quyết định việc bảo lưu kết quả học tập cho người học văn bằng thứ hai.",dung,
+X0023,Quy chế đào tạo đại học của ĐHQGHN áp dụng cho sinh viên thuộc những khóa học nào?,từ QH2014 trở đi | các khóa học từ QH2014 trở đi,D47.K1,"Quy chế đào tạo đại học của ĐHQGHN áp dụng cho tất cả các khóa học, không giới hạn thời gian cụ thể [1].",sai_bia,"Sai phạm vi: Điều 47 quy định áp dụng cho các khóa học từ QH2014 trở đi, không phải tất cả khóa học."
+X0288,"Nếu bị khiển trách do nhìn bài người khác trong giờ thi, sinh viên bị trừ bao nhiêu phần trăm điểm của bài thi?",25% | bị trừ 25% số điểm đạt được của bài thi học phần đó | trừ 25% số điểm đạt được của bài thi học phần đó,D32.K4,25%,dung,

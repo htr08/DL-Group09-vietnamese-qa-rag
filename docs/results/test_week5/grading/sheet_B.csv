@@ -1,0 +1,285 @@
+﻿code,question,gold_answers,source,answer,label,note
+X0056,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"Điểm trung bình chung tích lũy thấp hơn 1,20 so với điểm tối thiểu là 1,20, nên sinh viên sẽ bị cảnh báo học vụ [1].",dung,
+X0308,"Điểm học phần đạt 7,5 được quy thành điểm chữ nào?","7,0 – 7,9 tương ứng với B | B | tương ứng với B",D38.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"Cau hoi trong pham vi D38.K2; bang diem ghi 7,0-7,9 tuong ung B."
+X0081,Bài thi cuối kỳ đã chấm xong thì đơn vị đào tạo phải lưu trữ tối thiểu bao lâu?,ít nhất hai năm kể từ ngày thi | ít nhất hai năm,D35.K8,Đơn vị đào tạo phải lưu trữ bài thi cuối kỳ đã chấm xong tối thiểu 2 năm kể từ ngày thi [1].,dung,
+X0228,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với những chủ thể nào?,các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội,D1.K2,áp dụng cho các khóa học từ QH2014 trở đi,dung_mot_phan,Thong tin ve khoa hoc QH2014 la dung nhung khong tra loi cac chu the ap dung theo D1.K2.
+X0277,"Điểm học phần đạt 7,5 được quy thành điểm chữ nào?","7,0 – 7,9 tương ứng với B | B | tương ứng với B",D38.K2,"Dựa trên các tài liệu được cung cấp, thông tin về việc quy đổi điểm học phần từ thang điểm số (ví dụ: 7.5) sang điểm chữ (A+, A, B+,...) không được nêu rõ.
+
+Các tài liệu có đề cập:
+*   **[Nguon 2]** cho biết ""Điểm học phần... sau đó được chuyển thành điểm chữ.""
+*   **[Nguon 4]** liệt kê các mức điểm chữ được áp dụng: A+, A, B+, B, C+, C, D+, D, F.
+*   **[Nguon 1]** chỉ cung cấp quy đổi từ điểm chữ sang điểm số theo thang 4.0 (ví dụ: A+ tương ứng với 4,0) để tính điểm trung bình chung, không phải quy đổi ngược lại từ điểm số thang 10 sang điểm chữ.
+
+Do đó, với dữ liệu hiện có, không thể xác định điểm học phần 7.5 sẽ được quy thành điểm chữ nào.",tu_choi_sai,"Cau hoi trong pham vi D38.K2; bang diem ghi 7,0-7,9 tuong ung B."
+X0201,Mỗi giờ tín chỉ lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất bao nhiêu tiết?,ít nhất 2 tiết chuẩn bị cá nhân | ít nhất 2 tiết | 2 tiết,D4.K3,"Chào bạn,
+
+Dựa trên thông tin từ Quy chế đào tạo đại học của ĐHQGHN, mỗi giờ tín chỉ lý thuyết đòi hỏi sinh viên phải dành ít nhất **2 tiết** để chuẩn bị cá nhân.
+
+Thông tin này được trích từ [Nguon 1: dhqghn_quy_che_dao_tao_dai_hoc_2014 > 2].",dung,
+X0349,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo,dung,
+X0161,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"dưới 1,20",dung,
+X0033,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"D43.K1 quy dinh diem tich luy chuong trinh chuan tu 2,00 tro len; tu choi sai."
+X0179,Bài thi cuối kỳ đã chấm xong thì đơn vị đào tạo phải lưu trữ tối thiểu bao lâu?,ít nhất hai năm kể từ ngày thi | ít nhất hai năm,D35.K8,Đơn vị đào tạo phải lưu trữ bài thi cuối kỳ đã chấm xong tối thiểu 2 năm kể từ ngày thi [1].,dung,
+X0227,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,một tháng sau khi kết thúc năm học [1],dung,
+X0157,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,hai học kỳ chính và một học kỳ phụ,dung,
+X0198,Một tiết học trong đơn vị đào tạo kéo dài bao nhiêu phút?,50 phút,D18,50 phút,dung,
+X0260,Mỗi giờ tín chỉ lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất bao nhiêu tiết?,ít nhất 2 tiết chuẩn bị cá nhân | ít nhất 2 tiết | 2 tiết,D4.K3,2 tiết chuẩn bị cá nhân,dung,
+X0132,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Theo ngữ cảnh [1], một giờ tín chỉ thực hành tương đương với 2-3 tiết thực hành, thí nghiệm hoặc thảo luận.",dung,
+X0294,Bài thi cuối kỳ đã chấm xong thì đơn vị đào tạo phải lưu trữ tối thiểu bao lâu?,ít nhất hai năm kể từ ngày thi | ít nhất hai năm,D35.K8,hai năm,dung,
+X0010,Bài thi cuối kỳ đã chấm xong thì đơn vị đào tạo phải lưu trữ tối thiểu bao lâu?,ít nhất hai năm kể từ ngày thi | ít nhất hai năm,D35.K8,"Dựa trên các tài liệu nội bộ được cung cấp ([Nguon 1] đến [Nguon 5]), không có thông tin cụ thể nào quy định về thời gian tối thiểu mà đơn vị đào tạo phải lưu trữ bài thi cuối kỳ sau khi đã chấm xong.
+
+Tuy nhiên, theo thông lệ chung trong các cơ sở giáo dục, thời gian lưu trữ bài thi thường được quy định trong quy chế nội bộ của từng đơn vị hoặc theo hướng dẫn của Bộ Giáo dục và Đào tạo. Mục đích là để phục vụ cho các công tác như phúc khảo, kiểm tra, hoặc lưu trữ hồ sơ học tập. Thời gian này có thể dao động tùy theo quy định cụ thể của từng trường.",tu_choi_sai,D35.K8 co quy dinh it nhat 2 nam; cau tra loi tu choi va them thong tin thong le khong co can cu.
+X0270,Quy chế đào tạo ĐHQGHN năm 2014 đặt mức SAT tối thiểu bao nhiêu để sinh viên được miễn tất cả bài thi cuối học phần?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0192,"Trong trường hợp đặc biệt, ai quyết định cho phép mở ngành học mới trùng với ngành do đơn vị đào tạo khác đang phụ trách?",Giám đốc Đại học Quốc gia Hà Nội,D11.K3,Giám đốc Đại học Quốc gia Hà Nội quyết định [1].,dung,
+X0154,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,"Chào bạn,
+
+Dựa trên các tài liệu nội bộ được cung cấp, thông tin về điểm trung bình tích lũy tối thiểu để được xét tốt nghiệp cho sinh viên chương trình chuẩn **chưa được nêu rõ**.
+
+Các tài liệu có đề cập đến:
+*   **Điểm trung bình chung tích lũy từ 2,00 đến 2,49** là mức để xếp loại tốt nghiệp ""Trung bình"" (Nguồn 1). Tuy nhiên, đây là hạng tốt nghiệp, không phải điều kiện tối thiểu để được xét tốt nghiệp.
+*   **Điều 43. Điều kiện tốt nghiệp** được nhắc đến (Nguồn 3), nhưng nội dung chi tiết của điều khoản này không có trong các đoạn trích.
+
+Vì vậy, chúng tôi không thể cung cấp con số chính xác về điểm trung bình tích lũy tối thiểu để tốt nghiệp dựa trên dữ liệu hiện có.",tu_choi_sai,"D43.K1 quy dinh diem tich luy chuong trinh chuan tu 2,00 tro len; tu choi sai."
+X0210,"Một học kỳ chính có bao nhiêu tuần dành cho học tập, chưa tính thời gian thi?",15 tuần học | 15 tuần | 15,D15,15 tuần học và từ 3 đến 4 tuần thi,dung,
+X0173,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,"Chào bạn,
+
+Dựa trên các tài liệu nội bộ được cung cấp, chúng tôi không tìm thấy thông tin cụ thể về số giờ hoạt động tình nguyện tối thiểu mà sinh viên phải hoàn thành để đủ điều kiện nhận bằng tốt nghiệp.
+
+Các điều kiện tốt nghiệp được đề cập trong tài liệu chủ yếu liên quan đến việc hoàn thành chương trình đào tạo trong thời gian tối đa của khóa học.
+
+Để có thông tin chính xác nhất về quy định này, bạn vui lòng liên hệ trực tiếp với phòng Đào tạo hoặc phòng Công tác Sinh viên của trường nhé!",tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0089,Bài thi cuối kỳ đã chấm xong thì đơn vị đào tạo phải lưu trữ tối thiểu bao lâu?,ít nhất hai năm kể từ ngày thi | ít nhất hai năm,D35.K8,hai năm,dung,
+X0215,Một tiết học trong đơn vị đào tạo kéo dài bao nhiêu phút?,50 phút,D18,50 phút,dung,
+X0049,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với những chủ thể nào?,các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội,D1.K2,các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội,dung,
+X0101,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá bao nhiêu tín chỉ?",quá 24 tín chỉ | 24 tín chỉ | đã quá 24 tín chỉ,D41.K1,24 tín chỉ,dung,
+X0231,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,Sinh viên đã có chứng chỉ giáo dục quốc phòng - an ninh thì không phải học môn quốc phòng - an ninh [1].,dung,
+X0323,"Trong học kỳ chính không phải học kỳ cuối khóa, sinh viên chương trình tài năng phải đăng ký tối thiểu bao nhiêu tín chỉ?",18 tín chỉ | Tối thiểu 18 tín chỉ,D20.K1,Sinh viên chương trình tài năng phải đăng ký tối thiểu 18 tín chỉ trong mỗi học kỳ chính [1].,dung,
+X0238,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc mấy?,Bậc 5,D12.K3,"Dựa trên thông tin được cung cấp:
+
+Đối với các chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng, Quy chế này **không quy định** chuẩn đầu ra về trình độ ngoại ngữ.
+
+*(Nguồn: dhqghn_quy_che_dao_tao_dai_hoc_2014, mục d) Quy chế này không quy định chuẩn đầu ra về trình độ ngoại ngữ đối với các chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng.)*",tu_choi_sai,Nham chuong trinh lien ket quoc te voi chuong trinh chuan quoc te; D12.K3 quy dinh bac 5.
+X0299,Học lực loại giỏi ứng với điểm trung bình chung học kỳ trong khoảng nào?,"từ 3,20 đến 3,59 | 3,20 đến 3,59",D42.K2,"Giỏi ứng với điểm trung bình chung học kỳ từ 3,20 đến 3,59 [1].",dung,
+X0180,"Đối với chương trình đào tạo chuẩn, sinh viên tích lũy dưới bao nhiêu tín chỉ thì xếp năm thứ nhất?",Dưới 35 tín chỉ | 35 tín chỉ | dưới 35 tín chỉ đối với chương trình đào tạo chuẩn,D16.K2,Dưới 35 tín chỉ [1].,dung,
+X0298,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D4.K2 quy dinh mot tin chi tuong ung 15 gio tin chi; tu choi sai.
+X0244,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D4.K3 neu gio tin chi thuc hanh tuong duong 2-3 tiet; tu choi sai.
+X0320,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"Nhà trường có thể áp dụng các hình thức thi như tự luận, trắc nghiệm, vấn đáp hoặc làm bài tập lớn [3].",dung_mot_phan,Thieu y cac hinh thuc thi co the ket hop voi nhau theo D34.K4.
+X0204,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,"Dựa trên các tài liệu nội bộ được cung cấp, không có thông tin cụ thể nào về mức phí bảo hiểm y tế bắt buộc mà sinh viên phải đóng mỗi năm.
+
+Để biết chính xác mức phí này, bạn vui lòng tham khảo các thông báo chính thức từ trường học hoặc quy định hiện hành của cơ quan Bảo hiểm xã hội.",tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0287,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0034,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá bao nhiêu tín chỉ?",quá 24 tín chỉ | 24 tín chỉ | đã quá 24 tín chỉ,D41.K1,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN năm 2014, nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là:
+
+*   **Tổng số tín chỉ của các học phần bị điểm F còn tồn đọng tính từ đầu khóa học đến thời điểm xét đã quá 24 tín chỉ.**
+
+Lưu ý rằng, tùy theo đặc điểm của từng đơn vị đào tạo, Thủ trưởng đơn vị có thể quy định áp dụng một hoặc hai trong ba điều kiện (trong đó có điều kiện về tín chỉ F) để cảnh báo kết quả học tập.",dung,
+X0205,"Trong trường hợp đặc biệt, ai quyết định cho phép mở ngành học mới trùng với ngành do đơn vị đào tạo khác đang phụ trách?",Giám đốc Đại học Quốc gia Hà Nội,D11.K3,Giám đốc Đại học Quốc gia Hà Nội,dung,
+X0271,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc mấy?,Bậc 5,D12.K3,Bậc 5,dung,
+X0138,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,chứng chỉ giáo dục quốc phòng - an ninh,dung,
+X0116,Học lực loại giỏi ứng với điểm trung bình chung học kỳ trong khoảng nào?,"từ 3,20 đến 3,59 | 3,20 đến 3,59",D42.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, học lực loại Giỏi ứng với điểm trung bình chung học kỳ trong khoảng:
+
+*   **Giỏi:** Điểm trung bình chung học kỳ từ **3,20 đến 3,59**",dung,
+X0249,Một tiết học trong đơn vị đào tạo kéo dài bao nhiêu phút?,50 phút,D18,50 phút [1],dung,
+X0248,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý nào?,ở trong và ngoài nước | trong và ngoài nước,D30.K2,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý ở trong và ngoài nước [1].,dung,
+X0074,Quyết định buộc thôi học đã ban hành thì nhà trường phải báo cho chính quyền nơi sinh viên thường trú chậm nhất sau bao lâu?,Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học | Chậm nhất là 1 tháng | 1 tháng,D41.K2,"Chào bạn,
+
+Theo quy định, chậm nhất là **1 tháng** sau khi sinh viên có quyết định buộc thôi học, đơn vị đào tạo phải thông báo trả về địa phương nơi sinh viên có hộ khẩu thường trú.
+
+Thông tin này được trích từ Quy chế đào tạo đại học của ĐHQGHN (Nguồn 1).",dung,
+X0008,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá bao nhiêu tín chỉ?",quá 24 tín chỉ | 24 tín chỉ | đã quá 24 tín chỉ,D41.K1,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá 24 tín chỉ [1].",dung,
+X0190,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"Chào bạn,
+
+Theo quy định về cảnh báo học vụ, sinh viên năm thứ nhất sẽ bị cảnh báo học vụ nếu:
+
+*   **Điểm trung bình chung tích lũy đạt dưới 1,20.**
+
+Thông tin này được trích từ Quy chế đào tạo đại học của ĐHQGHN.",dung,
+X0102,Quy chế đào tạo ĐHQGHN năm 2014 đặt mức SAT tối thiểu bao nhiêu để sinh viên được miễn tất cả bài thi cuối học phần?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0266,Học lực loại giỏi ứng với điểm trung bình chung học kỳ trong khoảng nào?,"từ 3,20 đến 3,59 | 3,20 đến 3,59",D42.K2,"Giỏi ứng với điểm trung bình chung học kỳ từ 3,20 đến 3,59 [1].",dung,
+X0077,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với những chủ thể nào?,các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội,D1.K2,"Dựa trên thông tin được cung cấp, Quy chế đào tạo đại học của ĐHQGHN có hiệu lực và áp dụng đối với:
+
+*   **Đào tạo bậc đại học tại Đại học Quốc gia Hà Nội.**
+
+Quy chế này quy định về chương trình đào tạo, tổ chức và quản lý đào tạo trong phạm vi này (theo Điều 1, Nguồn 3).",dung_mot_phan,Dung pham vi chung nhung thieu cac chu the cu the: don vi va ca nhan tham gia dao tao.
+X0123,"Đối với chương trình đào tạo chuẩn, sinh viên tích lũy dưới bao nhiêu tín chỉ thì xếp năm thứ nhất?",Dưới 35 tín chỉ | 35 tín chỉ | dưới 35 tín chỉ đối với chương trình đào tạo chuẩn,D16.K2,"Chào bạn,
+
+Dựa trên thông tin từ quy chế đào tạo, đối với chương trình đào tạo chuẩn, sinh viên tích lũy **dưới 35 tín chỉ** thì được xếp vào năm thứ nhất.
+
+*   **Năm thứ nhất (Chương trình đào tạo chuẩn):** Dưới 35 tín chỉ
+*   **Năm thứ hai (Chương trình đào tạo chuẩn):** Từ 35 - 70 tín chỉ
+*   **Năm thứ ba (Chương trình đào tạo chuẩn):** Từ 71 - 105 tín chỉ
+
+*(Thông tin được trích từ [Nguon 5: dhqghn_quy_che_dao_tao_dai_hoc_2014])*",dung,
+X0292,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Ngữ cảnh không đề cập đến yêu cầu về số giờ hoạt động tình nguyện nên không có thông tin để trả lời câu hỏi này. [1][2][3],tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0160,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc mấy?,Bậc 5,D12.K3,Bậc 5,dung,
+X0221,"Khóa luận, đồ án tốt nghiệp đại học có khối lượng kiến thức từ bao nhiêu tín chỉ?",từ 5 đến 10 tín chỉ | 5 đến 10 tín chỉ,D5.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, khóa luận hoặc đồ án tốt nghiệp có khối lượng kiến thức **từ 5 đến 10 tín chỉ**. Khối lượng cụ thể sẽ được quy định chi tiết trong chương trình đào tạo của từng ngành.",dung,
+X0186,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,"Dựa trên các tài liệu được cung cấp, không có thông tin trực tiếp quy định một tín chỉ tương ứng với bao nhiêu giờ tín chỉ.
+
+Tuy nhiên, tài liệu có đề cập đến:
+*   **Giờ tín chỉ lý thuyết:** Sinh viên phải dành ít nhất 2 tiết chuẩn bị cá nhân.
+*   **Một giờ tín chỉ thực hành:** Tương đương 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận; 3 - 6 tiết thực tập tại cơ sở; hoặc 3 - 4 tiết làm tiểu luận, bài tập lớn.",tu_choi_sai,D4.K2 quy dinh mot tin chi tuong ung 15 gio tin chi; tu choi sai.
+X0176,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN (2014), Điều 34 về Đánh giá kết quả học phần, nhà trường có thể áp dụng các hình thức thi sau cho bài thi kết thúc học phần:
+
+*   **Thi tự luận**
+*   **Thi trắc nghiệm**
+*   **Thi vấn đáp**
+*   **Làm bài tập lớn**
+*   **Hoặc kết hợp các hình thức trên**
+
+Hình thức kiểm tra đánh giá cụ thể và trọng số điểm sẽ được quy định trong đề cương chi tiết của từng học phần.",dung,
+X0013,"Trong học kỳ chính không phải học kỳ cuối khóa, sinh viên chương trình tài năng phải đăng ký tối thiểu bao nhiêu tín chỉ?",18 tín chỉ | Tối thiểu 18 tín chỉ,D20.K1,18 tín chỉ,dung,
+X0315,Một tiết học trong đơn vị đào tạo kéo dài bao nhiêu phút?,50 phút,D18,"Chào bạn,
+
+Theo quy định của đơn vị đào tạo, một tiết học kéo dài **50 phút**.",dung,
+X0224,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,Trong một năm đào tạo ở ĐHQGHN có hai học kỳ chính và một học kỳ phụ [12].,dung,
+X0214,"Khóa luận, đồ án tốt nghiệp đại học có khối lượng kiến thức từ bao nhiêu tín chỉ?",từ 5 đến 10 tín chỉ | 5 đến 10 tín chỉ,D5.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D5.K2 quy dinh khoi luong khoa luan/do an tu 5 den 10 tin chi; tu choi sai.
+X0346,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với những chủ thể nào?,các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội,D1.K2,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội [3].,dung,
+X0280,Quy chế đào tạo ĐHQGHN năm 2014 đặt mức SAT tối thiểu bao nhiêu để sinh viên được miễn tất cả bài thi cuối học phần?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0043,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,"Chương trình ngành chính - ngành phụ ngoài nội dung của ngành thứ nhất (120 tín chỉ), cần bổ sung thêm từ 15 đến 29 tín chỉ [1].",dung,
+X0109,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,từ 15 đến 29 tín chỉ,dung,
+X0296,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,một tháng,dung,
+X0165,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,3 thành viên,dung,
+X0016,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D4.K2 quy dinh mot tin chi tuong ung 15 gio tin chi; tu choi sai.
+X0018,Quyết định buộc thôi học đã ban hành thì nhà trường phải báo cho chính quyền nơi sinh viên thường trú chậm nhất sau bao lâu?,Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học | Chậm nhất là 1 tháng | 1 tháng,D41.K2,1 tháng,dung,
+X0041,"Đối với chương trình đào tạo chuẩn, sinh viên tích lũy dưới bao nhiêu tín chỉ thì xếp năm thứ nhất?",Dưới 35 tín chỉ | 35 tín chỉ | dưới 35 tín chỉ đối với chương trình đào tạo chuẩn,D16.K2,35 tín chỉ,dung,
+X0112,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý nào?,ở trong và ngoài nước | trong và ngoài nước,D30.K2,"Dựa trên thông tin được cung cấp, quy chế chỉ nêu rằng giảng viên của các chương trình đào tạo tài năng, chất lượng cao, chuẩn quốc tế ""Được ưu tiên tạo điều kiện thực tập, bồi dưỡng nâng cao trình độ"".
+
+Tuy nhiên, tài liệu **không đề cập cụ thể về phạm vi địa lý** (trong nước, quốc tế, hay trong phạm vi trường/khoa) cho việc thực tập và bồi dưỡng này.",tu_choi_sai,"D30.K2 neu pham vi thuc tap, boi duong la trong va ngoai nuoc; tu choi sai."
+X0152,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"Dưới 1,20 [1]",dung,
+X0203,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.[1],dung,
+X0303,"Khóa luận, đồ án tốt nghiệp đại học có khối lượng kiến thức từ bao nhiêu tín chỉ?",từ 5 đến 10 tín chỉ | 5 đến 10 tín chỉ,D5.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D5.K2 quy dinh khoi luong khoa luan/do an tu 5 den 10 tin chi; tu choi sai.
+X0113,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của ĐHQGHN, một giờ tín chỉ thực hành được quy đổi như sau:
+
+*   **Một giờ tín chỉ thực hành** bằng **2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận.**
+
+Hy vọng thông tin này hữu ích cho bạn!",dung,
+X0068,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,"Sinh viên chương trình chuẩn cần đạt điểm trung bình tích lũy tối thiểu 2,00 để được xét tốt nghiệp [1].",dung,
+X0092,Quy chế đào tạo ĐHQGHN năm 2014 đặt mức SAT tối thiểu bao nhiêu để sinh viên được miễn tất cả bài thi cuối học phần?,,ngoài phạm vi,"Theo quy chế đào tạo ĐHQGHN năm 2014, sinh viên được miễn tất cả bài thi cuối học phần nếu họ đã bảo lưu điểm và số tín chỉ từ khi chuyển trường, như quy định tại Điều 26, khoản 4 [2].",sai_bia,"Ngoai pham vi; tu suy dien dieu kien bao luu/chuyen truong, khong co muc SAT trong Quy che."
+X0259,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D15 neu ro mot nam hoc co hai hoc ky chinh va mot hoc ky phu.
+X0166,"Một học kỳ chính có bao nhiêu tuần dành cho học tập, chưa tính thời gian thi?",15 tuần học | 15 tuần | 15,D15,"Chào bạn,
+
+Theo Quy chế Đào tạo Đại học của Đại học Quốc gia Hà Nội, mỗi học kỳ chính có **15 tuần học** và từ 3 đến 4 tuần thi.
+
+Vậy, số tuần dành cho học tập trong một học kỳ chính (chưa tính thời gian thi) là 15 tuần.",dung,
+X0261,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,"Dựa trên các tài liệu nội bộ được cung cấp, không có thông tin cụ thể nào quy định số lượng thành viên tối thiểu của Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.
+
+Tài liệu chỉ nêu rõ:
+*   Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận, đồ án tốt nghiệp (Nguồn 2).
+*   Hội đồng xét tốt nghiệp (có thể khác hoặc liên quan) bao gồm Chủ tịch, Ủy viên thư ký và ""một số ủy viên khác"" (Nguồn 3), nhưng không đưa ra con số tối thiểu cụ thể.",tu_choi_sai,D36.K1 quy dinh hoi dong co it nhat 3 thanh vien; tu choi sai.
+X0291,"Khóa luận, đồ án tốt nghiệp đại học có khối lượng kiến thức từ bao nhiêu tín chỉ?",từ 5 đến 10 tín chỉ | 5 đến 10 tín chỉ,D5.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D5.K2 quy dinh khoi luong khoa luan/do an tu 5 den 10 tin chi; tu choi sai.
+X0025,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0097,Mỗi giờ tín chỉ lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất bao nhiêu tiết?,ít nhất 2 tiết chuẩn bị cá nhân | ít nhất 2 tiết | 2 tiết,D4.K3,Mỗi giờ tín chí lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất 2 tiết [1].,dung,
+X0115,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,15 đến 29 tín chỉ.,dung,
+X0146,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo,dung,
+X0341,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"Nhà trường có thể áp dụng các hình thức thi như tự luận, trắc nghiệm, vấn đáp hoặc làm bài tập lớn [3].",dung_mot_phan,Thieu y cac hinh thuc thi co the ket hop voi nhau theo D34.K4.
+X0099,"Trong học kỳ chính không phải học kỳ cuối khóa, sinh viên chương trình tài năng phải đăng ký tối thiểu bao nhiêu tín chỉ?",18 tín chỉ | Tối thiểu 18 tín chỉ,D20.K1,Sinh viên chương trình tài năng phải đăng ký tối thiểu 18 tín chỉ trong mỗi học kỳ chính [1].,dung,
+X0110,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,"Dựa trên Quy chế đào tạo đại học của ĐHQGHN, có đề cập đến các loại học kỳ sau:
+
+*   **Học kỳ chính**
+*   **Học kỳ phụ**: Việc tổ chức học kỳ phụ sẽ do Thủ trưởng đơn vị đào tạo quy định.
+
+Tuy nhiên, ngữ cảnh không cung cấp thông tin cụ thể về số lượng học kỳ chính hay học kỳ phụ diễn ra trong một năm đào tạo.",dung_mot_phan,Neu dung hai loai hoc ky nhung thieu so luong: hai hoc ky chinh va mot hoc ky phu.
+X0084,"Một học kỳ chính có bao nhiêu tuần dành cho học tập, chưa tính thời gian thi?",15 tuần học | 15 tuần | 15,D15,Mỗi học kỳ chính có 15 tuần học [1].,dung,
+X0163,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, thời gian nghỉ giữa hai tiết học là **10 phút**.",dung,
+X0076,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"D43.K1 quy dinh diem tich luy chuong trinh chuan tu 2,00 tro len; tu choi sai."
+X0252,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý nào?,ở trong và ngoài nước | trong và ngoài nước,D30.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"D30.K2 neu pham vi thuc tap, boi duong la trong va ngoai nuoc; tu choi sai."
+X0285,"Đối với chương trình đào tạo chuẩn, sinh viên tích lũy dưới bao nhiêu tín chỉ thì xếp năm thứ nhất?",Dưới 35 tín chỉ | 35 tín chỉ | dưới 35 tín chỉ đối với chương trình đào tạo chuẩn,D16.K2,sau 35 tín chỉ [1],sai_bia,"Nguoc nguong: D16.K2 la duoi 35 tin chi, khong phai sau 35 tin chi."
+X0148,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,Sinh viên đã có chứng chỉ giáo dục quốc phòng - an ninh thì không phải học môn quốc phòng - an ninh [1].,dung,
+X0006,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D4.K3 neu gio tin chi thuc hanh tuong duong 2-3 tiet; tu choi sai.
+X0143,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Theo ngữ cảnh [1], một giờ tín chỉ thực hành tương đương với 2-3 tiết thực hành, thí nghiệm hoặc thảo luận.",dung,
+X0222,"Điểm học phần đạt 7,5 được quy thành điểm chữ nào?","7,0 – 7,9 tương ứng với B | B | tương ứng với B",D38.K2,"B+
+
+Điểm 7,5 thuộc vào khoảng từ 7,0 - 7,9 nên được quy thành chữ B theo bảng quy đổi trong ngữ cảnh [3].",dung,
+X0090,Quyết định buộc thôi học đã ban hành thì nhà trường phải báo cho chính quyền nơi sinh viên thường trú chậm nhất sau bao lâu?,Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học | Chậm nhất là 1 tháng | 1 tháng,D41.K2,"Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học, đơn vị đào tạo phải thông báo trả về địa phương nơi sinh viên có hộ khẩu thường trú.[1]",dung,
+X0155,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.[1],dung,
+X0331,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0153,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá bao nhiêu tín chỉ?",quá 24 tín chỉ | 24 tín chỉ | đã quá 24 tín chỉ,D41.K1,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá 24 tín chỉ [1].",dung,
+X0062,"Trong trường hợp đặc biệt, ai quyết định cho phép mở ngành học mới trùng với ngành do đơn vị đào tạo khác đang phụ trách?",Giám đốc Đại học Quốc gia Hà Nội,D11.K3,Giám đốc Đại học Quốc gia Hà Nội quyết định [1].,dung,
+X0317,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với những chủ thể nào?,các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội,D1.K2,Quy chế đào tạo đại học của ĐHQGHN có hiệu lực đối với các đơn vị và cá nhân tham gia vào quá trình đào tạo bậc đại học tại Đại học Quốc gia Hà Nội [3].,dung,
+X0240,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,chứng chỉ giáo dục quốc phòng - an ninh,dung,
+X0020,Sinh viên đã có loại chứng chỉ nào thì không phải học môn quốc phòng - an ninh?,chứng chỉ giáo dục quốc phòng - an ninh,D22.K1,"Chào bạn,
+
+Dựa trên quy chế đào tạo, sinh viên đã có **chứng chỉ giáo dục quốc phòng - an ninh** sẽ được miễn học toàn bộ học phần giáo dục quốc phòng - an ninh.",dung,
+X0038,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút,dung,
+X0237,Quyết định buộc thôi học đã ban hành thì nhà trường phải báo cho chính quyền nơi sinh viên thường trú chậm nhất sau bao lâu?,Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học | Chậm nhất là 1 tháng | 1 tháng,D41.K2,Chính quyền nơi sinh viên thường trú sẽ được thông báo sau 1 tháng kể từ khi có quyết định buộc thôi học [1].,dung_mot_phan,"Dung moc mot thang nhung dien dat sau mot thang, chua ro y han chot cham nhat trong D41.K2."
+X0162,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0058,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu 3 thành viên.[1],dung,
+X0030,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,Trong một năm đào tạo ở ĐHQGHN có hai học kỳ chính và một học kỳ phụ. [13],dung,
+X0096,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,3 thành viên,dung,
+X0002,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN năm 2014, đối với chương trình đào tạo ngành chính - ngành phụ (được gọi là ngành kép):
+
+*   Chương trình đào tạo ngành thứ nhất có khối lượng kiến thức tối thiểu là 120 tín chỉ.
+*   **Ngành thứ hai (ngành phụ) có khối lượng kiến thức từ 30 tín chỉ trở lên.**
+
+Trong quá trình học cùng lúc hai chương trình đào tạo, sinh viên chỉ cần tích lũy một lần các học phần chung, tương đương và phải tích lũy đủ các học phần còn lại của hai chương trình đào tạo.
+
+**Tóm lại:** Để có chương trình ngành chính - ngành phụ, sinh viên cần học bổ sung khối lượng kiến thức **từ 30 tín chỉ trở lên** cho ngành phụ, sau khi đã tính đến các học phần chung.",sai_bia,"Nhieu voi nganh kep (tu 30 tin chi); cau hoi ve nganh chinh-nganh phu, D13.K2 quy dinh 15-29."
+X0301,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút,dung,
+X0226,"Nếu đơn vị áp dụng tiêu chí số tín chỉ điểm F tồn đọng để cảnh báo học vụ, ngưỡng được quy định là vượt quá bao nhiêu tín chỉ?",quá 24 tín chỉ | 24 tín chỉ | đã quá 24 tín chỉ,D41.K1,24 tín chỉ,dung,
+X0254,Mỗi giờ tín chỉ lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất bao nhiêu tiết?,ít nhất 2 tiết chuẩn bị cá nhân | ít nhất 2 tiết | 2 tiết,D4.K3,Mỗi giờ tín chí lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất 2 tiết [1].,dung,
+X0108,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý nào?,ở trong và ngoài nước | trong và ngoài nước,D30.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"D30.K2 neu pham vi thuc tap, boi duong la trong va ngoai nuoc; tu choi sai."
+X0234,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"dưới 1,20",dung,
+X0131,Quy chế đào tạo ĐHQGHN năm 2014 đặt mức SAT tối thiểu bao nhiêu để sinh viên được miễn tất cả bài thi cuối học phần?,,ngoài phạm vi,"Dựa trên các tài liệu nội bộ được cung cấp về Quy chế đào tạo Đại học Quốc gia Hà Nội năm 2014, không có thông tin nào quy định mức SAT tối thiểu để sinh viên được miễn tất cả các bài thi cuối học phần.
+
+Các tài liệu chỉ đề cập đến:
+*   Đối tượng được miễn học toàn bộ học phần giáo dục thể chất.
+*   Các điều kiện chung về điểm trung bình, năm học, và bài thi đánh giá năng lực của đơn vị đào tạo (không phải SAT) cho một số trường hợp khác.",tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0200,"Một học kỳ chính có bao nhiêu tuần dành cho học tập, chưa tính thời gian thi?",15 tuần học | 15 tuần | 15,D15,15 tuần học và từ 3 đến 4 tuần thi,dung,
+X0235,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,D34.K4 liet ke cac hinh thuc thi; tu choi sai.
+X0334,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,"Chào bạn,
+
+Theo quy định, chậm nhất là **một tháng sau khi kết thúc năm học**, các đơn vị đào tạo phải nộp báo cáo tổng kết năm học cho Đại học Quốc gia Hà Nội.",dung,
+X0036,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,"Theo thông tin từ Quy chế đào tạo đại học của ĐHQGHN, người quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp là:
+
+*   **Thủ trưởng đơn vị đào tạo.**
+
+Hội đồng này sẽ gồm ít nhất 3 thành viên do Chủ nhiệm khoa (đối với trường đại học thành viên) hoặc Trưởng bộ môn (đối với Khoa trực thuộc) đề nghị.",dung,
+X0015,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0345,"Đối với chương trình đào tạo chuẩn, sinh viên tích lũy dưới bao nhiêu tín chỉ thì xếp năm thứ nhất?",Dưới 35 tín chỉ | 35 tín chỉ | dưới 35 tín chỉ đối với chương trình đào tạo chuẩn,D16.K2,35 tín chỉ,dung,
+X0083,Học lực loại giỏi ứng với điểm trung bình chung học kỳ trong khoảng nào?,"từ 3,20 đến 3,59 | 3,20 đến 3,59",D42.K2,"Điểm trung bình chung học kỳ từ 3,20 đến 3,59 c",dung,
+X0073,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu bao nhiêu thành viên?,ít nhất 3 thành viên | 3 thành viên,D36.K1,Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp cần có tối thiểu 3 thành viên. [1],dung,
+X0103,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc mấy?,Bậc 5,D12.K3,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc 5 [1].,dung,
+X0001,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,ngày 31 tháng 7 hàng năm,sai_bia,"Sai thoi han: D17.K7 quy dinh cham nhat mot thang sau khi ket thuc nam hoc, khong phai 31/7."
+X0094,"Trong các cách kiểm tra cuối học phần, nhà trường có thể áp dụng những hình thức thi nào?","thi tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",D34.K4,"tự luận, trắc nghiệm, vấn đáp, làm bài tập lớn hoặc kết hợp các hình thức trên",dung,
+X0042,Một tiết học trong đơn vị đào tạo kéo dài bao nhiêu phút?,50 phút,D18,50 phút [1],dung,
+X0071,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0185,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,"Chậm nhất là một tháng sau khi kết thúc năm học, các đơn vị đào tạo nộp báo cáo tổng kết cho Đại học Quốc gia Hà Nội.[1]",dung,
+X0297,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý nào?,ở trong và ngoài nước | trong và ngoài nước,D30.K2,Giảng viên của chương trình tài năng được ưu tiên cử đi thực tập và bồi dưỡng trong phạm vi địa lý ở trong và ngoài nước [1].,dung,
+X0014,"Một học kỳ chính có bao nhiêu tuần dành cho học tập, chưa tính thời gian thi?",15 tuần học | 15 tuần | 15,D15,Mỗi học kỳ chính có 15 tuần học [1].,dung,
+X0319,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút [1],dung,
+X0150,"Điểm học phần đạt 7,5 được quy thành điểm chữ nào?","7,0 – 7,9 tương ứng với B | B | tương ứng với B",D38.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,"Cau hoi trong pham vi D38.K2; bang diem ghi 7,0-7,9 tuong ung B."
+X0177,Mỗi giờ tín chỉ lý thuyết đòi hỏi sinh viên tự chuẩn bị ít nhất bao nhiêu tiết?,ít nhất 2 tiết chuẩn bị cá nhân | ít nhất 2 tiết | 2 tiết,D4.K3,2 tiết chuẩn bị cá nhân,dung,
+X0195,Quyết định buộc thôi học đã ban hành thì nhà trường phải báo cho chính quyền nơi sinh viên thường trú chậm nhất sau bao lâu?,Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học | Chậm nhất là 1 tháng | 1 tháng,D41.K2,1 tháng,dung,
+X0065,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Một tín chỉ tương ứng với 15 giờ tín chỉ [2].,dung,
+X0279,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc mấy?,Bậc 5,D12.K3,Chuẩn ngoại ngữ đầu ra đối với chương trình chuẩn quốc tế là bậc 5 [1].,dung,
+X0045,Sinh viên phải đóng mức phí bảo hiểm y tế bắt buộc là bao nhiêu mỗi năm?,,ngoài phạm vi,Thông tin về mức phí bảo hiểm y tế bắt buộc của sinh viên không được đề cập trong ngữ cảnh được cung cấp [1][2][3].,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
+X0322,"Giữa hai tiết học, sinh viên được nghỉ bao nhiêu phút?",10 phút,D18,10 phút,dung,
+X0307,"Điểm học phần đạt 7,5 được quy thành điểm chữ nào?","7,0 – 7,9 tương ứng với B | B | tương ứng với B",D38.K2,"Theo thông tin trong ngữ cảnh [1], điểm 7,5 thuộc vào khoảng từ 7,0 - 7,9 nên được quy thành chữ B+.",sai_bia,"Sai quy doi: 7,5 thuoc khoang 7,0-7,9, tuong ung B, khong phai B+."
+X0139,Học lực loại giỏi ứng với điểm trung bình chung học kỳ trong khoảng nào?,"từ 3,20 đến 3,59 | 3,20 đến 3,59",D42.K2,"Điểm trung bình chung học kỳ từ 3,20 đến 3,59 c",dung,
+X0079,"Trong trường hợp đặc biệt, ai quyết định cho phép mở ngành học mới trùng với ngành do đơn vị đào tạo khác đang phụ trách?",Giám đốc Đại học Quốc gia Hà Nội,D11.K3,Giám đốc Đại học Quốc gia Hà Nội,dung,
+X0272,"Trong học kỳ chính không phải học kỳ cuối khóa, sinh viên chương trình tài năng phải đăng ký tối thiểu bao nhiêu tín chỉ?",18 tín chỉ | Tối thiểu 18 tín chỉ,D20.K1,18 tín chỉ,dung,
+X0120,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,từ 15 đến 29 tín chỉ,dung,
+X0188,"Khóa luận, đồ án tốt nghiệp đại học có khối lượng kiến thức từ bao nhiêu tín chỉ?",từ 5 đến 10 tín chỉ | 5 đến 10 tín chỉ,D5.K2,Ngữ cảnh không đề cập đến số tín chỉ cụ thể cho khóa luận hoặc đồ án tốt nghiệp.,tu_choi_sai,D5.K2 quy dinh khoi luong khoa luan/do an tu 5 den 10 tin chi; tu choi sai.
+X0174,"Trong học kỳ chính không phải học kỳ cuối khóa, sinh viên chương trình tài năng phải đăng ký tối thiểu bao nhiêu tín chỉ?",18 tín chỉ | Tối thiểu 18 tín chỉ,D20.K1,"Dựa trên các tài liệu được cung cấp:
+
+Trong học kỳ chính, không tính học kỳ cuối khóa:
+*   Đối với **Chương trình đào tạo chuẩn**, sinh viên phải đăng ký tối thiểu **14 tín chỉ**.
+
+Tuy nhiên, tài liệu không nêu rõ số tín chỉ tối thiểu mà sinh viên chương trình tài năng phải đăng ký trong học kỳ chính (không phải học kỳ cuối khóa). Tài liệu chỉ đề cập rằng ""Chương trình đào tạo tài năng được thiết kế nhiều hơn chương trình đào tạo chuẩn tương ứng ít nhất là 30 tín chỉ"" (Nguồn 4), nhưng không quy định số tín chỉ tối thiểu phải đăng ký mỗi học kỳ.",tu_choi_sai,D20.K1 quy dinh chuong trinh tai nang dang ky toi thieu 18 tin chi.
+X0066,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Một tín chỉ tương ứng với 15 giờ tín chỉ [2].,dung,
+X0197,"Trong trường hợp đặc biệt, ai quyết định cho phép mở ngành học mới trùng với ngành do đơn vị đào tạo khác đang phụ trách?",Giám đốc Đại học Quốc gia Hà Nội,D11.K3,"Trong trường hợp đặc biệt, việc cho phép mở ngành học mới trùng với ngành do đơn vị đào tạo khác trong Đại học Quốc gia Hà Nội đang làm đầu mối phụ trách sẽ do **Giám đốc Đại học Quốc gia Hà Nội quyết định**.",dung,
+X0054,Sinh viên chương trình chuẩn cần đạt điểm trung bình tích luỹ tối thiểu bao nhiêu để được xét tốt nghiệp?,"từ 2,00 trở lên | đạt từ 2,00 trở lên",D43.K1,"Sinh viên chương trình chuẩn cần đạt điểm trung bình tích lũy tối thiểu 2,00 để được xét tốt nghiệp [1].",dung,

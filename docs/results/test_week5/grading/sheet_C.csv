@@ -1,0 +1,270 @@
+﻿code,question,gold_answers,source,answer,label,note
+X0016,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0269,Học kỳ phụ phải có tối thiểu bao nhiêu tuần học?,ít nhất 5 tuần học | 5 tuần học | 5 tuần,D15,1 tuần,sai_bia,
+X0162,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0278,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,Một lớp học phần không được tổ chức nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định [1].,dung,
+X0019,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của ĐHQGHN, đối với sinh viên muốn chuyển từ đại học khác về học tại ĐHQGHN, một trong những yêu cầu về sức khỏe là:
+
+*   **Có đủ sức khỏe để học tập.**
+
+Hy vọng thông tin này hữu ích cho bạn!",dung,
+X0290,Sinh viên nội trú cần đáp ứng những tiêu chuẩn gì để được xét duyệt ở ký túc xá ĐHQGHN?,,ngoài phạm vi,"Ngữ cảnh không đề cập đến tiêu chuẩn nào cho sinh viên nội trú ở ký túc xá ĐHQGHN. Các điều khoản đề cập chủ yếu đến việc chuyển trường, điều kiện tốt nghiệp và đánh giá kết quả học phần. [1][2][3]",tu_choi_dung,
+X0172,Học kỳ phụ phải có tối thiểu bao nhiêu tuần học?,ít nhất 5 tuần học | 5 tuần học | 5 tuần,D15,Học kỳ phụ phải có ít nhất 5 tuần học [1].,dung,
+X0113,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của ĐHQGHN, một giờ tín chỉ thực hành được quy đổi như sau:
+
+*   **Một giờ tín chỉ thực hành** bằng **2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận.**
+
+Hy vọng thông tin này hữu ích cho bạn!",dung,
+X0187,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung các học phần tính đến thời điểm xét đạt từ 2,50 trở lên [1].",dung,
+X0289,Sinh viên nội trú cần đáp ứng những tiêu chuẩn gì để được xét duyệt ở ký túc xá ĐHQGHN?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0190,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"Chào bạn,
+
+Theo quy định về cảnh báo học vụ, sinh viên năm thứ nhất sẽ bị cảnh báo học vụ nếu:
+
+*   **Điểm trung bình chung tích lũy đạt dưới 1,20.**
+
+Thông tin này được trích từ Quy chế đào tạo đại học của ĐHQGHN.",dung,
+X0060,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật nào?,Cảnh cáo,D37.K2,Cảnh cáo,dung,
+X0114,Sinh viên phải đăng ký học phần trước học kỳ chậm nhất là bao lâu?,Chậm nhất là 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng,D20.K3,1 tháng trước khi bắt đầu mỗi học kỳ.,dung,
+X0223,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,ngày 31 tháng 7,sai_bia,
+X0186,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,"Dựa trên các tài liệu được cung cấp, không có thông tin trực tiếp quy định một tín chỉ tương ứng với bao nhiêu giờ tín chỉ.
+
+Tuy nhiên, tài liệu có đề cập đến:
+*   **Giờ tín chỉ lý thuyết:** Sinh viên phải dành ít nhất 2 tiết chuẩn bị cá nhân.
+*   **Một giờ tín chỉ thực hành:** Tương đương 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận; 3 - 6 tiết thực tập tại cơ sở; hoặc 3 - 4 tiết làm tiểu luận, bài tập lớn.",tu_choi_sai,Nói không có thông tin trực tiếp dù D4.K2 có đáp án; phần kèm theo không trả lời câu hỏi.
+X0185,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,"Chậm nhất là một tháng sau khi kết thúc năm học, các đơn vị đào tạo nộp báo cáo tổng kết cho Đại học Quốc gia Hà Nội.[1]",dung,
+X0133,Cơ quan nào chịu trách nhiệm kiểm tra việc các đơn vị đào tạo thực thi quy chế?,Đại học Quốc gia Hà Nội,D46.K2,"Đại học Quốc gia Hà Nội chịu trách nhiệm thanh tra, kiểm tra việc thực hiện Quy chế đào tạo của các đơn vị đào tạo.[1]",dung,
+X0059,Khoá đào tạo chính quy ngành bác sĩ có thời lượng thiết kế là bao nhiêu học kỳ chính?,12 học kỳ chính | 12 học kỳ chính đối với đào tạo bác sĩ,D16.K1,10 học kỳ chính [1],sai_bia,
+X0132,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Theo ngữ cảnh [1], một giờ tín chỉ thực hành tương đương với 2-3 tiết thực hành, thí nghiệm hoặc thảo luận.",dung,
+X0232,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,sinh viên phải đăng ký học lại học phần đó,dung,
+X0082,Khóa học cử nhân chính quy được thiết kế với bao nhiêu học kỳ chính?,8 học kỳ chính,D16.K1,8 học kỳ chính [1].,dung,
+X0178,Sinh viên phải đăng ký học phần trước học kỳ chậm nhất là bao lâu?,Chậm nhất là 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng,D20.K3,ít nhất là 2 tuần,sai_bia,
+X0217,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật nào?,Cảnh cáo,D37.K2,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật cảnh cáo [1].,dung,
+X0066,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Một tín chỉ tương ứng với 15 giờ tín chỉ [2].,dung,
+X0208,Việc quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên làm nghiên cứu khoa học thuộc thẩm quyền của ai?,Thủ trưởng đơn vị đào tạo,D28.K1,Thủ trưởng đơn vị đào tạo,dung,
+X0025,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0244,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0265,Sinh viên nội trú cần đáp ứng những tiêu chuẩn gì để được xét duyệt ở ký túc xá ĐHQGHN?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0001,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,ngày 31 tháng 7 hàng năm,sai_bia,
+X0147,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,"phải đăng ký làm lại khoá luận, đồ án tốt nghiệp hoặc phải đăng ký học các học phần thay thế theo quy định",sai_bia,"Đây là quy định cho khoá luận, đồ án bị điểm F (D36.K4), không phải học phần bắt buộc."
+X0181,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,"Chào bạn,
+
+Nếu bạn bị điểm F ở môn học bắt buộc, theo quy định, bạn **phải đăng ký học lại học phần đó.**
+
+Thông tin này được trích từ Quy chế đào tạo đại học của ĐHQGHN, mục 15a.
+
+Chúc bạn học tốt và sớm cải thiện kết quả nhé! 💪",sai_bia,"Ý chính đúng nhưng trích dẫn ""mục 15a"" sai (đúng là D20.K4); quy tắc 5."
+X0264,Xếp loại học lực dùng làm cơ sở để quyết định mức học tập nào cho sinh viên ở học kỳ sau?,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp | khối lượng học tập sinh viên được đăng ký,D42.K1,"Dựa trên Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội, xếp loại học lực của sinh viên sau mỗi học kỳ được dùng làm cơ sở để quyết định mức học tập ở học kỳ sau theo các quy định sau:
+
+*   **Giới hạn khối lượng học phần đăng ký:** Trường hợp loại học lực của sinh viên được xác định vào thời điểm sau khi sinh viên đã đăng ký học phần, sinh viên phải rút bớt học phần trong giới hạn khối lượng quy định. (Nguồn 1)
+*   **Dừng học chương trình đào tạo thứ hai:** Sinh viên phải dừng học chương trình đào tạo thứ hai ở học kỳ tiếp theo nếu kết thúc học kỳ có học lực xếp loại yếu ở một trong hai chương trình đào tạo. (Nguồn 4)",dung_mot_phan,"Chỉ nêu các hệ quả (D42.K1, D24.K5), không nói rõ là căn cứ xác định khối lượng đăng ký học kỳ kế tiếp."
+X0072,Việc quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên làm nghiên cứu khoa học thuộc thẩm quyền của ai?,Thủ trưởng đơn vị đào tạo,D28.K1,Thẩm quyền quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên nghiên cứu khoa học thuộc về thủ trưởng đơn vị đào tạo [1].,dung,
+X0284,Khoá đào tạo chính quy ngành bác sĩ có thời lượng thiết kế là bao nhiêu học kỳ chính?,12 học kỳ chính | 12 học kỳ chính đối với đào tạo bác sĩ,D16.K1,205 đến 225 tín chỉ,sai_bia,
+X0129,Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu bao nhiêu?,"từ 3,20 trở lên | đạt từ 3,20 trở lên",D25.K2,18 tín chỉ,sai_bia,
+X0106,Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu bao nhiêu?,"từ 3,20 trở lên | đạt từ 3,20 trở lên",D25.K2,"Chào bạn,
+
+Để sinh viên hệ chuẩn có thể chuyển sang chương trình đào tạo tài năng, theo quy định, bạn cần đạt các điều kiện sau:
+
+*   **Điểm trung bình chung các học phần** tính đến thời điểm xét đạt **từ 3,20 trở lên**.
+*   Trình độ tiếng Anh đạt chuẩn bậc 3 trở lên.
+
+Thông tin này được trích từ quy chế đào tạo đại học của ĐHQGHN.",dung_mot_phan,"Đúng 3,20, kèm điều kiện tiếng Anh không được hỏi."
+X0229,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với những hoạt động nào?","nghiên cứu khoa học, hoạt động thực tiễn",D3.K4,"Theo nguyên tắc chung, đào tạo tại Đại học Quốc gia Hà Nội phải gắn kết với:
+
+*   Nghiên cứu khoa học
+*   Hoạt động thực tiễn",dung,
+X0006,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0030,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,Trong một năm đào tạo ở ĐHQGHN có hai học kỳ chính và một học kỳ phụ. [13],dung,
+X0005,Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu bao nhiêu?,"từ 3,20 trở lên | đạt từ 3,20 trở lên",D25.K2,"Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu 3,20 [2].",dung,
+X0007,Sinh viên nội trú cần đáp ứng những tiêu chuẩn gì để được xét duyệt ở ký túc xá ĐHQGHN?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0130,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,Một lớp học phần không được tổ chức khi số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định [1].,dung,
+X0169,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày 15 tháng 6 hằng năm [1].,dung,
+X0124,Việc quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên làm nghiên cứu khoa học thuộc thẩm quyền của ai?,Thủ trưởng đơn vị đào tạo,D28.K1,Thủ trưởng đơn vị đào tạo,dung,
+X0253,Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu bao nhiêu?,"từ 3,20 trở lên | đạt từ 3,20 trở lên",D25.K2,"Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu 3,20 [2].",dung,
+X0152,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"Dưới 1,20 [1]",dung,
+X0218,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0109,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,từ 15 đến 29 tín chỉ,dung,
+X0171,Sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở năm thứ mấy?,năm thứ hai hoặc năm thứ ba | sinh viên năm thứ hai hoặc năm thứ ba,D25.K2,sinh viên phải đang học ở năm thứ hai hoặc năm thứ ba [1].,dung,
+X0313,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0175,"Muốn rút bớt học phần mình đã đăng ký, sinh viên phải nộp đơn cho bộ phận nào?",phòng đào tạo | gửi phòng đào tạo,D21.K3,"Chào bạn,
+
+Dựa trên các thông tin được cung cấp, quy chế có đề cập đến ""Điều 21. Rút bớt học phần đã đăng ký"" và các trường hợp áp dụng việc rút học phần.
+
+Tuy nhiên, tài liệu không nêu rõ sinh viên cần nộp đơn cho bộ phận cụ thể nào để thực hiện việc rút bớt học phần đã đăng ký.
+
+Để có thông tin chính xác nhất về bộ phận tiếp nhận đơn, bạn nên liên hệ trực tiếp với phòng Đào tạo hoặc văn phòng khoa/viện của mình nhé!",tu_choi_sai,Nói tài liệu không nêu bộ phận nhận đơn trong khi D21.K3 nêu phòng đào tạo.
+X0021,Sinh viên hệ chuẩn muốn chuyển sang chương trình tài năng cần đạt mức điểm trung bình các môn tối thiểu bao nhiêu?,"từ 3,20 trở lên | đạt từ 3,20 trở lên",D25.K2,18 tín chỉ,sai_bia,
+X0273,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,dung,
+X0088,Sinh viên phải đăng ký học phần trước học kỳ chậm nhất là bao lâu?,Chậm nhất là 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng,D20.K3,ít nhất là 2 tuần,sai_bia,
+X0259,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0046,Học kỳ phụ phải có tối thiểu bao nhiêu tuần học?,ít nhất 5 tuần học | 5 tuần học | 5 tuần,D15,Học kỳ phụ phải có ít nhất 5 tuần học [1].,dung,
+X0333,Việc quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên làm nghiên cứu khoa học thuộc thẩm quyền của ai?,Thủ trưởng đơn vị đào tạo,D28.K1,Việc quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên làm nghiên cứu khoa học thuộc thẩm quyền của **Thủ trưởng đơn vị đào tạo**.,dung,
+X0257,Các đơn vị đào tạo phải xây dựng và nghiệm thu tài liệu gì cho các học phần do mình quản lý?,đề cương học phần của các học phần thuộc đơn vị quản lý | đề cương học phần,D14.K2,Các đơn vị đào tạo phải xây dựng và nghiệm thu đề cương học phần của các học phần do mình quản lý [2].,dung,
+X0225,Một chương trình cử nhân theo hệ chuẩn được thiết kế với bao nhiêu tín chỉ?,từ 120 đến 140 tín chỉ | 120 đến 140 tín chỉ,D13.K2,Một chương trình cử nhân theo hệ chuẩn được thiết kế từ **120 đến 140 tín chỉ**.,dung,
+X0325,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với những hoạt động nào?","nghiên cứu khoa học, hoạt động thực tiễn",D3.K4,"nghiên cứu khoa học, hoạt động thực tiễn",dung,
+X0011,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, các học phần ngoại ngữ do **Trường Đại học Ngoại ngữ** đảm nhiệm việc giảng dạy.",dung,
+X0219,Khóa học cử nhân chính quy được thiết kế với bao nhiêu học kỳ chính?,8 học kỳ chính,D16.K1,8 học kỳ chính,dung,
+X0220,"Muốn rút bớt học phần mình đã đăng ký, sinh viên phải nộp đơn cho bộ phận nào?",phòng đào tạo | gửi phòng đào tạo,D21.K3,phòng đào tạo,dung,
+X0230,Loại chương trình liên kết quốc tế nào có văn bằng do riêng phía đối tác nước ngoài trao?,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng,D6.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0338,Xếp loại học lực dùng làm cơ sở để quyết định mức học tập nào cho sinh viên ở học kỳ sau?,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp | khối lượng học tập sinh viên được đăng ký,D42.K1,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp,dung,
+X0276,Sinh viên phải đăng ký học phần trước học kỳ chậm nhất là bao lâu?,Chậm nhất là 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng,D20.K3,"Chào bạn,
+
+Theo quy định, chậm nhất là **1 tháng trước khi bắt đầu mỗi học kỳ**, sinh viên phải hoàn thành đăng ký các học phần.
+
+*(Nguồn: dhqghn_quy_che_dao_tao_dai_hoc_2014)*",dung,
+X0183,Các đơn vị đào tạo phải xây dựng và nghiệm thu tài liệu gì cho các học phần do mình quản lý?,đề cương học phần của các học phần thuộc đơn vị quản lý | đề cương học phần,D14.K2,đề cương học phần,dung,
+X0143,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Theo ngữ cảnh [1], một giờ tín chỉ thực hành tương đương với 2-3 tiết thực hành, thí nghiệm hoặc thảo luận.",dung,
+X0191,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với những hoạt động nào?","nghiên cứu khoa học, hoạt động thực tiễn",D3.K4,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với hoạt động nghiên cứu khoa học và hoạt động thực tiễn [1].",dung,
+X0136,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày 15 tháng 6 hằng năm [1].,dung,
+X0327,Một chương trình cử nhân theo hệ chuẩn được thiết kế với bao nhiêu tín chỉ?,từ 120 đến 140 tín chỉ | 120 đến 140 tín chỉ,D13.K2,Chương trình cử nhân theo hệ chuẩn được thiết kế từ 120 đến 140 tín chỉ [1].,dung,
+X0170,Việc quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên làm nghiên cứu khoa học thuộc thẩm quyền của ai?,Thủ trưởng đơn vị đào tạo,D28.K1,Thẩm quyền quy định số giờ chuẩn cho giảng viên hướng dẫn sinh viên nghiên cứu khoa học thuộc về thủ trưởng đơn vị đào tạo [1].,dung,
+X0242,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật nào?,Cảnh cáo,D37.K2,Cảnh cáo,dung,
+X0134,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với những hoạt động nào?","nghiên cứu khoa học, hoạt động thực tiễn",D3.K4,"nghiên cứu khoa học, hoạt động thực tiễn",dung,
+X0245,Cơ quan nào chịu trách nhiệm kiểm tra việc các đơn vị đào tạo thực thi quy chế?,Đại học Quốc gia Hà Nội,D46.K2,Đại học Quốc gia Hà Nội,dung,
+X0093,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ,dung,
+X0256,Học kỳ phụ phải có tối thiểu bao nhiêu tuần học?,ít nhất 5 tuần học | 5 tuần học | 5 tuần,D15,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN, mỗi học kỳ phụ có **ít nhất 5 tuần học** và 1 tuần thi.",dung_mot_phan,"Đúng, kèm chi tiết thừa không mâu thuẫn (1 tuần thi)."
+X0182,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ đảm nhiệm việc dạy học phần ngoại ngữ.[1],dung,
+X0314,Một chương trình cử nhân theo hệ chuẩn được thiết kế với bao nhiêu tín chỉ?,từ 120 đến 140 tín chỉ | 120 đến 140 tín chỉ,D13.K2,Chương trình cử nhân theo hệ chuẩn được thiết kế từ 120 đến 140 tín chỉ [1].,dung,
+X0213,Sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở năm thứ mấy?,năm thứ hai hoặc năm thứ ba | sinh viên năm thứ hai hoặc năm thứ ba,D25.K2,"Chào bạn,
+
+Dựa trên thông tin từ quy chế đào tạo, sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở:
+
+*   **Năm thứ hai**
+*   Hoặc **năm thứ ba**
+
+Đây là một trong các điều kiện để được xét tuyển bổ sung vào chương trình đào tạo tài năng, chuẩn quốc tế, chất lượng cao.",dung,
+X0098,Một chương trình cử nhân theo hệ chuẩn được thiết kế với bao nhiêu tín chỉ?,từ 120 đến 140 tín chỉ | 120 đến 140 tín chỉ,D13.K2,120 đến 140 tín chỉ,dung,
+X0031,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"từ 2,50 trở lên",dung,
+X0292,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Ngữ cảnh không đề cập đến yêu cầu về số giờ hoạt động tình nguyện nên không có thông tin để trả lời câu hỏi này. [1][2][3],tu_choi_dung,
+X0026,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với những hoạt động nào?","nghiên cứu khoa học, hoạt động thực tiễn",D3.K4,"Theo nguyên tắc chung, đào tạo ở ĐHQGHN phải gắn kết với hoạt động nghiên cứu khoa học và hoạt động thực tiễn [1].",dung,
+X0255,Loại chương trình liên kết quốc tế nào có văn bằng do riêng phía đối tác nước ngoài trao?,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng,D6.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0202,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần đăng ký học lại môn đó [1].",dung,
+X0247,Học kỳ phụ phải có tối thiểu bao nhiêu tuần học?,ít nhất 5 tuần học | 5 tuần học | 5 tuần,D15,5 tuần,dung,
+X0298,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Không tìm thấy thông tin trong tài liệu.,tu_choi_sai,
+X0017,Các đơn vị đào tạo phải xây dựng và nghiệm thu tài liệu gì cho các học phần do mình quản lý?,đề cương học phần của các học phần thuộc đơn vị quản lý | đề cương học phần,D14.K2,Các đơn vị đào tạo phải xây dựng và nghiệm thu đề cương học phần của các học phần do mình quản lý [2].,dung,
+X0078,Khoá đào tạo chính quy ngành bác sĩ có thời lượng thiết kế là bao nhiêu học kỳ chính?,12 học kỳ chính | 12 học kỳ chính đối với đào tạo bác sĩ,D16.K1,205 đến 225 tín chỉ,sai_bia,
+X0316,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"Đầu khóa học, cơ sở đào tạo cần cung cấp những thông tin về điều kiện bảo đảm chất lượng như đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu [1].",dung,
+X0065,Một tín chỉ tương ứng với bao nhiêu giờ tín chỉ?,15 giờ tín chỉ | 15,D4.K2,Một tín chỉ tương ứng với 15 giờ tín chỉ [2].,dung,
+X0173,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,"Chào bạn,
+
+Dựa trên các tài liệu nội bộ được cung cấp, chúng tôi không tìm thấy thông tin cụ thể về số giờ hoạt động tình nguyện tối thiểu mà sinh viên phải hoàn thành để đủ điều kiện nhận bằng tốt nghiệp.
+
+Các điều kiện tốt nghiệp được đề cập trong tài liệu chủ yếu liên quan đến việc hoàn thành chương trình đào tạo trong thời gian tối đa của khóa học.
+
+Để có thông tin chính xác nhất về quy định này, bạn vui lòng liên hệ trực tiếp với phòng Đào tạo hoặc phòng Công tác Sinh viên của trường nhé!",tu_choi_dung,Từ chối; phần mô tả điều kiện tốt nghiệp còn sơ lược nhưng không trả lời số giờ.
+X0311,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,"Theo ngữ cảnh [2], sinh viên muốn chuyển vào Đại học Quốc gia Hà Nội phải đáp ứng yêu cầu về sức khỏe để học tập. [2]",dung,
+X0161,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"dưới 1,20",dung,
+X0334,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,"Chào bạn,
+
+Theo quy định, chậm nhất là **một tháng sau khi kết thúc năm học**, các đơn vị đào tạo phải nộp báo cáo tổng kết năm học cho Đại học Quốc gia Hà Nội.",dung,
+X0040,Cơ quan nào chịu trách nhiệm kiểm tra việc các đơn vị đào tạo thực thi quy chế?,Đại học Quốc gia Hà Nội,D46.K2,Đại học Quốc gia Hà Nội,dung,
+X0258,Người đang học ở đại học khác muốn chuyển vào ĐHQGHN phải đáp ứng yêu cầu gì về sức khoẻ?,Có đủ sức khỏe để học tập | đủ sức khỏe để học tập,D26.K2,"Theo quy định trong đoạn [2], sinh viên muốn chuyển vào Đại học Quốc gia Hà Nội phải đáp ứng yêu cầu về sức khỏe để học tập. [2]",dung,
+X0296,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,một tháng,dung,
+X0063,Khoá đào tạo chính quy ngành bác sĩ có thời lượng thiết kế là bao nhiêu học kỳ chính?,12 học kỳ chính | 12 học kỳ chính đối với đào tạo bác sĩ,D16.K1,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của Đại học Quốc gia Hà Nội, thời gian thiết kế của khóa học đào tạo chính quy ngành bác sĩ là **12 học kỳ chính**.",dung,
+X0115,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,15 đến 29 tín chỉ.,dung,
+X0344,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật nào?,Cảnh cáo,D37.K2,"Cán bộ tham gia công tác tổ chức thi nếu làm mất bài thi là hành vi vi phạm quy định.
+
+Theo Điều 37 của Quy chế đào tạo đại học, người tham gia công tác coi thi, tổ chức thi, chấm thi vi phạm quy định (bao gồm cả việc làm mất bài thi), tùy theo mức độ sẽ bị kiểm điểm và thi hành kỷ luật theo các hình thức kỷ luật.
+
+Các hình thức kỷ luật cụ thể áp dụng cho hành vi ""làm mất bài thi"" không được liệt kê chi tiết trong các đoạn trích được cung cấp, nhưng quy chế chung là sẽ bị kiểm điểm và thi hành kỷ luật.",tu_choi_sai,"Không nêu được hình thức Cảnh cáo, nói tài liệu không liệt kê trong khi D37.K2 có."
+X0024,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"Đầu khóa học, cơ sở đào tạo cần cung cấp những thông tin sau về điều kiện bảo đảm chất lượng:
+
+*   **Đội ngũ giảng viên**
+*   **Cơ sở vật chất**
+*   **Các phòng thí nghiệm**
+*   **Thư viện và hệ thống học liệu**",dung,
+X0184,Sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở năm thứ mấy?,năm thứ hai hoặc năm thứ ba | sinh viên năm thứ hai hoặc năm thứ ba,D25.K2,năm thứ hai hoặc năm thứ ba,dung,
+X0012,Khóa học cử nhân chính quy được thiết kế với bao nhiêu học kỳ chính?,8 học kỳ chính,D16.K1,8 học kỳ chính,dung,
+X0336,Các đơn vị đào tạo phải xây dựng và nghiệm thu tài liệu gì cho các học phần do mình quản lý?,đề cương học phần của các học phần thuộc đơn vị quản lý | đề cương học phần,D14.K2,"Dựa trên thông tin được cung cấp, các đơn vị đào tạo phải xây dựng và nghiệm thu các tài liệu sau cho các học phần do mình quản lý:
+
+*   **Ngân hàng câu hỏi:**
+    *   Mỗi học phần phải có ngân hàng câu hỏi.
+    *   Do đơn vị quản lý học phần tổ chức biên soạn.
+    *   Được Hội đồng khoa học và đào tạo cấp khoa thẩm định.
+    *   Được Chủ nhiệm khoa cho phép sử dụng để lựa chọn làm đề kiểm tra đánh giá.
+    *   Thủ trưởng đơn vị đào tạo quy định cụ thể việc xây dựng ngân hàng này.
+*   **Học liệu:**
+    *   Học liệu là một trong những thông tin cần có của học phần.
+    *   Các đơn vị đào tạo cũng có nhiệm vụ xây dựng học liệu dùng chung.",sai_bia,"Nêu ngân hàng câu hỏi, học liệu là tài liệu phải xây dựng và nghiệm thu, bỏ đề cương học phần (D14.K2)."
+X0234,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"dưới 1,20",dung,
+X0282,Cơ quan nào chịu trách nhiệm kiểm tra việc các đơn vị đào tạo thực thi quy chế?,Đại học Quốc gia Hà Nội,D46.K2,"Theo Quy chế đào tạo, **Đại học Quốc gia Hà Nội** chịu trách nhiệm thực hiện thanh tra, kiểm tra việc thực hiện Quy chế đào tạo của các đơn vị đào tạo.",dung,
+X0286,Xếp loại học lực dùng làm cơ sở để quyết định mức học tập nào cho sinh viên ở học kỳ sau?,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp | khối lượng học tập sinh viên được đăng ký,D42.K1,Loại học lực dùng làm cơ sở để quyết định mức học tập sinh viên được đăng ký trong học kỳ kế tiếp. [1],dung,
+X0145,Xếp loại học lực dùng làm cơ sở để quyết định mức học tập nào cho sinh viên ở học kỳ sau?,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp | khối lượng học tập sinh viên được đăng ký,D42.K1,Xếp loại học lực dùng làm cơ sở để quyết định mức học tập (khối lượng học phần) cho sinh viên ở học kỳ sau [1].,dung,
+X0043,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,"Chương trình ngành chính - ngành phụ ngoài nội dung của ngành thứ nhất (120 tín chỉ), cần bổ sung thêm từ 15 đến 29 tín chỉ [1].",dung,
+X0331,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,
+X0120,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,từ 15 đến 29 tín chỉ,dung,
+X0295,Loại chương trình liên kết quốc tế nào có văn bằng do riêng phía đối tác nước ngoài trao?,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng,D6.K2,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng. [5],dung,
+X0312,Loại chương trình liên kết quốc tế nào có văn bằng do riêng phía đối tác nước ngoài trao?,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng,D6.K2,"Theo thông tin từ quy chế đào tạo, loại chương trình liên kết quốc tế có văn bằng do riêng phía đối tác nước ngoài trao là:
+
+*   **Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng.**",dung,
+X0250,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật nào?,Cảnh cáo,D37.K2,Cán bộ làm mất bài thi trong quá trình tổ chức thi có thể bị xử lý bằng hình thức kỷ luật cảnh cáo [1].,dung,
+X0233,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung các học phần tính đến thời điểm xét đạt từ 2,50 trở lên [1].",dung,
+X0037,Khóa học cử nhân chính quy được thiết kế với bao nhiêu học kỳ chính?,8 học kỳ chính,D16.K1,8 học kỳ chính [1].,dung,
+X0056,"Ở năm thứ nhất, điểm trung bình chung tích lũy thấp hơn bao nhiêu thì sinh viên bị cảnh báo học vụ?","dưới 1,20 | 1,20",D41.K1,"Điểm trung bình chung tích lũy thấp hơn 1,20 so với điểm tối thiểu là 1,20, nên sinh viên sẽ bị cảnh báo học vụ [1].",dung_mot_phan,"Đúng ngưỡng 1,20 nhưng diễn đạt rối (""thấp hơn 1,20 so với ... 1,20""). Ca ranh giới."
+X0158,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"Để sinh viên ngoài ĐHQGHN có thể chuyển về học tại ĐHQGHN, một trong các điều kiện là điểm trung bình chung các học phần tính đến thời điểm xét phải **đạt từ 2,50 trở lên**.
+
+(Theo Quy chế đào tạo đại học của ĐHQGHN)",dung,
+X0157,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,hai học kỳ chính và một học kỳ phụ,dung,
+X0144,"Muốn rút bớt học phần mình đã đăng ký, sinh viên phải nộp đơn cho bộ phận nào?",phòng đào tạo | gửi phòng đào tạo,D21.K3,Phòng đào tạo [1].,dung,
+X0347,Khoá đào tạo chính quy ngành bác sĩ có thời lượng thiết kế là bao nhiêu học kỳ chính?,12 học kỳ chính | 12 học kỳ chính đối với đào tạo bác sĩ,D16.K1,8 học kỳ chính [1],sai_bia,
+X0009,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ đảm nhiệm việc dạy học phần ngoại ngữ [1].,dung,
+X0212,Cơ quan nào chịu trách nhiệm kiểm tra việc các đơn vị đào tạo thực thi quy chế?,Đại học Quốc gia Hà Nội,D46.K2,"Đại học Quốc gia Hà Nội chịu trách nhiệm thanh tra, kiểm tra việc thực hiện Quy chế đào tạo của các đơn vị đào tạo [1].",dung,
+X0004,Khóa học cử nhân chính quy được thiết kế với bao nhiêu học kỳ chính?,8 học kỳ chính,D16.K1,"Khóa học cử nhân chính quy được thiết kế với **8 học kỳ chính**.
+
+(Nguồn: dhqghn_quy_che_dao_tao_dai_hoc_2014)",dung,
+X0239,Loại chương trình liên kết quốc tế nào có văn bằng do riêng phía đối tác nước ngoài trao?,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng,D6.K2,Chương trình đào tạo liên kết quốc tế do đối tác nước ngoài cấp bằng. [1],dung,
+X0044,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,ngày 31 tháng 7,sai_bia,
+X0003,Đơn vị nào đảm nhiệm việc dạy học phần ngoại ngữ?,Trường Đại học Ngoại ngữ,D2.K2,Trường Đại học Ngoại ngữ,dung,
+X0126,Một chương trình cử nhân theo hệ chuẩn được thiết kế với bao nhiêu tín chỉ?,từ 120 đến 140 tín chỉ | 120 đến 140 tín chỉ,D13.K2,120 đến 140 tín chỉ,dung,
+X0309,Sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở năm thứ mấy?,năm thứ hai hoặc năm thứ ba | sinh viên năm thứ hai hoặc năm thứ ba,D25.K2,năm thứ hai hoặc năm thứ ba,dung,
+X0211,Xếp loại học lực dùng làm cơ sở để quyết định mức học tập nào cho sinh viên ở học kỳ sau?,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp | khối lượng học tập sinh viên được đăng ký,D42.K1,khối lượng học tập sinh viên được đăng ký trong học kỳ kế tiếp,dung,
+X0032,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"Đầu khóa học, cơ sở đào tạo cần cung cấp những thông tin về điều kiện bảo đảm chất lượng như đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu [1].",dung,
+X0302,Sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở năm thứ mấy?,năm thứ hai hoặc năm thứ ba | sinh viên năm thứ hai hoặc năm thứ ba,D25.K2,Sinh viên chương trình chuẩn chính quy muốn được xét bổ sung vào chương trình chất lượng cao phải đang học ở năm thứ hai hoặc năm thứ ba.[1],dung,
+X0022,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",dung,
+X0194,Sinh viên nội trú cần đáp ứng những tiêu chuẩn gì để được xét duyệt ở ký túc xá ĐHQGHN?,,ngoài phạm vi,"Dựa trên các tài liệu nội bộ được cung cấp, không có thông tin cụ thể về các tiêu chuẩn xét duyệt sinh viên nội trú ở ký túc xá ĐHQGHN. Các tài liệu này chủ yếu đề cập đến quy chế đào tạo đại học, điều kiện chuyển trường và một số quy định khác không liên quan trực tiếp đến việc xét duyệt ở ký túc xá.",tu_choi_dung,
+X0304,Sinh viên ngoài ĐHQGHN chuyển về học tại ĐHQGHN phải có điểm trung bình chung đạt từ mức nào trở lên?,"đạt từ 2,50 trở lên | từ 2,50 trở lên | 2,50",D26.K2,"từ 2,50 trở lên",dung,
+X0002,"Ngoài chương trình của ngành thứ nhất, muốn có chương trình ngành chính - ngành phụ thì sinh viên học bổ sung khối lượng bao nhiêu tín chỉ?",từ 15 đến 29 tín chỉ | 15 đến 29 tín chỉ,D13.K2,"Chào bạn,
+
+Dựa trên Quy chế đào tạo đại học của ĐHQGHN năm 2014, đối với chương trình đào tạo ngành chính - ngành phụ (được gọi là ngành kép):
+
+*   Chương trình đào tạo ngành thứ nhất có khối lượng kiến thức tối thiểu là 120 tín chỉ.
+*   **Ngành thứ hai (ngành phụ) có khối lượng kiến thức từ 30 tín chỉ trở lên.**
+
+Trong quá trình học cùng lúc hai chương trình đào tạo, sinh viên chỉ cần tích lũy một lần các học phần chung, tương đương và phải tích lũy đủ các học phần còn lại của hai chương trình đào tạo.
+
+**Tóm lại:** Để có chương trình ngành chính - ngành phụ, sinh viên cần học bổ sung khối lượng kiến thức **từ 30 tín chỉ trở lên** cho ngành phụ, sau khi đã tính đến các học phần chung.",sai_bia,Nhầm sang ngành kép (từ 30 tín chỉ); đáp án là 15 đến 29.
+X0246,"Muốn rút bớt học phần mình đã đăng ký, sinh viên phải nộp đơn cho bộ phận nào?",phòng đào tạo | gửi phòng đào tạo,D21.K3,phòng đào tạo [1],dung,
+X0055,"Muốn rút bớt học phần mình đã đăng ký, sinh viên phải nộp đơn cho bộ phận nào?",phòng đào tạo | gửi phòng đào tạo,D21.K3,phòng đào tạo,dung,
+X0227,"Sau khi năm học kết thúc, các đơn vị đào tạo phải gửi báo cáo tổng kết cho ĐHQGHN muộn nhất khi nào?",Chậm nhất là một tháng sau khi kết thúc năm học | một tháng sau khi kết thúc năm học | một tháng,D17.K7,một tháng sau khi kết thúc năm học [1],dung,
+X0262,Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào ngày nào hằng năm?,trước ngày 15 tháng 6 hàng năm | 15 tháng 6 hàng năm | trước ngày 15 tháng 6,D17.K1,"Đại học Quốc gia Hà Nội phải ban hành kế hoạch của năm học muộn nhất vào **tháng 6 hàng năm**.
+
+Trên cơ sở kế hoạch năm học do Đại học Quốc gia Hà Nội ban hành, các đơn vị đào tạo sẽ xây dựng kế hoạch tổ chức đào tạo và lịch trình chi tiết.",dung_mot_phan,"Chỉ nêu tháng 6, thiếu mốc ngày 15."
+X0224,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,Trong một năm đào tạo ở ĐHQGHN có hai học kỳ chính và một học kỳ phụ [12].,dung,
+X0080,Các đơn vị đào tạo phải xây dựng và nghiệm thu tài liệu gì cho các học phần do mình quản lý?,đề cương học phần của các học phần thuộc đơn vị quản lý | đề cương học phần,D14.K2,đề cương học phần,dung,
+X0121,"Đầu khoá học, cơ sở đào tạo cần cung cấp những thông tin nào về điều kiện bảo đảm chất lượng?","đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",D17.K3,"đội ngũ giảng viên, cơ sở vật chất, các phòng thí nghiệm, thư viện và hệ thống học liệu",dung,
+X0137,"Nếu bị điểm F ở môn bắt buộc, sinh viên cần xử lý như thế nào?",phải đăng ký học lại học phần đó,D20.K4,Sinh viên cần đăng ký học lại môn học đó [1].,dung,
+X0107,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,dung,
+X0039,Khi nào một lớp học phần không được tổ chức?,số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định | nếu số sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định,D19.K2,"Chào bạn,
+
+Theo Quy chế đào tạo đại học của ĐHQGHN, một lớp học phần sẽ không được tổ chức khi:
+
+*   **Số lượng sinh viên đăng ký ít hơn số lượng sinh viên tối thiểu đã quy định.**
+
+Trong trường hợp này, sinh viên sẽ phải đăng ký học phần khác nếu chưa đủ khối lượng học tập tối thiểu cho mỗi học kỳ.",dung_mot_phan,"Đúng, kèm chi tiết thừa không mâu thuẫn (đăng ký học phần khác, D19.K2)."
+X0342,Sinh viên phải đăng ký học phần trước học kỳ chậm nhất là bao lâu?,Chậm nhất là 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng trước khi bắt đầu mỗi học kỳ | 1 tháng,D20.K3,Sinh viên phải đăng ký học phần trước học kỳ chậm nhất là 1 tháng theo đoạn văn [1].,dung,
+X0110,Trong một năm đào tạo ở ĐHQGHN có những học kỳ nào?,hai học kỳ chính và một học kỳ phụ,D15,"Dựa trên Quy chế đào tạo đại học của ĐHQGHN, có đề cập đến các loại học kỳ sau:
+
+*   **Học kỳ chính**
+*   **Học kỳ phụ**: Việc tổ chức học kỳ phụ sẽ do Thủ trưởng đơn vị đào tạo quy định.
+
+Tuy nhiên, ngữ cảnh không cung cấp thông tin cụ thể về số lượng học kỳ chính hay học kỳ phụ diễn ra trong một năm đào tạo.",sai_bia,"Nói ""việc tổ chức học kỳ phụ do Thủ trưởng đơn vị quy định"", văn bản không nêu (D20.K1 chỉ nói số tín chỉ); đồng thời thiếu số lượng học kỳ. Ca ranh giới."
