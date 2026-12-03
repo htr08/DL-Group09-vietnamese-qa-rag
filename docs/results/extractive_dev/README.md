@@ -30,7 +30,7 @@ Lưu ý khi dùng:
 - Năm câu chọn nhầm đoạn chưa phân biệt được giữa điểm logit chưa hiệu chỉnh giữa các đoạn và lỗi đọc trong đoạn: ở A21, B21 và B23, đoạn được chọn cùng Điều với đoạn đúng nhưng khác Khoản, với `score_diff` rất âm (A21 -8,22; B23 -10,15), tức không sát ngưỡng.
 - Lần chạy này thay lần chạy trước (mã `main` lúc đó, RRF xếp BM25 trước khi đồng điểm). Đổi tie-break làm top-5 đổi thứ tự ở 21/30 câu nhưng không đổi câu trả lời, nhãn từ chối, EM và F1 của câu nào; thay đổi duy nhất là số câu có Khoản đúng ở hạng 1 (24 lên 25) và `score_diff` của hai câu (B33 từ 3,66 lên 5,08; C22 từ -4,65 lên -4,53).
 - Mã băm trong `code_snapshot` và `gold_dev_sha256_12` tính trên file có xuống dòng CRLF (dataset được dựng bằng `git archive` trên Windows). Sau khi chuẩn hóa xuống dòng, mọi file khớp commit `323599d`.
-- Trường `config.checkpoint` đã thay tên tài khoản Kaggle bằng `<kaggle-user>`.
+- Trường `config.checkpoint` trong file kết quả đã commit được thay tên tài khoản Kaggle bằng `<kaggle-user>` sau lần chạy. Notebook 08 hiện hành chỉ ghi hai thành phần cuối của đường dẫn, kiểm mã băm mã nguồn, gold và PDF với commit `323599d` trước khi chạy, và ghi thêm `hash_eol_recorded`, `code_snapshot_lf`, `gold_dev_sha256_12_lf`, `dataset_commit`, `pdf_sha256` (file kết quả đã commit không có các khóa này).
 
 ## Checkpoint
 
