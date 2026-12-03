@@ -9,7 +9,9 @@ Dùng cho lần chạy test duy nhất (Tuần 5, T2) và cho lần chạy thử
 Ghi vào `--out-dir`: `rag_final_<split>_{generation,extractive}_answers.jsonl` (khóa `id`, `answer`; đầu vào của
 `scripts/grading_tool.py export`) và `rag_final_<split>_results.json` (cấu hình, mã băm, từng câu, độ trễ).
 Không chạy lại trên test: script từ chối khi cấu hình chưa `frozen`, khi thiếu `--confirm-single-test-run`
-hoặc khi `--out-dir` đã có kết quả của split đó. Trên test, script còn từ chối khi giá trị cấu hình khác bản đã
+hoặc khi `--out-dir` đã có kết quả của split đó. Chốt cuối chỉ chống chạy lại vào cùng thư mục: đổi `--out-dir`
+hoặc mở phiên khác vẫn chạy được, nên việc test chỉ chạy một lần được kiểm soát theo quy trình, script không tự
+bảo đảm. Trên test, script còn từ chối khi giá trị cấu hình khác bản đã
 chốt (`FROZEN_CONFIG`), gold test khác bản đã chốt, hoặc checkpoint khác `configs/phobert_v2_checkpoint.json`.
 
 `--wandb` ghi một run lên W&B (entity/project của nhóm, `src/tracking.py`): cấu hình, mã băm, tổng hợp độ trễ
