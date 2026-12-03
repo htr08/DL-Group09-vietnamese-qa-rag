@@ -159,6 +159,24 @@ def cohen_kappa(a: Sequence[str], b: Sequence[str]) -> float | None:
     return (observed - expected) / (1.0 - expected)
 
 
+def _check_key_coverage(key: Mapping[str, Mapping[str, Any]], gold_ids: set[str]) -> None:
+    """Mỗi hệ thống trong khóa phải có đúng một mục cho mỗi câu của gold.
+
+    Chỉ so hợp id của cả khóa thì một hệ thống thiếu câu vẫn lọt khi hệ thống khác còn đủ.
+    """
+    counts = Counter((k["system"], k["id"]) for k in key.values())
+    duplicated = sorted(pair for pair, n in counts.items() if n > 1)
+    if duplicated:
+        raise ValueError(f"khóa có cặp (hệ thống, id) trùng: {duplicated[:5]}")
+    ids_of: dict[str, set[str]] = {}
+    for system, qid in counts:
+        ids_of.setdefault(system, set()).add(qid)
+    bad = [f"{s}: thừa {len(ids - gold_ids)}, thiếu {len(gold_ids - ids)}"
+           for s, ids in sorted(ids_of.items()) if ids != gold_ids]
+    if bad or not ids_of:
+        raise ValueError(f"tập câu hỏi của khóa không khớp gold ({'; '.join(bad) or 'khóa rỗng'}); kiểm tra --split")
+
+
 def merge_grades(
     sheets: Mapping[str, Sequence[Mapping[str, Any]]],
     key: Mapping[str, Mapping[str, Any]],
@@ -171,12 +189,7 @@ def merge_grades(
         bất đồng, danh sách cảnh báo/lỗi).
     """
     in_scope = {i: bool(g["in_scope"]) for i, g in _gold_by_id(gold).items()}
-    key_ids = {k["id"] for k in key.values()}
-    if key_ids != set(in_scope):
-        raise ValueError(
-            f"tập câu hỏi của khóa không khớp gold: khóa thừa {len(key_ids - set(in_scope))}, "
-            f"thiếu {len(set(in_scope) - key_ids)}; kiểm tra --split"
-        )
+    _check_key_coverage(key, set(in_scope))
     primary: dict[str, str] = {}
     second: dict[str, str] = {}
     problems: list[tuple[str, str]] = []
