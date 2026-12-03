@@ -209,7 +209,7 @@ def main():
         del args[i:i + 2]
     sheet = Path(args[0]) if len(args) > 0 else HERE / "phieu_kiem_nhan.csv"
     out = Path(args[1]) if len(args) > 1 else HERE / "bao_cao_kiem_nhan.md"
-    commit = subprocess.run(["git", "rev-parse", "--short=7", ref], cwd=ROOT, capture_output=True,
+    commit = subprocess.run(["git", "rev-parse", "--verify", f"{ref}^{{commit}}"], cwd=ROOT, capture_output=True,
                             check=True, text=True).stdout.strip()
     cmap = json.load(open(HERE / "chunk_map.json", encoding="utf-8"))
     raw = subprocess.run(["git", "show", f"{commit}:data/gold/samsung_queries.jsonl"],

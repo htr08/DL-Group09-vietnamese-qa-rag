@@ -1,6 +1,6 @@
 # Báo cáo kiểm nhãn bộ 27 câu Samsung S24
 
-So với nhãn của B ở commit `0592602` (`origin/main`). Phiếu: `phieu_kiem_nhan.csv`.
+So với nhãn của B ở commit `0592602df8dc26bf5fda4426a354deb8822af742` (`origin/main`). Phiếu: `phieu_kiem_nhan.csv`.
 
 ## Tổng hợp
 
