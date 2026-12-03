@@ -1,6 +1,6 @@
 # Kết quả test miền ứng dụng (Tuần 5, T2–T3)
 
-70 câu test (63 trong phạm vi, 7 ngoài phạm vi). Bốn cấu hình chạy một lần ngày 3/12/2026 bằng `notebooks/16_kaggle_test_run_week5.ipynb` (commit `7378688`, Tesla T4, W&B run `qqbpqz91`); B2 lấy từ `docs/results/b2_gemini25flash/`. Cấu hình: `docs/test_run_week5.md`, mục 1.
+70 câu test (63 trong phạm vi, 7 ngoài phạm vi). Bốn cấu hình chạy một lần ngày 3/12/2026 bằng `notebooks/16_kaggle_test_run_week5.ipynb` (commit `7378688`, Tesla T4, W&B run `qqbpqz91`; file đáp án được tải lên sau khi thu đủ phiếu, run `iyzlcrmf`, artifact `rag_final_test_answers:v0`); B2 lấy từ `docs/results/b2_gemini25flash/`. Cấu hình: `docs/test_run_week5.md`, mục 1.
 
 | File | Nội dung |
 |---|---|
