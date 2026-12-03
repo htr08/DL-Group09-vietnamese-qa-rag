@@ -198,6 +198,9 @@ def render(stats, detail, n, commit, ref, sheet_name):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # console Windows mặc định cp1252 không in được tiếng Việt
+        if (stream.encoding or "").lower() != "utf-8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
     ref = "origin/main"
     if "--ref" in args:
