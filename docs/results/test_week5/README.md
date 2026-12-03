@@ -26,7 +26,7 @@ Cột `[n]` ngoài danh sách đếm tự động số câu trích số đoạn 
 
 ## Bằng chứng về số lần chạy test
 
-Trên W&B của nhóm (kiểm ngày 3/12/2026) có một run đánh giá split test, `qqbpqz91` (commit `7378688`); `iyzlcrmf` chỉ tải đáp án lên. Mã băm bốn file đáp án ghi ở hai run trùng với file trong thư mục này. Runner không tự chặn chạy lại ở thư mục hoặc phiên khác, và lần chạy không bật `--wandb` không để lại log; việc chỉ chạy một lần là cam kết quy trình, không phải bảo đảm kỹ thuật.
+Trên W&B của nhóm (kiểm ngày 4/12/2026), phần RAG có một run đánh giá split test, `qqbpqz91` (commit `7378688`); `iyzlcrmf` chỉ tải đáp án lên. Mã băm bốn file đáp án ghi ở hai run trùng với file trong thư mục này. Runner không tự chặn chạy lại ở thư mục hoặc phiên khác, và lần chạy không bật `--wandb` không để lại log; việc chỉ chạy một lần là cam kết quy trình, không phải bảo đảm kỹ thuật.
 
 ## Chênh lệch ghép cặp (bootstrap theo câu hỏi, 10 000 lần, CI 95%, điểm phần trăm)
 
