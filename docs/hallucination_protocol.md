@@ -85,6 +85,8 @@ Quy ước của công cụ xuất bảng:
 - `key.json` lưu mã băm của câu hỏi, đáp án gold, nguồn và câu trả lời lúc xuất; `summarize` ghi mục có nội dung bị sửa vào danh sách vấn đề và bỏ qua mục đó. Khóa tạo bằng bản công cụ cũ (không có mã băm) thì không được kiểm tra này.
 - Kappa được tính trên khoảng 20 câu hỏi chấm lại nhân số cấu hình (khoảng 120 mục với sáu cấu hình trên test; khoảng 9 câu hỏi nhân số cấu hình trên dev). Các mục cùng một câu hỏi không độc lập với nhau, nên khoảng tin cậy rộng hơn số mục gợi ý.
 
+- Tính đúng của trích dẫn `[n]` (đoạn được trích có hỗ trợ câu trả lời hay không) không được đánh giá, cả bằng tay lẫn tự động. Kiểm tra tự động chỉ phát hiện số nguồn vượt phạm vi, nên kết quả 0 trích dẫn sai không chứng minh nội dung được trích dẫn đúng.
+
 ## 6. Lịch sử chỉnh sửa
 
 | Ngày | Nội dung |
@@ -93,4 +95,5 @@ Quy ước của công cụ xuất bảng:
 | 2026-11-23 | Chấm lại theo câu hỏi thay vì theo mục (để người chấm lại không suy ra được mục chấm lại); thêm kiểm tra đầu vào; ghi hạn chế về seed, khóa và kích thước kappa. |
 | 2026-12-01 | `--seed` bắt buộc (và khác 2026) với split test/all; `summarize` liệt kê các mục bất đồng. Ghi rõ `[n]` không được chấm; thêm kiểm tra khóa khớp gold, gold trùng id, mã ngoài phần của người chấm; `--json` không ghi khi dữ liệu chưa đầy đủ. |
 | 2026-12-02 | `export` từ chối câu trả lời rỗng hoặc có `error` (`--allow-empty` để xuất tạm). `summarize` kiểm nội dung phiếu không bị sửa sau khi xuất; kappa báo riêng cho cấu hình sinh và trích xuất; ghi rõ nghĩa của `sai_bia` ở cấu hình trích xuất. |
+| 2026-12-03 | `export` báo lỗi khi file kết quả có id không thuộc gold; ghi hạn chế về trích dẫn `[n]`. |
 | 2026-12-03 | `summarize` kiểm độ phủ câu hỏi của khóa theo từng hệ thống và cặp (hệ thống, id) trùng; ghi rõ kappa gộp chỉ để tham khảo. |

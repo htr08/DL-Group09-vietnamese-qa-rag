@@ -369,3 +369,26 @@ def test_export_rejects_empty_or_error_answers_unless_allowed(tmp_path):
     assert run() == 1
     assert not (tmp_path / "out0" / "key.json").exists()
     assert run("--allow-empty") == 0
+
+
+def test_export_rejects_unknown_ids_but_filters_other_split(tmp_path, capsys):
+    gold = make_gold(n_in=12, n_out=3)
+    gold_dir = tmp_path / "gold"
+    gold_dir.mkdir()
+    for split, rows in (("dev", gold[:5]), ("test", gold[5:])):
+        (gold_dir / f"gold_{split}.jsonl").write_text(
+            "\n".join(json.dumps(g, ensure_ascii=False) for g in rows) + "\n", encoding="utf-8")
+    answers = tmp_path / "s.jsonl"
+
+    def run(ids, out):
+        answers.write_text("".join(json.dumps({"id": i, "answer": "a"}) + "\n" for i in ids), encoding="utf-8")
+        return main(["export", "--split", "test", "--seed", "5", "--system", f"s={answers}",
+                     "--gold-dir", str(gold_dir), "--out-dir", str(tmp_path / out)])
+
+    all_ids = [g["id"] for g in gold]
+    assert run(all_ids, "ok") == 0  # file chạy cả hai split: phần dev được lọc, có thông báo
+    assert "bỏ 5 dòng" in capsys.readouterr().err
+    assert run(all_ids + ["LA01"], "bad") == 1
+    assert "LA01" in capsys.readouterr().err
+    assert not (tmp_path / "bad").exists()
+
