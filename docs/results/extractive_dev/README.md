@@ -18,6 +18,7 @@ Tổng hợp (30 câu: 27 trong phạm vi, 3 ngoài phạm vi):
 | 0,2480 (ngưỡng V2 tinh chỉnh trên ViQuAD Dev, tính lại từ `score_diff`) | 63,33 | 79,35 | 59,26 | 77,06 | 25 |
 
 - Khoản đúng nằm trong top-1 / top-3 truy hồi: 24 / 27 (trên 27 câu trong phạm vi).
+- Số top-1 ở đây (24) thấp hơn lần chạy top-5 (25, `docs/results/rag_v1_dev/`) vì `hybrid_retrieve` lấy đúng `top_k` ứng viên từ mỗi nhánh trước khi hợp nhất RRF, nên đổi k có thể đổi cả hạng 1; trên 30 câu dev chỉ C25 khác (hạng 1 ở k = 5, hạng 2 ở k = 3).
 - Đoạn PhoBERT chọn thuộc Khoản đúng: 23/27. Bốn câu còn lại (A26, B21, B23, B24) có Khoản đúng ở hạng 1 nhưng khoảng được chọn nằm ở đoạn khác.
 - Cả 3 câu ngoài phạm vi bị từ chối (`score_diff` 18,66 / 7,96 / 7,73). Hai câu trong phạm vi bị từ chối: B12 (0,65) và C23 (1,18); cả hai có Khoản đúng ở hạng 1.
 - Độ trễ trung vị mỗi câu: truy hồi 0,021 giây, trích xuất 0,056 giây; VRAM đỉnh 2,83 GB (chưa có Qwen).
