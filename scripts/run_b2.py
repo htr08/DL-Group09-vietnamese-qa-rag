@@ -22,8 +22,8 @@ Bảo vệ hạn mức (gói miễn phí: sinh văn bản 20 lượt/ngày/dự 
 - `<kết_quả>.manifest.json` ghi model, cấu hình, SHA-256 của PDF, gold, prompt và chính script, commit của
   mã gốc (`--base-commit`) và dòng lệnh; chạy tiếp mà manifest không khớp thì dừng (mã thoát 5).
 - Nạp tài liệu không thành công hoàn toàn thì dừng (mã thoát 2), không chạy trên index thiếu chunk.
-- Manifest và đệm embedding được kiểm TRƯỚC khi nạp tài liệu; đệm gắn với model embedding (khác model thì
-  dừng, mã thoát 6). Bộ giới hạn embedding dùng chung mọi tiến trình qua tệp cạnh `--budget-file`.
+- Manifest, đệm embedding và tệp kết quả cũ được kiểm TRƯỚC khi nạp tài liệu; đệm gắn với model embedding
+  (khác model thì dừng, mã thoát 6). Tệp kết quả chỉ được ghi lại sau khi nạp thành công. Bộ giới hạn embedding dùng chung mọi tiến trình qua tệp cạnh `--budget-file`.
 - Manifest ghi phiên bản các thư viện đã cài (`libraries`, `python`); chạy tiếp với phiên bản khác thì dừng.
   Phiên bản không được ghim trong script: ghim bằng requirements riêng của venv chạy B2 rồi để manifest xác nhận.
 - Khóa `<kết_quả>.lock` chặn hai lần chạy chồng nhau; bộ canh giờ kết thúc cả tiến trình nếu một câu treo.
@@ -354,6 +354,9 @@ def _make_llm(st, api_key: str, calls_log: Path | None = None, cur: dict | None 
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):  # console Windows mặc định cp1252 không in được tiếng Việt
+        if (stream.encoding or "").lower() != "utf-8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-dir", default=os.environ.get("B2_BASE_DIR"), required=not os.environ.get("B2_BASE_DIR"))
     ap.add_argument("--pdf", required=True)
@@ -440,7 +443,10 @@ def _run(args, api_key: str, out: Path) -> int:
     }
     done: set[str] = set()
     has_results = out.exists() and out.stat().st_size > 0
-    # Kiểm manifest và đệm embedding TRƯỚC khi nạp tài liệu: không tiêu tốn embedding nếu không khớp.
+    top_k = st.DEFAULT_TOP_K
+    row_config = {"chat_model": st.GEMINI_CHAT_MODEL, "rrf_k": st.RRF_K, "top_k": top_k, "chunk_size": st.CHUNK_SIZE,
+                  "temperature": st.GEMINI_TEMPERATURE, "max_retries": 1, "automatic_continuation": False}
+    # Kiểm manifest, đệm embedding và kết quả cũ TRƯỚC khi nạp tài liệu: không tiêu tốn embedding nếu không khớp.
     try:
         _check_manifest(out.with_suffix(".manifest.json"), manifest, has_results, args.allow_no_manifest)
     except ManifestMismatch as exc:
@@ -451,6 +457,13 @@ def _run(args, api_key: str, out: Path) -> int:
     except CacheMismatch as exc:
         print(f"[embed] {exc}", file=sys.stderr)
         return 6
+    kept = None
+    if out.exists():  # chạy tiếp: giữ các câu đã có câu trả lời hợp lệ, bỏ các dòng lỗi để chạy lại
+        try:
+            kept = _load_resume_rows(out, all_questions, row_config)
+        except ResumeInvalid as exc:
+            print(f"[resume] {exc}", file=sys.stderr)
+            return 7
 
     t0 = time.time()
     try:
@@ -462,17 +475,7 @@ def _run(args, api_key: str, out: Path) -> int:
     if not _ingest_ok(result):
         print("[ingest] không thành công hoàn toàn: dừng, không chạy trên index thiếu chunk", file=sys.stderr)
         return 2
-    top_k = engine.settings.DEFAULT_TOP_K
-    row_config = {"chat_model": engine.settings.GEMINI_CHAT_MODEL, "rrf_k": engine.settings.RRF_K,
-                  "top_k": top_k, "chunk_size": engine.settings.CHUNK_SIZE,
-                  "temperature": engine.settings.GEMINI_TEMPERATURE,
-                  "max_retries": 1, "automatic_continuation": False}
-    if out.exists():  # chạy tiếp: giữ các câu đã có câu trả lời hợp lệ, bỏ các dòng lỗi để chạy lại
-        try:
-            kept = _load_resume_rows(out, all_questions, row_config)
-        except ResumeInvalid as exc:
-            print(f"[resume] {exc}", file=sys.stderr)
-            return 7
+    if kept is not None:  # chỉ ghi lại tệp sau khi nạp thành công
         out.write_text("".join(kept), encoding="utf-8")
         done = {json.loads(line)["id"] for line in kept}
     budget_file = Path(args.budget_file)

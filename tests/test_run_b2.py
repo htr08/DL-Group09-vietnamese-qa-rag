@@ -1,4 +1,5 @@
 import json
+import sys
 import types
 
 import pytest
@@ -11,6 +12,55 @@ def test_ingest_ok_requires_full_success():
     # ingest lỗi nhưng đã tạo một phần chunk: không được chạy tiếp
     assert not run_b2._ingest_ok(types.SimpleNamespace(status="failed", chunks_count=7))
     assert not run_b2._ingest_ok(types.SimpleNamespace(status="failed", chunks_count=0))
+
+
+def _run_with_fake_engine(tmp_path, monkeypatch, old_results: str):
+    """Chạy _run với mã gốc và Qdrant giả; trả về (mã thoát, số lần nạp tài liệu, tệp kết quả)."""
+    ingested = []
+    settings = types.SimpleNamespace(
+        GEMINI_CHAT_MODEL="m", GEMINI_EMBEDDING_MODEL="e", RRF_K=15, DEFAULT_TOP_K=5, CHUNK_SIZE=300,
+        CHUNK_OVERLAP=50, GEMINI_TEMPERATURE=0.2, GEMINI_MAX_OUTPUT_TOKENS=8192)
+
+    def process_document(**kw):
+        ingested.append(kw)
+        return types.SimpleNamespace(status="failed", chunks_count=0, message="giả")
+
+    engine = types.SimpleNamespace(
+        settings=settings, generator=types.SimpleNamespace(prompt="p", llm=None),
+        processor=types.SimpleNamespace(process_document=process_document))
+    for name, attrs in {"qdrant_client": {"QdrantClient": lambda *a: None}, "legacy": {}, "legacy.rag": {},
+                        "legacy.rag.pipeline": {"MarketingRAGEngine": lambda **kw: engine}}.items():
+        module = types.ModuleType(name)
+        module.__dict__.update(attrs)
+        monkeypatch.setitem(sys.modules, name, module)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.setattr(run_b2, "_install_settings_stub", lambda key: None)
+    monkeypatch.setattr(run_b2, "_throttle_embeddings", lambda *a, **kw: None)
+    monkeypatch.setattr(run_b2, "_make_llm", lambda *a, **kw: None)
+    for split, qid in (("dev", "A01"), ("test", "A02")):
+        (tmp_path / f"gold_{split}.jsonl").write_text(
+            json.dumps({"id": qid, "question": "q"}) + "\n", encoding="utf-8")
+    (tmp_path / "doc.pdf").write_bytes(b"pdf")
+    out = tmp_path / "out.jsonl"
+    out.write_text(old_results, encoding="utf-8")
+    args = types.SimpleNamespace(
+        base_dir=str(tmp_path), pdf=str(tmp_path / "doc.pdf"), gold_dir=str(tmp_path), limit=0,
+        embed_cache=str(tmp_path / "emb.pkl"), budget_file=str(tmp_path / "budget.json"), timeout=1,
+        gen_budget=1, base_commit=None, allow_no_manifest=True, allow_legacy_embed_cache=False)
+    return run_b2._run(args, "key", out), len(ingested), out
+
+
+def test_invalid_old_results_stop_before_ingestion(tmp_path, monkeypatch):
+    code, n_ingest, out = _run_with_fake_engine(tmp_path, monkeypatch, "{hỏng\n")
+    assert (code, n_ingest) == (7, 0)
+    assert out.read_text(encoding="utf-8") == "{hỏng\n"
+
+
+def test_failed_ingestion_leaves_old_results_untouched(tmp_path, monkeypatch):
+    old = json.dumps({"id": "A01", "error": "Timeout"}) + "\n"
+    code, n_ingest, out = _run_with_fake_engine(tmp_path, monkeypatch, old)
+    assert (code, n_ingest) == (2, 1)
+    assert out.read_text(encoding="utf-8") == old
 
 
 def test_budget_is_shared_across_callers_and_stops_at_cap(tmp_path):
