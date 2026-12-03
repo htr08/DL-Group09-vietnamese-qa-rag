@@ -1,0 +1,15 @@
+{
+  "_comment": "PhoBERT V2 chính thức của A; chép từ docs/results/qa_v2/audit_summary.json (khóa checkpoint_hashes) trên main.",
+  "sha256": {
+    "added_tokens.json": "956163bbe8b0625fcc779207447308285eab218ffe0551d3e0deeae5538da326",
+    "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "config.json": "5266845f82fee95fd82ab96e762e5ddeaf68ac8b86e55bac905a4f6c320dacb2",
+    "model.safetensors": "91da676e6e344893739a6b65aa251b11d82a390d3617ee12081edfcd4089fbf5",
+    "qa_config.json": "adea17a0e0e2ad680eabd2a37d4d869fb3076a7696f1953638482a03aeeb48ee",
+    "qa_dropout.pt": "060dfaed0d3cdd05db7c074bb56c3334c1698ecd182e9ecf20f1d89a4787e02a",
+    "qa_head.pt": "9d322cc56b09f43526f29e6925db1d6f8950162c6d6b259291f46d4a90c078e3",
+    "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+    "tokenizer_config.json": "1ab8f3d8190e83c58f68a33888cb62e8e535e99c33383f4c4e0e8531abb08051",
+    "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  }
+}

@@ -162,3 +162,8 @@ def test_gold_test_must_match_pinned_hash(tmp_path):
     with pytest.raises(RuntimeError, match="đã chốt"):
         rrf.check_gold_test(tmp_path / "g.jsonl")
 
+
+def test_repo_checkpoint_manifest_exists_and_lists_model_files():
+    expected = json.loads(rrf.CHECKPOINT_MANIFEST.read_text(encoding="utf-8"))["sha256"]
+    assert {"model.safetensors", "qa_head.pt", "vocab.txt"} <= set(expected)
+    assert all(len(v) == 64 for v in expected.values())
