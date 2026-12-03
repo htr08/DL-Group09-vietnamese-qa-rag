@@ -1,9 +1,10 @@
 # B2 — hệ thống nền (Gemini 2.5 Flash, cắt đoạn gốc) trên 100 câu Gold
 
-> Trạng thái: đã chạy đủ 100/100 câu (30 dev, 70 test), không còn dòng lỗi. **Chưa chấm**: chờ chốt nhãn Gold rồi chấm bằng giao thức chung.
+> Trạng thái: đã chạy đủ 100/100 câu (30 dev, 70 test), không còn dòng lỗi. **Chưa chấm**: chấm mù cùng các cấu hình khác theo `docs/hallucination_protocol.md`.
 
 - Mô hình sinh: `gemini-2.5-flash`; cả 100 dòng trong `answers.jsonl` có `config.chat_model` giống nhau.
 - Cấu hình: cắt đoạn gốc 300, top_k=5, rrf_k=15, temperature=0.2, một lượt sinh mỗi câu, không tự nối tiếp.
+- Prompt giữ nguyên bản gốc của hệ thống nền (`legacy/rag/prompts.py`): system prompt viết cho chuyên viên content marketing; user prompt cho phép dùng kiến thức chung khi ngữ cảnh không liên quan. Đây là một yếu tố khác biệt so với hệ mới, ảnh hưởng trực tiếp đến ảo giác và từ chối.
 - Chạy bằng `scripts/run_b2.py`, từ 26/11 đến 1/12/2026, chia nhiều đợt vì hạn mức free-tier khoảng 20 lượt sinh/ngày. Script dừng ở lỗi đầu tiên và bỏ dòng lỗi khi chạy lại.
 - `answers.jsonl`: đáp án và ngữ cảnh truy hồi của từng câu. `calls.jsonl`: nhật ký từng lệnh gọi API (gồm các lần 404/429/503 bị dừng).
 

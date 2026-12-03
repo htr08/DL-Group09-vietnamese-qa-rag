@@ -58,7 +58,7 @@ B1 và chế độ trích xuất trả về span nằm trong đoạn truy hồi 
 | 2 | `python scripts/grading_tool.py export --split test --seed <seed riêng> --system ten=duong_dan ... --out-dir data/grading` | C |
 | 3 | Gửi `sheet_A.csv`, `sheet_B.csv`, `sheet_C.csv` cho từng người; `key.json` giữ riêng, không mở và không gửi | C |
 | 4 | Mỗi người điền cột `label` (một trong năm nhãn) và cột `note` khi cần; không trao đổi về các mục cụ thể trong lúc chấm | A, B, C |
-| 5 | Thu ba bảng, chạy `python scripts/grading_tool.py summarize --split test --dir data/grading --extractive b1 --extractive extractive_mode` | C |
+| 5 | Thu ba bảng, chạy `python scripts/grading_tool.py summarize --split test --dir data/grading --extractive b1 --extractive extractive` | C |
 | 6 | Mở khóa ánh xạ, đối chiếu các mục bất đồng giữa lượt chính và lượt hai, báo cáo kappa và các chỉ số | C |
 
 Quy ước của công cụ xuất bảng:
