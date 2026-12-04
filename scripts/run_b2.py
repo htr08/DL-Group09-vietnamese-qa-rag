@@ -17,7 +17,8 @@ Bảo vệ hạn mức (gói miễn phí: sinh văn bản 20 lượt/ngày/dự 
 - `--base-dir` được đối chiếu với mã gốc ở commit cố định (SHA-256 của mọi file trong `legacy/`, bỏ qua
   `__pycache__` và khác biệt xuống dòng); thừa, thiếu hoặc khác nội dung thì dừng (mã thoát 9).
 - Lượt embedding cũng được trừ trước khi gọi vào ngân sách theo (model, ngày hạn mức), tệp
-  `run_b2_embed_day.json` cạnh `--budget-file` (`--embed-budget`, mặc định 950).
+  `run_b2_embed_day.json` cạnh `--budget-file` (`--embed-budget`, mặc định 950). Mã gốc thử lại
+  `embed_query` tối đa 3 lần; mỗi lần thử được trừ một lượt.
 - Gặp bất kỳ lỗi nào thì ghi dòng lỗi và DỪNG cả lần chạy (không sang câu kế).
 - Ngân sách lượt sinh trong ngày được trừ TRƯỚC khi gọi và lưu bền ở tệp DÙNG CHUNG (`--budget-file`,
   mặc định ~/.cache/run_b2_budget.json), tính riêng theo (model, ngày hạn mức), có khóa liên tiến trình;
@@ -33,6 +34,7 @@ Bảo vệ hạn mức (gói miễn phí: sinh văn bản 20 lượt/ngày/dự 
 - Khóa `<kết_quả>.lock` chặn hai lần chạy chồng nhau; bộ canh giờ gỡ khóa rồi kết thúc cả tiến trình nếu
   một câu treo.
 - Embedding được điều tiết (80 lượt/phút, hạn mức 100) và lưu ra --embed-cache để lần sau không tốn lại.
+  Đệm được đọc, ghi dưới khóa `<đệm>.lock`; khi ghi thì gộp với nội dung trên đĩa rồi thay tệp nguyên tử.
 Chỉ lưu kết quả thô, không tính điểm.
 """
 from __future__ import annotations
@@ -100,7 +102,7 @@ def _file_lock(path: Path, timeout: float = 30.0):
         try:
             fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             break
-        except FileExistsError:
+        except (FileExistsError, PermissionError):  # Windows: khóa đang chờ xóa trả PermissionError
             if time.time() > deadline:
                 raise TimeoutError(f"không lấy được khóa {path}; xóa khóa nếu không còn tiến trình nào giữ")
             time.sleep(0.05)
@@ -175,7 +177,7 @@ def _load_resume_rows(path: Path, questions: list[dict], config: dict) -> list[s
     """Đọc tệp kết quả cũ để chạy tiếp; trả về các dòng hợp lệ (đã bỏ dòng lỗi) hoặc nêu ResumeInvalid.
 
     Dòng có `error` bị bỏ để chạy lại. Mọi dòng còn lại phải: là JSON, có id thuộc gold và không trùng,
-    có `question` khớp gold, `answer` không rỗng và `config` bằng cấu hình đang chạy.
+    có `question` và `split` khớp gold, `answer` không rỗng và `config` bằng cấu hình đang chạy.
     """
     by_id = {q["id"]: q for q in questions}
     kept: list[str] = []
@@ -201,6 +203,8 @@ def _load_resume_rows(path: Path, questions: list[dict], config: dict) -> list[s
         seen.add(qid)
         if row.get("question") != by_id[qid]["question"]:
             problems.append(f"dòng {n}: {qid} có câu hỏi khác gold")
+        if row.get("split") != by_id[qid].get("split"):
+            problems.append(f"dòng {n}: {qid} có split {row.get('split')!r} khác gold ({by_id[qid].get('split')!r})")
         if not isinstance(row.get("answer"), str) or not row["answer"].strip():
             problems.append(f"dòng {n}: {qid} có câu trả lời rỗng")
         if row.get("config") != config:
@@ -215,13 +219,17 @@ class CacheMismatch(Exception):
     """Đệm embedding thuộc model khác hoặc không ghi model."""
 
 
+def _cache_lock(path: Path):
+    return _file_lock(path.with_name(path.name + ".lock"))
+
+
 def _load_embed_cache(path: Path, model: str, allow_legacy: bool = False) -> dict:
     """Đọc đệm embedding; từ chối đệm của model khác (vector của model cũ làm sai truy hồi)."""
     import pickle
 
     if not path.exists():
         return {}
-    with open(path, "rb") as fh:
+    with _cache_lock(path), open(path, "rb") as fh:
         obj = pickle.load(fh)
     if isinstance(obj, dict) and set(obj) == {"model", "vectors"}:
         if obj["model"] != model:
@@ -234,10 +242,21 @@ def _load_embed_cache(path: Path, model: str, allow_legacy: bool = False) -> dic
 
 
 def _save_embed_cache(path: Path, model: str, vectors: dict) -> None:
+    """Gộp với đệm trên đĩa (tiến trình khác có thể đã ghi thêm) rồi thay tệp nguyên tử."""
     import pickle
 
-    with open(path, "wb") as fh:
-        pickle.dump({"model": model, "vectors": vectors}, fh)
+    with _cache_lock(path):
+        if path.exists():
+            with open(path, "rb") as fh:
+                old = pickle.load(fh)
+            if isinstance(old, dict) and set(old) == {"model", "vectors"}:
+                if old["model"] != model:
+                    raise CacheMismatch(f"đệm {path} thuộc model {old['model']!r}, đang ghi {model!r}")
+                vectors = {**old["vectors"], **vectors}
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump({"model": model, "vectors": vectors}, fh)
+        os.replace(tmp, path)
 
 
 def _acquire_embed_slots(path: Path, n: int, max_per_minute: int, now: float | None = None) -> float:
@@ -273,6 +292,20 @@ def _library_versions() -> dict:
         except metadata.PackageNotFoundError:
             out[name] = None
     return out
+
+
+class _CountedQueryClient:
+    """Bọc client embedding để mỗi lần thử `embed_query` (mã gốc thử lại tối đa 3 lần) đều qua `before`."""
+
+    def __init__(self, inner, before) -> None:
+        self._inner, self._before = inner, before
+
+    def embed_query(self, text):
+        self._before(1)
+        return self._inner.embed_query(text)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
 
 
 def _throttle_embeddings(cache_path: Path, model_getter, rate_path: Path, allow_legacy_cache: bool = False,
@@ -318,8 +351,9 @@ def _throttle_embeddings(cache_path: Path, model_getter, rate_path: Path, allow_
 
     def embed_query(self, text):
         cache()  # kiểm tra đệm khớp model trước khi gọi API
-        wait(1)
-        return _call_once(orig_query, self, text)
+        if not isinstance(self.client, _CountedQueryClient):
+            self.client = _CountedQueryClient(self.client, wait)
+        return orig_query(self, text)  # lượt được trừ trong client, theo từng lần thử
 
     cls.embed_documents, cls.embed_query = embed_documents, embed_query
 

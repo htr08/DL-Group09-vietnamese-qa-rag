@@ -265,3 +265,71 @@ def test_watchdog_removes_result_lock_before_exit(tmp_path):
     assert codes == [(4, False)]
     release()  # khối finally của main gọi lại: không lỗi
 
+
+
+def test_resume_rejects_wrong_split(tmp_path):
+    qs = [{"id": "A01", "question": "q1", "split": "dev"}]
+    assert run_b2._load_resume_rows(_write(tmp_path, _row("A01", split="dev")), qs, CFG)
+    with pytest.raises(run_b2.ResumeInvalid, match="split"):
+        run_b2._load_resume_rows(_write(tmp_path, _row("A01", split="test")), qs, CFG)
+
+
+def test_embed_query_retries_are_each_counted(tmp_path, monkeypatch):
+    calls = []
+
+    class Client:
+        def embed_query(self, text):
+            calls.append(text)
+            if len(calls) < 3:
+                raise RuntimeError("503")
+            return [1.0]
+
+    class Service:  # cùng vòng thử lại với GeminiEmbeddingService.embed_query của mã gốc
+        client = Client()
+
+        def embed_documents(self, texts):
+            return []
+
+        def embed_query(self, text):
+            for attempt in range(3):
+                try:
+                    return self.client.embed_query(text)
+                except RuntimeError:
+                    if attempt == 2:
+                        raise
+
+    gemini = types.SimpleNamespace(GeminiEmbeddingService=Service)
+    for name in ("legacy", "legacy.rag"):
+        monkeypatch.setitem(sys.modules, name, types.ModuleType(name))
+    package = types.ModuleType("legacy.rag.embeddings")
+    package.gemini = gemini
+    monkeypatch.setitem(sys.modules, "legacy.rag.embeddings", package)
+    run_b2._throttle_embeddings(tmp_path / "emb.pkl", lambda: "e", tmp_path / "rate.json")
+    service = Service()
+    assert service.embed_query("q") == [1.0]
+    assert service.embed_query("q") == [1.0]  # không bọc client hai lần
+    used = json.loads((tmp_path / "run_b2_embed_day.json").read_text(encoding="utf-8"))["used"]["e"]
+    assert used == len(calls) == 4
+
+
+def test_embed_cache_save_merges_with_other_writer_and_leaves_no_temp(tmp_path):
+    path = tmp_path / "emb.pkl"
+    run_b2._save_embed_cache(path, "m", {"a": [1.0]})
+    run_b2._save_embed_cache(path, "m", {"b": [2.0]})  # tiến trình thứ hai không biết khóa "a"
+    assert run_b2._load_embed_cache(path, "m") == {"a": [1.0], "b": [2.0]}
+    assert [f.name for f in tmp_path.iterdir()] == ["emb.pkl"]
+    with pytest.raises(run_b2.CacheMismatch):
+        run_b2._save_embed_cache(path, "other", {"c": [3.0]})
+
+
+def test_embed_cache_survives_interrupted_write(tmp_path, monkeypatch):
+    path = tmp_path / "emb.pkl"
+    run_b2._save_embed_cache(path, "m", {"a": [1.0]})
+
+    def interrupted(*args):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run_b2.os, "replace", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        run_b2._save_embed_cache(path, "m", {"b": [2.0]})
+    assert run_b2._load_embed_cache(path, "m") == {"a": [1.0]}
