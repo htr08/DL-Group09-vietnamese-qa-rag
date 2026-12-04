@@ -25,5 +25,6 @@ Lưu ý khi dùng:
 
 - Cấu hình: `top_k = 3`, `rrf_k = 60`, không xếp hạng lại theo tiêu đề, 216 chunk, `max_new_tokens = 256`, `max_retries = 2`, seed 0.
 - Đây là dữ liệu để thử giao thức chấm ảo giác trên dev, chưa có nhãn chấm; không dùng làm kết quả đánh giá cuối trong báo cáo. Các câu dev đã được dùng để thiết kế.
+- Số câu trích dẫn ngoài 1..3 bằng 0 chỉ nghĩa là không có số nguồn `[n]` vượt quá số đoạn đưa vào (`find_invalid_citations`); chưa kiểm đoạn được trích có hỗ trợ câu trả lời hay không.
 - `auto_flag = refused` chỉ nghĩa là câu trả lời đúng bằng câu từ chối cố định; nhãn đúng/sai/ảo giác do người chấm gán.
 - Giới hạn của ablation prompt (truy hồi đúng ở 27/27 câu, chỉ 3 câu ngoài phạm vi) xem `docs/results/prompt_ablation_dev/README.md`.
