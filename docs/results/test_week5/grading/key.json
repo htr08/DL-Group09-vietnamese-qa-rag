@@ -1,0 +1,2452 @@
+{
+ "X0152": {
+  "system": "final",
+  "id": "C04",
+  "primary": "C",
+  "second": "B",
+  "digest": "0b145f182e885654"
+ },
+ "X0292": {
+  "system": "basic",
+  "id": "C01",
+  "primary": "C",
+  "second": "B",
+  "digest": "18167241c70088d0"
+ },
+ "X0051": {
+  "system": "extractive",
+  "id": "C17",
+  "primary": "A",
+  "second": null,
+  "digest": "1f57840a990999f0"
+ },
+ "X0073": {
+  "system": "final",
+  "id": "B22",
+  "primary": "B",
+  "second": "A",
+  "digest": "d54825016eabf755"
+ },
+ "X0194": {
+  "system": "b2",
+  "id": "B31",
+  "primary": "C",
+  "second": null,
+  "digest": "56a84d0677e21148"
+ },
+ "X0003": {
+  "system": "b1",
+  "id": "C18",
+  "primary": "A",
+  "second": "C",
+  "digest": "01befa9509022dcd"
+ },
+ "X0321": {
+  "system": "final",
+  "id": "A16",
+  "primary": "A",
+  "second": null,
+  "digest": "bcb93a58400f3a05"
+ },
+ "X0334": {
+  "system": "b2",
+  "id": "B16",
+  "primary": "C",
+  "second": "B",
+  "digest": "5db409723683274d"
+ },
+ "X0301": {
+  "system": "extractive",
+  "id": "A11",
+  "primary": "B",
+  "second": "A",
+  "digest": "2736a9e6cf3ae337"
+ },
+ "X0090": {
+  "system": "final",
+  "id": "B29",
+  "primary": "B",
+  "second": null,
+  "digest": "f7196b2cf98ab2d4"
+ },
+ "X0104": {
+  "system": "b2",
+  "id": "C03",
+  "primary": "A",
+  "second": null,
+  "digest": "59ac22037c884484"
+ },
+ "X0212": {
+  "system": "basic",
+  "id": "A27",
+  "primary": "C",
+  "second": null,
+  "digest": "6f0b1142b0d771b7"
+ },
+ "X0132": {
+  "system": "basic",
+  "id": "B03",
+  "primary": "C",
+  "second": "B",
+  "digest": "4246bb0cb2d26bce"
+ },
+ "X0138": {
+  "system": "b1",
+  "id": "A15",
+  "primary": "B",
+  "second": "A",
+  "digest": "31c398733cdce544"
+ },
+ "X0092": {
+  "system": "basic",
+  "id": "A32",
+  "primary": "B",
+  "second": null,
+  "digest": "97c97dad00d01532"
+ },
+ "X0291": {
+  "system": "final",
+  "id": "B06",
+  "primary": "B",
+  "second": null,
+  "digest": "f27f51c301d99ca4"
+ },
+ "X0030": {
+  "system": "final",
+  "id": "A08",
+  "primary": "C",
+  "second": "B",
+  "digest": "0f4045171e853389"
+ },
+ "X0328": {
+  "system": "b2",
+  "id": "B11",
+  "primary": "A",
+  "second": null,
+  "digest": "b73b2fea849c8676"
+ },
+ "X0324": {
+  "system": "final",
+  "id": "C33",
+  "primary": "A",
+  "second": null,
+  "digest": "e48b9709b0f23087"
+ },
+ "X0297": {
+  "system": "basic",
+  "id": "B27",
+  "primary": "B",
+  "second": null,
+  "digest": "9beb9f8fa8b9912f"
+ },
+ "X0006": {
+  "system": "b1",
+  "id": "B03",
+  "primary": "C",
+  "second": "B",
+  "digest": "303b4de20997b905"
+ },
+ "X0296": {
+  "system": "b1",
+  "id": "B16",
+  "primary": "C",
+  "second": "B",
+  "digest": "c793f80964d55154"
+ },
+ "X0105": {
+  "system": "basic",
+  "id": "A03",
+  "primary": "A",
+  "second": null,
+  "digest": "3d1dcc738ee3c047"
+ },
+ "X0123": {
+  "system": "b2",
+  "id": "B09",
+  "primary": "B",
+  "second": null,
+  "digest": "1b8e8c5fa7128e17"
+ },
+ "X0055": {
+  "system": "extractive",
+  "id": "C02",
+  "primary": "C",
+  "second": null,
+  "digest": "7bd8830994bc67f6"
+ },
+ "X0100": {
+  "system": "basic",
+  "id": "C24",
+  "primary": "A",
+  "second": null,
+  "digest": "368e11d2756d7387"
+ },
+ "X0122": {
+  "system": "b2",
+  "id": "B04",
+  "primary": "A",
+  "second": null,
+  "digest": "804ddeae704143bb"
+ },
+ "X0125": {
+  "system": "final",
+  "id": "C12",
+  "primary": "A",
+  "second": null,
+  "digest": "99f520c011e6edfa"
+ },
+ "X0285": {
+  "system": "basic",
+  "id": "B09",
+  "primary": "B",
+  "second": null,
+  "digest": "ad00238b8022cbcf"
+ },
+ "X0227": {
+  "system": "basic",
+  "id": "B16",
+  "primary": "C",
+  "second": "B",
+  "digest": "1c942325c9965b8d"
+ },
+ "X0173": {
+  "system": "b2",
+  "id": "C01",
+  "primary": "C",
+  "second": "B",
+  "digest": "e97bf1cb3d10548f"
+ },
+ "X0001": {
+  "system": "extractive",
+  "id": "B16",
+  "primary": "C",
+  "second": "B",
+  "digest": "765ab6601354cad2"
+ },
+ "X0012": {
+  "system": "b1",
+  "id": "C09",
+  "primary": "C",
+  "second": null,
+  "digest": "f9e2e6cedc4786b0"
+ },
+ "X0312": {
+  "system": "b2",
+  "id": "B07",
+  "primary": "C",
+  "second": null,
+  "digest": "e6cd6943f7739298"
+ },
+ "X0077": {
+  "system": "b2",
+  "id": "A01",
+  "primary": "B",
+  "second": null,
+  "digest": "afcbd9573316fb29"
+ },
+ "X0277": {
+  "system": "b2",
+  "id": "C21",
+  "primary": "B",
+  "second": null,
+  "digest": "8be78dd8addebbda"
+ },
+ "X0314": {
+  "system": "basic",
+  "id": "A07",
+  "primary": "C",
+  "second": null,
+  "digest": "420c791428a5226e"
+ },
+ "X0151": {
+  "system": "extractive",
+  "id": "B32",
+  "primary": "A",
+  "second": null,
+  "digest": "2a7b465fbbee17a1"
+ },
+ "X0298": {
+  "system": "extractive",
+  "id": "C13",
+  "primary": "C",
+  "second": "B",
+  "digest": "529fcc4322650a50"
+ },
+ "X0229": {
+  "system": "b2",
+  "id": "A02",
+  "primary": "C",
+  "second": null,
+  "digest": "d2351de91c18e1bc"
+ },
+ "X0213": {
+  "system": "b2",
+  "id": "C20",
+  "primary": "C",
+  "second": null,
+  "digest": "fab24b001ece9fc5"
+ },
+ "X0150": {
+  "system": "extractive",
+  "id": "C21",
+  "primary": "B",
+  "second": null,
+  "digest": "23755a26e69f025e"
+ },
+ "X0249": {
+  "system": "final",
+  "id": "C34",
+  "primary": "B",
+  "second": null,
+  "digest": "01ff3a301ae9dc19"
+ },
+ "X0325": {
+  "system": "extractive",
+  "id": "A02",
+  "primary": "C",
+  "second": null,
+  "digest": "3be340196a0d772e"
+ },
+ "X0280": {
+  "system": "b1",
+  "id": "A32",
+  "primary": "B",
+  "second": null,
+  "digest": "0525db9072bd44d4"
+ },
+ "X0221": {
+  "system": "b2",
+  "id": "B06",
+  "primary": "B",
+  "second": null,
+  "digest": "5ee255713b69d647"
+ },
+ "X0326": {
+  "system": "extractive",
+  "id": "B01",
+  "primary": "A",
+  "second": null,
+  "digest": "6b3d0be9f9512f60"
+ },
+ "X0068": {
+  "system": "final",
+  "id": "A30",
+  "primary": "B",
+  "second": "A",
+  "digest": "ca3a93ad251937c3"
+ },
+ "X0159": {
+  "system": "b1",
+  "id": "C30",
+  "primary": "A",
+  "second": null,
+  "digest": "233cb07548e2810c"
+ },
+ "X0189": {
+  "system": "final",
+  "id": "B11",
+  "primary": "A",
+  "second": null,
+  "digest": "2dcdfb90908a481d"
+ },
+ "X0246": {
+  "system": "basic",
+  "id": "C02",
+  "primary": "C",
+  "second": null,
+  "digest": "0d74ad754e9f9bca"
+ },
+ "X0133": {
+  "system": "final",
+  "id": "A27",
+  "primary": "C",
+  "second": null,
+  "digest": "16ec56a4576f3af0"
+ },
+ "X0127": {
+  "system": "b2",
+  "id": "A28",
+  "primary": "A",
+  "second": null,
+  "digest": "2df726f25d327f88"
+ },
+ "X0342": {
+  "system": "basic",
+  "id": "B13",
+  "primary": "C",
+  "second": null,
+  "digest": "da11a4ec724cb148"
+ },
+ "X0250": {
+  "system": "final",
+  "id": "B25",
+  "primary": "C",
+  "second": null,
+  "digest": "4e78b7324b4c05d2"
+ },
+ "X0141": {
+  "system": "basic",
+  "id": "C03",
+  "primary": "A",
+  "second": null,
+  "digest": "27367da19e5ec397"
+ },
+ "X0111": {
+  "system": "final",
+  "id": "B19",
+  "primary": "A",
+  "second": null,
+  "digest": "39c62cf734e3df4e"
+ },
+ "X0050": {
+  "system": "extractive",
+  "id": "C10",
+  "primary": "A",
+  "second": null,
+  "digest": "2c85e08c7ebb0f6f"
+ },
+ "X0016": {
+  "system": "b1",
+  "id": "C13",
+  "primary": "C",
+  "second": "B",
+  "digest": "529fcc4322650a50"
+ },
+ "X0004": {
+  "system": "b2",
+  "id": "C09",
+  "primary": "C",
+  "second": null,
+  "digest": "2313b16531fbfdc1"
+ },
+ "X0010": {
+  "system": "b2",
+  "id": "C08",
+  "primary": "B",
+  "second": null,
+  "digest": "1119327e9d959c24"
+ },
+ "X0203": {
+  "system": "basic",
+  "id": "C11",
+  "primary": "B",
+  "second": "A",
+  "digest": "cc7eaa85f0662acc"
+ },
+ "X0313": {
+  "system": "extractive",
+  "id": "A19",
+  "primary": "A",
+  "second": "C",
+  "digest": "4fffba37eabc67fb"
+ },
+ "X0283": {
+  "system": "extractive",
+  "id": "A29",
+  "primary": "A",
+  "second": null,
+  "digest": "49e5d9ed89509e1f"
+ },
+ "X0202": {
+  "system": "basic",
+  "id": "A13",
+  "primary": "A",
+  "second": "C",
+  "digest": "79f61604bfdb679a"
+ },
+ "X0027": {
+  "system": "b2",
+  "id": "C30",
+  "primary": "A",
+  "second": null,
+  "digest": "bbb3913f387f70cb"
+ },
+ "X0094": {
+  "system": "extractive",
+  "id": "A25",
+  "primary": "B",
+  "second": "A",
+  "digest": "c200dc2472866ffa"
+ },
+ "X0095": {
+  "system": "extractive",
+  "id": "A16",
+  "primary": "A",
+  "second": null,
+  "digest": "a87662348b3e85bc"
+ },
+ "X0116": {
+  "system": "b2",
+  "id": "C27",
+  "primary": "B",
+  "second": null,
+  "digest": "a5037969a05ac736"
+ },
+ "X0253": {
+  "system": "final",
+  "id": "A18",
+  "primary": "C",
+  "second": null,
+  "digest": "2aaba12a650d144c"
+ },
+ "X0260": {
+  "system": "b1",
+  "id": "B02",
+  "primary": "B",
+  "second": null,
+  "digest": "71c9647091b7abbe"
+ },
+ "X0336": {
+  "system": "b2",
+  "id": "B15",
+  "primary": "C",
+  "second": null,
+  "digest": "12086af3240f957b"
+ },
+ "X0304": {
+  "system": "b1",
+  "id": "B18",
+  "primary": "A",
+  "second": "C",
+  "digest": "f38044182d117358"
+ },
+ "X0284": {
+  "system": "b1",
+  "id": "A09",
+  "primary": "C",
+  "second": null,
+  "digest": "bf04a7771e88586e"
+ },
+ "X0179": {
+  "system": "final",
+  "id": "C08",
+  "primary": "B",
+  "second": null,
+  "digest": "81fb6ed33f5b24e4"
+ },
+ "X0018": {
+  "system": "b1",
+  "id": "B29",
+  "primary": "B",
+  "second": null,
+  "digest": "7c76aeb6295d2140"
+ },
+ "X0135": {
+  "system": "b1",
+  "id": "C12",
+  "primary": "A",
+  "second": null,
+  "digest": "99f520c011e6edfa"
+ },
+ "X0075": {
+  "system": "basic",
+  "id": "B01",
+  "primary": "A",
+  "second": null,
+  "digest": "3b541bd26c48094c"
+ },
+ "X0042": {
+  "system": "basic",
+  "id": "C34",
+  "primary": "B",
+  "second": null,
+  "digest": "01ff3a301ae9dc19"
+ },
+ "X0034": {
+  "system": "b2",
+  "id": "B28",
+  "primary": "B",
+  "second": null,
+  "digest": "ed4766030502c72c"
+ },
+ "X0279": {
+  "system": "basic",
+  "id": "A06",
+  "primary": "B",
+  "second": null,
+  "digest": "8d70c7c6dbfac14a"
+ },
+ "X0048": {
+  "system": "b2",
+  "id": "C33",
+  "primary": "A",
+  "second": null,
+  "digest": "235beb292c49ed84"
+ },
+ "X0204": {
+  "system": "b2",
+  "id": "A31",
+  "primary": "B",
+  "second": "A",
+  "digest": "e0db8820e2dfffc3"
+ },
+ "X0036": {
+  "system": "b2",
+  "id": "C11",
+  "primary": "B",
+  "second": "A",
+  "digest": "e730898ed1ae3d8a"
+ },
+ "X0057": {
+  "system": "basic",
+  "id": "B04",
+  "primary": "A",
+  "second": null,
+  "digest": "31c7e324ed7da3cf"
+ },
+ "X0217": {
+  "system": "basic",
+  "id": "B25",
+  "primary": "C",
+  "second": null,
+  "digest": "4e78b7324b4c05d2"
+ },
+ "X0232": {
+  "system": "b1",
+  "id": "A13",
+  "primary": "A",
+  "second": "C",
+  "digest": "406ca20c877c89a9"
+ },
+ "X0238": {
+  "system": "b2",
+  "id": "A06",
+  "primary": "B",
+  "second": null,
+  "digest": "455f6a048c01cda9"
+ },
+ "X0136": {
+  "system": "basic",
+  "id": "C32",
+  "primary": "A",
+  "second": "C",
+  "digest": "9e12acc0bdac710f"
+ },
+ "X0120": {
+  "system": "extractive",
+  "id": "A04",
+  "primary": "C",
+  "second": "B",
+  "digest": "1840a1cbf60f1c87"
+ },
+ "X0113": {
+  "system": "b2",
+  "id": "B03",
+  "primary": "C",
+  "second": "B",
+  "digest": "755667cc7f579351"
+ },
+ "X0088": {
+  "system": "b1",
+  "id": "B13",
+  "primary": "C",
+  "second": null,
+  "digest": "3ca8958d54ad42dc"
+ },
+ "X0153": {
+  "system": "final",
+  "id": "B28",
+  "primary": "B",
+  "second": null,
+  "digest": "cad6dc97cf5e76ac"
+ },
+ "X0222": {
+  "system": "final",
+  "id": "C21",
+  "primary": "B",
+  "second": null,
+  "digest": "94a787c636fb4e5b"
+ },
+ "X0099": {
+  "system": "final",
+  "id": "C07",
+  "primary": "B",
+  "second": null,
+  "digest": "94885fdf173d2c0d"
+ },
+ "X0195": {
+  "system": "extractive",
+  "id": "B29",
+  "primary": "B",
+  "second": null,
+  "digest": "7c76aeb6295d2140"
+ },
+ "X0248": {
+  "system": "final",
+  "id": "B27",
+  "primary": "B",
+  "second": null,
+  "digest": "9beb9f8fa8b9912f"
+ },
+ "X0243": {
+  "system": "b2",
+  "id": "A03",
+  "primary": "A",
+  "second": null,
+  "digest": "af05694e8f0943ac"
+ },
+ "X0171": {
+  "system": "basic",
+  "id": "C20",
+  "primary": "C",
+  "second": null,
+  "digest": "c393e46fc4b61d6c"
+ },
+ "X0332": {
+  "system": "b2",
+  "id": "C10",
+  "primary": "A",
+  "second": null,
+  "digest": "b065d9f1e05e6265"
+ },
+ "X0252": {
+  "system": "b1",
+  "id": "B27",
+  "primary": "B",
+  "second": null,
+  "digest": "a7d2d693aa5e50dc"
+ },
+ "X0256": {
+  "system": "b2",
+  "id": "C15",
+  "primary": "C",
+  "second": null,
+  "digest": "afcc04601853f933"
+ },
+ "X0170": {
+  "system": "basic",
+  "id": "A22",
+  "primary": "C",
+  "second": null,
+  "digest": "c607d73fe5af6468"
+ },
+ "X0343": {
+  "system": "b2",
+  "id": "C17",
+  "primary": "A",
+  "second": null,
+  "digest": "c2eee4d9da8fbe69"
+ },
+ "X0309": {
+  "system": "extractive",
+  "id": "C20",
+  "primary": "C",
+  "second": null,
+  "digest": "210381cb8fc0751f"
+ },
+ "X0269": {
+  "system": "extractive",
+  "id": "C15",
+  "primary": "C",
+  "second": null,
+  "digest": "103d21a66e8fdc8a"
+ },
+ "X0026": {
+  "system": "basic",
+  "id": "A02",
+  "primary": "C",
+  "second": null,
+  "digest": "a891a787eb9ab8b8"
+ },
+ "X0033": {
+  "system": "b1",
+  "id": "A30",
+  "primary": "B",
+  "second": "A",
+  "digest": "c5619373b273bd26"
+ },
+ "X0093": {
+  "system": "extractive",
+  "id": "C18",
+  "primary": "A",
+  "second": "C",
+  "digest": "01befa9509022dcd"
+ },
+ "X0228": {
+  "system": "b1",
+  "id": "A01",
+  "primary": "B",
+  "second": null,
+  "digest": "677dc43529983ae7"
+ },
+ "X0165": {
+  "system": "extractive",
+  "id": "B22",
+  "primary": "B",
+  "second": "A",
+  "digest": "6e740bf19ff1ae77"
+ },
+ "X0103": {
+  "system": "final",
+  "id": "A06",
+  "primary": "B",
+  "second": null,
+  "digest": "8d70c7c6dbfac14a"
+ },
+ "X0039": {
+  "system": "b2",
+  "id": "C05",
+  "primary": "A",
+  "second": "C",
+  "digest": "c424e06ae19ef123"
+ },
+ "X0109": {
+  "system": "b1",
+  "id": "A04",
+  "primary": "C",
+  "second": "B",
+  "digest": "1840a1cbf60f1c87"
+ },
+ "X0177": {
+  "system": "extractive",
+  "id": "B02",
+  "primary": "B",
+  "second": null,
+  "digest": "71c9647091b7abbe"
+ },
+ "X0208": {
+  "system": "extractive",
+  "id": "A22",
+  "primary": "C",
+  "second": null,
+  "digest": "a991453bf717dbee"
+ },
+ "X0024": {
+  "system": "b2",
+  "id": "A10",
+  "primary": "A",
+  "second": "C",
+  "digest": "774d758c4608036f"
+ },
+ "X0020": {
+  "system": "b2",
+  "id": "A15",
+  "primary": "B",
+  "second": "A",
+  "digest": "d78f670abfd43315"
+ },
+ "X0023": {
+  "system": "basic",
+  "id": "A16",
+  "primary": "A",
+  "second": null,
+  "digest": "bdbacda0427bb5a1"
+ },
+ "X0061": {
+  "system": "b1",
+  "id": "C10",
+  "primary": "A",
+  "second": null,
+  "digest": "2c85e08c7ebb0f6f"
+ },
+ "X0110": {
+  "system": "b2",
+  "id": "A08",
+  "primary": "C",
+  "second": "B",
+  "digest": "ecfffb5f5d27c660"
+ },
+ "X0072": {
+  "system": "final",
+  "id": "A22",
+  "primary": "C",
+  "second": null,
+  "digest": "c607d73fe5af6468"
+ },
+ "X0137": {
+  "system": "final",
+  "id": "A13",
+  "primary": "A",
+  "second": "C",
+  "digest": "7cf2133aff756f9f"
+ },
+ "X0320": {
+  "system": "final",
+  "id": "A25",
+  "primary": "B",
+  "second": "A",
+  "digest": "99327def9d41912c"
+ },
+ "X0002": {
+  "system": "b2",
+  "id": "A04",
+  "primary": "C",
+  "second": "B",
+  "digest": "b4e23ce7e3b898f3"
+ },
+ "X0220": {
+  "system": "b1",
+  "id": "C02",
+  "primary": "C",
+  "second": null,
+  "digest": "7bd8830994bc67f6"
+ },
+ "X0025": {
+  "system": "b1",
+  "id": "C01",
+  "primary": "C",
+  "second": "B",
+  "digest": "d9f6995e4fb581ae"
+ },
+ "X0108": {
+  "system": "extractive",
+  "id": "B27",
+  "primary": "B",
+  "second": null,
+  "digest": "a7d2d693aa5e50dc"
+ },
+ "X0348": {
+  "system": "final",
+  "id": "B01",
+  "primary": "A",
+  "second": null,
+  "digest": "fad00f7be53c9b16"
+ },
+ "X0244": {
+  "system": "extractive",
+  "id": "B03",
+  "primary": "C",
+  "second": "B",
+  "digest": "303b4de20997b905"
+ },
+ "X0216": {
+  "system": "b1",
+  "id": "A28",
+  "primary": "A",
+  "second": null,
+  "digest": "6608adcb389d75c2"
+ },
+ "X0175": {
+  "system": "b2",
+  "id": "C02",
+  "primary": "C",
+  "second": null,
+  "digest": "1b04132a130b167a"
+ },
+ "X0331": {
+  "system": "extractive",
+  "id": "C01",
+  "primary": "C",
+  "second": "B",
+  "digest": "d9f6995e4fb581ae"
+ },
+ "X0274": {
+  "system": "final",
+  "id": "C10",
+  "primary": "A",
+  "second": null,
+  "digest": "258c9a9694652543"
+ },
+ "X0045": {
+  "system": "basic",
+  "id": "A31",
+  "primary": "B",
+  "second": "A",
+  "digest": "1032353482d0785b"
+ },
+ "X0119": {
+  "system": "extractive",
+  "id": "C30",
+  "primary": "A",
+  "second": null,
+  "digest": "233cb07548e2810c"
+ },
+ "X0322": {
+  "system": "final",
+  "id": "A11",
+  "primary": "B",
+  "second": "A",
+  "digest": "2736a9e6cf3ae337"
+ },
+ "X0211": {
+  "system": "b1",
+  "id": "B30",
+  "primary": "C",
+  "second": null,
+  "digest": "d9561ad719ef8056"
+ },
+ "X0044": {
+  "system": "extractive",
+  "id": "C32",
+  "primary": "A",
+  "second": "C",
+  "digest": "6e0583ba21084a48"
+ },
+ "X0168": {
+  "system": "basic",
+  "id": "B32",
+  "primary": "A",
+  "second": null,
+  "digest": "4917cfe26d6878c4"
+ },
+ "X0272": {
+  "system": "b1",
+  "id": "C07",
+  "primary": "B",
+  "second": null,
+  "digest": "ac145b649ddd3bc2"
+ },
+ "X0089": {
+  "system": "b1",
+  "id": "C08",
+  "primary": "B",
+  "second": null,
+  "digest": "bc7da9b91e409f0a"
+ },
+ "X0307": {
+  "system": "basic",
+  "id": "C21",
+  "primary": "B",
+  "second": null,
+  "digest": "ff048ae3cee8a002"
+ },
+ "X0270": {
+  "system": "extractive",
+  "id": "A32",
+  "primary": "B",
+  "second": null,
+  "digest": "0525db9072bd44d4"
+ },
+ "X0264": {
+  "system": "b2",
+  "id": "B30",
+  "primary": "C",
+  "second": null,
+  "digest": "a37bc3c02184aed2"
+ },
+ "X0310": {
+  "system": "b1",
+  "id": "C17",
+  "primary": "A",
+  "second": null,
+  "digest": "003e99826ca0a930"
+ },
+ "X0112": {
+  "system": "b2",
+  "id": "B27",
+  "primary": "B",
+  "second": null,
+  "digest": "8589feb75323fd3d"
+ },
+ "X0288": {
+  "system": "b1",
+  "id": "C24",
+  "primary": "A",
+  "second": null,
+  "digest": "cd6bd3fbe6118ba1"
+ },
+ "X0187": {
+  "system": "final",
+  "id": "B18",
+  "primary": "A",
+  "second": "C",
+  "digest": "9e63f9364d57928b"
+ },
+ "X0319": {
+  "system": "basic",
+  "id": "A11",
+  "primary": "B",
+  "second": "A",
+  "digest": "325ae96944fd71d1"
+ },
+ "X0347": {
+  "system": "basic",
+  "id": "A09",
+  "primary": "C",
+  "second": null,
+  "digest": "41ff115c87f6fa24"
+ },
+ "X0114": {
+  "system": "final",
+  "id": "B13",
+  "primary": "C",
+  "second": null,
+  "digest": "37552cc0d080d6dd"
+ },
+ "X0067": {
+  "system": "b1",
+  "id": "C31",
+  "primary": "A",
+  "second": null,
+  "digest": "46ea125cb652ba92"
+ },
+ "X0193": {
+  "system": "final",
+  "id": "C30",
+  "primary": "A",
+  "second": null,
+  "digest": "233cb07548e2810c"
+ },
+ "X0124": {
+  "system": "b1",
+  "id": "A22",
+  "primary": "C",
+  "second": null,
+  "digest": "a991453bf717dbee"
+ },
+ "X0117": {
+  "system": "basic",
+  "id": "C33",
+  "primary": "A",
+  "second": null,
+  "digest": "e48b9709b0f23087"
+ },
+ "X0180": {
+  "system": "final",
+  "id": "B09",
+  "primary": "B",
+  "second": null,
+  "digest": "1db6515598ee2d78"
+ },
+ "X0084": {
+  "system": "basic",
+  "id": "B08",
+  "primary": "B",
+  "second": null,
+  "digest": "55419d6d13157d4e"
+ },
+ "X0017": {
+  "system": "final",
+  "id": "B15",
+  "primary": "C",
+  "second": null,
+  "digest": "2851acd785d9f895"
+ },
+ "X0070": {
+  "system": "extractive",
+  "id": "C24",
+  "primary": "A",
+  "second": null,
+  "digest": "cd6bd3fbe6118ba1"
+ },
+ "X0059": {
+  "system": "final",
+  "id": "A09",
+  "primary": "C",
+  "second": null,
+  "digest": "d28422f0438d55c4"
+ },
+ "X0278": {
+  "system": "final",
+  "id": "C05",
+  "primary": "A",
+  "second": "C",
+  "digest": "6d201af16f3cf4be"
+ },
+ "X0083": {
+  "system": "extractive",
+  "id": "C27",
+  "primary": "B",
+  "second": null,
+  "digest": "f2dacda171e9fc52"
+ },
+ "X0185": {
+  "system": "final",
+  "id": "B16",
+  "primary": "C",
+  "second": "B",
+  "digest": "909cc42d57f8adb9"
+ },
+ "X0031": {
+  "system": "extractive",
+  "id": "B18",
+  "primary": "A",
+  "second": "C",
+  "digest": "f38044182d117358"
+ },
+ "X0015": {
+  "system": "b1",
+  "id": "A31",
+  "primary": "B",
+  "second": "A",
+  "digest": "382799e76816be49"
+ },
+ "X0191": {
+  "system": "final",
+  "id": "A02",
+  "primary": "C",
+  "second": null,
+  "digest": "a891a787eb9ab8b8"
+ },
+ "X0118": {
+  "system": "extractive",
+  "id": "C33",
+  "primary": "A",
+  "second": null,
+  "digest": "6d0557debfa1f084"
+ },
+ "X0029": {
+  "system": "extractive",
+  "id": "B19",
+  "primary": "A",
+  "second": null,
+  "digest": "c5291832b013a36a"
+ },
+ "X0199": {
+  "system": "b1",
+  "id": "B19",
+  "primary": "A",
+  "second": null,
+  "digest": "c5291832b013a36a"
+ },
+ "X0146": {
+  "system": "b1",
+  "id": "C11",
+  "primary": "B",
+  "second": "A",
+  "digest": "bb6d3816bbc8a4a1"
+ },
+ "X0198": {
+  "system": "b1",
+  "id": "C34",
+  "primary": "B",
+  "second": null,
+  "digest": "185e6f486c9cd706"
+ },
+ "X0174": {
+  "system": "b2",
+  "id": "C07",
+  "primary": "B",
+  "second": null,
+  "digest": "2bd7e331f52581db"
+ },
+ "X0142": {
+  "system": "b2",
+  "id": "C31",
+  "primary": "A",
+  "second": null,
+  "digest": "62564e99d02623d0"
+ },
+ "X0188": {
+  "system": "basic",
+  "id": "B06",
+  "primary": "B",
+  "second": null,
+  "digest": "319c7e217670a9c6"
+ },
+ "X0209": {
+  "system": "final",
+  "id": "A29",
+  "primary": "A",
+  "second": null,
+  "digest": "c8fb51174cd469e0"
+ },
+ "X0241": {
+  "system": "basic",
+  "id": "A29",
+  "primary": "A",
+  "second": null,
+  "digest": "c8fb51174cd469e0"
+ },
+ "X0242": {
+  "system": "extractive",
+  "id": "B25",
+  "primary": "C",
+  "second": null,
+  "digest": "63462128b8d32a7c"
+ },
+ "X0182": {
+  "system": "final",
+  "id": "C18",
+  "primary": "A",
+  "second": "C",
+  "digest": "ba3cb91fc4dee96c"
+ },
+ "X0329": {
+  "system": "b2",
+  "id": "A16",
+  "primary": "A",
+  "second": null,
+  "digest": "40f85fe4cde400c7"
+ },
+ "X0231": {
+  "system": "final",
+  "id": "A15",
+  "primary": "B",
+  "second": "A",
+  "digest": "c9a52d751520bfa9"
+ },
+ "X0131": {
+  "system": "b2",
+  "id": "A32",
+  "primary": "B",
+  "second": null,
+  "digest": "521c63ce029d06d3"
+ },
+ "X0032": {
+  "system": "final",
+  "id": "A10",
+  "primary": "A",
+  "second": "C",
+  "digest": "586381b1c595f9ce"
+ },
+ "X0205": {
+  "system": "extractive",
+  "id": "B10",
+  "primary": "B",
+  "second": null,
+  "digest": "4997315acc495e1e"
+ },
+ "X0302": {
+  "system": "final",
+  "id": "C20",
+  "primary": "C",
+  "second": null,
+  "digest": "00ba44f64847d348"
+ },
+ "X0293": {
+  "system": "final",
+  "id": "A03",
+  "primary": "A",
+  "second": null,
+  "digest": "72221bb6baf1f782"
+ },
+ "X0021": {
+  "system": "b1",
+  "id": "A18",
+  "primary": "C",
+  "second": null,
+  "digest": "c5699be66364cd39"
+ },
+ "X0345": {
+  "system": "extractive",
+  "id": "B09",
+  "primary": "B",
+  "second": null,
+  "digest": "710ffa9e3b38fb56"
+ },
+ "X0184": {
+  "system": "b1",
+  "id": "C20",
+  "primary": "C",
+  "second": null,
+  "digest": "210381cb8fc0751f"
+ },
+ "X0040": {
+  "system": "b1",
+  "id": "A27",
+  "primary": "C",
+  "second": null,
+  "digest": "d01b134f5fc33612"
+ },
+ "X0337": {
+  "system": "final",
+  "id": "B04",
+  "primary": "A",
+  "second": null,
+  "digest": "31c7e324ed7da3cf"
+ },
+ "X0200": {
+  "system": "extractive",
+  "id": "B08",
+  "primary": "B",
+  "second": null,
+  "digest": "c39563a3256ff782"
+ },
+ "X0047": {
+  "system": "basic",
+  "id": "C31",
+  "primary": "A",
+  "second": null,
+  "digest": "4bb741fcdab5a1ee"
+ },
+ "X0013": {
+  "system": "extractive",
+  "id": "C07",
+  "primary": "B",
+  "second": null,
+  "digest": "ac145b649ddd3bc2"
+ },
+ "X0340": {
+  "system": "basic",
+  "id": "C10",
+  "primary": "A",
+  "second": null,
+  "digest": "35951d573cf6a8d1"
+ },
+ "X0245": {
+  "system": "extractive",
+  "id": "A27",
+  "primary": "C",
+  "second": null,
+  "digest": "d01b134f5fc33612"
+ },
+ "X0007": {
+  "system": "b1",
+  "id": "B31",
+  "primary": "C",
+  "second": null,
+  "digest": "85cdda066803340f"
+ },
+ "X0172": {
+  "system": "basic",
+  "id": "C15",
+  "primary": "C",
+  "second": null,
+  "digest": "e00393191b717d21"
+ },
+ "X0323": {
+  "system": "basic",
+  "id": "C07",
+  "primary": "B",
+  "second": null,
+  "digest": "94885fdf173d2c0d"
+ },
+ "X0318": {
+  "system": "b1",
+  "id": "B11",
+  "primary": "A",
+  "second": null,
+  "digest": "62f21d578c778e2d"
+ },
+ "X0226": {
+  "system": "extractive",
+  "id": "B28",
+  "primary": "B",
+  "second": null,
+  "digest": "a8eaeaed2ac3f78a"
+ },
+ "X0043": {
+  "system": "basic",
+  "id": "A04",
+  "primary": "C",
+  "second": "B",
+  "digest": "b49aeadfc0e1417a"
+ },
+ "X0225": {
+  "system": "b2",
+  "id": "A07",
+  "primary": "C",
+  "second": null,
+  "digest": "252761d3d6e3a1d4"
+ },
+ "X0268": {
+  "system": "b2",
+  "id": "A29",
+  "primary": "A",
+  "second": null,
+  "digest": "f7f350b01b2a5b86"
+ },
+ "X0327": {
+  "system": "final",
+  "id": "A07",
+  "primary": "C",
+  "second": null,
+  "digest": "420c791428a5226e"
+ },
+ "X0183": {
+  "system": "extractive",
+  "id": "B15",
+  "primary": "C",
+  "second": null,
+  "digest": "443b4ad42bbef594"
+ },
+ "X0071": {
+  "system": "extractive",
+  "id": "A31",
+  "primary": "B",
+  "second": "A",
+  "digest": "382799e76816be49"
+ },
+ "X0058": {
+  "system": "basic",
+  "id": "B22",
+  "primary": "B",
+  "second": "A",
+  "digest": "d454c8d89e4781d9"
+ },
+ "X0063": {
+  "system": "b2",
+  "id": "A09",
+  "primary": "C",
+  "second": null,
+  "digest": "c0c04d52acf4a9b3"
+ },
+ "X0235": {
+  "system": "b1",
+  "id": "A25",
+  "primary": "B",
+  "second": "A",
+  "digest": "0431bc0be563ae88"
+ },
+ "X0335": {
+  "system": "final",
+  "id": "C17",
+  "primary": "A",
+  "second": null,
+  "digest": "4bad9f4b5d97baf3"
+ },
+ "X0091": {
+  "system": "extractive",
+  "id": "A28",
+  "primary": "A",
+  "second": null,
+  "digest": "6608adcb389d75c2"
+ },
+ "X0330": {
+  "system": "b2",
+  "id": "B01",
+  "primary": "A",
+  "second": null,
+  "digest": "ad1b098c6a9d6a23"
+ },
+ "X0046": {
+  "system": "final",
+  "id": "C15",
+  "primary": "C",
+  "second": null,
+  "digest": "e00393191b717d21"
+ },
+ "X0224": {
+  "system": "basic",
+  "id": "A08",
+  "primary": "C",
+  "second": "B",
+  "digest": "153f38e588b20f91"
+ },
+ "X0315": {
+  "system": "b2",
+  "id": "C34",
+  "primary": "B",
+  "second": null,
+  "digest": "248c687eb2997c3d"
+ },
+ "X0115": {
+  "system": "final",
+  "id": "A04",
+  "primary": "C",
+  "second": "B",
+  "digest": "27159d8ee8a8aac7"
+ },
+ "X0147": {
+  "system": "extractive",
+  "id": "A13",
+  "primary": "A",
+  "second": "C",
+  "digest": "979399ecbadcdd99"
+ },
+ "X0062": {
+  "system": "final",
+  "id": "B10",
+  "primary": "B",
+  "second": null,
+  "digest": "65df3a9e2150686b"
+ },
+ "X0346": {
+  "system": "final",
+  "id": "A01",
+  "primary": "B",
+  "second": null,
+  "digest": "9a9f5e486158e379"
+ },
+ "X0081": {
+  "system": "basic",
+  "id": "C08",
+  "primary": "B",
+  "second": null,
+  "digest": "81fb6ed33f5b24e4"
+ },
+ "X0247": {
+  "system": "b1",
+  "id": "C15",
+  "primary": "C",
+  "second": null,
+  "digest": "668ed13fe1d16c9a"
+ },
+ "X0129": {
+  "system": "extractive",
+  "id": "A18",
+  "primary": "C",
+  "second": null,
+  "digest": "c5699be66364cd39"
+ },
+ "X0065": {
+  "system": "basic",
+  "id": "C13",
+  "primary": "C",
+  "second": "B",
+  "digest": "db3e49358d6e552f"
+ },
+ "X0130": {
+  "system": "basic",
+  "id": "C05",
+  "primary": "A",
+  "second": "C",
+  "digest": "aaebe1f3226962c7"
+ },
+ "X0143": {
+  "system": "final",
+  "id": "B03",
+  "primary": "C",
+  "second": "B",
+  "digest": "4246bb0cb2d26bce"
+ },
+ "X0350": {
+  "system": "b1",
+  "id": "A29",
+  "primary": "A",
+  "second": null,
+  "digest": "49e5d9ed89509e1f"
+ },
+ "X0157": {
+  "system": "extractive",
+  "id": "A08",
+  "primary": "C",
+  "second": "B",
+  "digest": "12be8d6af06edcb6"
+ },
+ "X0308": {
+  "system": "b1",
+  "id": "C21",
+  "primary": "B",
+  "second": null,
+  "digest": "23755a26e69f025e"
+ },
+ "X0289": {
+  "system": "extractive",
+  "id": "B31",
+  "primary": "C",
+  "second": null,
+  "digest": "85cdda066803340f"
+ },
+ "X0145": {
+  "system": "basic",
+  "id": "B30",
+  "primary": "C",
+  "second": null,
+  "digest": "387cd7a8e76018dc"
+ },
+ "X0234": {
+  "system": "extractive",
+  "id": "C04",
+  "primary": "C",
+  "second": "B",
+  "digest": "f54254f5982a8c6e"
+ },
+ "X0038": {
+  "system": "b1",
+  "id": "A11",
+  "primary": "B",
+  "second": "A",
+  "digest": "2736a9e6cf3ae337"
+ },
+ "X0154": {
+  "system": "b2",
+  "id": "A30",
+  "primary": "B",
+  "second": "A",
+  "digest": "86c4bca5b9e23fff"
+ },
+ "X0197": {
+  "system": "b2",
+  "id": "B10",
+  "primary": "B",
+  "second": null,
+  "digest": "1d66e17c218ca72f"
+ },
+ "X0080": {
+  "system": "b1",
+  "id": "B15",
+  "primary": "C",
+  "second": null,
+  "digest": "443b4ad42bbef594"
+ },
+ "X0210": {
+  "system": "b1",
+  "id": "B08",
+  "primary": "B",
+  "second": null,
+  "digest": "c39563a3256ff782"
+ },
+ "X0128": {
+  "system": "b1",
+  "id": "B01",
+  "primary": "A",
+  "second": null,
+  "digest": "6b3d0be9f9512f60"
+ },
+ "X0139": {
+  "system": "b1",
+  "id": "C27",
+  "primary": "B",
+  "second": null,
+  "digest": "f2dacda171e9fc52"
+ },
+ "X0251": {
+  "system": "b1",
+  "id": "C03",
+  "primary": "A",
+  "second": null,
+  "digest": "a87bf759d3cc4e9f"
+ },
+ "X0349": {
+  "system": "extractive",
+  "id": "C11",
+  "primary": "B",
+  "second": "A",
+  "digest": "bb6d3816bbc8a4a1"
+ },
+ "X0311": {
+  "system": "final",
+  "id": "A19",
+  "primary": "A",
+  "second": "C",
+  "digest": "bfa4693d5a549ce4"
+ },
+ "X0056": {
+  "system": "basic",
+  "id": "C04",
+  "primary": "C",
+  "second": "B",
+  "digest": "35b2e21b7237b716"
+ },
+ "X0019": {
+  "system": "b2",
+  "id": "A19",
+  "primary": "A",
+  "second": "C",
+  "digest": "4f8a626192018e94"
+ },
+ "X0273": {
+  "system": "extractive",
+  "id": "C05",
+  "primary": "A",
+  "second": "C",
+  "digest": "ee2081adf704c703"
+ },
+ "X0316": {
+  "system": "basic",
+  "id": "A10",
+  "primary": "A",
+  "second": "C",
+  "digest": "586381b1c595f9ce"
+ },
+ "X0266": {
+  "system": "basic",
+  "id": "C27",
+  "primary": "B",
+  "second": null,
+  "digest": "67442b813c11f239"
+ },
+ "X0052": {
+  "system": "final",
+  "id": "A28",
+  "primary": "A",
+  "second": null,
+  "digest": "52c97fdd35438a43"
+ },
+ "X0022": {
+  "system": "extractive",
+  "id": "A10",
+  "primary": "A",
+  "second": "C",
+  "digest": "b1b01addfead9c80"
+ },
+ "X0290": {
+  "system": "basic",
+  "id": "B31",
+  "primary": "C",
+  "second": null,
+  "digest": "a5915d3c723d7735"
+ },
+ "X0190": {
+  "system": "b2",
+  "id": "C04",
+  "primary": "C",
+  "second": "B",
+  "digest": "03f847daabd06bb0"
+ },
+ "X0156": {
+  "system": "extractive",
+  "id": "C12",
+  "primary": "A",
+  "second": null,
+  "digest": "99f520c011e6edfa"
+ },
+ "X0267": {
+  "system": "extractive",
+  "id": "C31",
+  "primary": "A",
+  "second": null,
+  "digest": "46ea125cb652ba92"
+ },
+ "X0276": {
+  "system": "b2",
+  "id": "B13",
+  "primary": "C",
+  "second": null,
+  "digest": "18d0268c1ae91a89"
+ },
+ "X0196": {
+  "system": "basic",
+  "id": "A28",
+  "primary": "A",
+  "second": null,
+  "digest": "e980730110f78a50"
+ },
+ "X0164": {
+  "system": "extractive",
+  "id": "B04",
+  "primary": "A",
+  "second": null,
+  "digest": "3dc0427368580f50"
+ },
+ "X0305": {
+  "system": "basic",
+  "id": "B19",
+  "primary": "A",
+  "second": null,
+  "digest": "232c1a8cd6741e7b"
+ },
+ "X0096": {
+  "system": "b1",
+  "id": "B22",
+  "primary": "B",
+  "second": "A",
+  "digest": "6e740bf19ff1ae77"
+ },
+ "X0078": {
+  "system": "extractive",
+  "id": "A09",
+  "primary": "C",
+  "second": null,
+  "digest": "bf04a7771e88586e"
+ },
+ "X0144": {
+  "system": "final",
+  "id": "C02",
+  "primary": "C",
+  "second": null,
+  "digest": "d438bdc16ce1f38f"
+ },
+ "X0140": {
+  "system": "extractive",
+  "id": "C03",
+  "primary": "A",
+  "second": null,
+  "digest": "a87bf759d3cc4e9f"
+ },
+ "X0009": {
+  "system": "basic",
+  "id": "C18",
+  "primary": "A",
+  "second": "C",
+  "digest": "c9409790a1d78a49"
+ },
+ "X0155": {
+  "system": "final",
+  "id": "C11",
+  "primary": "B",
+  "second": "A",
+  "digest": "cc7eaa85f0662acc"
+ },
+ "X0041": {
+  "system": "b1",
+  "id": "B09",
+  "primary": "B",
+  "second": null,
+  "digest": "710ffa9e3b38fb56"
+ },
+ "X0192": {
+  "system": "basic",
+  "id": "B10",
+  "primary": "B",
+  "second": null,
+  "digest": "65df3a9e2150686b"
+ },
+ "X0341": {
+  "system": "basic",
+  "id": "A25",
+  "primary": "B",
+  "second": "A",
+  "digest": "99327def9d41912c"
+ },
+ "X0035": {
+  "system": "b1",
+  "id": "B32",
+  "primary": "A",
+  "second": null,
+  "digest": "2a7b465fbbee17a1"
+ },
+ "X0300": {
+  "system": "b1",
+  "id": "A16",
+  "primary": "A",
+  "second": null,
+  "digest": "cf7571ffca12c3ec"
+ },
+ "X0098": {
+  "system": "extractive",
+  "id": "A07",
+  "primary": "C",
+  "second": null,
+  "digest": "19eed86bfd6c690f"
+ },
+ "X0295": {
+  "system": "basic",
+  "id": "B07",
+  "primary": "C",
+  "second": null,
+  "digest": "eb379ba362bda80f"
+ },
+ "X0287": {
+  "system": "final",
+  "id": "A31",
+  "primary": "B",
+  "second": "A",
+  "digest": "382799e76816be49"
+ },
+ "X0186": {
+  "system": "b2",
+  "id": "C13",
+  "primary": "C",
+  "second": "B",
+  "digest": "9533f2a56db3d4e9"
+ },
+ "X0240": {
+  "system": "extractive",
+  "id": "A15",
+  "primary": "B",
+  "second": "A",
+  "digest": "31c398733cdce544"
+ },
+ "X0161": {
+  "system": "b1",
+  "id": "C04",
+  "primary": "C",
+  "second": "B",
+  "digest": "f54254f5982a8c6e"
+ },
+ "X0014": {
+  "system": "final",
+  "id": "B08",
+  "primary": "B",
+  "second": null,
+  "digest": "55419d6d13157d4e"
+ },
+ "X0282": {
+  "system": "b2",
+  "id": "A27",
+  "primary": "C",
+  "second": null,
+  "digest": "5e36626afae95a17"
+ },
+ "X0254": {
+  "system": "final",
+  "id": "B02",
+  "primary": "B",
+  "second": null,
+  "digest": "22e4a0da87f64be5"
+ },
+ "X0338": {
+  "system": "extractive",
+  "id": "B30",
+  "primary": "C",
+  "second": null,
+  "digest": "d9561ad719ef8056"
+ },
+ "X0223": {
+  "system": "b1",
+  "id": "C32",
+  "primary": "A",
+  "second": "C",
+  "digest": "6e0583ba21084a48"
+ },
+ "X0087": {
+  "system": "b2",
+  "id": "C24",
+  "primary": "A",
+  "second": null,
+  "digest": "5c08765931534fcd"
+ },
+ "X0037": {
+  "system": "final",
+  "id": "C09",
+  "primary": "C",
+  "second": null,
+  "digest": "c26cfa2037f5455b"
+ },
+ "X0230": {
+  "system": "b1",
+  "id": "B07",
+  "primary": "C",
+  "second": null,
+  "digest": "59a2ce26c756f0e5"
+ },
+ "X0215": {
+  "system": "extractive",
+  "id": "C34",
+  "primary": "B",
+  "second": null,
+  "digest": "185e6f486c9cd706"
+ },
+ "X0344": {
+  "system": "b2",
+  "id": "B25",
+  "primary": "C",
+  "second": null,
+  "digest": "f222c28a3877b09b"
+ },
+ "X0101": {
+  "system": "b1",
+  "id": "B28",
+  "primary": "B",
+  "second": null,
+  "digest": "a8eaeaed2ac3f78a"
+ },
+ "X0306": {
+  "system": "basic",
+  "id": "C17",
+  "primary": "A",
+  "second": null,
+  "digest": "8a7996a309a4bb94"
+ },
+ "X0259": {
+  "system": "b1",
+  "id": "A08",
+  "primary": "C",
+  "second": "B",
+  "digest": "27c08ae6f7938503"
+ },
+ "X0233": {
+  "system": "basic",
+  "id": "B18",
+  "primary": "A",
+  "second": "C",
+  "digest": "9e63f9364d57928b"
+ },
+ "X0257": {
+  "system": "basic",
+  "id": "B15",
+  "primary": "C",
+  "second": null,
+  "digest": "2851acd785d9f895"
+ },
+ "X0107": {
+  "system": "b1",
+  "id": "C05",
+  "primary": "A",
+  "second": "C",
+  "digest": "ee2081adf704c703"
+ },
+ "X0176": {
+  "system": "b2",
+  "id": "A25",
+  "primary": "B",
+  "second": "A",
+  "digest": "89f6b7ddd573d438"
+ },
+ "X0236": {
+  "system": "b2",
+  "id": "B19",
+  "primary": "A",
+  "second": null,
+  "digest": "1f35757bae3318b0"
+ },
+ "X0178": {
+  "system": "extractive",
+  "id": "B13",
+  "primary": "C",
+  "second": null,
+  "digest": "3ca8958d54ad42dc"
+ },
+ "X0218": {
+  "system": "b1",
+  "id": "A19",
+  "primary": "A",
+  "second": "C",
+  "digest": "4fffba37eabc67fb"
+ },
+ "X0201": {
+  "system": "b2",
+  "id": "B02",
+  "primary": "B",
+  "second": null,
+  "digest": "7c900b5cb9464523"
+ },
+ "X0162": {
+  "system": "final",
+  "id": "C01",
+  "primary": "C",
+  "second": "B",
+  "digest": "d9f6995e4fb581ae"
+ },
+ "X0106": {
+  "system": "b2",
+  "id": "A18",
+  "primary": "C",
+  "second": null,
+  "digest": "5e9addd5bf61317f"
+ },
+ "X0275": {
+  "system": "b1",
+  "id": "A03",
+  "primary": "A",
+  "second": null,
+  "digest": "45f87f136131c82f"
+ },
+ "X0262": {
+  "system": "b2",
+  "id": "C32",
+  "primary": "A",
+  "second": "C",
+  "digest": "e5b10de744f20e13"
+ },
+ "X0271": {
+  "system": "extractive",
+  "id": "A06",
+  "primary": "B",
+  "second": null,
+  "digest": "3922e6d3716162ed"
+ },
+ "X0294": {
+  "system": "extractive",
+  "id": "C08",
+  "primary": "B",
+  "second": null,
+  "digest": "bc7da9b91e409f0a"
+ },
+ "X0079": {
+  "system": "b1",
+  "id": "B10",
+  "primary": "B",
+  "second": null,
+  "digest": "4997315acc495e1e"
+ },
+ "X0148": {
+  "system": "basic",
+  "id": "A15",
+  "primary": "B",
+  "second": "A",
+  "digest": "c9a52d751520bfa9"
+ },
+ "X0303": {
+  "system": "extractive",
+  "id": "B06",
+  "primary": "B",
+  "second": null,
+  "digest": "f27f51c301d99ca4"
+ },
+ "X0299": {
+  "system": "final",
+  "id": "C27",
+  "primary": "B",
+  "second": null,
+  "digest": "67442b813c11f239"
+ },
+ "X0069": {
+  "system": "basic",
+  "id": "C12",
+  "primary": "A",
+  "second": null,
+  "digest": "769b2ff6434cb53c"
+ },
+ "X0049": {
+  "system": "extractive",
+  "id": "A01",
+  "primary": "B",
+  "second": null,
+  "digest": "211ab403e98d91e4"
+ },
+ "X0261": {
+  "system": "b2",
+  "id": "B22",
+  "primary": "B",
+  "second": "A",
+  "digest": "64c9344be773d610"
+ },
+ "X0339": {
+  "system": "extractive",
+  "id": "A03",
+  "primary": "A",
+  "second": null,
+  "digest": "45f87f136131c82f"
+ },
+ "X0214": {
+  "system": "b1",
+  "id": "B06",
+  "primary": "B",
+  "second": null,
+  "digest": "f27f51c301d99ca4"
+ },
+ "X0263": {
+  "system": "final",
+  "id": "B32",
+  "primary": "A",
+  "second": null,
+  "digest": "2a7b465fbbee17a1"
+ },
+ "X0054": {
+  "system": "basic",
+  "id": "A30",
+  "primary": "B",
+  "second": "A",
+  "digest": "ca3a93ad251937c3"
+ },
+ "X0167": {
+  "system": "final",
+  "id": "C31",
+  "primary": "A",
+  "second": null,
+  "digest": "4bb741fcdab5a1ee"
+ },
+ "X0158": {
+  "system": "b2",
+  "id": "B18",
+  "primary": "A",
+  "second": "C",
+  "digest": "0a0cabf13dc02976"
+ },
+ "X0076": {
+  "system": "extractive",
+  "id": "A30",
+  "primary": "B",
+  "second": "A",
+  "digest": "c5619373b273bd26"
+ },
+ "X0102": {
+  "system": "final",
+  "id": "A32",
+  "primary": "B",
+  "second": null,
+  "digest": "0525db9072bd44d4"
+ },
+ "X0286": {
+  "system": "final",
+  "id": "B30",
+  "primary": "C",
+  "second": null,
+  "digest": "c3bd46f75c0d0397"
+ },
+ "X0258": {
+  "system": "basic",
+  "id": "A19",
+  "primary": "A",
+  "second": "C",
+  "digest": "462cf584c4598de7"
+ },
+ "X0064": {
+  "system": "b2",
+  "id": "B32",
+  "primary": "A",
+  "second": null,
+  "digest": "9feaec3aa02ebb41"
+ },
+ "X0126": {
+  "system": "b1",
+  "id": "A07",
+  "primary": "C",
+  "second": null,
+  "digest": "19eed86bfd6c690f"
+ },
+ "X0281": {
+  "system": "final",
+  "id": "C03",
+  "primary": "A",
+  "second": null,
+  "digest": "27367da19e5ec397"
+ },
+ "X0005": {
+  "system": "basic",
+  "id": "A18",
+  "primary": "C",
+  "second": null,
+  "digest": "2aaba12a650d144c"
+ },
+ "X0239": {
+  "system": "final",
+  "id": "B07",
+  "primary": "C",
+  "second": null,
+  "digest": "f5803b8efabc2d4a"
+ },
+ "X0206": {
+  "system": "b1",
+  "id": "B04",
+  "primary": "A",
+  "second": null,
+  "digest": "3dc0427368580f50"
+ },
+ "X0160": {
+  "system": "b1",
+  "id": "A06",
+  "primary": "B",
+  "second": null,
+  "digest": "3922e6d3716162ed"
+ },
+ "X0011": {
+  "system": "b2",
+  "id": "C18",
+  "primary": "A",
+  "second": "C",
+  "digest": "19d1d74432799734"
+ },
+ "X0207": {
+  "system": "b2",
+  "id": "C12",
+  "primary": "A",
+  "second": null,
+  "digest": "64161cfa34cd4a63"
+ },
+ "X0166": {
+  "system": "b2",
+  "id": "B08",
+  "primary": "B",
+  "second": null,
+  "digest": "f3d0f5be86c95d1d"
+ },
+ "X0028": {
+  "system": "extractive",
+  "id": "B11",
+  "primary": "A",
+  "second": null,
+  "digest": "62f21d578c778e2d"
+ },
+ "X0008": {
+  "system": "basic",
+  "id": "B28",
+  "primary": "B",
+  "second": null,
+  "digest": "cad6dc97cf5e76ac"
+ },
+ "X0085": {
+  "system": "b1",
+  "id": "C33",
+  "primary": "A",
+  "second": null,
+  "digest": "f0da999dd87a629f"
+ },
+ "X0053": {
+  "system": "final",
+  "id": "C24",
+  "primary": "A",
+  "second": null,
+  "digest": "368e11d2756d7387"
+ },
+ "X0333": {
+  "system": "b2",
+  "id": "A22",
+  "primary": "C",
+  "second": null,
+  "digest": "22f2b03d0a22aa75"
+ },
+ "X0265": {
+  "system": "final",
+  "id": "B31",
+  "primary": "C",
+  "second": null,
+  "digest": "85cdda066803340f"
+ },
+ "X0121": {
+  "system": "b1",
+  "id": "A10",
+  "primary": "A",
+  "second": "C",
+  "digest": "b1b01addfead9c80"
+ },
+ "X0181": {
+  "system": "b2",
+  "id": "A13",
+  "primary": "A",
+  "second": "C",
+  "digest": "48f68d903c476322"
+ },
+ "X0060": {
+  "system": "b1",
+  "id": "B25",
+  "primary": "C",
+  "second": null,
+  "digest": "63462128b8d32a7c"
+ },
+ "X0149": {
+  "system": "basic",
+  "id": "C30",
+  "primary": "A",
+  "second": null,
+  "digest": "5be824b75db7d3d7"
+ },
+ "X0163": {
+  "system": "b2",
+  "id": "A11",
+  "primary": "B",
+  "second": "A",
+  "digest": "07b3445075c43301"
+ },
+ "X0169": {
+  "system": "final",
+  "id": "C32",
+  "primary": "A",
+  "second": "C",
+  "digest": "9e12acc0bdac710f"
+ },
+ "X0237": {
+  "system": "basic",
+  "id": "B29",
+  "primary": "B",
+  "second": null,
+  "digest": "dd2ac4b8f25669d3"
+ },
+ "X0317": {
+  "system": "basic",
+  "id": "A01",
+  "primary": "B",
+  "second": null,
+  "digest": "9a9f5e486158e379"
+ },
+ "X0082": {
+  "system": "basic",
+  "id": "C09",
+  "primary": "C",
+  "second": null,
+  "digest": "c26cfa2037f5455b"
+ },
+ "X0066": {
+  "system": "final",
+  "id": "C13",
+  "primary": "C",
+  "second": "B",
+  "digest": "db3e49358d6e552f"
+ },
+ "X0097": {
+  "system": "basic",
+  "id": "B02",
+  "primary": "B",
+  "second": null,
+  "digest": "22e4a0da87f64be5"
+ },
+ "X0086": {
+  "system": "basic",
+  "id": "B11",
+  "primary": "A",
+  "second": null,
+  "digest": "33036aad2c29a8f8"
+ },
+ "X0219": {
+  "system": "extractive",
+  "id": "C09",
+  "primary": "C",
+  "second": null,
+  "digest": "f9e2e6cedc4786b0"
+ },
+ "X0134": {
+  "system": "b1",
+  "id": "A02",
+  "primary": "C",
+  "second": null,
+  "digest": "3be340196a0d772e"
+ },
+ "X0074": {
+  "system": "b2",
+  "id": "B29",
+  "primary": "B",
+  "second": null,
+  "digest": "ff06632ea809c8b7"
+ },
+ "X0255": {
+  "system": "extractive",
+  "id": "B07",
+  "primary": "C",
+  "second": null,
+  "digest": "59a2ce26c756f0e5"
+ }
+}

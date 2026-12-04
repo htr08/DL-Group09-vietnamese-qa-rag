@@ -36,7 +36,7 @@ artifacts/phobert_qa/
 qdrant_storage/
 indexes/
 data/index/
-# Bảng chấm mù và khóa ánh xạ (key.json) không được commit.
+# Bảng chấm đang làm và khóa ánh xạ (key.json); chỉ commit vào docs/results/ sau khi thu đủ phiếu.
 data/grading/
 *.faiss
 # Checkpoints and weights.

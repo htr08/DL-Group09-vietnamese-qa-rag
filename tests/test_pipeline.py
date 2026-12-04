@@ -1,5 +1,5 @@
 """Unit test cho src/pipeline.py (chế độ sinh): nối truy hồi với sinh, không cần GPU."""
-from src.pipeline import answer_question, retrieve_contexts
+from src.pipeline import answer_question, answer_question_bm25_extractive, retrieve_contexts
 
 
 class FakeRetriever:
@@ -59,3 +59,15 @@ def test_answer_question_forwards_the_prompt_variant():
     answer_question(fake_generate, BM25, DENSE, CHUNKS, "câu hỏi", top_k=2)
     assert "chỉ trả lời dựa trên" not in seen[0].lower()
     assert "chỉ trả lời dựa trên" in seen[1].lower()
+
+
+def test_bm25_extractive_uses_only_the_bm25_ranking():
+    seen = {}
+
+    def fake_extract(question, contexts):
+        seen["question"], seen["ids"] = question, [c["id"] for c in contexts]
+        return {"answer": "đoạn a", "seconds": 0.1}
+
+    result = answer_question_bm25_extractive(fake_extract, BM25, CHUNKS, "câu hỏi", top_k=2)
+    assert seen["ids"] == ["a", "b"]  # thứ hạng BM25, không trộn với dense
+    assert result["sources"] == ["a", "b"] and result["retrieval_seconds"] >= 0

@@ -7,6 +7,8 @@ import unicodedata
 from typing import Callable, Sequence
 
 MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
+# Revision trên Hugging Face; nhánh main không có commit mới từ 12/1/2025 đến lúc ghim (4/12/2026).
+MODEL_REVISION = "a09a35458c702b33eeacc393d103063234e8bc28"
 
 REFUSAL_TEXT = "Không tìm thấy thông tin trong tài liệu."
 
@@ -112,8 +114,11 @@ def generate_answer(
     }
 
 
-def load_model(model_id: str = MODEL_ID):
-    """Nạp Qwen2.5-7B-Instruct ở 4-bit (NF4); cần GPU. Trả về (model, tokenizer)."""
+def load_model(model_id: str = MODEL_ID, revision: str | None = None):
+    """Nạp Qwen2.5-7B-Instruct ở 4-bit (NF4); cần GPU. Trả về (model, tokenizer).
+
+    `MODEL_ID` được nạp ở `MODEL_REVISION` nếu không chỉ định `revision`.
+    """
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -123,9 +128,11 @@ def load_model(model_id: str = MODEL_ID):
         bnb_4bit_use_double_quant=True,
         bnb_4bit_compute_dtype=torch.float16,
     )
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
+    if revision is None and model_id == MODEL_ID:
+        revision = MODEL_REVISION
+    tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision)
     model = AutoModelForCausalLM.from_pretrained(
-        model_id, quantization_config=bnb_config, device_map={"": 0}, dtype=torch.float16
+        model_id, revision=revision, quantization_config=bnb_config, device_map={"": 0}, dtype=torch.float16
     )
     model.eval()
     return model, tokenizer

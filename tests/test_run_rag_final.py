@@ -72,6 +72,11 @@ def test_load_items_checks_split_against_gold_split(tmp_path):
         rrf.load_items("test", tmp_path, tmp_path / "s.json")
 
 
+def test_modes_cover_table3_systems_run_by_this_script():
+    assert rrf.MODES == ("generation", "basic", "extractive", "b1")
+    assert rrf.BASIC_PROMPT == "unconstrained"
+
+
 def test_real_gold_splits_pass_checks():
     assert len(rrf.load_items("dev")) == 30
     test_items = rrf.load_items("test")
@@ -89,7 +94,7 @@ def test_run_and_write_outputs_feed_grading_tool(tmp_path):
     assert results["summary"]["generation"]["median_seconds"] == 1.5
     assert results["summary"]["extractive"]["n_empty_answers"] == 2  # đầu ra rỗng được đếm để phát hiện sớm
     saved = json.loads((tmp_path / "rag_final_dev_results.json").read_text(encoding="utf-8"))
-    assert saved["answers_sha256_12"].keys() == {"generation", "extractive"}
+    assert saved["answers_sha256_12"].keys() == set(fns)
 
 
 def test_resolve_commit_prefers_commit_file(tmp_path, monkeypatch):
@@ -134,6 +139,42 @@ def test_log_to_wandb_sets_summary_and_artifact(tmp_path, monkeypatch):
     assert calls["name"].endswith("rag-final-dev_seed0") and calls["job_type"] == "rag_final_eval"
     assert calls["config"]["git_commit"] == "abc" and calls["finished"] and calls["artifact"]
     assert run.summary["generation/n_items"] == 1
+
+
+def test_test_run_does_not_upload_answers_to_wandb(tmp_path, monkeypatch):
+    pytest.importorskip("wandb")
+    calls = []
+
+    class FakeRun:
+        summary = {}
+
+        def log_artifact(self, artifact):
+            calls.append("artifact")
+
+        def finish(self):
+            calls.append("finish")
+
+    monkeypatch.setattr("src.tracking.init_run", lambda name, job_type, config=None: FakeRun())
+    fns = {"generation": lambda q: {"answer": "a", "sources": [], "invalid_citations": [4]}}
+    rows = rrf.run_items([{"id": "T1", "question": "q", "in_scope": True}], fns)
+    results = rrf.write_outputs(tmp_path, "test", rows, {"split": "test", "config": cfg(True)})
+    assert results["summary"]["generation"]["n_invalid_citation_answers"] == 1
+    rrf.log_to_wandb(results, tmp_path, "test")
+    assert calls == ["finish"]  # đáp án test không rời máy chạy trong lúc chấm mù
+
+
+def test_preflight_reports_only_failing_chunks():
+    spec2 = importlib.util.spec_from_file_location("preflight", ROOT / "scripts" / "preflight_reader.py")
+    preflight = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(preflight)
+
+    def extract(question, contexts):
+        if contexts[0]["id"] == "bad":
+            raise ValueError("Cannot align token")
+        return {}
+
+    failed = preflight.check_chunks(extract, [{"id": "ok", "text": "a"}, {"id": "bad", "text": "b"}])
+    assert [f[0] for f in failed] == ["bad"]
 
 
 def test_test_split_rejects_changed_config_values(tmp_path):

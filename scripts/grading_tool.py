@@ -4,7 +4,7 @@ Sử dụng (từ thư mục gốc repo):
     python scripts/grading_tool.py export --split test --system b2=kq_b2.jsonl --system qwen=kq_qwen.jsonl \\
         --out-dir data/grading
     python scripts/grading_tool.py summarize --split test --dir data/grading \\
-        --extractive b1 --extractive extractive_mode [--json docs/results/grading_test.json]
+        --extractive b1 --extractive extractive [--json docs/results/grading_test.json]
 
 `export` ghi `sheet_A.csv`, `sheet_B.csv`, `sheet_C.csv` (gửi cho từng người chấm) và `key.json`
 (khóa ánh xạ mã mục -> hệ thống). `key.json` không được mở hoặc gửi cho người chấm trước khi

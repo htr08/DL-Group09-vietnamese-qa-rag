@@ -1,0 +1,62 @@
+{
+  "b1": {
+    "n": 70,
+    "n_in_scope": 63,
+    "n_out_of_scope": 7,
+    "em": 57.14,
+    "f1": 67.38,
+    "all_em": 61.43,
+    "all_f1": 70.65,
+    "fixed_refusal_in_scope": 12,
+    "fixed_refusal_out_of_scope": 7,
+    "cjk": 0
+  },
+  "b2": {
+    "n": 70,
+    "n_in_scope": 63,
+    "n_out_of_scope": 7,
+    "em": 0.0,
+    "f1": 24.02,
+    "all_em": 0.0,
+    "all_f1": 21.61,
+    "fixed_refusal_in_scope": 0,
+    "fixed_refusal_out_of_scope": 0,
+    "cjk": 0
+  },
+  "basic": {
+    "n": 70,
+    "n_in_scope": 63,
+    "n_out_of_scope": 7,
+    "em": 14.29,
+    "f1": 56.44,
+    "all_em": 12.86,
+    "all_f1": 50.79,
+    "fixed_refusal_in_scope": 0,
+    "fixed_refusal_out_of_scope": 0,
+    "cjk": 0
+  },
+  "final": {
+    "n": 70,
+    "n_in_scope": 63,
+    "n_out_of_scope": 7,
+    "em": 20.63,
+    "f1": 59.73,
+    "all_em": 28.57,
+    "all_f1": 63.75,
+    "fixed_refusal_in_scope": 1,
+    "fixed_refusal_out_of_scope": 7,
+    "cjk": 0
+  },
+  "extractive": {
+    "n": 70,
+    "n_in_scope": 63,
+    "n_out_of_scope": 7,
+    "em": 60.32,
+    "f1": 72.45,
+    "all_em": 64.29,
+    "all_f1": 75.2,
+    "fixed_refusal_in_scope": 8,
+    "fixed_refusal_out_of_scope": 7,
+    "cjk": 0
+  }
+}

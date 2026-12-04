@@ -1,4 +1,11 @@
-"""Chạy cấu hình RAG cuối (chế độ sinh và chế độ trích xuất) trên một split của tập 100 câu.
+"""Chạy các cấu hình của Bảng 3 (trừ B2, chạy bằng `scripts/run_b2.py`) trên một split của tập 100 câu.
+
+| Chế độ (tên file) | Cấu hình |
+|---|---|
+| `generation` | RAG cuối: hybrid, Qwen2.5-7B, prompt `constrained` |
+| `basic` | RAG cơ bản: như trên, prompt `unconstrained` |
+| `extractive` | hybrid + PhoBERT |
+| `b1` | BM25 + PhoBERT |
 
 Dùng cho lần chạy test duy nhất (Tuần 5, T2) và cho lần chạy thử trên dev. Trên Kaggle GPU, từ gốc repo:
 
@@ -6,7 +13,9 @@ Dùng cho lần chạy test duy nhất (Tuần 5, T2) và cho lần chạy thử
     python scripts/run_rag_final.py --split test --checkpoint <best_model> --vncorenlp <thư mục> --out-dir out/test \\
         --confirm-single-test-run
 
-Ghi vào `--out-dir`: `rag_final_<split>_{generation,extractive}_answers.jsonl` (khóa `id`, `answer`; đầu vào của
+`basic` và `b1` dùng cùng `top_k`, tham số sinh và ngưỡng từ chối trong file cấu hình.
+
+Ghi vào `--out-dir`: `rag_final_<split>_<chế độ>_answers.jsonl` (khóa `id`, `answer`; đầu vào của
 `scripts/grading_tool.py export`) và `rag_final_<split>_results.json` (cấu hình, mã băm, từng câu, độ trễ).
 Không chạy lại trên test: script từ chối khi cấu hình chưa `frozen`, khi thiếu `--confirm-single-test-run`
 hoặc khi `--out-dir` đã có kết quả của split đó. Chốt cuối chỉ chống chạy lại vào cùng thư mục: đổi `--out-dir`
@@ -19,8 +28,9 @@ kết quả được ghi qua file tạm rồi đổi tên; `rag_final_<split>_re
 giữa chừng để lại các file đáp án nguyên vẹn nhưng thiếu file kết quả, và trên test vẫn bị chặn chạy lại.
 
 `--wandb` ghi một run lên W&B (entity/project của nhóm, `src/tracking.py`): cấu hình, mã băm, tổng hợp độ trễ
-và các file đáp án dưới dạng artifact. Cần biến môi trường WANDB_API_KEY (Kaggle: Add-ons > Secrets).
-Commit ghi vào kết quả lấy từ file `COMMIT` ở gốc repo (Dataset dựng bằng build_kaggle_dataset_k3.sh) nếu có.
+và, riêng với dev, các file đáp án dưới
+dạng artifact (đáp án test không tải lên khi chưa chấm xong). Cần biến môi trường WANDB_API_KEY (Kaggle: Add-ons > Secrets).
+Commit ghi vào kết quả lấy từ file `COMMIT` ở gốc repo (Dataset dựng bằng build_kaggle_dataset_test.sh) nếu có.
 """
 from __future__ import annotations
 
@@ -39,7 +49,8 @@ sys.path.insert(0, str(ROOT))
 DEFAULT_CONFIG = ROOT / "configs" / "rag_final.json"
 GOLD_DIR = ROOT / "data" / "gold"
 SPLIT_FILE = ROOT / "data" / "splits" / "gold_split.json"
-MODES = ("generation", "extractive")
+MODES = ("generation", "basic", "extractive", "b1")
+BASIC_PROMPT = "unconstrained"
 CHECKPOINT_MANIFEST = ROOT / "configs" / "phobert_v2_checkpoint.json"
 FROZEN_CONFIG = {"retrieval": {"top_k": 3, "rrf_k": 60, "title_rerank": False},
                  "generation": {"prompt": "constrained", "max_new_tokens": 256, "max_retries": 2, "seed": 0},
@@ -154,7 +165,8 @@ def load_items(split: str, gold_dir: Path = GOLD_DIR, split_file: Path = SPLIT_F
 def run_items(items: list[dict], answer_fns: dict) -> dict:
     """Chạy từng chế độ trên từng câu; `answer_fns[mode](question)` trả dict có `answer`, `sources`."""
     rows = {mode: [] for mode in answer_fns}
-    for item in items:
+    for n, item in enumerate(items, start=1):
+        print(f"[{n}/{len(items)}]", flush=True)  # chỉ báo tiến độ, không in câu hỏi hay câu trả lời
         for mode, fn in answer_fns.items():
             res = fn(item["question"])
             rows[mode].append({"id": item["id"], "in_scope": bool(item["in_scope"]), "question": item["question"],
@@ -165,7 +177,8 @@ def run_items(items: list[dict], answer_fns: dict) -> dict:
 def summarize(rows: list[dict]) -> dict:
     seconds = [r["result"].get("seconds", 0.0) + r["result"].get("retrieval_seconds", 0.0) for r in rows]
     return {"n_items": len(rows), "n_empty_answers": sum(not r["answer"].strip() for r in rows),
-            "median_seconds": round(statistics.median(seconds), 2), "max_seconds": round(max(seconds), 2)}
+            "median_seconds": round(statistics.median(seconds), 2), "max_seconds": round(max(seconds), 2),
+            "n_invalid_citation_answers": sum(bool(r["result"].get("invalid_citations")) for r in rows)}
 
 
 def write_outputs(out_dir: Path, split: str, rows: dict, meta: dict) -> dict:
@@ -200,12 +213,29 @@ def flatten_summary(summary: dict) -> dict:
     return {f"{mode}/{key}": value for mode, stats in summary.items() for key, value in stats.items()}
 
 
+def environment(torch) -> dict:
+    """Phiên bản thư viện, GPU và VRAM đỉnh (GB, của cả tiến trình, mọi chế độ)."""
+    from importlib import metadata
+
+    env = {}
+    for name in ("transformers", "torch", "accelerate", "bitsandbytes", "sentence-transformers", "rank-bm25"):
+        try:
+            env[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            env[name] = None
+    if torch.cuda.is_available():
+        env["gpu"] = torch.cuda.get_device_name(0)
+        env["peak_vram_gb"] = round(torch.cuda.max_memory_allocated() / 1024 ** 3, 2)
+    return env
+
+
 def log_to_wandb(results: dict, out_dir: Path, split: str, extra_config: dict | None = None):
     """Ghi một run: cấu hình, tổng hợp (run.summary) và các file đáp án (artifact). Trả về run đã kết thúc."""
     from src.tracking import init_run
 
     cfg = {k: results[k] for k in ("split", "git_commit", "config", "config_sha256_12", "gold_sha256_12",
-                                    "answers_sha256_12", "n_chunks", "model_id", "checkpoint_qa_head_sha256_12")
+                                    "answers_sha256_12", "n_chunks", "model_id", "model_revision",
+                                    "checkpoint_qa_head_sha256_12")
            if k in results}
     cfg.update(extra_config or {})
     run = init_run(wandb_run_name(split, results["config"]["generation"]["seed"]), "rag_final_eval", config=cfg)
@@ -213,10 +243,11 @@ def log_to_wandb(results: dict, out_dir: Path, split: str, extra_config: dict | 
         run.summary[key] = value
     import wandb
 
-    artifact = wandb.Artifact(f"rag_final_{split}_answers", type="rag_answers")
-    for path in output_paths(out_dir, split).values():
-        artifact.add_file(str(path))
-    run.log_artifact(artifact)
+    if split != "test":  # đáp án test không lên W&B của nhóm vì ba người chấm mù chưa nộp phiếu
+        artifact = wandb.Artifact(f"rag_final_{split}_answers", type="rag_answers")
+        for path in output_paths(out_dir, split).values():
+            artifact.add_file(str(path))
+        run.log_artifact(artifact)
     run.finish()
     return run
 
@@ -232,6 +263,9 @@ def main(argv=None) -> int:
     p.add_argument("--overwrite", action="store_true", help="chỉ cho split dev")
     p.add_argument("--wandb", action="store_true", help="ghi run và artifact lên W&B sau khi xong")
     args = p.parse_args(argv)
+    # VnCoreNLP đổi thư mục làm việc khi khởi động; đường dẫn tương đối phải được giải trước đó.
+    for name in ("config", "checkpoint", "vncorenlp", "out_dir"):
+        setattr(args, name, getattr(args, name).resolve())
 
     cfg = load_config(args.config)
     with run_lock(args.out_dir, args.split):  # giữ khóa trước khi kiểm, để hai tiến trình không cùng qua chốt
@@ -255,9 +289,9 @@ def _run(args, cfg: dict) -> int:
     import torch
     from scripts.run_eval import load_bm25, load_dense, load_doc_titles
     from src.extractive import load_extractive_reader, make_extract_fn
-    from src.generate import MODEL_ID, SYSTEM_PROMPTS, load_model, make_generate_fn
-    from src.pipeline import answer_question, answer_question_extractive
-    
+    from src.generate import MODEL_ID, MODEL_REVISION, SYSTEM_PROMPTS, load_model, make_generate_fn
+    from src.pipeline import answer_question, answer_question_bm25_extractive, answer_question_extractive
+
     ret, gen = cfg["retrieval"], cfg["generation"]
     bm25, dense = load_bm25("domain"), load_dense("domain")
     chunk_texts = {i["id"]: i["text"] for i in json.loads(
@@ -265,30 +299,46 @@ def _run(args, cfg: dict) -> int:
     doc_titles = load_doc_titles("domain") if ret["title_rerank"] else None
     retrieval = dict(top_k=ret["top_k"], rrf_k=ret["rrf_k"], doc_titles=doc_titles)
 
+    # Kiểm các file đọc sau khi chạy xong ngay từ đầu, để không mất kết quả vì thiếu file.
+    qa_head_sha = sha12(args.checkpoint / "qa_head.pt")
+    gold_sha = sha12(GOLD_DIR / f"gold_{args.split}.jsonl")
+
     torch.manual_seed(gen["seed"])
     model, tokenizer = load_model()
     generate_fn = make_generate_fn(model, tokenizer, max_new_tokens=gen["max_new_tokens"])
     reader = load_extractive_reader(args.checkpoint, args.vncorenlp)
     extract_fn = make_extract_fn(reader, null_threshold=cfg["extractive"]["null_threshold"])
 
-    def generate_one(q):
-        torch.manual_seed(gen["seed"])  # lần sinh lại do lẫn CJK lấy mẫu từ cùng trạng thái RNG
-        return answer_question(generate_fn, bm25, dense, chunk_texts, q, max_retries=gen["max_retries"],
-                               prompt=gen["prompt"], **retrieval)
+    def generate_with(prompt):
+        def one(q):
+            torch.manual_seed(gen["seed"])  # lần sinh lại do lẫn CJK lấy mẫu từ cùng trạng thái RNG
+            return answer_question(generate_fn, bm25, dense, chunk_texts, q, max_retries=gen["max_retries"],
+                                   prompt=prompt, **retrieval)
+        return one
 
-    answer_fns = {"generation": generate_one,
-                  "extractive": lambda q: answer_question_extractive(extract_fn, bm25, dense, chunk_texts, q, **retrieval)}
+    answer_fns = {
+        "generation": generate_with(gen["prompt"]),
+        "basic": generate_with(BASIC_PROMPT),
+        "extractive": lambda q: answer_question_extractive(extract_fn, bm25, dense, chunk_texts, q, **retrieval),
+        "b1": lambda q: answer_question_bm25_extractive(extract_fn, bm25, chunk_texts, q, top_k=ret["top_k"]),
+    }
     rows = run_items(items, answer_fns)
     meta = {"split": args.split, "git_commit": resolve_commit(), "config": cfg, "config_sha256_12": sha12(args.config),
-            "gold_sha256_12": sha12(GOLD_DIR / f"gold_{args.split}.jsonl"), "n_chunks": len(chunk_texts),
+            "gold_sha256_12": gold_sha, "n_chunks": len(chunk_texts),
             "checkpoint": str(args.checkpoint), "checkpoint_sha256": checkpoint_sha,
             "checkpoint_is_official_v2": not differing,
-            "checkpoint_qa_head_sha256_12": sha12(Path(args.checkpoint) / "qa_head.pt"), "model_id": MODEL_ID, "system_prompt": SYSTEM_PROMPTS[gen["prompt"]]}
+            "checkpoint_qa_head_sha256_12": qa_head_sha, "model_id": MODEL_ID, "model_revision": MODEL_REVISION,
+            "system_prompt": SYSTEM_PROMPTS[gen["prompt"]], "system_prompt_basic": SYSTEM_PROMPTS[BASIC_PROMPT],
+            "env": environment(torch)}
     results = write_outputs(args.out_dir, args.split, rows, meta)
     print(json.dumps(results["summary"], ensure_ascii=False, indent=2))
     if args.wandb:
-        run = log_to_wandb(results, args.out_dir, args.split)
-        print("W&B:", getattr(run, "url", None))
+        # Đáp án đã ghi xong; lỗi W&B không được làm lần chạy bị coi là hỏng rồi chạy lại trên test.
+        try:
+            run = log_to_wandb(results, args.out_dir, args.split)
+            print("W&B:", getattr(run, "url", None))
+        except Exception as exc:  # noqa: BLE001
+            print(f"CẢNH BÁO: không ghi được W&B ({exc}). Kết quả đã lưu ở {args.out_dir}; không chạy lại.")
     return 0
 
 
