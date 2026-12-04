@@ -36,7 +36,7 @@ Rà soát lại 350 mục sau khi đã mở khóa phát hiện ba nhãn trái gi
 | X0329 | A16, B2 | `dung_mot_phan` | nêu danh sách chương trình làm phạm vi áp dụng; Điều 47 áp dụng cho các khóa từ QH2014 (quy tắc 3) |
 | X0300 | A16, B1 | `dung_mot_phan` | đoạn trích không trả lời câu hỏi (mục 2 giao thức) |
 
-Việc rà soát không mù hoàn toàn: người quyết định sửa biết cấu hình của từng mục. Không mục nào thuộc phần chấm lại nên kappa không đổi. Các ca ranh giới được giữ nguyên nhãn, trong đó có X0010 (C08, B2: từ chối kèm nhận định chung không có trong văn bản, đang là `tu_choi_sai`). Nếu X0010 được tính là `sai_bia` thì chênh lệch ảo giác RAG cuối − B2 là −10,0 [−20,0; −1,4]. Nếu A13, C31 của B2 (đúng nội dung, dẫn sai căn cứ) được tính là không ảo giác thì chênh lệch là −5,7 [−14,3; +1,4].
+Việc rà soát không mù hoàn toàn: người quyết định sửa biết cấu hình của từng mục. Không mục nào thuộc phần chấm lại nên kappa không đổi. Các ca ranh giới được giữ nguyên nhãn, trong đó có X0010 (C08, B2: từ chối kèm nhận định chung không có trong văn bản, đang là `tu_choi_sai`). Nếu X0010 được tính là `sai_bia` thì chênh lệch ảo giác RAG cuối − B2 là −10,0 [−18,6; −1,4]. Nếu A13, C31 của B2 (đúng nội dung, dẫn sai căn cứ) được tính là không ảo giác thì chênh lệch là −5,7 [−14,3; +1,4].
 
 ## Bằng chứng về số lần chạy test
 
