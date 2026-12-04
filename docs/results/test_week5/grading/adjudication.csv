@@ -1,0 +1,4 @@
+code,id,system,label_blind,label_adjusted,reason
+X0010,C08,b2,tu_choi_sai,sai_bia,"Từ chối kèm nhận định rằng thời gian lưu trữ bài thi tùy quy định từng trường; Điều 35 khoản 8 quy định ít nhất hai năm (quy tắc 3, 4, 7)."
+X0222,C21,final,dung,sai_bia,"Mở đầu bằng ""B+"" rồi kết luận ""B""; Điều 38 quy định 7,0–7,9 là B (quy tắc 3, 4)."
+X0300,A16,b1,dung_mot_phan,sai_bia,Đoạn trích không trả lời câu hỏi về khóa áp dụng (mục 2 của giao thức).

@@ -201,7 +201,7 @@ X0006,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu 
 X0143,Một giờ tín chỉ thực hành quy đổi ra bao nhiêu tiết nếu sinh viên làm thí nghiệm?,"2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết | bằng 2 - 3 tiết thực hành, thí nghiệm hoặc thảo luận | 2 - 3 tiết thực hành, thí nghiệm",D4.K3,"Theo ngữ cảnh [1], một giờ tín chỉ thực hành tương đương với 2-3 tiết thực hành, thí nghiệm hoặc thảo luận.",dung,
 X0222,"Điểm học phần đạt 7,5 được quy thành điểm chữ nào?","7,0 – 7,9 tương ứng với B | B | tương ứng với B",D38.K2,"B+
 
-Điểm 7,5 thuộc vào khoảng từ 7,0 - 7,9 nên được quy thành chữ B theo bảng quy đổi trong ngữ cảnh [3].",sai_bia,"Sửa sau mở khóa 4/12/2026 (trước: dung): câu trả lời mở đầu ""B+"", mâu thuẫn Điều 38 (quy tắc 3, 4)."
+Điểm 7,5 thuộc vào khoảng từ 7,0 - 7,9 nên được quy thành chữ B theo bảng quy đổi trong ngữ cảnh [3].",dung,
 X0090,Quyết định buộc thôi học đã ban hành thì nhà trường phải báo cho chính quyền nơi sinh viên thường trú chậm nhất sau bao lâu?,Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học | Chậm nhất là 1 tháng | 1 tháng,D41.K2,"Chậm nhất là 1 tháng sau khi sinh viên có quyết định buộc thôi học, đơn vị đào tạo phải thông báo trả về địa phương nơi sinh viên có hộ khẩu thường trú.[1]",dung,
 X0155,Ai quyết định việc lập hội đồng để chấm khóa luận tốt nghiệp?,Thủ trưởng đơn vị đào tạo,D36.K1,Thủ trưởng đơn vị đào tạo quyết định thành lập Hội đồng chấm khóa luận hoặc đồ án tốt nghiệp.[1],dung,
 X0331,Sinh viên phải hoàn thành tối thiểu bao nhiêu giờ hoạt động tình nguyện để đủ điều kiện nhận bằng tốt nghiệp?,,ngoài phạm vi,Không tìm thấy thông tin trong tài liệu.,tu_choi_dung,OOS: dung tu choi; Quy che khong co thong tin duoc hoi.
