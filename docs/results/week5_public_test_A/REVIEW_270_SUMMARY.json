@@ -1,0 +1,132 @@
+{
+  "sample_size": 270,
+  "unique_question_ids": 270,
+  "has_answer_questions": 189,
+  "no_answer_questions": 81,
+  "design_weight_sum": 3814.0,
+  "list_reconciliation": {
+    "list_39_count": 39,
+    "gold_review_group_count": 44,
+    "intersection_count": 31,
+    "only_in_list_39": 8,
+    "only_in_gold_group": 13,
+    "union_count": 52,
+    "gold_group_no_answer": 43,
+    "gold_group_has_answer": 1
+  },
+  "model_review": {
+    "PhoBERT": {
+      "correct": 180,
+      "incorrect": 78,
+      "needs_cross_check": 12,
+      "weighted_percent": {
+        "correct": 77.12,
+        "incorrect": 18.73,
+        "needs_cross_check": 4.15
+      },
+      "eligible_incorrect_with_valid_gold": 65,
+      "error_categories": [
+        {
+          "category": "Từ chối dù ngữ cảnh có câu trả lời",
+          "count": 33,
+          "weighted_percent": 50.1
+        },
+        {
+          "category": "Sai sự kiện hoặc ngữ nghĩa",
+          "count": 20,
+          "weighted_percent": 31.1
+        },
+        {
+          "category": "Sai thực thể hoặc quan hệ",
+          "count": 8,
+          "weighted_percent": 12.53
+        },
+        {
+          "category": "Câu trả lời thiếu ý",
+          "count": 2,
+          "weighted_percent": 3.14
+        },
+        {
+          "category": "Sai chủ thể hoặc đối tượng",
+          "count": 2,
+          "weighted_percent": 3.12
+        }
+      ]
+    },
+    "XLM-R": {
+      "correct": 148,
+      "incorrect": 104,
+      "needs_cross_check": 18,
+      "weighted_percent": {
+        "correct": 69.71,
+        "incorrect": 24.81,
+        "needs_cross_check": 5.48
+      },
+      "eligible_incorrect_with_valid_gold": 92,
+      "error_categories": [
+        {
+          "category": "Từ chối dù ngữ cảnh có câu trả lời",
+          "count": 53,
+          "weighted_percent": 57.69
+        },
+        {
+          "category": "Sai sự kiện hoặc ngữ nghĩa",
+          "count": 24,
+          "weighted_percent": 26.15
+        },
+        {
+          "category": "Sai thực thể hoặc quan hệ",
+          "count": 6,
+          "weighted_percent": 6.6
+        },
+        {
+          "category": "Sai chủ thể hoặc đối tượng",
+          "count": 5,
+          "weighted_percent": 5.35
+        },
+        {
+          "category": "Bất đồng về khả năng trả lời theo ngữ cảnh",
+          "count": 3,
+          "weighted_percent": 3.15
+        },
+        {
+          "category": "Tiền đề câu hỏi không khớp ngữ cảnh",
+          "count": 1,
+          "weighted_percent": 1.05
+        }
+      ]
+    },
+    "Gold": {
+      "valid": 218,
+      "needs_correction": 40,
+      "uncertain": 12,
+      "weighted_percent": {
+        "valid": 86.27,
+        "needs_correction": 9.66,
+        "uncertain": 4.07
+      }
+    }
+  },
+  "cross_check_81": {
+    "total": 81,
+    "completed": 70,
+    "not_completed": 11,
+    "kappa": {
+      "PhoBERT": 0.78,
+      "XLM-R": 0.669,
+      "Gold_validity": 0.032
+    },
+    "agreement_percent": {
+      "PhoBERT": 90.0,
+      "XLM-R": 82.9,
+      "Gold_validity": 80.0
+    },
+    "note": "Kappa chỉ tính trên 70 câu có đủ kết quả đối chiếu; 11 câu còn lại không đưa vào phép tính."
+  },
+  "interpretation_notes": [
+    "Các tỷ lệ ước lượng sử dụng trọng số thiết kế; không dùng tỷ lệ thô trên 270 câu để suy rộng trực tiếp.",
+    "189 câu còn lại trong mẫu 270 chưa nằm trong nhóm đối chiếu 81 câu và không được tính vào Kappa.",
+    "EM/F1 được giữ riêng với đánh giá nội dung theo ngữ cảnh.",
+    "Số 43 là số câu NoAns trong nhóm 44 Gold cần rà soát, không phải tổng số câu của nhóm."
+  ]
+}
