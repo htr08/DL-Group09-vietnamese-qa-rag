@@ -6,9 +6,11 @@
 |---|---|
 | `rag_final_test_*_answers.jsonl` | đáp án của `generation` (RAG cuối), `basic`, `extractive`, `b1` |
 | `rag_final_test_results.json` | cấu hình, mã băm, môi trường, từng câu, độ trễ |
-| `grading/` | ba phiếu đã điền và khóa ánh xạ |
+| `grading/` | ba phiếu đã điền và khóa ánh xạ (commit sau khi thu đủ phiếu, để tái lập `grading_test.json`) |
 | `grading_test.json` | tỷ lệ theo cấu hình, bootstrap CI 95%, kappa, mục bất đồng |
 | `auto_metrics.json` | EM/F1, số câu từ chối cố định, số câu lẫn CJK |
+
+Phiên bản mô hình: lần chạy ngày 3/12 không ghim revision Hugging Face. Kiểm ngày 4/12/2026, nhánh `main` của `Qwen/Qwen2.5-7B-Instruct` không có commit mới từ 12/1/2025 (`a09a354`) và của `BAAI/bge-m3` từ 3/7/2024 (`5617a9f`), suy ra lần chạy đã tải hai revision này. Revision Qwen được ghim trong `src/generate.py` từ sau lần chạy; BGE-M3 chưa ghim.
 
 ## Bảng 3
 

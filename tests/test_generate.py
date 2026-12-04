@@ -142,3 +142,25 @@ def test_generate_answer_uses_the_selected_prompt():
     generate_answer(fake_generate, "q", ["c"], prompt="unconstrained")
     generate_answer(fake_generate, "q", ["c"])
     assert seen == [SYSTEM_PROMPT_UNCONSTRAINED, SYSTEM_PROMPT]
+
+
+def test_load_model_pins_revision_only_for_default_model(monkeypatch):
+    import sys
+    import types
+
+    from src import generate
+
+    seen = []
+
+    class Auto:
+        @staticmethod
+        def from_pretrained(model_id, **kwargs):
+            seen.append((model_id, kwargs["revision"]))
+            return types.SimpleNamespace(eval=lambda: None)
+
+    monkeypatch.setitem(sys.modules, "torch", types.SimpleNamespace(float16="f16"))
+    monkeypatch.setitem(sys.modules, "transformers", types.SimpleNamespace(
+        AutoModelForCausalLM=Auto, AutoTokenizer=Auto, BitsAndBytesConfig=lambda **kw: None))
+    generate.load_model()
+    generate.load_model("khac/model")
+    assert seen == [(generate.MODEL_ID, generate.MODEL_REVISION)] * 2 + [("khac/model", None)] * 2

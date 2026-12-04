@@ -32,7 +32,7 @@ Upload thư mục thành Dataset **Private** (có `gold_test.jsonl`; runner đ�
 
 Run W&B của lần chạy test chỉ ghi cấu hình, mã băm và tổng hợp độ trễ; file đáp án được tải lên W&B và commit vào repo sau khi thu đủ ba phiếu. Tải zip về trước khi dừng phiên Kaggle.
 
-Script chỉ chặn chạy lại vào cùng `--out-dir`; đổi thư mục hoặc mở phiên khác vẫn chạy được, nên "chạy một lần" được kiểm soát theo quy trình. Đã có `rag_final_test_results.json` thì không chạy lại ở phiên khác. Nếu có câu trả lời rỗng, `export` từ chối; cách xử lý (chạy lại riêng câu đó hay chấm là lỗi) do nhóm quyết định và ghi vào báo cáo.
+Script chỉ chặn chạy lại vào cùng `--out-dir`; đổi thư mục hoặc mở phiên khác vẫn chạy được, nên "chạy một lần" được kiểm soát theo quy trình. Đã có `rag_final_test_results.json` thì không chạy lại ở phiên khác. Khóa `rag_final_test.lock` trong `--out-dir` chặn hai tiến trình chạy đồng thời vào cùng thư mục; có file đáp án mà thiếu `rag_final_test_results.json` là lần ghi bị ngắt, nhóm quyết định cách xử lý. Nếu có câu trả lời rỗng, `export` từ chối; cách xử lý (chạy lại riêng câu đó hay chấm là lỗi) do nhóm quyết định và ghi vào báo cáo.
 
 ## 4. Xuất phiếu chấm mù
 
@@ -47,7 +47,7 @@ python scripts/grading_tool.py export --split test --seed <số riêng, không c
   --system extractive=<kq>/rag_final_test_extractive_answers.jsonl
 ```
 
-70 câu × 5 cấu hình = 350 mục. Mỗi người chấm chính 23–24 câu hỏi và chấm lại khoảng 30% phần của một người khác. Gửi `sheet_A.csv` cho A, `sheet_B.csv` cho B; C điền `sheet_C.csv`. `data/grading/` đã được `.gitignore` chặn; `key.json` không mở và không gửi.
+70 câu × 5 cấu hình = 350 mục. Mỗi người chấm chính 23–24 câu hỏi và chấm lại khoảng 30% phần của một người khác. Gửi `sheet_A.csv` cho A, `sheet_B.csv` cho B; C điền `sheet_C.csv`. `data/grading/` đã được `.gitignore` chặn; `key.json` không mở và không gửi trong thời gian chấm. Sau khi thu đủ ba phiếu, khóa được commit cùng phiếu vào `docs/results/test_week5/grading/` để tái lập bước tổng hợp.
 
 ## 5. Chấm (T3)
 

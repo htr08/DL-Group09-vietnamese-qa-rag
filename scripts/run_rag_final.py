@@ -23,6 +23,10 @@ hoặc mở phiên khác vẫn chạy được, nên việc test chỉ chạy m�
 bảo đảm. Trên test, script còn từ chối khi giá trị cấu hình khác bản đã
 chốt (`FROZEN_CONFIG`), gold test khác bản đã chốt, hoặc checkpoint khác `configs/phobert_v2_checkpoint.json`.
 
+Khóa độc quyền `rag_final_<split>.lock` trong `--out-dir` chặn hai tiến trình cùng chạy vào một thư mục. Mỗi file
+kết quả được ghi qua file tạm rồi đổi tên; `rag_final_<split>_results.json` được ghi cuối cùng. Việc ghi bị ngắt
+giữa chừng để lại các file đáp án nguyên vẹn nhưng thiếu file kết quả, và trên test vẫn bị chặn chạy lại.
+
 `--wandb` ghi một run lên W&B (entity/project của nhóm, `src/tracking.py`): cấu hình, mã băm, tổng hợp độ trễ
 và, riêng với dev, các file đáp án dưới
 dạng artifact (đáp án test không tải lên khi chưa chấm xong). Cần biến môi trường WANDB_API_KEY (Kaggle: Add-ons > Secrets).
@@ -31,6 +35,7 @@ Commit ghi vào kết quả lấy từ file `COMMIT` ở gốc repo (Dataset d�
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -117,6 +122,29 @@ def check_run_allowed(split: str, cfg: dict, out_dir: Path, confirm_test: bool, 
         raise RuntimeError(f"{out_dir} đã có kết quả ({existing}); dùng --overwrite hoặc thư mục khác")
 
 
+@contextlib.contextmanager
+def run_lock(out_dir: Path, split: str):
+    """Giữ khóa độc quyền của một split trong `out_dir` suốt lần chạy; đã có khóa thì ném RuntimeError."""
+    path = Path(out_dir) / f"rag_final_{split}.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        raise RuntimeError(f"đã có tiến trình đang chạy vào thư mục này (khóa {path}); "
+                           "chỉ xóa khóa khi chắc chắn tiến trình đó đã dừng") from None
+    try:
+        yield
+    finally:
+        os.close(fd)
+        path.unlink(missing_ok=True)
+
+
+def write_atomic(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
+
+
 def load_items(split: str, gold_dir: Path = GOLD_DIR, split_file: Path = SPLIT_FILE) -> list[dict]:
     """Đọc gold của split, sắp theo id, và kiểm tra khớp `data/splits/gold_split.json`."""
     with open(Path(gold_dir) / f"gold_{split}.jsonl", encoding="utf-8-sig") as f:
@@ -158,13 +186,12 @@ def write_outputs(out_dir: Path, split: str, rows: dict, meta: dict) -> dict:
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     answer_sha = {}
     for mode, mode_rows in rows.items():
-        with open(paths[mode], "w", encoding="utf-8", newline="\n") as f:
-            for r in mode_rows:
-                f.write(json.dumps({"id": r["id"], "answer": r["answer"]}, ensure_ascii=False) + "\n")
+        write_atomic(paths[mode], "".join(
+            json.dumps({"id": r["id"], "answer": r["answer"]}, ensure_ascii=False) + "\n" for r in mode_rows))
         answer_sha[mode] = sha12(paths[mode])
     results = {**meta, "answers_sha256_12": answer_sha,
                "summary": {m: summarize(r) for m, r in rows.items()}, "items": rows}
-    paths["results"].write_text(json.dumps(results, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    write_atomic(paths["results"], json.dumps(results, ensure_ascii=False, indent=2, default=str))
     return results
 
 
@@ -207,7 +234,8 @@ def log_to_wandb(results: dict, out_dir: Path, split: str, extra_config: dict | 
     from src.tracking import init_run
 
     cfg = {k: results[k] for k in ("split", "git_commit", "config", "config_sha256_12", "gold_sha256_12",
-                                    "answers_sha256_12", "n_chunks", "model_id", "checkpoint_qa_head_sha256_12")
+                                    "answers_sha256_12", "n_chunks", "model_id", "model_revision",
+                                    "checkpoint_qa_head_sha256_12")
            if k in results}
     cfg.update(extra_config or {})
     run = init_run(wandb_run_name(split, results["config"]["generation"]["seed"]), "rag_final_eval", config=cfg)
@@ -240,7 +268,12 @@ def main(argv=None) -> int:
         setattr(args, name, getattr(args, name).resolve())
 
     cfg = load_config(args.config)
-    check_run_allowed(args.split, cfg, args.out_dir, args.confirm_single_test_run, args.overwrite)
+    with run_lock(args.out_dir, args.split):  # giữ khóa trước khi kiểm, để hai tiến trình không cùng qua chốt
+        check_run_allowed(args.split, cfg, args.out_dir, args.confirm_single_test_run, args.overwrite)
+        return _run(args, cfg)
+
+
+def _run(args, cfg: dict) -> int:
     if args.split == "test":
         check_gold_test(GOLD_DIR / "gold_test.jsonl")
     items = load_items(args.split)
@@ -256,7 +289,7 @@ def main(argv=None) -> int:
     import torch
     from scripts.run_eval import load_bm25, load_dense, load_doc_titles
     from src.extractive import load_extractive_reader, make_extract_fn
-    from src.generate import MODEL_ID, SYSTEM_PROMPTS, load_model, make_generate_fn
+    from src.generate import MODEL_ID, MODEL_REVISION, SYSTEM_PROMPTS, load_model, make_generate_fn
     from src.pipeline import answer_question, answer_question_bm25_extractive, answer_question_extractive
 
     ret, gen = cfg["retrieval"], cfg["generation"]
@@ -294,7 +327,7 @@ def main(argv=None) -> int:
             "gold_sha256_12": gold_sha, "n_chunks": len(chunk_texts),
             "checkpoint": str(args.checkpoint), "checkpoint_sha256": checkpoint_sha,
             "checkpoint_is_official_v2": not differing,
-            "checkpoint_qa_head_sha256_12": qa_head_sha, "model_id": MODEL_ID,
+            "checkpoint_qa_head_sha256_12": qa_head_sha, "model_id": MODEL_ID, "model_revision": MODEL_REVISION,
             "system_prompt": SYSTEM_PROMPTS[gen["prompt"]], "system_prompt_basic": SYSTEM_PROMPTS[BASIC_PROMPT],
             "env": environment(torch)}
     results = write_outputs(args.out_dir, args.split, rows, meta)
