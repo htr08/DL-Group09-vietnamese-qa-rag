@@ -167,3 +167,37 @@ def test_repo_checkpoint_manifest_exists_and_lists_model_files():
     expected = json.loads(rrf.CHECKPOINT_MANIFEST.read_text(encoding="utf-8"))["sha256"]
     assert {"model.safetensors", "qa_head.pt", "vocab.txt"} <= set(expected)
     assert all(len(v) == 64 for v in expected.values())
+
+
+def test_run_lock_is_exclusive_and_released(tmp_path):
+    lock = tmp_path / "out" / "rag_final_test.lock"
+    with rrf.run_lock(tmp_path / "out", "test"):
+        with pytest.raises(RuntimeError, match="đang chạy"):
+            with rrf.run_lock(tmp_path / "out", "test"):
+                pass
+        assert lock.exists()  # lần bị từ chối không được xóa khóa của tiến trình đang giữ
+    assert not lock.exists()
+    with pytest.raises(KeyError):
+        with rrf.run_lock(tmp_path / "out", "test"):
+            raise KeyError("lỗi giữa chừng")
+    assert not lock.exists()
+
+
+def test_main_stops_before_loading_anything_when_locked(tmp_path):
+    args = ["--split", "dev", "--checkpoint", str(tmp_path), "--out-dir", str(tmp_path / "out")]
+    with rrf.run_lock(tmp_path / "out", "dev"):
+        with pytest.raises(RuntimeError, match="đang chạy"):
+            rrf.main(args)
+
+
+def test_interrupted_write_leaves_no_partial_file(tmp_path, monkeypatch):
+    target = tmp_path / "x.json"
+    rrf.write_atomic(target, "cũ\n")
+
+    def interrupted(*args):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(rrf.os, "replace", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        rrf.write_atomic(target, "mới\n")
+    assert target.read_text(encoding="utf-8") == "cũ\n"
