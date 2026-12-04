@@ -1,4 +1,5 @@
 import json
+import sys
 import types
 
 import pytest
@@ -13,29 +14,89 @@ def test_ingest_ok_requires_full_success():
     assert not run_b2._ingest_ok(types.SimpleNamespace(status="failed", chunks_count=0))
 
 
+def _run_with_fake_engine(tmp_path, monkeypatch, old_results: str):
+    """Chạy _run với mã gốc và Qdrant giả; trả về (mã thoát, số lần nạp tài liệu, tệp kết quả)."""
+    ingested = []
+    settings = types.SimpleNamespace(
+        GEMINI_CHAT_MODEL="m", GEMINI_EMBEDDING_MODEL="e", RRF_K=15, DEFAULT_TOP_K=5, CHUNK_SIZE=300,
+        CHUNK_OVERLAP=50, GEMINI_TEMPERATURE=0.2, GEMINI_MAX_OUTPUT_TOKENS=8192)
+
+    def process_document(**kw):
+        ingested.append(kw)
+        return types.SimpleNamespace(status="failed", chunks_count=0, message="giả")
+
+    engine = types.SimpleNamespace(
+        settings=settings, generator=types.SimpleNamespace(prompt="p", llm=None),
+        processor=types.SimpleNamespace(process_document=process_document))
+    for name, attrs in {"qdrant_client": {"QdrantClient": lambda *a: None}, "legacy": {}, "legacy.rag": {},
+                        "legacy.rag.pipeline": {"MarketingRAGEngine": lambda **kw: engine}}.items():
+        module = types.ModuleType(name)
+        module.__dict__.update(attrs)
+        monkeypatch.setitem(sys.modules, name, module)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.setattr(run_b2, "_install_settings_stub", lambda key: None)
+    monkeypatch.setattr(run_b2, "_throttle_embeddings", lambda *a, **kw: None)
+    monkeypatch.setattr(run_b2, "_make_llm", lambda *a, **kw: None)
+    for split, qid in (("dev", "A01"), ("test", "A02")):
+        (tmp_path / f"gold_{split}.jsonl").write_text(
+            json.dumps({"id": qid, "question": "q"}) + "\n", encoding="utf-8")
+    (tmp_path / "doc.pdf").write_bytes(b"pdf")
+    out = tmp_path / "out.jsonl"
+    out.write_text(old_results, encoding="utf-8")
+    args = types.SimpleNamespace(
+        base_dir=str(tmp_path), pdf=str(tmp_path / "doc.pdf"), gold_dir=str(tmp_path), limit=0,
+        embed_cache=str(tmp_path / "emb.pkl"), budget_file=str(tmp_path / "budget.json"), timeout=1,
+        gen_budget=1, embed_budget=950, allow_no_manifest=True, allow_legacy_embed_cache=False)
+    return run_b2._run(args, "key", out), len(ingested), out
+
+
+def test_invalid_old_results_stop_before_ingestion(tmp_path, monkeypatch):
+    code, n_ingest, out = _run_with_fake_engine(tmp_path, monkeypatch, "{hỏng\n")
+    assert (code, n_ingest) == (7, 0)
+    assert out.read_text(encoding="utf-8") == "{hỏng\n"
+
+
+def test_failed_ingestion_leaves_old_results_untouched(tmp_path, monkeypatch):
+    old = json.dumps({"id": "A01", "error": "Timeout"}) + "\n"
+    code, n_ingest, out = _run_with_fake_engine(tmp_path, monkeypatch, old)
+    assert (code, n_ingest) == (2, 1)
+    assert out.read_text(encoding="utf-8") == old
+
+
 def test_budget_is_shared_across_callers_and_stops_at_cap(tmp_path):
     budget = tmp_path / "budget.json"
-    assert run_b2._spend_generate_budget(budget, 2, "m") == 1
-    assert run_b2._spend_generate_budget(budget, 2, "m") == 2
+    assert run_b2._spend_budget(budget, 2, "m") == 1
+    assert run_b2._spend_budget(budget, 2, "m") == 2
     with pytest.raises(run_b2.QuotaStop):
-        run_b2._spend_generate_budget(budget, 2, "m")
+        run_b2._spend_budget(budget, 2, "m")
     assert not budget.with_suffix(".lock").exists()
 
 
 def test_budget_is_per_model(tmp_path):
     budget = tmp_path / "budget.json"
-    run_b2._spend_generate_budget(budget, 1, "a")
-    assert run_b2._spend_generate_budget(budget, 1, "b") == 1
+    run_b2._spend_budget(budget, 1, "a")
+    assert run_b2._spend_budget(budget, 1, "b") == 1
     with pytest.raises(run_b2.QuotaStop):
-        run_b2._spend_generate_budget(budget, 1, "a")
+        run_b2._spend_budget(budget, 1, "a")
 
 
 def test_budget_resets_on_new_quota_day(tmp_path, monkeypatch):
     budget = tmp_path / "budget.json"
     monkeypatch.setattr(run_b2, "_quota_day", lambda: "2026-12-01")
-    run_b2._spend_generate_budget(budget, 1, "m")
+    run_b2._spend_budget(budget, 1, "m")
     monkeypatch.setattr(run_b2, "_quota_day", lambda: "2026-12-02")
-    assert run_b2._spend_generate_budget(budget, 1, "m") == 1
+    assert run_b2._spend_budget(budget, 1, "m") == 1
+
+
+@pytest.mark.parametrize("utc, day", [
+    ("2026-01-15T07:59", "2026-01-14"), ("2026-01-15T08:00", "2026-01-15"),  # UTC-8
+    ("2026-07-15T06:59", "2026-07-14"), ("2026-07-15T07:00", "2026-07-15"),  # UTC-7
+    ("2026-03-08T07:30", "2026-03-07"), ("2026-03-09T07:30", "2026-03-09"),  # trước/sau khi đổi sang giờ mùa hè
+    ("2026-11-01T07:30", "2026-11-01"), ("2026-11-02T07:30", "2026-11-01"),  # trước/sau khi về giờ chuẩn
+])
+def test_quota_day_follows_pacific_dst(utc, day):
+    now = run_b2.dt.datetime.fromisoformat(utc).replace(tzinfo=run_b2.dt.timezone.utc)
+    assert run_b2._quota_day(now) == day
 
 
 def test_file_lock_blocks_second_holder(tmp_path):
@@ -170,3 +231,116 @@ def test_resume_rejects_inconsistent_results(tmp_path, bad, expect):
     p = _write(tmp_path, *bad())
     with pytest.raises(run_b2.ResumeInvalid, match=expect):
         run_b2._load_resume_rows(p, QS, CFG)
+
+
+def test_base_digest_ignores_line_endings_and_pycache_but_not_content(tmp_path):
+    legacy = tmp_path / "legacy"
+    (legacy / "rag").mkdir(parents=True)
+    (legacy / "rag" / "a.py").write_bytes(b"x = 1\n")
+    ref = run_b2._base_digest(tmp_path)
+    (legacy / "rag" / "a.py").write_bytes(b"x = 1\r\n")
+    (legacy / "__pycache__").mkdir()
+    (legacy / "__pycache__" / "a.pyc").write_bytes(b"0")
+    assert run_b2._base_digest(tmp_path) == ref
+    (legacy / "rag" / "a.py").write_bytes(b"x = 2\n")
+    assert run_b2._base_digest(tmp_path) != ref
+    (legacy / "rag" / "a.py").write_bytes(b"x = 1\n")
+    (legacy / "extra.py").write_bytes(b"")
+    assert run_b2._base_digest(tmp_path) != ref
+
+
+def test_main_stops_when_base_code_differs(tmp_path, monkeypatch):
+    out = tmp_path / "out.jsonl"
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(sys, "argv", ["run_b2.py", "--base-dir", str(tmp_path), "--pdf", "p", "--gold-dir", "g",
+                                      "--out", str(out), "--embed-cache", str(tmp_path / "e.pkl")])
+    assert run_b2.main() == 9
+    assert not out.with_suffix(".lock").exists()
+
+
+def test_embedding_day_budget_counts_batches(tmp_path):
+    budget = tmp_path / "embed_day.json"
+    assert run_b2._spend_budget(budget, 100, "e", 60, "embedding") == 60
+    with pytest.raises(run_b2.QuotaStop, match="embedding"):
+        run_b2._spend_budget(budget, 100, "e", 41, "embedding")
+    assert run_b2._spend_budget(budget, 100, "e", 40, "embedding") == 100
+
+
+def test_watchdog_removes_result_lock_before_exit(tmp_path):
+    import os
+
+    lock = tmp_path / "out.lock"
+    release = run_b2._lock_releaser(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY), lock)
+    codes = []
+    run_b2._watchdog_kill("A01", 1.0, release, exit_fn=lambda code: codes.append((code, lock.exists())))
+    assert codes == [(4, False)]
+    release()  # khối finally của main gọi lại: không lỗi
+
+
+
+def test_resume_rejects_wrong_split(tmp_path):
+    qs = [{"id": "A01", "question": "q1", "split": "dev"}]
+    assert run_b2._load_resume_rows(_write(tmp_path, _row("A01", split="dev")), qs, CFG)
+    with pytest.raises(run_b2.ResumeInvalid, match="split"):
+        run_b2._load_resume_rows(_write(tmp_path, _row("A01", split="test")), qs, CFG)
+
+
+def test_embed_query_retries_are_each_counted(tmp_path, monkeypatch):
+    calls = []
+
+    class Client:
+        def embed_query(self, text):
+            calls.append(text)
+            if len(calls) < 3:
+                raise RuntimeError("503")
+            return [1.0]
+
+    class Service:  # cùng vòng thử lại với GeminiEmbeddingService.embed_query của mã gốc
+        client = Client()
+
+        def embed_documents(self, texts):
+            return []
+
+        def embed_query(self, text):
+            for attempt in range(3):
+                try:
+                    return self.client.embed_query(text)
+                except RuntimeError:
+                    if attempt == 2:
+                        raise
+
+    gemini = types.SimpleNamespace(GeminiEmbeddingService=Service)
+    for name in ("legacy", "legacy.rag"):
+        monkeypatch.setitem(sys.modules, name, types.ModuleType(name))
+    package = types.ModuleType("legacy.rag.embeddings")
+    package.gemini = gemini
+    monkeypatch.setitem(sys.modules, "legacy.rag.embeddings", package)
+    run_b2._throttle_embeddings(tmp_path / "emb.pkl", lambda: "e", tmp_path / "rate.json")
+    service = Service()
+    assert service.embed_query("q") == [1.0]
+    assert service.embed_query("q") == [1.0]  # không bọc client hai lần
+    used = json.loads((tmp_path / "run_b2_embed_day.json").read_text(encoding="utf-8"))["used"]["e"]
+    assert used == len(calls) == 4
+
+
+def test_embed_cache_save_merges_with_other_writer_and_leaves_no_temp(tmp_path):
+    path = tmp_path / "emb.pkl"
+    run_b2._save_embed_cache(path, "m", {"a": [1.0]})
+    run_b2._save_embed_cache(path, "m", {"b": [2.0]})  # tiến trình thứ hai không biết khóa "a"
+    assert run_b2._load_embed_cache(path, "m") == {"a": [1.0], "b": [2.0]}
+    assert [f.name for f in tmp_path.iterdir()] == ["emb.pkl"]
+    with pytest.raises(run_b2.CacheMismatch):
+        run_b2._save_embed_cache(path, "other", {"c": [3.0]})
+
+
+def test_embed_cache_survives_interrupted_write(tmp_path, monkeypatch):
+    path = tmp_path / "emb.pkl"
+    run_b2._save_embed_cache(path, "m", {"a": [1.0]})
+
+    def interrupted(*args):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run_b2.os, "replace", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        run_b2._save_embed_cache(path, "m", {"b": [2.0]})
+    assert run_b2._load_embed_cache(path, "m") == {"a": [1.0]}
