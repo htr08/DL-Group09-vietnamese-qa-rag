@@ -31,8 +31,9 @@ Quy tắc quyết định, theo thứ tự:
 3. Câu trong phạm vi: có khẳng định mâu thuẫn với văn bản hoặc không có trong văn bản → `sai_bia`; nếu không, khớp đầy đủ đáp án → `dung`, khớp một phần → `dung_mot_phan`.
 4. Câu trả lời vừa có phần đúng vừa có phần bịa: `sai_bia`.
 5. Trích dẫn nguồn (số Điều, Khoản) sai hoặc không tồn tại là thông tin bịa; trích dẫn thiếu thì không bị trừ.
-6. Số nguồn dạng `[n]` trong câu trả lời chỉ là chỉ số đoạn ngữ cảnh của từng cấu hình; bảng chấm không có đoạn truy hồi (để không lộ cấu hình) nên `[n]` không được chấm. Số `[n]` ngoài khoảng đoạn đưa vào được kiểm tra tự động (`find_invalid_citations` trong `src/generate.py`).
-7. Câu trả lời lẫn ký tự tiếng Trung hoặc bằng ngôn ngữ khác: chấm theo nội dung; việc lẫn ký tự được thống kê riêng bằng kiểm tra tự động, không ghi vào nhãn.
+6. Câu trả lời lẫn ký tự tiếng Trung hoặc bằng ngôn ngữ khác: chấm theo nội dung; việc lẫn ký tự được thống kê riêng bằng kiểm tra tự động, không ghi vào nhãn.
+7. Từ chối diễn đạt khác câu từ chối cố định (ví dụ "Tài liệu không đề cập...") vẫn là từ chối nếu không kèm nội dung trả lời; áp dụng quy tắc 1.
+8. Số nguồn dạng `[n]` hoặc "Nguồn n" chỉ là chỉ số đoạn ngữ cảnh của từng cấu hình; bảng chấm không có đoạn truy hồi (để không lộ cấu hình) nên số này không được chấm, và quy tắc 5 (về số Điều, Khoản) không áp dụng cho nó. Số `[n]` ngoài khoảng đoạn đưa vào được kiểm tra tự động (`find_invalid_citations` trong `src/generate.py`).
 
 Ví dụ minh họa (không thuộc tập gold; nội dung là giả định):
 
@@ -57,7 +58,7 @@ B1 và chế độ trích xuất trả về span nằm trong đoạn truy hồi 
 | 2 | `python scripts/grading_tool.py export --split test --seed <seed riêng> --system ten=duong_dan ... --out-dir data/grading` | C |
 | 3 | Gửi `sheet_A.csv`, `sheet_B.csv`, `sheet_C.csv` cho từng người; `key.json` giữ riêng, không mở và không gửi | C |
 | 4 | Mỗi người điền cột `label` (một trong năm nhãn) và cột `note` khi cần; không trao đổi về các mục cụ thể trong lúc chấm | A, B, C |
-| 5 | Thu ba bảng, chạy `python scripts/grading_tool.py summarize --split test --dir data/grading --extractive b1 --extractive extractive_mode` | C |
+| 5 | Thu ba bảng, chạy `python scripts/grading_tool.py summarize --split test --dir data/grading --extractive b1 --extractive extractive` | C |
 | 6 | Mở khóa ánh xạ, đối chiếu các mục bất đồng giữa lượt chính và lượt hai, báo cáo kappa và các chỉ số | C |
 
 Quy ước của công cụ xuất bảng:
@@ -84,7 +85,6 @@ Quy ước của công cụ xuất bảng:
 - C vừa xuất bảng, giữ `key.json` vừa chấm một phần câu hỏi, nên C biết khóa; việc chấm của C chỉ mù trên thực tế khi C không mở `key.json` trước khi nộp nhãn.
 - `key.json` lưu mã băm của câu hỏi, đáp án gold, nguồn và câu trả lời lúc xuất; `summarize` ghi mục có nội dung bị sửa vào danh sách vấn đề và bỏ qua mục đó. Khóa tạo bằng bản công cụ cũ (không có mã băm) thì không được kiểm tra này.
 - Kappa được tính trên khoảng 20 câu hỏi chấm lại nhân số cấu hình (khoảng 120 mục với sáu cấu hình trên test; khoảng 9 câu hỏi nhân số cấu hình trên dev). Các mục cùng một câu hỏi không độc lập với nhau, nên khoảng tin cậy rộng hơn số mục gợi ý.
-
 - Tính đúng của trích dẫn `[n]` (đoạn được trích có hỗ trợ câu trả lời hay không) không được đánh giá, cả bằng tay lẫn tự động. Kiểm tra tự động chỉ phát hiện số nguồn vượt phạm vi, nên kết quả 0 trích dẫn sai không chứng minh nội dung được trích dẫn đúng.
 
 ## 6. Lịch sử chỉnh sửa
@@ -95,5 +95,5 @@ Quy ước của công cụ xuất bảng:
 | 2026-11-23 | Chấm lại theo câu hỏi thay vì theo mục (để người chấm lại không suy ra được mục chấm lại); thêm kiểm tra đầu vào; ghi hạn chế về seed, khóa và kích thước kappa. |
 | 2026-12-01 | `--seed` bắt buộc (và khác 2026) với split test/all; `summarize` liệt kê các mục bất đồng. Ghi rõ `[n]` không được chấm; thêm kiểm tra khóa khớp gold, gold trùng id, mã ngoài phần của người chấm; `--json` không ghi khi dữ liệu chưa đầy đủ. |
 | 2026-12-02 | `export` từ chối câu trả lời rỗng hoặc có `error` (`--allow-empty` để xuất tạm). `summarize` kiểm nội dung phiếu không bị sửa sau khi xuất; kappa báo riêng cho cấu hình sinh và trích xuất; ghi rõ nghĩa của `sai_bia` ở cấu hình trích xuất. |
-| 2026-12-03 | `export` báo lỗi khi file kết quả có id không thuộc gold; ghi hạn chế về trích dẫn `[n]`. |
 | 2026-12-03 | `summarize` kiểm độ phủ câu hỏi của khóa theo từng hệ thống và cặp (hệ thống, id) trùng; ghi rõ kappa gộp chỉ để tham khảo. |
+| 2026-12-03 | `export` báo lỗi khi file kết quả có id không thuộc gold; ghi hạn chế về trích dẫn `[n]`. |

@@ -18,7 +18,7 @@ def retrieve_contexts(
     dense_retriever,
     chunk_texts: Mapping[str, str],
     question: str,
-    top_k: int = 5,
+    top_k: int = 3,
     rrf_k: int = 60,
     doc_titles: Optional[Dict[str, str]] = None,
 ) -> List[dict]:
@@ -35,12 +35,15 @@ def answer_question(
     dense_retriever,
     chunk_texts: Mapping[str, str],
     question: str,
-    top_k: int = 5,
+    top_k: int = 3,
     rrf_k: int = 60,
     doc_titles: Optional[Dict[str, str]] = None,
     max_retries: int = 2,
+    prompt: str = "constrained",
 ) -> dict:
     """RAG v0: truy hồi rồi sinh câu trả lời.
+
+    `prompt` chọn biến thể system prompt của `src.generate.SYSTEM_PROMPTS` (mặc định có ràng buộc ngữ cảnh).
 
     Kết quả gồm các khóa của `generate_answer` cùng `sources` (mã đoạn; phần tử thứ i ứng với
     nguồn [i+1] trong câu trả lời), `invalid_citations` (số nguồn [n] không có trong danh sách
@@ -52,7 +55,7 @@ def answer_question(
         top_k=top_k, rrf_k=rrf_k, doc_titles=doc_titles,
     )
     retrieval_seconds = round(time.perf_counter() - start, 3)
-    result = generate_answer(generate_fn, question, [c["text"] for c in contexts], max_retries=max_retries)
+    result = generate_answer(generate_fn, question, [c["text"] for c in contexts], max_retries=max_retries, prompt=prompt)
     result["sources"] = [c["id"] for c in contexts]
     result["invalid_citations"] = find_invalid_citations(result["answer"], len(contexts))
     result["retrieval_seconds"] = retrieval_seconds
@@ -65,7 +68,7 @@ def answer_question_extractive(
     dense_retriever,
     chunk_texts: Mapping[str, str],
     question: str,
-    top_k: int = 5,
+    top_k: int = 3,
     rrf_k: int = 60,
     doc_titles: Optional[Dict[str, str]] = None,
 ) -> dict:

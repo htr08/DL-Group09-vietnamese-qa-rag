@@ -1,5 +1,7 @@
 """Unit test cho phần không cần GPU của src/generate.py: prompt, CJK, từ chối, sinh lại."""
-from src.generate import REFUSAL_TEXT, SYSTEM_PROMPT, build_messages, find_invalid_citations, generate_answer, has_cjk, is_refusal
+import pytest
+
+from src.generate import REFUSAL_TEXT, SYSTEM_PROMPT, SYSTEM_PROMPT_UNCONSTRAINED, SYSTEM_PROMPTS, build_messages, find_invalid_citations, generate_answer, has_cjk, is_refusal
 
 
 def test_build_messages_numbers_contexts_from_one():
@@ -107,3 +109,36 @@ def test_find_invalid_citations_flags_numbers_outside_context_range():
     assert find_invalid_citations("Theo [3], [1], [3] và [0].", 2) == [0, 3]
     assert find_invalid_citations(REFUSAL_TEXT, 0) == []
     assert find_invalid_citations("Theo [1].", 0) == [1]
+
+
+def test_default_prompt_is_the_constrained_v1_prompt():
+    assert SYSTEM_PROMPTS["constrained"] == SYSTEM_PROMPT
+    assert build_messages("q", ["c"])[0]["content"] == SYSTEM_PROMPT
+
+
+def test_unconstrained_prompt_drops_only_the_context_constraint_and_refusal():
+    unconstrained = build_messages("q", ["c"], prompt="unconstrained")[0]["content"]
+    assert unconstrained == SYSTEM_PROMPT_UNCONSTRAINED
+    assert REFUSAL_TEXT not in unconstrained and "NGỮ CẢNH" not in unconstrained
+    # Các yêu cầu còn lại giữ nguyên để hai biến thể chỉ khác ràng buộc ngữ cảnh.
+    for kept in ("tiếng Việt", "chỉ dùng chữ Latinh", "[1]"):
+        assert kept in unconstrained and kept in SYSTEM_PROMPT
+    # Lời nhắn người dùng (ngữ cảnh và câu hỏi) giống hệt giữa hai biến thể.
+    assert build_messages("q", ["c"], prompt="unconstrained")[1] == build_messages("q", ["c"])[1]
+
+
+def test_build_messages_rejects_unknown_prompt():
+    with pytest.raises(ValueError):
+        build_messages("q", ["c"], prompt="khong_co")
+
+
+def test_generate_answer_uses_the_selected_prompt():
+    seen = []
+
+    def fake_generate(messages, sampling):
+        seen.append(messages[0]["content"])
+        return "Trả lời [1]."
+
+    generate_answer(fake_generate, "q", ["c"], prompt="unconstrained")
+    generate_answer(fake_generate, "q", ["c"])
+    assert seen == [SYSTEM_PROMPT_UNCONSTRAINED, SYSTEM_PROMPT]

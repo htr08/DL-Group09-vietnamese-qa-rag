@@ -22,6 +22,7 @@ Tổng hợp (30 câu: 27 trong phạm vi, 3 ngoài phạm vi):
 - Đoạn PhoBERT chọn thuộc Khoản đúng: 23/27. Bốn câu còn lại (A26, B21, B23, B24) có Khoản đúng ở hạng 1 nhưng khoảng được chọn nằm ở đoạn khác.
 - Cả 3 câu ngoài phạm vi bị từ chối (`score_diff` 18,66 / 7,96 / 7,73). Hai câu trong phạm vi bị từ chối: B12 (0,65) và C23 (1,18); cả hai có Khoản đúng ở hạng 1.
 - Độ trễ trung vị mỗi câu: truy hồi 0,021 giây, trích xuất 0,056 giây; VRAM đỉnh 2,83 GB (chưa có Qwen).
+- Đáp án trùng từng chữ với phần trích xuất của `scripts/run_rag_final.py` (notebook 14) ở 30/30 câu.
 
 Lưu ý khi dùng:
 
@@ -35,7 +36,7 @@ Lưu ý khi dùng:
 
 - Checkpoint: file kết quả không ghi `checkpoint_sha256`. Đối chiếu sau lần chạy (3/12/2026): cả 10 file trong `best_model` của `vi-qa-rag-k3-v2.zip` trùng SHA-256 với V2 chính thức (`model.safetensors` `91da676e6e34…`, `qa_head.pt` `9d322cc56b09…`).
 - Mã nguồn, gold, PDF: mọi mã băm trong `code_snapshot` và `gold_dev_sha256_12` trùng file trong zip đó (xuống dòng CRLF); PDF trong zip có SHA-256 `6c23e1f02f20…`.
-- Dataset được dựng từ mã mới hơn nhánh này: `src/extractive.py` giống hệt; `src/pipeline.py` khác giá trị mặc định `top_k` và tham số `prompt` của chế độ sinh; `src/generate.py` và `app/app.py` cũng khác. Notebook 08 trên nhánh này truyền `top_k = 3` tường minh.
+- Dataset được dựng từ mã mới hơn nhánh `rag/extractive-mode`: `src/extractive.py` giống hệt; `src/pipeline.py` khác giá trị mặc định `top_k` và tham số `prompt` của chế độ sinh; `src/generate.py` và `app/app.py` cũng khác. Notebook 08 truyền `top_k = 3` tường minh.
 - `config.checkpoint` đã thay tên tài khoản Kaggle bằng `<kaggle-user>`.
 - Notebook 08 hiện hành chỉ ghi hai thành phần cuối của đường dẫn checkpoint, kiểm mã băm mã nguồn, gold và PDF với commit `323599d` trước khi chạy, và ghi thêm `checkpoint_sha256`, `code_snapshot_lf`, `pdf_sha256`; file kết quả này được tạo trước đó nên không có các khóa này.
 - Bản trước (top-5, checkpoint huấn luyện lịch sử `i0pttl2l`, EM/F1 66,67 / 82,09) còn trong lịch sử git (`b03cff7`) và W&B `mgxsntmn`; không dùng.

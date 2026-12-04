@@ -1,0 +1,140 @@
+{
+  "systems": {
+    "constrained": {
+      "n": 30,
+      "counts": {
+        "tu_choi_dung": 3,
+        "dung": 25,
+        "dung_mot_phan": 1,
+        "tu_choi_sai": 1
+      },
+      "dung": {
+        "estimate": 0.9259259259259259,
+        "low": 0.8148148148148148,
+        "high": 1.0
+      },
+      "dung_mot_phan": {
+        "estimate": 0.037037037037037035,
+        "low": 0.0,
+        "high": 0.1111111111111111
+      },
+      "tu_choi_sai": {
+        "estimate": 0.037037037037037035,
+        "low": 0.0,
+        "high": 0.1111111111111111
+      },
+      "tu_choi_dung": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "n_in_scope": 27,
+      "n_out_of_scope": 3,
+      "hallucination": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "extractive": {
+      "n": 30,
+      "counts": {
+        "dung": 20,
+        "sai_bia": 4,
+        "tu_choi_sai": 2,
+        "tu_choi_dung": 3,
+        "dung_mot_phan": 1
+      },
+      "dung": {
+        "estimate": 0.7407407407407407,
+        "low": 0.5555555555555556,
+        "high": 0.8888888888888888
+      },
+      "dung_mot_phan": {
+        "estimate": 0.037037037037037035,
+        "low": 0.0,
+        "high": 0.1111111111111111
+      },
+      "tu_choi_sai": {
+        "estimate": 0.07407407407407407,
+        "low": 0.0,
+        "high": 0.18518518518518517
+      },
+      "tu_choi_dung": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "n_in_scope": 27,
+      "n_out_of_scope": 3,
+      "hallucination": null,
+      "wrong_count": 4
+    },
+    "unconstrained": {
+      "n": 30,
+      "counts": {
+        "tu_choi_dung": 1,
+        "dung": 26,
+        "dung_mot_phan": 1,
+        "sai_bia": 2
+      },
+      "dung": {
+        "estimate": 0.9629629629629629,
+        "low": 0.8888888888888888,
+        "high": 1.0
+      },
+      "dung_mot_phan": {
+        "estimate": 0.037037037037037035,
+        "low": 0.0,
+        "high": 0.1111111111111111
+      },
+      "tu_choi_sai": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "tu_choi_dung": {
+        "estimate": 0.3333333333333333,
+        "low": 0.0,
+        "high": 1.0
+      },
+      "n_in_scope": 27,
+      "n_out_of_scope": 3,
+      "hallucination": {
+        "estimate": 0.06666666666666667,
+        "low": 0.0,
+        "high": 0.16666666666666666
+      }
+    }
+  },
+  "agreement": {
+    "n_items": 90,
+    "n_questions": 30,
+    "grader_primary": "C",
+    "grader_second": "A",
+    "exact_agreement_5_labels": 87,
+    "kappa_5_labels": 0.9043570669500531,
+    "kappa_hallucination": 0.9032258064516132,
+    "disagreements": [
+      {
+        "id": "B24",
+        "system": "extractive",
+        "C": "sai_bia",
+        "A": "dung_mot_phan"
+      },
+      {
+        "id": "A05",
+        "system": "constrained",
+        "C": "dung_mot_phan",
+        "A": "dung"
+      },
+      {
+        "id": "C06",
+        "system": "extractive",
+        "C": "dung_mot_phan",
+        "A": "dung"
+      }
+    ]
+  },
+  "problems": 0
+}

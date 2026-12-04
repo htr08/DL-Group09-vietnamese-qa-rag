@@ -33,8 +33,51 @@ def test_format_handles_refusal_without_candidate_and_unknown_source():
     assert demo_app.format_result({"answer": "", "sources": []}, CHUNKS) == ("(rỗng)", "(không có nguồn)")
 
 
+def test_format_shows_latency_and_invalid_citation_warning():
+    result = {"answer": "x [3]", "sources": ["a"], "invalid_citations": [3], "seconds": 2.0, "retrieval_seconds": 0.5}
+    lines = demo_app.format_result(result, CHUNKS)[1].split("\n\n")
+    assert lines[-2].startswith("Cảnh báo") and "[3]" in lines[-2]
+    assert lines[-1] == "Thời gian: 2.50 s (truy hồi 0.50 s)"
+
+
 def test_build_demo_constructs_with_both_modes():
     pytest.importorskip("gradio")
     fns = {demo_app.MODE_GENERATE: lambda q: {"answer": "g", "sources": []},
            demo_app.MODE_EXTRACT: lambda q: {"answer": "e", "sources": []}}
     assert demo_app.build_demo(fns, CHUNKS) is not None
+
+
+def test_source_label_covers_chunk_id_forms():
+    assert demo_app.source_label("dieu35_khoan1") == "Điều 35, khoản 1"
+    assert demo_app.source_label("dieu15_intro") == "Điều 15 (đoạn mở đầu)"
+    assert demo_app.source_label("dieu18") == "Điều 18"
+    assert demo_app.source_label("dieu8_khoan1_diemdd_w1") == "Điều 8, khoản 1, điểm đ (phần 2)"
+    assert demo_app.source_label("zzz") == "zzz"
+
+
+def test_sources_highlight_accepted_span_and_escape_text():
+    texts = {"dieu1_khoan1": "a < b: Huế."}
+    result = {"answer": "Huế", "refusal": False, "source_id": "dieu1_khoan1", "span": [7, 10],
+              "sources": ["dieu1_khoan1"]}
+    shown = demo_app.render_sources({demo_app.MODE_EXTRACT: result}, texts)
+    assert ">Huế</mark>." in shown and "a &lt; b: <mark" in shown and "Nguồn tham chiếu" in shown
+    refused = demo_app.render_sources({demo_app.MODE_EXTRACT: {**result, "refusal": True}}, texts)
+    assert "<mark>" not in refused and "không đủ căn cứ" in refused
+
+
+def test_run_modes_runs_extractive_first_and_keeps_column_order():
+    calls = []
+
+    def make(name):
+        def fn(question):
+            calls.append(name)
+            return {"answer": name, "sources": ["a"]}
+        return fn
+
+    fns = {demo_app.MODE_GENERATE: make("gen"), demo_app.MODE_EXTRACT: make("ext")}
+    steps = list(demo_app.run_modes(fns, CHUNKS, "câu hỏi"))
+    assert calls == ["ext", "gen"] and len(steps) == 3 and all(len(step) == 4 for step in steps)
+    assert "Đang xử lý" in steps[1][0] and ">ext<" in steps[1][1]
+    assert ">gen<" in steps[-1][0] and ">ext<" in steps[-1][1]
+    empty = list(demo_app.run_modes(fns, CHUNKS, "  "))
+    assert len(empty) == 1 and len(empty[0]) == 4 and calls == ["ext", "gen"]

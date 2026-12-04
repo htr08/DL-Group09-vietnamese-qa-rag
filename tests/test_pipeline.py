@@ -46,3 +46,16 @@ def test_answer_question_reports_invalid_citations():
 
     result = answer_question(fake_generate, BM25, DENSE, CHUNKS, "câu hỏi", top_k=2)
     assert result["invalid_citations"] == [4]  # chỉ có hai đoạn nên [4] không hợp lệ
+
+
+def test_answer_question_forwards_the_prompt_variant():
+    seen = []
+
+    def fake_generate(messages, sampling):
+        seen.append(messages[0]["content"])
+        return "Trả lời [1]."
+
+    answer_question(fake_generate, BM25, DENSE, CHUNKS, "câu hỏi", top_k=2, prompt="unconstrained")
+    answer_question(fake_generate, BM25, DENSE, CHUNKS, "câu hỏi", top_k=2)
+    assert "chỉ trả lời dựa trên" not in seen[0].lower()
+    assert "chỉ trả lời dựa trên" in seen[1].lower()
