@@ -5,6 +5,7 @@ chọn khoảng 30% câu trả lời để người kế chấm lại, sau đó 
 """
 from __future__ import annotations
 
+import hashlib
 import random
 from collections import Counter
 from typing import Any, Iterable, Mapping, Sequence
@@ -16,6 +17,16 @@ GRADERS = ("A", "B", "C")
 # Người chấm lại phần của người chấm chính: A chấm lại phần của B, B của C, C của A.
 SECOND_GRADER = {"B": "A", "C": "B", "A": "C"}
 RECHECK_FRACTION = 0.3
+
+
+def _gold_by_id(gold: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
+    """Dựng từ điển gold theo id; từ chối id trùng vì dict sẽ âm thầm bỏ một dòng."""
+    by_id: dict[str, Mapping[str, Any]] = {}
+    for g in gold:
+        if g["id"] in by_id:
+            raise ValueError(f"gold có id trùng: {g['id']}")
+        by_id[g["id"]] = g
+    return by_id
 
 
 def assign_questions(question_ids: Iterable[str], seed: int) -> dict[str, str]:
@@ -47,7 +58,7 @@ def build_blind_sheets(
         trả lời; khóa ánh xạ mã mục -> hệ thống, câu hỏi, người chấm chính, người chấm lại.
     """
     rng = random.Random(seed)
-    gold_by_id = {g["id"]: g for g in gold}
+    gold_by_id = _gold_by_id(gold)
     assignment = assign_questions(gold_by_id, seed)
 
     items: list[dict[str, Any]] = []
@@ -100,12 +111,19 @@ def build_blind_sheets(
             "label": "",
             "note": "",
         }
+        k["digest"] = row_digest(row["question"], row["gold_answers"], row["source"], row["answer"])
         sheets[k["primary"]].append(row)
         if k["second"]:
             sheets[k["second"]].append(dict(row))
     for rows in sheets.values():
         rng.shuffle(rows)
     return sheets, key
+
+
+def row_digest(question: Any, gold_answers: Any, source: Any, answer: Any) -> str:
+    """Mã băm nội dung một dòng phiếu (câu hỏi, đáp án gold, nguồn, câu trả lời), để phát hiện phiếu bị sửa sau khi xuất."""
+    parts = [(p if isinstance(p, str) else "").replace("\r\n", "\n").strip() for p in (question, gold_answers, source, answer)]
+    return hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 def _source_code(g: Mapping[str, Any]) -> str:
@@ -141,17 +159,37 @@ def cohen_kappa(a: Sequence[str], b: Sequence[str]) -> float | None:
     return (observed - expected) / (1.0 - expected)
 
 
+def _check_key_coverage(key: Mapping[str, Mapping[str, Any]], gold_ids: set[str]) -> None:
+    """Mỗi hệ thống trong khóa phải có đúng một mục cho mỗi câu của gold.
+
+    Chỉ so hợp id của cả khóa thì một hệ thống thiếu câu vẫn lọt khi hệ thống khác còn đủ.
+    """
+    counts = Counter((k["system"], k["id"]) for k in key.values())
+    duplicated = sorted(pair for pair, n in counts.items() if n > 1)
+    if duplicated:
+        raise ValueError(f"khóa có cặp (hệ thống, id) trùng: {duplicated[:5]}")
+    ids_of: dict[str, set[str]] = {}
+    for system, qid in counts:
+        ids_of.setdefault(system, set()).add(qid)
+    bad = [f"{s}: thừa {len(ids - gold_ids)}, thiếu {len(gold_ids - ids)}"
+           for s, ids in sorted(ids_of.items()) if ids != gold_ids]
+    if bad or not ids_of:
+        raise ValueError(f"tập câu hỏi của khóa không khớp gold ({'; '.join(bad) or 'khóa rỗng'}); kiểm tra --split")
+
+
 def merge_grades(
     sheets: Mapping[str, Sequence[Mapping[str, Any]]],
     key: Mapping[str, Mapping[str, Any]],
     gold: Sequence[Mapping[str, Any]],
-) -> tuple[dict[str, str], list[tuple[str, str]], list[tuple[str, str]]]:
+) -> tuple[dict[str, str], list[tuple[str, str, str]], list[tuple[str, str]]]:
     """Gộp nhãn đã điền của các bảng.
 
     Returns:
-        (nhãn chính theo mã mục, cặp nhãn (chính, lần hai) để tính kappa, danh sách cảnh báo/lỗi).
+        (nhãn chính theo mã mục, các bộ ba (mã mục, nhãn chính, nhãn lần hai) để tính kappa và liệt kê
+        bất đồng, danh sách cảnh báo/lỗi).
     """
-    in_scope = {g["id"]: bool(g["in_scope"]) for g in gold}
+    in_scope = {i: bool(g["in_scope"]) for i, g in _gold_by_id(gold).items()}
+    _check_key_coverage(key, set(in_scope))
     primary: dict[str, str] = {}
     second: dict[str, str] = {}
     problems: list[tuple[str, str]] = []
@@ -168,10 +206,17 @@ def merge_grades(
             if k is None:
                 problems.append((code, "mã không có trong khóa"))
                 continue
-            if k["id"] not in in_scope:
-                raise ValueError(f"mã {code} thuộc câu hỏi {k['id']} không có trong gold; kiểm tra --split")
+            if grader not in (k["primary"], k["second"]):
+                problems.append((code, f"mã không thuộc phần của người chấm {grader}"))
+                continue
             if (grader, code) in seen_codes:
                 problems.append((code, f"mã xuất hiện nhiều lần trong bảng của người chấm {grader}"))
+                continue
+            digest = k.get("digest")
+            if digest is not None and digest != row_digest(
+                row.get("question"), row.get("gold_answers"), row.get("source"), row.get("answer")
+            ):
+                problems.append((code, f"nội dung phiếu của người chấm {grader} khác lúc xuất (question, gold_answers, source hoặc answer bị sửa)"))
                 continue
             seen_codes.add((grader, code))
             if not label:
@@ -191,8 +236,43 @@ def merge_grades(
             problems.append((code, "thiếu nhãn của người chấm chính"))
         if k["second"] and code not in second:
             problems.append((code, "thiếu nhãn của người chấm lại"))
-    pairs = [(primary[c], second[c]) for c in second if c in primary]
+    pairs = [(c, primary[c], second[c]) for c in sorted(second) if c in primary]
     return primary, pairs, problems
+
+
+def list_disagreements(
+    pairs: Iterable[tuple[str, str, str]], key: Mapping[str, Mapping[str, Any]],
+) -> list[dict[str, str]]:
+    """Các mục mà nhãn chính và nhãn lần hai khác nhau, kèm hệ thống và id câu hỏi lấy từ khóa."""
+    return [
+        {"code": code, "system": key[code]["system"], "id": key[code]["id"], "primary": a, "second": b}
+        for code, a, b in pairs if a != b
+    ]
+
+
+def agreement_by_group(
+    pairs: Sequence[tuple[str, str, str]],
+    key: Mapping[str, Mapping[str, Any]],
+    extractive_systems: Iterable[str] = (),
+) -> dict[str, dict[str, Any]]:
+    """Cohen's kappa theo nhóm cấu hình.
+
+    `sai_bia` của cấu hình trích xuất nghĩa là trả lời sai (span nằm trong đoạn truy hồi), không phải ảo giác,
+    nên kappa nhị phân ảo giác chỉ tính cho cấu hình sinh.
+    """
+    extractive = set(extractive_systems)
+    gen = [p for p in pairs if key[p[0]]["system"] not in extractive]
+    ext = [p for p in pairs if key[p[0]]["system"] in extractive]
+
+    def five(ps):
+        return {"n_pairs": len(ps), "kappa_5_labels": cohen_kappa([a for _, a, _ in ps], [b for _, _, b in ps])}
+
+    return {
+        "all": five(list(pairs)),
+        "generative": {**five(gen), "kappa_hallucination": cohen_kappa(
+            [str(a == "sai_bia") for _, a, _ in gen], [str(b == "sai_bia") for _, _, b in gen])},
+        "extractive": five(ext),
+    }
 
 
 def summarize(

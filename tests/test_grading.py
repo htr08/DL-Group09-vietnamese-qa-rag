@@ -1,9 +1,13 @@
 """Unit test cho src/grading.py (chấm mù ảo giác)."""
+import json
+
 import pytest
 
+from scripts.grading_tool import SEED, main
 from src.grading import (
+    agreement_by_group,
     GRADERS, SECOND_GRADER, assign_questions, build_blind_sheets, check_grade, cohen_kappa,
-    merge_grades, summarize,
+    list_disagreements, merge_grades, summarize,
 )
 
 
@@ -139,7 +143,7 @@ def test_merge_and_summarize_end_to_end():
     fill_sheets(sheets, key, gold, labeller)
     primary, pairs, problems = merge_grades(sheets, key, gold)
     assert problems == [] and len(primary) == len(key)
-    assert pairs and all(a == b for a, b in pairs)  # cùng người gán nhãn máy móc -> kappa tối đa
+    assert pairs and all(a == b for _, a, b in pairs)  # cùng người gán nhãn máy móc -> kappa tối đa
     s = summarize(primary, key, gold, n_resamples=200)
     assert s["sys_a"]["hallucination"]["estimate"] == 0.0
     assert s["sys_a"]["tu_choi_dung"]["estimate"] == 1.0
@@ -228,3 +232,163 @@ def test_merge_rejects_sheet_without_expected_columns():
     _, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
     with pytest.raises(ValueError, match="code/label"):
         merge_grades({"A": [{"code;question;label": "X0001;a;dung"}]}, key, gold)
+
+
+def test_merge_rejects_key_that_does_not_cover_gold_split():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    extra = gold + [{"id": "Q99", "question": "?", "in_scope": True, "article": 1, "clause": 1, "answers": ["x"]}]
+    with pytest.raises(ValueError, match="--split"):
+        merge_grades(sheets, key, extra)
+
+
+def test_merge_rejects_key_where_one_system_misses_a_question():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s1", "s2")), seed=2)
+    dropped = next(c for c, k in key.items() if k["system"] == "s2")
+    partial = {c: k for c, k in key.items() if c != dropped}  # s1 vẫn đủ nên hợp id vẫn khớp gold
+    with pytest.raises(ValueError, match="s2: thừa 0, thiếu 1"):
+        merge_grades(sheets, partial, gold)
+
+
+def test_merge_rejects_duplicate_system_question_pair():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    key["X9999"] = dict(next(iter(key.values())))
+    with pytest.raises(ValueError, match="trùng"):
+        merge_grades(sheets, key, gold)
+
+
+def test_gold_duplicate_ids_are_rejected():
+    gold = make_gold(n_in=6, n_out=3)
+    dup = gold + [dict(gold[0])]
+    with pytest.raises(ValueError, match="trùng"):
+        build_blind_sheets(dup, make_results(gold, ("s",)), seed=2)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    with pytest.raises(ValueError, match="trùng"):
+        merge_grades(sheets, key, dup)
+
+
+def test_merge_reports_row_outside_graders_assignment():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    fill_sheets(sheets, key, gold, lambda s, q, ins: "dung" if ins else "tu_choi_dung")
+    foreign = next(c for c, k in key.items() if "A" not in (k["primary"], k["second"]))
+    sheets["A"].append({"code": foreign, "label": "dung", "note": ""})
+    _, _, problems = merge_grades(sheets, key, gold)
+    assert any(c == foreign and "không thuộc phần" in m for c, m in problems)
+
+
+def test_list_disagreements_reports_code_system_and_labels():
+    gold = make_gold(n_in=12, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s1", "s2")), seed=9)
+    fill_sheets(sheets, key, gold, lambda s, q, ins: "dung" if ins else "tu_choi_dung")
+    _, pairs, _ = merge_grades(sheets, key, gold)
+    assert pairs and list_disagreements(pairs, key) == []
+
+    in_scope = {g["id"]: g["in_scope"] for g in gold}
+    code = next(c for c, k in key.items() if k["second"] and in_scope[k["id"]])
+    for row in sheets[key[code]["second"]]:
+        if row["code"] == code:
+            row["label"] = "sai_bia"
+    _, pairs, problems = merge_grades(sheets, key, gold)
+    assert problems == []
+    assert list_disagreements(pairs, key) == [
+        {"code": code, "system": key[code]["system"], "id": key[code]["id"], "primary": "dung", "second": "sai_bia"}
+    ]
+
+
+def _write_cli_inputs(tmp_path):
+    gold = make_gold(n_in=12, n_out=3)
+    gold_dir = tmp_path / "gold"
+    gold_dir.mkdir()
+    for split in ("dev", "test"):
+        (gold_dir / f"gold_{split}.jsonl").write_text(
+            "\n".join(json.dumps(g, ensure_ascii=False) for g in gold) + "\n", encoding="utf-8")
+    answers = tmp_path / "s.jsonl"
+    answers.write_text("\n".join(json.dumps({"id": g["id"], "answer": "a"}) for g in gold) + "\n", encoding="utf-8")
+    return gold_dir, answers
+
+
+def test_export_requires_private_seed_for_test_split_but_not_dev(tmp_path):
+    gold_dir, answers = _write_cli_inputs(tmp_path)
+
+    def run(split, *extra):
+        return main(["export", "--split", split, "--system", f"s={answers}", "--gold-dir", str(gold_dir),
+                     "--out-dir", str(tmp_path / f"out_{split}_{len(extra)}"), *extra])
+
+    assert run("test") == 1
+    assert run("all") == 1
+    assert run("test", "--seed", str(SEED)) == 1
+    assert run("test", "--seed", "5") == 0
+    assert run("dev") == 0
+
+
+def test_merge_flags_sheet_rows_edited_after_export():
+    gold = make_gold(n_in=6, n_out=3)
+    sheets, key = build_blind_sheets(gold, make_results(gold, ("s",)), seed=2)
+    fill_sheets(sheets, key, gold, lambda s, q, ins: "dung" if ins else "tu_choi_dung")
+    # Khoảng trắng đầu/cuối và xuống dòng CRLF (do bảng tính lưu lại) không bị coi là sửa nội dung.
+    sheets["A"][0]["answer"] = " " + sheets["A"][0]["answer"].replace("\n", "\r\n") + " "
+    _, _, problems = merge_grades(sheets, key, gold)
+    assert problems == []
+
+    edited = sheets["B"][0]["code"]
+    for field in ("question", "gold_answers", "source", "answer"):
+        sheets["B"][0][field] += " đã sửa"
+        _, _, problems = merge_grades(sheets, key, gold)
+        assert any(code == edited and "khác lúc xuất" in msg for code, msg in problems), field
+        sheets["B"][0][field] = sheets["B"][0][field][: -len(" đã sửa")]
+
+
+def test_agreement_by_group_separates_generative_and_extractive():
+    key = {
+        "X1": {"system": "gen", "id": "Q1"}, "X2": {"system": "gen", "id": "Q2"},
+        "X3": {"system": "ext", "id": "Q1"}, "X4": {"system": "ext", "id": "Q2"},
+    }
+    pairs = [("X1", "dung", "dung"), ("X2", "sai_bia", "dung"), ("X3", "sai_bia", "sai_bia"), ("X4", "dung", "dung")]
+    out = agreement_by_group(pairs, key, extractive_systems=["ext"])
+    assert out["all"]["n_pairs"] == 4
+    assert out["generative"]["n_pairs"] == 2 and out["extractive"]["n_pairs"] == 2
+    assert "kappa_hallucination" in out["generative"] and "kappa_hallucination" not in out["extractive"]
+    assert out["extractive"]["kappa_5_labels"] == 1.0
+
+
+def test_export_rejects_empty_or_error_answers_unless_allowed(tmp_path):
+    gold_dir, answers = _write_cli_inputs(tmp_path)
+    rows = [json.loads(line) for line in answers.read_text(encoding="utf-8").splitlines()]
+    rows[0]["answer"] = ""
+    rows[1]["answer"] = None
+    rows[2]["error"] = "TimeoutError()"
+    answers.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+    def run(*extra):
+        return main(["export", "--split", "dev", "--system", f"s={answers}", "--gold-dir", str(gold_dir),
+                     "--out-dir", str(tmp_path / f"out{len(extra)}"), *extra])
+
+    assert run() == 1
+    assert not (tmp_path / "out0" / "key.json").exists()
+    assert run("--allow-empty") == 0
+
+
+def test_export_rejects_unknown_ids_but_filters_other_split(tmp_path, capsys):
+    gold = make_gold(n_in=12, n_out=3)
+    gold_dir = tmp_path / "gold"
+    gold_dir.mkdir()
+    for split, rows in (("dev", gold[:5]), ("test", gold[5:])):
+        (gold_dir / f"gold_{split}.jsonl").write_text(
+            "\n".join(json.dumps(g, ensure_ascii=False) for g in rows) + "\n", encoding="utf-8")
+    answers = tmp_path / "s.jsonl"
+
+    def run(ids, out):
+        answers.write_text("".join(json.dumps({"id": i, "answer": "a"}) + "\n" for i in ids), encoding="utf-8")
+        return main(["export", "--split", "test", "--seed", "5", "--system", f"s={answers}",
+                     "--gold-dir", str(gold_dir), "--out-dir", str(tmp_path / out)])
+
+    all_ids = [g["id"] for g in gold]
+    assert run(all_ids, "ok") == 0  # file chạy cả hai split: phần dev được lọc, có thông báo
+    assert "bỏ 5 dòng" in capsys.readouterr().err
+    assert run(all_ids + ["LA01"], "bad") == 1
+    assert "LA01" in capsys.readouterr().err
+    assert not (tmp_path / "bad").exists()
+
