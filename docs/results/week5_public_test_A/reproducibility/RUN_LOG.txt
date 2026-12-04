@@ -1,0 +1,10 @@
+PASS: evidence internal SHA256 manifest 29/29
+PASS: source tree 59eebf7c842d4607159daae43b844fc955fb1ef14a754fa19d32a5914d4669e2
+PASS: 3814 unique PhoBERT IDs; 3814 unique XLM-R IDs
+PASS: raw official predictions match per-question predictions for both models
+PASS: question/context/category/gold match between models for all IDs
+PASS: EM/F1 recomputed with frozen project metric code and match per-question + aggregate summaries
+PASS: automatic error types independently recomputed and match evidence
+PASS: pairwise group counts {'both_correct_control': 1637, 'both_wrong': 1107, 'xlmr_only_wrong': 691, 'phobert_only_wrong': 379}
+PASS: manual-review sample n=270 seed=42 quotas={'both_wrong': 120, 'xlmr_only_wrong': 80, 'phobert_only_wrong': 40, 'both_correct_control': 30}
+PASS: no model inference, training, threshold tuning, or manual taxonomy labels

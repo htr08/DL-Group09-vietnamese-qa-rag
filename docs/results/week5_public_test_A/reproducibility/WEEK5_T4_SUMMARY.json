@@ -1,0 +1,209 @@
+{
+  "task": "Week 5 T4 paired Public-Test error analysis",
+  "created_utc": "2026-12-04T10:29:09.735910+00:00",
+  "evidence_zip_sha256_expected": "dbf2eba7a3f46899ed1b10db8263c80044a0cbe962129fcf5af0da9e561edb47",
+  "evidence_delivery_mode": "zip_sha256_verified_and_extracted",
+  "evidence_internal_files_verified": 29,
+  "evidence_internal_sha256_manifest_verified": true,
+  "source_archive_sha256": "ae1b56bdf3b508c10083369337f24d2a0d06427ac9a331aff7af0699564db727",
+  "source_tree_sha256": "59eebf7c842d4607159daae43b844fc955fb1ef14a754fa19d32a5914d4669e2",
+  "source_delivery_mode": "zip_and_source_tree_verified",
+  "source_commit": "1fe16cb9c6ae4314fdf549436d78942fc619f7a8",
+  "project_metric_file_sha256": "3c37f10cc6c4be705d37c284bb7ac76c5baa50c7e155e61aa9336800bb21a342",
+  "analysis_script_sha256": "3d229ea7f1893e54edcc60ddf60f9bfaa348135a29e3d30cddadec6fb11331c4",
+  "official_eval_script_sha256": "72eb605403c32cfd75fa0489bb14528df705d1fe129569b602ede4eac23ebb12",
+  "dataset": {
+    "dataset": "taidng/UIT-ViQuAD2.0",
+    "revision": "406f09a45cc106a8f7b7fd0c25078883fe58cb1f",
+    "fingerprint": "f66b618b3ccf09b3",
+    "hf_split": "validation",
+    "questions": 3814,
+    "titles": 19,
+    "gold_sha256": "fd120cc4b1a93e9ef3293fec8f24130a8e1153fc97c5356f21b0855db9e852b7",
+    "dev_gold_sha256": "738c602183e11e718a736fe37595a43138e0b91dc6426b96bce084fa459b3568",
+    "train_dev_context_overlap": 0,
+    "test_context_overlap": 0,
+    "test_title_overlap": 0
+  },
+  "official_thresholds_unchanged": {
+    "phobert": 0.24795055389404297,
+    "xlmr": 0.5627174377441406
+  },
+  "no_training_or_test_threshold_tuning": true,
+  "official_inference_repeated": false,
+  "verification": {
+    "phobert": {
+      "questions": 3814,
+      "unique_ids": 3814,
+      "raw_prediction_rows": 3814,
+      "raw_predictions_match_per_question": true,
+      "em_recomputed_matches_per_question_and_summary": true,
+      "f1_recomputed_matches_per_question_and_summary": true,
+      "automatic_error_type_recomputed_matches": true,
+      "em_pct_recomputed": 61.03828002097536,
+      "f1_pct_recomputed": 72.00585937205666,
+      "automatic_error_counts": {
+        "span_mismatch": 746,
+        "false_answer": 431,
+        "exact_match": 2328,
+        "false_refusal": 309
+      }
+    },
+    "xlmr": {
+      "questions": 3814,
+      "unique_ids": 3814,
+      "raw_prediction_rows": 3814,
+      "raw_predictions_match_per_question": true,
+      "em_recomputed_matches_per_question_and_summary": true,
+      "f1_recomputed_matches_per_question_and_summary": true,
+      "automatic_error_type_recomputed_matches": true,
+      "em_pct_recomputed": 52.85789197692711,
+      "f1_pct_recomputed": 63.08914326755768,
+      "automatic_error_counts": {
+        "false_refusal": 525,
+        "false_answer": 530,
+        "exact_match": 2016,
+        "span_mismatch": 743
+      }
+    },
+    "pairing": {
+      "paired_questions": 3814,
+      "unique_ids": 3814,
+      "all_ids_match": true,
+      "question_context_gold_category_match": true
+    }
+  },
+  "pairwise_em_groups": {
+    "both_correct_control": 1637,
+    "both_wrong": 1107,
+    "xlmr_only_wrong": 691,
+    "phobert_only_wrong": 379
+  },
+  "automatic_error_type_counts": {
+    "phobert": {
+      "span_mismatch": 746,
+      "false_answer": 431,
+      "exact_match": 2328,
+      "false_refusal": 309
+    },
+    "xlmr": {
+      "false_refusal": 525,
+      "false_answer": 530,
+      "exact_match": 2016,
+      "span_mismatch": 743
+    }
+  },
+  "official_public_test_metrics": {
+    "phobert": {
+      "em_pct": 61.03828002097536,
+      "f1_pct": 72.00585937205666,
+      "threshold_from_dev": 0.24795055389404297
+    },
+    "xlmr": {
+      "em_pct": 52.85789197692711,
+      "f1_pct": 63.08914326755768,
+      "threshold_from_dev": 0.5627174377441406
+    }
+  },
+  "official_paired_bootstrap_phobert_minus_xlmr": {
+    "em": {
+      "estimate": 0.08180388044048248,
+      "low": 0.06502359727320406,
+      "high": 0.09805977975878344,
+      "confidence": 0.95,
+      "n_resamples": 10000
+    },
+    "f1": {
+      "estimate": 0.08916716104498978,
+      "low": 0.07443761295634656,
+      "high": 0.10401814411319503,
+      "confidence": 0.95,
+      "n_resamples": 10000
+    }
+  },
+  "review_sample": {
+    "seed": 42,
+    "sample_size": 270,
+    "quotas": {
+      "both_wrong": 120,
+      "phobert_only_wrong": 40,
+      "xlmr_only_wrong": 80,
+      "both_correct_control": 30
+    },
+    "actual_pair_group_counts": {
+      "both_wrong": 120,
+      "xlmr_only_wrong": 80,
+      "phobert_only_wrong": 40,
+      "both_correct_control": 30
+    },
+    "sampling_algorithm": "numpy.default_rng(seed), proportional largest-remainder allocation within pair_group and ordered automatic-error sub-strata; IDs sorted before seeded sampling",
+    "strata": {
+      "both_wrong::false_answer__false_answer": {
+        "population": 303,
+        "sample": 33,
+        "design_weight": 9.181818181818182
+      },
+      "both_wrong::false_refusal__false_refusal": {
+        "population": 187,
+        "sample": 20,
+        "design_weight": 9.35
+      },
+      "both_wrong::false_refusal__span_mismatch": {
+        "population": 50,
+        "sample": 6,
+        "design_weight": 8.333333333333334
+      },
+      "both_wrong::span_mismatch__false_refusal": {
+        "population": 141,
+        "sample": 15,
+        "design_weight": 9.4
+      },
+      "both_wrong::span_mismatch__span_mismatch": {
+        "population": 426,
+        "sample": 46,
+        "design_weight": 9.26086956521739
+      },
+      "phobert_only_wrong::false_answer": {
+        "population": 128,
+        "sample": 13,
+        "design_weight": 9.846153846153847
+      },
+      "phobert_only_wrong::false_refusal": {
+        "population": 72,
+        "sample": 8,
+        "design_weight": 9.0
+      },
+      "phobert_only_wrong::span_mismatch": {
+        "population": 179,
+        "sample": 19,
+        "design_weight": 9.421052631578947
+      },
+      "xlmr_only_wrong::false_answer": {
+        "population": 227,
+        "sample": 26,
+        "design_weight": 8.73076923076923
+      },
+      "xlmr_only_wrong::false_refusal": {
+        "population": 197,
+        "sample": 23,
+        "design_weight": 8.565217391304348
+      },
+      "xlmr_only_wrong::span_mismatch": {
+        "population": 267,
+        "sample": 31,
+        "design_weight": 8.612903225806452
+      },
+      "both_correct_control::HasAns": {
+        "population": 1134,
+        "sample": 21,
+        "design_weight": 54.0
+      },
+      "both_correct_control::NoAns": {
+        "population": 503,
+        "sample": 9,
+        "design_weight": 55.888888888888886
+      }
+    }
+  },
+  "interpretation_limit": "Automatic error types are coarse rule-based diagnostics from answerability and EM; they do not identify semantic causes and must be interpreted alongside the detailed review of each question."
+}
