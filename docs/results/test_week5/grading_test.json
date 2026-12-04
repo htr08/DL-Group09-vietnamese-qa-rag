@@ -6,8 +6,8 @@
         "dung": 41,
         "tu_choi_sai": 12,
         "tu_choi_dung": 7,
-        "sai_bia": 7,
-        "dung_mot_phan": 3
+        "sai_bia": 8,
+        "dung_mot_phan": 2
       },
       "dung": {
         "estimate": 0.6507936507936508,
@@ -15,9 +15,9 @@
         "high": 0.7623015873015851
       },
       "dung_mot_phan": {
-        "estimate": 0.047619047619047616,
+        "estimate": 0.031746031746031744,
         "low": 0.0,
-        "high": 0.1111111111111111
+        "high": 0.07936507936507936
       },
       "tu_choi_sai": {
         "estimate": 0.19047619047619047,
@@ -32,16 +32,16 @@
       "n_in_scope": 63,
       "n_out_of_scope": 7,
       "hallucination": null,
-      "wrong_count": 7
+      "wrong_count": 8
     },
     "b2": {
       "n": 70,
       "counts": {
         "tu_choi_dung": 5,
         "dung": 37,
-        "dung_mot_phan": 7,
+        "dung_mot_phan": 6,
         "tu_choi_sai": 13,
-        "sai_bia": 8
+        "sai_bia": 9
       },
       "dung": {
         "estimate": 0.5873015873015873,
@@ -49,9 +49,9 @@
         "high": 0.6984126984126984
       },
       "dung_mot_phan": {
-        "estimate": 0.1111111111111111,
-        "low": 0.047619047619047616,
-        "high": 0.19047619047619047
+        "estimate": 0.09523809523809523,
+        "low": 0.031746031746031744,
+        "high": 0.1746031746031746
       },
       "tu_choi_sai": {
         "estimate": 0.20634920634920634,
@@ -66,9 +66,9 @@
       "n_in_scope": 63,
       "n_out_of_scope": 7,
       "hallucination": {
-        "estimate": 0.11428571428571428,
-        "low": 0.04285714285714286,
-        "high": 0.2
+        "estimate": 0.12857142857142856,
+        "low": 0.05714285714285714,
+        "high": 0.21428571428571427
       }
     },
     "basic": {
@@ -145,15 +145,15 @@
     "final": {
       "n": 70,
       "counts": {
-        "dung": 59,
-        "sai_bia": 2,
+        "dung": 58,
+        "sai_bia": 3,
         "tu_choi_sai": 1,
         "tu_choi_dung": 7,
         "dung_mot_phan": 1
       },
       "dung": {
-        "estimate": 0.9365079365079365,
-        "low": 0.873015873015873,
+        "estimate": 0.9206349206349206,
+        "low": 0.8571428571428571,
         "high": 0.9841269841269841
       },
       "dung_mot_phan": {
@@ -174,9 +174,9 @@
       "n_in_scope": 63,
       "n_out_of_scope": 7,
       "hallucination": {
-        "estimate": 0.02857142857142857,
+        "estimate": 0.04285714285714286,
         "low": 0.0,
-        "high": 0.07142857142857142
+        "high": 0.1
       }
     }
   },

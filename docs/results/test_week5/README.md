@@ -16,15 +16,27 @@ Phiên bản mô hình: lần chạy ngày 3/12 không ghim revision Hugging Fac
 
 | Cấu hình | EM | F1 | Đúng | Đúng một phần | Ảo giác | Từ chối đúng | Từ chối sai | Lẫn CJK | `[n]` ngoài danh sách | Độ trễ trung vị |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B1: BM25 + PhoBERT | 57,14 | 67,38 | 65,1% | 4,8% | không áp dụng (7 câu sai) | 7/7 | 19,0% | không áp dụng | không áp dụng | 0,05 s |
-| B2: hệ thống nền | 0,00 | 24,02 | 58,7% | 11,1% | 11,4% [4,3; 20,0] | 5/7 | 20,6% | 0 | không áp dụng | 4,96 s (gọi API) |
+| B1: BM25 + PhoBERT | 57,14 | 67,38 | 65,1% | 3,2% | không áp dụng (8 câu sai) | 7/7 | 19,0% | không áp dụng | không áp dụng | 0,05 s |
+| B2: hệ thống nền | 0,00 | 24,02 | 58,7% | 9,5% | 12,9% [5,7; 21,4] | 5/7 | 20,6% | 0 | không áp dụng | 4,96 s (gọi API) |
 | Qwen2.5-7B, prompt cơ bản | 14,29 | 56,44 | 87,3% | 4,8% | 7,1% [1,4; 14,3] | 6/7 | 1,6% | 0 | 2 câu (A08, B07) | 2,29 s |
-| Qwen2.5-7B, prompt ràng buộc (cuối) | 20,63 | 59,73 | 93,7% | 1,6% | 2,9% [0,0; 7,1] | 7/7 | 1,6% | 0 | 1 câu (A08) | 2,11 s |
+| Qwen2.5-7B, prompt ràng buộc (cuối) | 20,63 | 59,73 | 92,1% | 1,6% | 4,3% [0,0; 10,0] | 7/7 | 1,6% | 0 | 1 câu (A08) | 2,11 s |
 | Chế độ trích xuất | 60,32 | 72,45 | 68,3% | 1,6% | không áp dụng (11 câu sai) | 7/7 | 12,7% | không áp dụng | không áp dụng | 0,08 s |
 
 EM, F1, đúng, đúng một phần và từ chối sai tính trên 63 câu trong phạm vi; ảo giác tính trên 70 câu. EM/F1 của câu sinh bằng LLM chỉ để tham khảo. VRAM đỉnh 8,17 GB, đo chung cho bốn cấu hình chạy trên T4.
 
 Cột `[n]` ngoài danh sách đếm tự động số câu trích số đoạn không có trong ngữ cảnh (`n_invalid_citation_answers`); cấu hình trích xuất không sinh trích dẫn và câu trả lời của B2 không dùng dạng `[n]`. Theo quy tắc 8 của giao thức, lỗi này không vào nhãn chấm tay: cả ba câu trên được chấm `dung`.
+
+## Sửa nhãn sau khi mở khóa (4/12/2026)
+
+Rà soát lại 350 mục sau khi đã mở khóa phát hiện ba nhãn trái giao thức. Nhãn được sửa thành `sai_bia`, lý do ghi ở cột `note` của phiếu; các số trong file này và `grading_test.json` là số sau khi sửa.
+
+| Mục | Câu, cấu hình | Nhãn cũ | Căn cứ |
+|---|---|---|---|
+| X0222 | C21, RAG cuối | `dung` | trả lời "B+" rồi kết luận "B"; Điều 38 quy định 7,0–7,9 là B (quy tắc 3, 4) |
+| X0329 | A16, B2 | `dung_mot_phan` | nêu danh sách chương trình làm phạm vi áp dụng; Điều 47 áp dụng cho các khóa từ QH2014 (quy tắc 3) |
+| X0300 | A16, B1 | `dung_mot_phan` | đoạn trích không trả lời câu hỏi (mục 2 giao thức) |
+
+Việc rà soát không mù hoàn toàn: người quyết định sửa biết cấu hình của từng mục. Không mục nào thuộc phần chấm lại nên kappa không đổi. Các ca ranh giới được giữ nguyên nhãn, trong đó có X0010 (C08, B2: từ chối kèm nhận định chung không có trong văn bản, đang là `tu_choi_sai`). Nếu X0010 được tính là `sai_bia` thì chênh lệch ảo giác RAG cuối − B2 là −10,0 [−20,0; −1,4]. Nếu A13, C31 của B2 (đúng nội dung, dẫn sai căn cứ) được tính là không ảo giác thì chênh lệch là −5,7 [−14,3; +1,4].
 
 ## Bằng chứng về số lần chạy test
 
@@ -34,8 +46,8 @@ Trên W&B của nhóm (kiểm ngày 4/12/2026), phần RAG có một run đánh 
 
 | So sánh | Ảo giác (70 câu) | Đúng (63 câu) | Từ chối sai (63 câu) |
 |---|---|---|---|
-| RAG cuối − B2 | −8,6 [−17,1; 0,0] | +34,9 [+20,6; +49,2] | −19,0 [−30,2; −9,5] |
-| RAG cuối − prompt cơ bản | −4,3 [−10,0; 0,0] | +6,3 [+1,6; +12,7] | 0,0 [0,0; 0,0] |
+| RAG cuối − B2 | −8,6 [−17,1; 0,0] | +33,3 [+19,0; +47,6] | −19,0 [−30,2; −9,5] |
+| RAG cuối − prompt cơ bản | −2,9 [−7,1; 0,0] | +4,8 [0,0; +11,1] | 0,0 [0,0; 0,0] |
 
 Tính bằng `paired_bootstrap_diff_ci` (`src/metrics.py`) trên nhãn của người chấm chính. CI của chênh lệch ảo giác chạm 0.
 
