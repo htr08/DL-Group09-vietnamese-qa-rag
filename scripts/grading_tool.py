@@ -21,8 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
-    sys.stdout.reconfigure(encoding="utf-8")
+for _stream in (sys.stdout, sys.stderr):
+    if _stream.encoding and _stream.encoding.lower() != "utf-8" and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
 
 from src.grading import (  # noqa: E402
     GRADERS, build_blind_sheets, agreement_by_group, list_disagreements, merge_grades, summarize,
@@ -44,6 +45,13 @@ def load_gold(split: str, gold_dir: str | None = None):
     return [r for s in splits for r in read_jsonl(base / f"gold_{s}.jsonl")]
 
 
+def other_split_ids(split: str, gold_dir: str | None = None) -> set:
+    """Id gold của split còn lại, để phân biệt dòng thuộc split khác với id lạ."""
+    base = Path(gold_dir) if gold_dir else GOLD_DIR
+    paths = [base / f"gold_{s}.jsonl" for s in ("dev", "test") if split not in (s, "all")]
+    return {r["id"] for p in paths if p.exists() for r in read_jsonl(p)}
+
+
 def resolve_seed(seed, split):
     """Seed mặc định (SEED) công khai nên chỉ dùng cho split dev; split có test cần `--seed` riêng, không công bố."""
     if split == "dev":
@@ -62,6 +70,8 @@ def cmd_export(args) -> int:
         print(exc, file=sys.stderr)
         return 1
     gold = load_gold(args.split, args.gold_dir)
+    ids = {g["id"] for g in gold}
+    other_ids = other_split_ids(args.split, args.gold_dir)
     results = {}
     for spec in args.system:
         name, _, path = spec.partition("=")
@@ -71,8 +81,15 @@ def cmd_export(args) -> int:
         if name in results:
             print(f"tên hệ thống trùng: {name}", file=sys.stderr)
             return 1
-        ids = {g["id"] for g in gold}
-        results[name] = [r for r in read_jsonl(path) if r["id"] in ids]
+        rows = read_jsonl(path)
+        # File chạy cả 100 câu (ví dụ B2) được lọc theo split; id không có trong gold nào là lỗi đầu vào.
+        unknown = sorted({str(r.get("id")) for r in rows if r.get("id") not in ids | other_ids})
+        if unknown:
+            print(f"[lỗi] {name}: {len(unknown)} id không có trong gold ({', '.join(unknown[:10])})", file=sys.stderr)
+            return 1
+        results[name] = [r for r in rows if r["id"] in ids]
+        if len(rows) > len(results[name]):
+            print(f"[chú ý] {name}: bỏ {len(rows) - len(results[name])} dòng thuộc split khác {args.split}", file=sys.stderr)
         # Câu từ chối thật có văn bản cố định; rỗng hoặc có `error` là lần chạy lỗi, không phải từ chối.
         bad = sorted(r["id"] for r in results[name] if not (r.get("answer") or "").strip() or r.get("error"))
         if bad:
