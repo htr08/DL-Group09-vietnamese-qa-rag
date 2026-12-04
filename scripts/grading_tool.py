@@ -26,7 +26,7 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8")
 
 from src.grading import (  # noqa: E402
-    GRADERS, build_blind_sheets, agreement_by_group, list_disagreements, merge_grades, summarize,
+    GRADERS, build_blind_sheets, agreement_by_group, apply_adjudication, list_disagreements, merge_grades, summarize,
 )
 
 GOLD_DIR = ROOT / "data" / "gold"
@@ -136,7 +136,15 @@ def cmd_summarize(args) -> int:
         print(f"[vấn đề] {code}: {msg}")
     if problems:
         print(f"{len(problems)} vấn đề; bỏ qua các mục lỗi khi tổng hợp.")
-    summary = summarize(primary, key, gold, extractive_systems=args.extractive)
+    adjusted_rows = []
+    if args.adjudication:
+        with open(args.adjudication, encoding="utf-8-sig", newline="") as f:
+            adjusted_rows = list(csv.DictReader(f))
+    labels = apply_adjudication(primary, adjusted_rows, key, gold)
+    if adjusted_rows:
+        print(f"Tỷ lệ theo hệ thống dùng nhãn sau hiệu chỉnh ({len(adjusted_rows)} mục); "
+              "kappa và bất đồng tính trên nhãn chấm mù.")
+    summary = summarize(labels, key, gold, extractive_systems=args.extractive)
     kappa = agreement_by_group(pairs, key, extractive_systems=args.extractive)
     disagreements = list_disagreements(pairs, key)
     for system, s in summary.items():
@@ -158,9 +166,10 @@ def cmd_summarize(args) -> int:
         print("Không ghi --json vì còn mục lỗi hoặc thiếu nhãn; dùng --allow-incomplete để ghi kết quả tạm.")
     elif args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.json).write_text(json.dumps({"systems": summary, "agreement": kappa, "disagreements": disagreements,
-                                               "problems": len(problems)},
-                                              ensure_ascii=False, indent=2), encoding="utf-8")
+        result = {"systems": summary, "agreement": kappa, "disagreements": disagreements, "problems": len(problems)}
+        if adjusted_rows:
+            result["adjudication"] = adjusted_rows
+        Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     return 1 if problems else 0
 
 
@@ -182,6 +191,7 @@ def main(argv=None) -> int:
     s.add_argument("--dir", default=str(ROOT / "data" / "grading"))
     s.add_argument("--extractive", action="append", default=[], help="hệ thống trích xuất (ảo giác: không áp dụng)")
     s.add_argument("--json")
+    s.add_argument("--adjudication", help="CSV nhãn hiệu chỉnh sau khi mở khóa; phiếu chấm mù giữ nguyên")
     s.add_argument("--allow-incomplete", action="store_true",
                    help="vẫn ghi --json khi còn mục lỗi hoặc thiếu nhãn (kết quả tạm, không dùng để báo cáo)")
     s.add_argument("--gold-dir")

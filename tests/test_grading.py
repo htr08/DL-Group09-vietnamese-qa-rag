@@ -1,11 +1,12 @@
 """Unit test cho src/grading.py (chấm mù ảo giác)."""
 import json
+from pathlib import Path
 
 import pytest
 
 from scripts.grading_tool import SEED, main
 from src.grading import (
-    agreement_by_group,
+    agreement_by_group, apply_adjudication,
     GRADERS, SECOND_GRADER, assign_questions, build_blind_sheets, check_grade, cohen_kappa,
     list_disagreements, merge_grades, summarize,
 )
@@ -392,3 +393,56 @@ def test_export_rejects_unknown_ids_but_filters_other_split(tmp_path, capsys):
     assert "LA01" in capsys.readouterr().err
     assert not (tmp_path / "bad").exists()
 
+
+
+# --- hiệu chỉnh nhãn sau khi mở khóa ---------------------------------------
+
+
+def _adjudication_case():
+    gold = make_gold()
+    sheets, key = build_blind_sheets(gold, make_results(gold), seed=5)
+    fill_sheets(sheets, key, gold, lambda system, qid, in_scope: "dung" if in_scope else "tu_choi_dung")
+    primary, _, problems = merge_grades(sheets, key, gold)
+    assert not problems
+    code = next(c for c, k in key.items() if k["id"] == "Q00")
+    row = {"code": code, "id": "Q00", "system": key[code]["system"], "label_blind": "dung",
+           "label_adjusted": "sai_bia", "reason": "trái giao thức"}
+    return gold, key, primary, row
+
+
+def test_adjudication_changes_only_listed_items_and_keeps_blind_labels():
+    gold, key, primary, row = _adjudication_case()
+    before = dict(primary)
+    labels = apply_adjudication(primary, [row], key, gold)
+    assert primary == before
+    assert {c for c in labels if labels[c] != primary[c]} == {row["code"]}
+    assert labels[row["code"]] == "sai_bia"
+
+
+@pytest.mark.parametrize("change", [
+    {"code": "X9999"}, {"id": "Q01"}, {"system": "khac"}, {"label_blind": "dung_mot_phan"},
+    {"label_adjusted": "dung"}, {"label_adjusted": "tu_choi_dung"}, {"reason": ""},
+])
+def test_adjudication_rejects_inconsistent_rows(change):
+    gold, key, primary, row = _adjudication_case()
+    with pytest.raises(ValueError):
+        apply_adjudication(primary, [{**row, **change}], key, gold)
+
+
+def test_adjudication_rejects_duplicate_code():
+    gold, key, primary, row = _adjudication_case()
+    with pytest.raises(ValueError, match="lặp lại"):
+        apply_adjudication(primary, [row, row], key, gold)
+
+
+@pytest.mark.parametrize("name, extra", [
+    ("grading_test.json", []),
+    ("grading_test_adjudicated.json", ["--adjudication", "grading/adjudication.csv"]),
+])
+def test_committed_week5_summaries_match_sheets(tmp_path, name, extra):
+    results = Path(__file__).resolve().parents[1] / "docs" / "results" / "test_week5"
+    extra = [str(results / a) if a.endswith(".csv") else a for a in extra]
+    out = tmp_path / name
+    assert main(["summarize", "--split", "test", "--dir", str(results / "grading"), "--extractive", "b1",
+                 "--extractive", "extractive", "--json", str(out), *extra]) == 0
+    assert json.loads(out.read_text(encoding="utf-8")) == json.loads((results / name).read_text(encoding="utf-8"))
