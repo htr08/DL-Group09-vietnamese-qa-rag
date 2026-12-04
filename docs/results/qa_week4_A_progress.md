@@ -1,6 +1,8 @@
 # Tuần 4 — A: tổng hợp kết quả QA đã chạy (19–25/11/2026)
 
-> Tổng hợp **kết quả Dev đã có evidence** từ Downloads; không phải báo cáo Test. Giữ nguyên B1 216 chunks và checkpoint lịch sử. Trạng thái `FINAL_REVIEWED` cho 50+ lỗi và experiment freeze **chưa xác minh**.
+> **Cập nhật 26/11/2026:** Các kết quả trước đợt V2 được giữ làm evidence lịch sử. Nguồn kết quả mới: [QA V2](qa_v2/README.md).
+
+> Tổng hợp **kết quả Dev đã có evidence** từ Downloads; không phải báo cáo Test. Giữ nguyên B1 216 chunks và checkpoint lịch sử. Experiment freeze chưa chốt.
 
 ## 1. Kết quả PhoBERT
 
@@ -46,17 +48,44 @@ Source: `phobert_legacy_recipe_seed12_evidence.zip` và `phobert_legacy_recipe_2
 
 Sources: `qa_all_in_one_viquad_week4_evidence.zip/decoder_ablation/decoder_ablation_summary.json`, `.../evaluations/phobert_noseg/summary.json`, `phobert_noseg_GOLDBOUNDARY_v3_evidence.zip/evaluation_goldboundary_v3/summary.json`. **NoSeg v3 thay nhiều yếu tố cùng lúc**, nên không thể quy F1 thấp hoàn toàn cho việc bỏ VnCoreNLP.
 
-## 3. Phân tích lỗi ViQuAD — 66 câu (chưa chốt manual final)
 
-| Evidence | Số câu | Trạng thái |
+## 3. Phân tích lỗi ViQuAD
+
+| Evidence | Số mẫu | Nội dung |
 |---|---:|---|
-| `QA_5e5_66_preliminary_review.csv` | **66** | 22 wrong span, 22 false negative, 22 false positive; 66 `manual_label` có dữ liệu; **66 `PRELIMINARY_MANUAL_REVIEW`** |
+| Set 1 (QA_5e5_66_preliminary_review.csv, ngoài repo) | 66 | Lịch sử; 14 mẫu cần xem xét Gold |
+| [Set 2 lịch sử](viquad_66_error_legacy_set2.csv) | 66 | 10 cột; 11 mẫu cần xem xét Gold |
+| [CSV V2](viquad_66_error.csv) | 66 | 10 cột; có taxonomy và giải thích; 18 mẫu cần xem xét Gold |
 
+V2 lấy mẫu seed 12, chia đều 22/22/22 theo ba loại lỗi.
+Mẫu không đại diện cho phân bố lỗi toàn Dev.
 
-Hai bộ chỉ trùng **3 ID**; không gộp thành 132 mẫu đã xác minh. **14/66** bản ghi của bộ đầu có nhãn `QUESTION_GOLD_REVIEW` / `POSSIBLE_GOLD_REVIEW`, cần kiểm tra Gold. Kế hoạch yêu cầu ≥50 mẫu lỗi phân loại: **đã có nhãn sơ bộ cho 66**, nhưng cần người làm xác nhận `FINAL_REVIEWED`, ghi người kiểm tra và notes để gọi là review thủ công hoàn tất.
+Set 1 và Set 2 lịch sử chỉ trùng 3 ID.
+Không cộng dồn hoặc chuyển nhãn giữa các checkpoint.
 
-## 4. B1 Domain Dev — baseline đang giữ nguyên
+Giữ nguyên dữ liệu Gold, prediction và F1.
+Xem [danh sách nghi vấn Gold](qa_v2/gold_checks.md).
+Các nhãn phân tích chưa có xác nhận độc lập.
+
+Hai ví dụ được chỉnh trong Set 2:
+- 0117-0011-0004: sai so sánh số liệu GDP.
+- 0117-0012-0003: thiếu từ "cách" và thừa mệnh đề.
+
+Audit V2: [audit_summary.json](qa_v2/audit_summary.json).
+
+## 4. B1 Domain Dev — baseline lịch sử
 
 - BM25 index/metadata: **216 chunks**, Top-3, PhoBERT LR 5e-5 seed 12 checkpoint lịch sử.
 - **30 Domain Dev** (27 trong phạm vi / 3 ngoài phạm vi), fixed threshold 0: **EM 70,00%, F1 86,73%**. Tuned threshold −0,477434
 - Provenance: `docs/results/b1_domain_dev/summary.json` và `docs/results/b1_domain_dev.md`. **Không dùng kết quả 213 chunks làm baseline chính.**
+
+
+## 5. QA rerun V2
+
+PhoBERT V2, LR 5e-5, seed 12: Dev EM 54.9133%, F1 70.3350%, threshold 0.2479505539; [W&B evaluation j212ro7f](https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/j212ro7f).
+
+Xem [QA V2](qa_v2/README.md).
+
+## Đối chiếu các checkpoint lịch sử
+
+Xem [bảng provenance tập trung](qa_results_current_2026-11-25.md).

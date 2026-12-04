@@ -1,0 +1,34 @@
+{
+  "eval_split": "ViQuAD title-held-out Dev",
+  "dev_questions": 2768,
+  "features": 3916,
+  "checkpoint": "/kaggle/working/A_QA_XLMR_SUBWORD_FIX/xlmr_subword_lr5e-5_seed12/best_model",
+  "n_best_size": 20,
+  "max_answer_length": 30,
+  "baseline_threshold_0": {
+    "em": 0.5003612716763006,
+    "f1": 0.6258991433315942
+  },
+  "tuned_on_dev": {
+    "null_threshold": 0.5627174377441406,
+    "em": 0.49891618497109824,
+    "f1": 0.6310314133685424
+  },
+  "per_category": {
+    "answerable": {
+      "count": 1886,
+      "em": 0.4660657476139979,
+      "f1": 0.6599655101824617
+    },
+    "impossible": {
+      "count": 882,
+      "em": 0.5691609977324263,
+      "f1": 0.5691609977324263
+    }
+  },
+  "notes": [
+    "Features tạo bằng mode=eval (không gold-driven token/window)",
+    "Decoded by exact char offsets and word boundaries",
+    "Không tune threshold trên public Test"
+  ]
+}
