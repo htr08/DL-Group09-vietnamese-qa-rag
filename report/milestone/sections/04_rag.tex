@@ -1,0 +1,30 @@
+\section{RAG và tập đánh giá miền ứng dụng (C3)}
+\label{sec:rag}
+
+\paragraph{Tập 100 câu.} Tập gồm 100 câu hỏi tiếng Việt trên Quy chế đào tạo đại học của ĐHQGHN (bản 2014): 90 câu trong phạm vi và 10 câu ngoài phạm vi. Mỗi câu có đoạn nguồn ở mức Khoản và đáp án nguyên văn. Tập chia thành 30 câu dev (27 trong phạm vi, 3 ngoài phạm vi) và 70 câu test (63 và 7); việc chia thực hiện một lần, test chỉ chạy ở giai đoạn đánh giá cuối. Mỗi câu được người kế tiếp gán nhãn độc lập (A gán câu của B, B gán câu của C, C gán câu của A). Trên 100 câu, hai người cùng chọn một Khoản và cùng một Điều ở 100\% số câu trong phạm vi chung, cùng nhãn trong hay ngoài phạm vi ở 100\% số câu; đáp án đạt EM 97,8\% và F1 token 99,4\% (có tính đáp án thay thế).
+
+\paragraph{RAG v1.} Truy hồi hybrid (BM25 và BGE-M3, RRF với $k_{\mathrm{RRF}}=60$, không xếp hạng lại theo tiêu đề) trên 216 chunk, đưa $k=3$ đoạn vào Qwen2.5-7B-Instruct 4-bit. Prompt yêu cầu chỉ dựa trên ngữ cảnh, nêu nguồn dạng [n] và trả lời một câu từ chối cố định khi ngữ cảnh không đủ; câu trả lời lẫn ký tự CJK được sinh lại. Giá trị $k=3$ lấy từ ablation $k \in \{3,5,10\}$ trên 30 câu dev: $k=3$ có F1 token cao nhất (0,590 so với 0,506 và 0,505) và độ trễ thấp nhất, nhưng F1 chịu ảnh hưởng độ dài câu trả lời nên chỉ để tham khảo. Trên 30 câu dev, Khoản đúng nằm trong top-3 ở 27/27 câu trong phạm vi (top-1: 24/27 ở cấu hình cuối $k=3$; lần chạy $k=5$ trước đó là 25/27, chỉ khác ở câu C25 vì RRF hợp nhất hai danh sách mỗi nhánh dài $k$ nên hạng 1 có thể đổi theo $k$); không có câu lẫn CJK, không phải sinh lại và không có trích dẫn [n] ngoài khoảng. Độ trễ trung vị (truy hồi và sinh) là 1,83~s và VRAM đỉnh là 8,12~GB trên GPU T4.
+
+\paragraph{Chấm thử trên dev.} Ba cấu hình (sinh với prompt ràng buộc, sinh không ràng buộc, chế độ trích xuất) được chấm theo giao thức ở dưới trên 30 câu dev; C chấm chính và A chấm lại cả 90 mục, Cohen's $\kappa=0{,}904$. Bảng~\ref{tab:rag-dev} cho thấy bỏ ràng buộc làm xuất hiện 2 câu ảo giác, cả hai ở câu ngoài phạm vi (A33, C29), và chỉ từ chối đúng 1/3 câu ngoài phạm vi. Chế độ trích xuất không có khái niệm ảo giác nhưng đúng ít hơn (20/27) và sai 4 câu. Dev chỉ có 3 câu ngoài phạm vi, và dev đã được dùng để thiết kế prompt, nên đây không phải kết quả đánh giá cuối.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\columnwidth}ccc@{}}
+\toprule
+ & \textbf{Sinh RB} & \textbf{Sinh không} & \textbf{Trích xuất} \\
+\midrule
+Đúng (trong 27 câu) & 25 & 26 & 20 \\
+Đúng một phần & 1 & 1 & 1 \\
+Từ chối sai & 1 & 0 & 2 \\
+Sai (không tính ảo giác) & --- & --- & 4 \\
+Từ chối đúng (trong 3 câu) & 3 & 1 & 3 \\
+Ảo giác (trong 30 câu) & 0 & 2 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Chấm thử trên 30 câu dev, $k=3$, theo nhãn của C. Sinh RB: prompt có ràng buộc ngữ cảnh; Sinh không: prompt bỏ ràng buộc.}
+\label{tab:rag-dev}
+\end{table}
+
+\paragraph{Baseline B2.} Hệ thống nền chạy với cấu hình gốc (cắt đoạn bằng MarkItDown theo tiêu đề, kích thước đoạn 300, RRF $k=15$, top-5, nhiệt độ 0,2) trên cả 100 câu bằng Gemini~2.5~Flash, từ 26/11 đến 1/12/2026, chia nhiều đợt vì hạn mức miễn phí khoảng 20 lượt sinh mỗi ngày. Trong 107 lệnh gọi sinh có 7 lỗi (3 lỗi 429, 2 lỗi 503 và 2 lỗi 404 báo mô hình không còn cấp cho người dùng mới); các câu đó đều được chạy lại thành công. Kho của B2 cắt theo tiêu đề, khác kho Điều và Khoản của hệ mới, nên chênh lệch với hệ mới lẫn cả hiệu ứng cắt đoạn và embedding; B2-cùng-chunk chưa có. Kết quả thô đã lưu, chưa chấm.
+
+\paragraph{Giao thức chấm ảo giác.} Câu trả lời của mọi cấu hình được trộn và ẩn tên hệ thống; mỗi người chấm khoảng một phần ba số câu hỏi, và khoảng 30\% câu trả lời được người kế chấm lại để tính kappa. Nhãn gồm đúng, đúng một phần, sai-bịa (ảo giác), từ chối đúng và từ chối sai. Công cụ xuất bảng chấm, ẩn tên cấu hình và tính kappa đã được chạy thử trên dev.

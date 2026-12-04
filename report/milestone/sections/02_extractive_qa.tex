@@ -1,0 +1,21 @@
+\section{Extractive QA (C1)}
+\label{sec:qa}
+
+\paragraph{Phương pháp.} \todo{tách từ VnCoreNLP, cửa sổ trượt, lớp đầu ra start/end, vòng lặp huấn luyện, hậu xử lý n-best và ngưỡng không có đáp án; nêu phần tự cài đặt}
+
+\paragraph{Kết quả.} \todo{EM/F1 trên dev ViQuAD; so với B3 (mBERT: EM 53,55, F1 63,03 trên tập kiểm thử công khai); số lần tuning}
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Tập} & \textbf{EM} & \textbf{F1} & \textbf{F1 không ĐA} \\
+\midrule
+B3: mBERT (bài báo) & Test & 53,55 & 63,03 & --- \\
+\midrule
+PhoBERT-base & Dev & \todocell & \todocell & \todocell \\
+\bottomrule
+\end{tabular}
+\caption{Extractive QA. B3 là số liệu của bài báo trên test công khai (Test); PhoBERT là kết quả của nhóm trên dev nội bộ (Dev, log W\&B), nên hai hàng không so sánh trực tiếp. ĐA: đáp án.}
+\label{tab:qa}
+\end{table}
