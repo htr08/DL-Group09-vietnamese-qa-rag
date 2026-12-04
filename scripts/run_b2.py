@@ -4,7 +4,8 @@ Mã gốc không nằm trong repo; script nạp nó từ một thư mục ngoài
     git archive <commit-cố-định-trong-docs/reuse_vs_new.md> legacy | tar -x -C <B2_BASE_DIR>
     pip install langchain-google-genai langchain-core langchain-text-splitters qdrant-client \
         "markitdown[pdf]" pdfplumber pymupdf pydantic-settings   # nên dùng venv riêng
-    export GEMINI_API_KEY=...   # đặt trong .env (đã bị .gitignore chặn), không commit
+    export GEMINI_API_KEY=...   # PowerShell: $env:GEMINI_API_KEY = "..."
+Script chỉ đọc biến môi trường, không nạp tệp `.env`. Không commit API key.
 
 Chạy (cấu hình giữ nguyên bản gốc: RRF_K = 15, top_k = 5, nhiệt độ 0,2, cắt đoạn bằng MarkItDown;
 đổi model sinh bằng biến môi trường GEMINI_CHAT_MODEL, giá trị được ghi vào từng dòng kết quả):
@@ -70,9 +71,20 @@ def _call_once(fn, *args, **kwargs):
     return fn(*args, **kwargs)
 
 
-def _quota_day() -> str:
-    """Ngày hạn mức: hồi lúc nửa đêm giờ Thái Bình Dương (UTC-8 mùa đông = 15:00 giờ Việt Nam)."""
-    return str((dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=8)).date())
+def _quota_day(now: dt.datetime | None = None) -> str:
+    """Ngày hạn mức: hồi lúc nửa đêm giờ Thái Bình Dương (UTC-7 khi có giờ mùa hè, còn lại UTC-8).
+
+    Giờ mùa hè theo quy tắc của Mỹ: từ 2:00 Chủ nhật thứ hai của tháng 3 (10:00 UTC) đến 2:00 Chủ nhật đầu
+    của tháng 11 (09:00 UTC). Tính trực tiếp vì `zoneinfo` trên Windows cần thêm gói `tzdata`.
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+
+    def sunday(month: int, nth: int, hour: int) -> dt.datetime:
+        first = dt.datetime(now.year, month, 1, hour, tzinfo=dt.timezone.utc)
+        return first + dt.timedelta(days=(6 - first.weekday()) % 7 + 7 * (nth - 1))
+
+    offset = 7 if sunday(3, 2, 10) <= now < sunday(11, 1, 9) else 8
+    return str((now - dt.timedelta(hours=offset)).date())
 
 
 DEFAULT_BUDGET_FILE = Path.home() / ".cache" / "run_b2_budget.json"
@@ -435,7 +447,7 @@ def main() -> int:
 
     api_key = os.environ.get("GEMINI_API_KEY", "")
     if not api_key:
-        print("Thiếu GEMINI_API_KEY", file=sys.stderr)
+        print("Thiếu biến môi trường GEMINI_API_KEY (script không đọc .env)", file=sys.stderr)
         return 1
     if _base_digest(Path(args.base_dir)) != BASE_DIGEST:
         print(f"[mã gốc] {args.base_dir}/legacy không khớp commit {BASE_COMMIT}; xuất lại bằng git archive",

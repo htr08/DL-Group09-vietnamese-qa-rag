@@ -88,6 +88,17 @@ def test_budget_resets_on_new_quota_day(tmp_path, monkeypatch):
     assert run_b2._spend_budget(budget, 1, "m") == 1
 
 
+@pytest.mark.parametrize("utc, day", [
+    ("2026-01-15T07:59", "2026-01-14"), ("2026-01-15T08:00", "2026-01-15"),  # UTC-8
+    ("2026-07-15T06:59", "2026-07-14"), ("2026-07-15T07:00", "2026-07-15"),  # UTC-7
+    ("2026-03-08T07:30", "2026-03-07"), ("2026-03-09T07:30", "2026-03-09"),  # trước/sau khi đổi sang giờ mùa hè
+    ("2026-11-01T07:30", "2026-11-01"), ("2026-11-02T07:30", "2026-11-01"),  # trước/sau khi về giờ chuẩn
+])
+def test_quota_day_follows_pacific_dst(utc, day):
+    now = run_b2.dt.datetime.fromisoformat(utc).replace(tzinfo=run_b2.dt.timezone.utc)
+    assert run_b2._quota_day(now) == day
+
+
 def test_file_lock_blocks_second_holder(tmp_path):
     lock = tmp_path / "x.lock"
     with run_b2._file_lock(lock):
