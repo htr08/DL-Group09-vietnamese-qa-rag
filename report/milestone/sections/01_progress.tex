@@ -1,0 +1,21 @@
+\section{Tiến độ so với kế hoạch}
+\label{sec:progress}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\columnwidth}>{\raggedright\arraybackslash}p{0.52\columnwidth}@{}}
+\toprule
+\textbf{Hạng mục (Proposal, tuần 2--3)} & \textbf{Trạng thái} \\
+\midrule
+Tập 100 câu miền Quy chế, gán nhãn hai lượt & Hoàn thành: gán nhãn hai lượt, chốt gold chính thức, chia 30 dev và 70 test (mục~\ref{sec:rag}) \\
+B1: BM25 + mô hình đọc hiểu & Chạy xong trên 30 câu dev; test dành cho Tuần~5 \\
+B2: hệ thống nền (Gemini) trên tập 100 câu & Chạy xong 100/100 câu bằng Gemini~2.5~Flash; chưa chấm (Tuần~5) \\
+B3: mBERT (số liệu từ bài báo) & Dùng số liệu của \citet{nguyen2022vimrc} \\
+C1: PhoBERT cho extractive QA & Đã fine-tune và đánh giá trên dev (mục~\ref{sec:qa}) \\
+C2: BM25, BGE-M3, hybrid (RRF) & Đã đánh giá trên kho ViQuAD dev, miền Quy chế và Samsung S24 (mục~\ref{sec:retrieval}) \\
+C3: RAG với Qwen2.5-7B, chế độ trích xuất & Cả hai chế độ chạy trên 30 câu dev, đã chấm thử dev (mục~\ref{sec:rag}) \\
+\bottomrule
+\end{tabular}
+\caption{Trạng thái các hạng mục của Milestone.}
+\label{tab:status}
+\end{table}

@@ -1,0 +1,6 @@
+\section{Khó khăn và kế hoạch còn lại}
+\label{sec:plan}
+
+\paragraph{Khó khăn.} (i) Hạn mức API miễn phí (khoảng 20 lượt sinh mỗi ngày) buộc B2 chạy trong sáu ngày và gặp lỗi 404, 429, 503; runner được sửa để dừng ở lỗi đầu tiên, dùng chung ngân sách và ghi manifest khi chạy. (ii) Kho Quy chế chỉ có 216 chunk nên Recall đã đạt 1,0 từ $k=3$ trên 30 câu dev; chỉ số chính ở miền này là R@1, R@3 và MRR@10. (iii) Tập đánh giá tự soạn và nhỏ: dev chỉ có 3 câu ngoài phạm vi (kết quả báo dạng $x/3$, khoảng tin cậy suy biến) và đã được dùng để thiết kế prompt, nên kết luận chỉ được rút ra ở bước chạy test.
+
+\paragraph{Kế hoạch tuần 4--6.} Tuần~4: ablation (BM25, dense, hybrid; có và không xếp hạng lại; $k \in \{3,5,10\}$; có và không tách từ; chế độ sinh và chế độ trích xuất) và chốt cấu hình, \emph{experiment freeze} cuối tuần. Tuần~5: chạy test một lần, chấm ảo giác, phân tích lỗi, bản nháp báo cáo. Tuần~6: hoàn thiện báo cáo, slide, demo và nộp. Hạng mục tùy chọn LoRA không thực hiện (quyết định no-go do thiếu thời gian); thay đổi so với Proposal này được ghi chú trong báo cáo cuối và LoRA được nêu ở phần hướng phát triển.
