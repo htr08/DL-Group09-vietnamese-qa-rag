@@ -35,7 +35,7 @@ The original run manifest stores the raw tree hash, which differs across CRLF/LF
 
 ## Local provenance files
 
-Use `provenance/phobert/` and `provenance/xlmr/` for distinct run, pending, started and completed records. The old flat `wandb_run.json` is a legacy XLM-R copy, not the PhoBERT record. `evidence_archive_sha256sums.json` is the original archive inventory (not a local file manifest). Local subset checksums are listed in `provenance/SHA256SUMS.json`.
+Use `provenance/phobert/` and `provenance/xlmr/` for distinct run, pending, started and completed records. The redundant flat XLM-R `wandb_run.json` is archived; use the per-model files. `evidence_archive_sha256sums.json` is the original archive inventory (not a local file manifest). Local subset checksums are listed in `provenance/local_checksums.json`.
 
 ## Evidence archive access
 

@@ -11,3 +11,7 @@ Gold rubric used for this revision: a reference set containing an explicitly inc
 - For `0010-0004-0002`, retain XLM-R ĐÚNG: the context supports the predicted use of ducks for ornamental/display purposes. The original negative evidence cell is inconsistent with that conclusion. Gold remains CẦN SỬA. This note supersedes the contradictory rationale, not the original workbook.
 
 Original evidence files stay local. The 11 incomplete C forms, remaining semantic checks, group approval, evidence access, formal freeze record and raw tracked files remain open.
+
+## Supplementary NoAns review
+
+`noans_semantic_review.csv` records case-specific findings based on question, context and model prediction for all 33 NoAns IDs with at least one EM=0/ĐÚNG verdict. No new final labels are applied.

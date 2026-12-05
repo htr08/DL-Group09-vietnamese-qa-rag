@@ -219,8 +219,7 @@ B1 nạp cặp `data/index/domain/bm25.pkl` và `chunks_meta.json` của **216 c
 ## Week 5 Extractive QA Public Test
 
 - [Kết quả và phương pháp rà soát](docs/results/week5_public_test_A/README.md)
-- [Bản thảo phần Extractive QA](docs/results/week5_public_test_A/EXTRACTIVE_QA_DRAFT.md)
-- [Nguồn LaTeX có thể diff](docs/results/week5_public_test_A/extractive_qa_week5.tex)
+- [Nguồn LaTeX có thể diff](report/final/sections/extractive_qa_week5.tex)
 - [Provenance và tái lập](docs/results/week5_public_test_A/reproducibility/PROVENANCE.md)
 
 Lưu ý: các tệp rà soát 23 cột cũ trong PR là bản legacy; số liệu tổng hợp tạm thời được tính từ bản rà soát bổ sung v1 của nguồn 30 cột và bản CSV nhãn đã loại câu hỏi/ngữ cảnh/Gold.

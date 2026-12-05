@@ -13,3 +13,5 @@
 ## Version control
 
 The 30-column source differs from the 23-column PR baseline in 58 verdict fields. Working revision 1 changes 12 further fields on 8 IDs outside the C sample. See the two separate change logs and `review_revision_notes.md`. No A/C labels or completion states were modified. Neither transition has recorded group confirmation. Kappa continues to use the original 70 completed A/C pairs only.
+
+Supplementary review: `noans_semantic_review.csv` records case-specific findings for all 33 NoAns IDs in the EM=0/ĐÚNG subset. These are separate proposed findings, not new A/C labels. Retain the currently reported 70 completed A/C pairs and 11 pending.

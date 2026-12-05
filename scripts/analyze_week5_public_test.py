@@ -28,6 +28,7 @@ import re
 import shutil
 import sys
 import tempfile
+import subprocess
 import zipfile
 from collections import Counter
 from datetime import datetime, timezone
@@ -480,17 +481,17 @@ def main() -> None:
     ap.add_argument("--source", required=True, help="Frozen source ZIP or extracted source folder")
     ap.add_argument("--out", required=True, help="Output directory")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--include-private-review", action="store_true", help="Export full review worklist outside Git; keep it restricted")
     args = ap.parse_args()
     # Use a unique temporary extraction directory; never delete a fixed user folder.
     work = Path(tempfile.mkdtemp(prefix="week5_t4_work_"))
     out = Path(args.out).resolve()
     if out.exists():
         raise FileExistsError(f"Refusing to overwrite existing output directory: {out}")
-    out.mkdir(parents=True, exist_ok=False)
-
     # Refuse output paths inside the Git worktree.
-    repo_root = Path.cwd().resolve()
-    if (repo_root / ".git").exists():
+    probe = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    repo_root = Path(probe.stdout.strip()).resolve() if probe.returncode == 0 else None
+    if repo_root is not None:
         try:
             out.relative_to(repo_root)
         except ValueError:
@@ -498,6 +499,7 @@ def main() -> None:
         else:
             raise ValueError("Output directory must be outside the Git worktree.")
 
+    out.mkdir(parents=True, exist_ok=False)
     evidence_root, evidence_mode = find_evidence_root(Path(args.evidence).resolve(), work)
     manifest = read_json(evidence_root / "run_manifest.json")
     source_root, source_mode = find_source_root(
@@ -539,10 +541,13 @@ def main() -> None:
         raise AssertionError("Official manifest does not confirm inference-only/no Test tuning")
 
     sample, sample_meta = build_review_sample(df, args.seed)
-    # Export a concise all-question paired table and a separate manual-review sample.
-    df.to_csv(out / "PAIRED_TEST_ALL_3814.csv", index=False, encoding="utf-8-sig")
-    sample.to_csv(out / "PAIRED_TEST_ERROR_REVIEW_270.csv", index=False, encoding="utf-8-sig")
-    write_excel(sample, out / "PAIRED_TEST_ERROR_REVIEW.xlsx")
+    # Export only IDs, predictions, metrics and sample metadata by default.
+    private_cols = ["question", "context", "gold_answers"]
+    df.drop(columns=private_cols).to_csv(out / "paired_test_3814_minimal.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+    sample.drop(columns=private_cols).to_csv(out / "paired_test_review_270_minimal.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+    if args.include_private_review:
+        sample.to_csv(out / "private_review_270.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+        write_excel(sample, out / "private_review_270.xlsx")
 
     pair_counts = df["pair_group"].value_counts().to_dict()
     automatic_counts = {
@@ -586,7 +591,7 @@ def main() -> None:
             "detailed review of each question."
         ),
     }
-    (out / "WEEK5_T4_SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "week5_t4_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
         "# Week 5 – T4: Reproducible paired Public-Test error analysis", "",
@@ -627,14 +632,14 @@ def main() -> None:
         "python analyze_week5_public_test.py --evidence A_WEEK5_FINAL_TEST_EVIDENCE.zip --source A_WEEK5_SOURCE.zip --out A_WEEK5_T4_ERROR_ANALYSIS --seed 42",
         "```",
         "", "## Files", "",
-        "- `PAIRED_TEST_ALL_3814.csv`: all paired predictions and recomputed metrics.",
-        "- `PAIRED_TEST_ERROR_REVIEW_270.csv`: seeded manual-review sample.",
-        "- `PAIRED_TEST_ERROR_REVIEW.xlsx`: same sample with dropdown validation.",
-        "- `WEEK5_T4_SUMMARY.json`: machine-readable provenance, checks, metrics, and sampling details.",
-        "- `T4_AUTOMATIC_ERROR_SUMMARY.md`: this report.",
+        "- `paired_test_3814_minimal.csv`: IDs, paired predictions and recomputed metrics; no source question/context/Gold text.",
+        "- `paired_test_review_270_minimal.csv`: seeded sample, IDs and design metadata only (plus predictions and scores).",
+        "- Optional `private_review_270.csv` and `.xlsx` are generated only with `--include-private-review`; keep outside Git. The XLSX has filters and frozen panes, not dropdown validation.",
+        "- `week5_t4_summary.json`: machine-readable provenance, checks, metrics, and sampling details.",
+        "- `t4_automatic_error_summary.md`: this report.",
         "- `analyze_week5_public_test.py`: reproducible analysis code.",
     ]
-    (out / "T4_AUTOMATIC_ERROR_SUMMARY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / "t4_automatic_error_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     shutil.copy2(Path(__file__).resolve(), out / "analyze_week5_public_test.py")
 
     # Save the run log, then hash every deliverable except the checksum manifest itself.
@@ -650,9 +655,9 @@ def main() -> None:
         f"PASS: manual-review sample n={len(sample)} seed={args.seed} quotas={sample_meta['actual_pair_group_counts']}",
         "PASS: no model inference, training, threshold tuning, or manual taxonomy labels",
     ]
-    (out / "RUN_LOG.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
-    output_hashes = {p.name: sha256_file(p) for p in sorted(out.iterdir()) if p.is_file() and p.name != "OUTPUT_SHA256SUMS.json"}
-    (out / "OUTPUT_SHA256SUMS.json").write_text(json.dumps(output_hashes, indent=2) + "\n", encoding="utf-8")
+    (out / "run_log.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
+    output_hashes = {p.name: sha256_file(p) for p in sorted(out.iterdir()) if p.is_file() and p.name != "output_sha256sums.json"}
+    (out / "output_sha256sums.json").write_text(json.dumps(output_hashes, indent=2) + "\n", encoding="utf-8")
     print("\n".join(log))
     print("OUTPUT:", out)
 

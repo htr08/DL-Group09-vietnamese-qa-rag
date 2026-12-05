@@ -30,11 +30,11 @@
 - `scripts/recalculate_week5_review.py` recomputes Tables 3.2, 3.3, 3.5 and Dev–Test comparison from the sanitized labels.
 - `scripts/analyze_week5_public_test.py` verifies the frozen source/evidence archives, official predictions and sample construction. It uses LF-normalized source-tree hashing and unique TEMP extraction folders.
 - Aggregate outputs and provenance are under `reproducibility/aggregate/` and `reproducibility/provenance/`.
-- Editable report sources: `EXTRACTIVE_QA_DRAFT.md` and `extractive_qa_week5.tex`.
+- Canonical editable report: [`extractive_qa_week5.tex`](../../../report/final/sections/extractive_qa_week5.tex).
 
 ## Version history and limitations
 
-The 23-column PR baseline, 30-column source workbook and working revision 1 are distinct. The initial transition changed 58 verdict fields; revision 1 changes 12 additional fields (10 verdicts, 2 taxonomy). The group has not confirmed either transition. The original workbook and A/C labels remain unchanged. `review_version_verdict_delta.csv` describes only the first transition; `review_revision_changes.csv` describes the second. 164 EM0/ĐÚNG rows and 189 original generic Gold-evidence rows remain subject to semantic verification. Original raw tracked files and their history are unchanged. See `reproducibility/merge_blockers.md`.
+The 23-column PR baseline, 30-column source workbook and working revision 1 are distinct. The initial transition changed 58 verdict fields; revision 1 changes 12 additional fields (10 verdicts, 2 taxonomy). The group has not confirmed either transition. The original workbook and A/C labels remain unchanged. `review_version_verdict_delta.csv` describes only the first transition; `review_revision_changes.csv` describes the second. Of 164 EM0/ĐÚNG model rows, 48 across 33 NoAns IDs now have separate supplementary findings; 116 HasAns model rows and 189 original generic Gold-evidence rows still need semantic verification. None of the new NoAns findings changes the current working labels. Legacy raw review CSV/XLSX, DOCX and paired CSV are archived outside the worktree; the next cleanup commit removes them from the current tree. Earlier Git history is unchanged. See `reproducibility/merge_blockers.md`.
 
 ## Evidence archive access
 
@@ -43,3 +43,7 @@ The 23-column PR baseline, 30-column source workbook and working revision 1 are 
 - [A_WEEK5_SOURCE.zip](https://drive.google.com/file/d/15Y7UOC02caugo77W_krJ7na-BxL-kXgU/view) (1,846,277 bytes); SHA-256 `ae1b56bdf3b508c10083369337f24d2a0d06427ac9a331aff7af0699564db727`.
 
 2026-12-05: Drive metadata SHA-256 and byte sizes match the original archives. Download is enabled for the connected account; access for individual reviewers has not been independently verified. Use the group-approved sharing permissions; do not redistribute the raw dataset publicly.
+
+## Minimal paired data and reproducibility
+
+`reproducibility/paired_test_3814_minimal.csv` retains IDs, predictions, scores and error classes; it omits question, context and Gold text. Join by ID to the pinned dataset for restricted review. `reproducibility/noans_semantic_review.csv` records the 33 supplementary NoAns findings; no final or A/C labels were changed. Rebuild a private review worklist outside Git with `python scripts/join_week5_review_context.py --out /external/path/week5_review_private.csv`. The pinned dataset is `taidng/UIT-ViQuAD2.0`.
