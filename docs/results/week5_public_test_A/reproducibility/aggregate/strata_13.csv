@@ -1,0 +1,14 @@
+﻿stratum,sample_n,weight_n,design_weight,population_n,declared_sample_n
+both_correct_control::HasAns,21,1,54.0,1134,21
+both_correct_control::NoAns,9,1,55.88888888888889,503,9
+both_wrong::false_answer__false_answer,33,1,9.181818181818182,303,33
+both_wrong::false_refusal__false_refusal,20,1,9.35,187,20
+both_wrong::false_refusal__span_mismatch,6,1,8.333333333333334,50,6
+both_wrong::span_mismatch__false_refusal,15,1,9.4,141,15
+both_wrong::span_mismatch__span_mismatch,46,1,9.26086956521739,426,46
+phobert_only_wrong::false_answer,13,1,9.846153846153848,128,13
+phobert_only_wrong::false_refusal,8,1,9.0,72,8
+phobert_only_wrong::span_mismatch,19,1,9.421052631578949,179,19
+xlmr_only_wrong::false_answer,26,1,8.73076923076923,227,26
+xlmr_only_wrong::false_refusal,23,1,8.565217391304348,197,23
+xlmr_only_wrong::span_mismatch,31,1,8.612903225806452,267,31

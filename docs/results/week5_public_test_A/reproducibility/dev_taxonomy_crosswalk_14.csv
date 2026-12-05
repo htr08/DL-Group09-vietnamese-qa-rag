@@ -1,0 +1,15 @@
+dev_taxonomy,n,mapping
+false_refusal_descriptive,5,Khả năng trả lời / answerability
+false_refusal_factoid,13,Khả năng trả lời / answerability
+gold_answerability_dispute,7,Khả năng trả lời / answerability
+gold_context_ambiguity,3,"Split theo error_type + analysis_note: 1 answerability, 2 semantic/entity"
+question_premise_mismatch,6,Khả năng trả lời / answerability
+question_type_mismatch,3,"Split theo error_type + analysis_note: 2 answerability, 1 semantic/entity"
+span_extra_clause,4,Sai biên span
+span_extra_modifier,5,Sai biên span
+span_too_short,5,Sai biên span
+wrong_actor_or_entity,4,Sai số liệu/thực thể hoặc ngữ nghĩa
+wrong_entity_or_relation,5,Sai số liệu/thực thể hoặc ngữ nghĩa
+wrong_event_or_scope,2,Sai số liệu/thực thể hoặc ngữ nghĩa
+wrong_event_or_semantics,2,Sai số liệu/thực thể hoặc ngữ nghĩa
+wrong_time_reference,2,Sai số liệu/thực thể hoặc ngữ nghĩa

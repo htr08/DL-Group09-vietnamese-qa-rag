@@ -1,0 +1,79 @@
+% Includable draft; working review revision 1; group confirmation pending. Not compiled with final report.
+% Bibliography keys are in report/proposal/references.bib.
+\section{Extractive QA: Public Test và phân tích lỗi}
+
+\subsection{Thiết lập và baseline}
+Bài toán được đánh giá trên UIT-ViQuAD 2.0, gồm câu hỏi có đáp án và không có đáp án \citep{nguyen-etal-2020-vietnamese}. Thiết lập unanswerable QA kế thừa yêu cầu từ chối khi ngữ cảnh không hỗ trợ câu trả lời \citep{rajpurkar-etal-2018-know}. PhoBERT là encoder tiền huấn luyện tiếng Việt \citep{nguyen-tuan-nguyen-2020-phobert}; XLM-R là encoder đa ngôn ngữ \citep{conneau-etal-2020-unsupervised}.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Kết quả Dev và Public Test. B3 là số liệu tham chiếu từ ViMRC, không phải lần chạy lại trên cùng snapshot \citep{nguyen2022vimrc}.}
+\label{tab:week5_public_test}
+\begin{tabular}{llrrrr}
+\hline
+Mô hình & Tokenizer/tách từ & Dev EM/F1 & Test EM/F1 & Test EM CI 95\% & Test F1 CI 95\% \\
+\hline
+PhoBERT-base & VnCoreNLP + BPE & 54.91/70.33 & 61.04/72.01 & 59.49--62.56 & 70.69--73.32 \\
+XLM-R-base & Native subword & 49.89/63.10 & 52.86/63.09 & 51.26--54.46 & 61.66--64.56 \\
+mBERT (B3) & Subword; không nêu tách từ riêng & -- & 53.55/63.03 & -- & -- \\
+\hline
+\end{tabular}
+\end{table*}
+
+Theo số B3 ghi trong proposal, F1 PhoBERT cao hơn 8.98 điểm phần trăm; đây là đối chiếu mô tả, chưa xác nhận cùng điều kiện.
+
+PhoBERT không tách từ đạt EM 36.13\% và F1 43.81\% trên Dev. Tuy nhiên, cấu hình này dùng decoder theo ranh giới từ và offset ký tự, nên không phải ablation chỉ thay đổi riêng bước tách từ.
+
+\subsection{Rà soát nội dung có trọng số}
+Mẫu rà soát gồm 270 câu, tổng trọng số thiết kế 3,814 và 13 tầng. Bootstrap phân tầng dùng 10,000 lần lặp, seed 42.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Kết luận rà soát bổ sung v1 trên mẫu 270 câu.}
+\label{tab:week5_review_270}
+\begin{tabular}{llrr}
+\hline
+Đối tượng & Kết luận & $n$ & Tỷ lệ có trọng số (CI 95\%) \\
+\hline
+PhoBERT & Đúng & 189 & 79.18 (75.25--82.59) \\
+PhoBERT & Sai & 74 & 17.89 (15.46--20.36) \\
+PhoBERT & Cần đối chiếu & 7 & 2.93 (0.73--6.34) \\
+XLM-R & Đúng & 148 & 69.80 (65.79--73.32) \\
+XLM-R & Sai & 104 & 24.69 (22.11--27.31) \\
+XLM-R & Cần đối chiếu & 18 & 5.51 (2.82--9.16) \\
+Gold & Hợp lệ & 217 & 86.03 (81.97--89.42) \\
+Gold & Cần sửa & 47 & 11.32 (8.89--13.78) \\
+Gold & Chưa chắc & 6 & 2.65 (0.47--5.86) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Taxonomy lỗi trong các trường hợp Sai với Gold Hợp lệ.}
+\label{tab:week5_taxonomy}
+\begin{tabular}{llrr}
+\hline
+Mô hình & Nhóm lỗi & $n$ & Tỷ trọng có trọng số (CI 95\%) \\
+\hline
+PhoBERT & False Answer & 19 & 29.22 (21.05--36.82) \\
+PhoBERT & False Refusal & 32 & 47.72 (41.22--55.97) \\
+PhoBERT & Sai biên span & 1 & 1.55 (0.00--5.02) \\
+PhoBERT & Sai thực thể/quan hệ/ngữ nghĩa & 14 & 21.51 (12.91--29.66) \\
+XLM-R & False Answer & 26 & 27.51 (21.13--33.54) \\
+XLM-R & False Refusal & 52 & 55.36 (49.40--62.08) \\
+XLM-R & Sai biên span & 2 & 2.07 (0.00--5.13) \\
+XLM-R & Sai thực thể/quan hệ/ngữ nghĩa & 14 & 15.06 (8.85--21.14) \\
+\hline
+\end{tabular}
+\end{table}
+
+False Answer và False Refusal cộng lại chiếm PhoBERT 76,95\% (CI 95\%: 68,90–85,45\%) và XLM-R 82,87\% (CI 95\%: 76,67–89,25\%). Đây là tỷ trọng trên lỗi đủ điều kiện; bản nhãn bổ sung còn chờ nhóm xác nhận.
+
+\subsection{Đối chiếu lượt hai}
+Trong 81 câu được chọn để rà soát lượt hai, 70 câu hoàn tất và 11 câu còn chờ hội ý. Cohen's $\kappa$ tính trên nhãn A/C trước kết luận cuối lần lượt là 0.780 (PhoBERT), 0.669 (XLM-R) và 0.032 (Gold). Có 189 câu ngoài mẫu; tổng số câu chưa có lượt hai hoàn tất là 200. Trong 189 dòng, bằng chứng Gold vẫn dùng câu mẫu chung chung; không diễn giải điều này thành bằng chứng rằng mọi Gold tương ứng đều sai.
+
+\paragraph{Giới hạn rà soát.} Bản v1 điều chỉnh 12 trường của 8 ID ngoài mẫu đối chiếu C. Gold gồm 217 hợp lệ, 47 cần sửa và 6 chưa chắc. Còn 164 lượt EM=0 được gắn đúng cần đối chiếu ngữ nghĩa; 189 ô bằng chứng gốc dùng câu mẫu. Kiểm tra sự xuất hiện của chuỗi không thay thế đánh giá ngữ nghĩa. Nhãn A/C và điểm EM/F1 gốc được giữ nguyên.

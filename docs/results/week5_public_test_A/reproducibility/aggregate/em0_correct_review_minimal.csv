@@ -1,0 +1,165 @@
+﻿Question ID,Mô hình,Loại câu hỏi,Dự đoán,EM,F1,Kết luận,Gold validity,Taxonomy
+0001-0066-0003,PhoBERT,NoAns,"nơi lưu trữ một triệu cuốn sách, ảnh, bản đồ liên quan tới lịch sử thành phố",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0003-0046-0001,PhoBERT,NoAns,"học sinh Canada biểu hiện tốt hơn mức trung bình của OECD, đặc biệt là trong toán học, khoa học, và đọc",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0009-0023-0001,PhoBERT,NoAns,một chính sách kinh tế cánh tả,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0009-0033-0007,PhoBERT,NoAns,Henri Nallet,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0012-0003-0010,PhoBERT,NoAns,nền độc lập của nước nhà và đả đảo triệt để Đế quốc Anh,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0012-0040-0002,PhoBERT,NoAns,Ông nói với họ bằng ngôn ngữ của họ,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0014-0010-0007,PhoBERT,NoAns,Hoàng đế,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0015-0005-0004,PhoBERT,NoAns,Hung Nô,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0015-0014-0008,PhoBERT,NoAns,trên 30.000 người,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0015-0024-0005,PhoBERT,NoAns,lượng mưa hàng năm 10 tới 20 centimét,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0016-0002-0001,PhoBERT,NoAns,các nhà truyền giáo Paul de Chomedey de Maisonneuve và Jeanne Mance,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0004-0008,PhoBERT,NoAns,Liên Hiệp Quốc và Hệ thống Bretton Woods,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0007-0001,PhoBERT,NoAns,"cuộc sống xáo trộn, bị lu mờ vì sự nổi tiếng của ông bố và bà mẹ",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0040-0003,PhoBERT,NoAns,Roosevelt bác bỏ lời đồn đoán trong một cuộc họp báo ngày 9 tháng 9,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0043-0004,PhoBERT,NoAns,Harry Hopkins,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0056-0002,PhoBERT,NoAns,Churchill xem Stalin là một bạo chúa,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0064-0005,PhoBERT,NoAns,Anna đã sắp xếp các cuộc gặp gỡ cho Roosevelt gặp Mercer và rằng Mercer đã ở bên cạnh ông lúc ông mất,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0001-0020-0001,PhoBERT,HasAns,Palais-Royal trong Paris,0,0.6666666666666666,ĐÚNG,CẦN SỬA,span_extra_clause
+0001-0031-0002,PhoBERT,HasAns,19 euro một giờ,0,0.6666666666666665,ĐÚNG,HỢP LỆ,span_too_short
+0001-0038-0001,PhoBERT,HasAns,trên tổng số 100 cặp kết hôn có 55 cặp,0,0.8333333333333333,ĐÚNG,CẦN SỬA,span_extra_clause
+0001-0042-0004,PhoBERT,HasAns,được đưa vào điện Panthéon và in trên tờ 500 franc của Pháp,0,0.896551724137931,ĐÚNG,HỢP LỆ,span_too_short
+0005-0009-0002,PhoBERT,HasAns,1924-2005,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0009-0012-0004,PhoBERT,HasAns,phái Tập hợp những người Cộng hoà cánh Tả,0,0.9411764705882352,ĐÚNG,HỢP LỆ,span_extra_clause
+0012-0001-0004,PhoBERT,HasAns,năm 1869 – 30 tháng 1 năm 1948,0,0.5,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0015-0001,PhoBERT,HasAns,được kết thúc bởi hòa ước Saint-Clair-sur-Epte năm 911,0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0027-0003,PhoBERT,HasAns,thành phố phải đối mặt với những khủng hoảng về kinh tế và xã hội,0,0.6956521739130436,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0059-0004,PhoBERT,HasAns,Trên đảo Île de la Cité,0,0.9090909090909092,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0073-0004,PhoBERT,HasAns,quảng trường Concorde,0,0.5,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0082-0004,PhoBERT,HasAns,Quân chủ tháng bảy,0,0.888888888888889,ĐÚNG,HỢP LỆ,span_too_short
+0002-0011-0002,PhoBERT,HasAns,do tại đó có độc và hàm lượng khoáng không phù hợp với hầu hết thực vật ngoại lai,0,0.972972972972973,ĐÚNG,HỢP LỆ,span_extra_clause
+0002-0011-0006,PhoBERT,HasAns,"các vùng đất có chứa kim loại, hầu hết tại phía nam",0,0.7368421052631579,ĐÚNG,HỢP LỆ,span_extra_clause
+0002-0021-0002,PhoBERT,HasAns,đức tin của xã hội bộ lạc truyền thống,0,0.5806451612903226,ĐÚNG,HỢP LỆ,span_too_short
+0003-0003-0004,PhoBERT,HasAns,dân chủ đại nghị liên bang và một quốc gia quân chủ lập hiến,0,0.9655172413793104,ĐÚNG,HỢP LỆ,span_extra_clause
+0003-0033-0002,PhoBERT,HasAns,Mỗi một trong số 308 nghị sĩ tại Chúng nghị viện được bầu theo đa số giản đơn trong một khu vực tuyển cử,0,0.7027027027027027,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0012-0005,PhoBERT,HasAns,"Saddam phác ra những bất bình của mình đối với Kuwait, trong khi hứa hẹn rằng ông sẽ không xâm chiếm Kuwait trước khi tiếp diễn những cuộc đàm phán thẳng thắn khác",0,0.9523809523809524,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0035-0004,PhoBERT,HasAns,các tướng lĩnh Iraq,0,0.7272727272727273,ĐÚNG,HỢP LỆ,span_too_short
+0004-0038-0002,PhoBERT,HasAns,để bảo vệ các thông tin nhạy cảm khỏi bị tiết lộ cho Iraq nhưng trên thực tế là để ngăn chặn tiết lộ các thông tin gây rắc rối về chính trị,0,0.5652173913043478,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0046-0003,PhoBERT,HasAns,hàng loạt vụ khuyết tật ở trẻ sơ sinh và ung thư,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_too_short
+0006-0017-0001,PhoBERT,HasAns,"Nhiều khách sạn, các khu nghỉ dưỡng, trung tâm hội thảo lớn như Trung tâm Hội nghị Puerto Rico",0,0.7741935483870968,ĐÚNG,HỢP LỆ,span_extra_clause
+0006-0019-0003,PhoBERT,HasAns,"hàng trăm gia đình đổ vào đất nước này để được cấp đất theo Sắc lệnh năm 1815, theo đó cung cấp một lượng đất đai cho những người dân gốc châu Âu theo Công giáo Rôma",0,0.391304347826087,ĐÚNG,HỢP LỆ,span_extra_clause
+0006-0019-0004,PhoBERT,HasAns,Tình trạng nhập cư vào thế kỉ 19,0,0.5454545454545454,ĐÚNG,HỢP LỆ,span_extra_clause
+0007-0005-0008,PhoBERT,HasAns,hơn 13.000,0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
+0009-0005-0002,PhoBERT,HasAns,"tạp chí France, revue de l'État nouveau",0,0.8571428571428571,ĐÚNG,HỢP LỆ,span_too_short
+0009-0006-0003,PhoBERT,HasAns,ngày 12 tháng 6 và 15 tháng 8 năm 1942,0,0.2857142857142858,ĐÚNG,HỢP LỆ,span_extra_clause
+0009-0017-0001,PhoBERT,HasAns,"Trong cuộc bầu cử năm 1962, ông giành lại ghế trong Quốc hội với sự ủng hộ của PCF và SFIO",0,0.5517241379310345,ĐÚNG,HỢP LỆ,span_extra_clause
+0011-0002-0004,PhoBERT,HasAns,"Thần học bắt đầu với giả thuyết cho rằng sự thiêng liêng hiện hữu trong một số hình thái như vật lý, siêu nhiên, tâm lý hay các thực thể xã hội",0,0.967741935483871,ĐÚNG,HỢP LỆ,span_extra_clause
+0012-0033-0007,PhoBERT,HasAns,Có người nghi vấn về tính có thật của câu này,0,0.9,ĐÚNG,HỢP LỆ,span_extra_clause
+0012-0036-0005,PhoBERT,HasAns,dệt vải từ sợi chỉ tự se,0,0.923076923076923,ĐÚNG,HỢP LỆ,span_extra_clause
+0014-0005-0008,PhoBERT,HasAns,mọi chuyện đã được định đoạt bởi Thượng đế. Do đó các quân vương phải biết chăm chỉ cầu nguyện để Thượng đế soi sáng và giúp đỡ họ,0,0.3888888888888889,ĐÚNG,HỢP LỆ,span_extra_clause
+0014-0010-0006,PhoBERT,HasAns,gần ngang bằng Hoàng đế,0,0.8333333333333333,ĐÚNG,CẦN SỬA,span_extra_clause
+0014-0015-0002,PhoBERT,HasAns,Cuộc chinh phạt tỉnh Silesia đã thay đổi hoàn toàn sự cân bằng quyền lực trong Đế quốc La Mã Thần Thánh và đưa nước Phổ lên hàng liệt cường,0,0.2777777777777778,ĐÚNG,CHƯA CHẮC,span_extra_clause
+0015-0011-0004,PhoBERT,HasAns,khoảng 80% hoặc 60 vạn hoặc hơn người,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0015-0017-0003,PhoBERT,HasAns,chính trường và thanh niên,0,0.8333333333333333,ĐÚNG,HỢP LỆ,span_too_short
+0015-0022-0001,PhoBERT,HasAns,"phải là một người sinh ra tại Mông Cổ, ít nhất 45 tuổi, và đã sống ở Mông Cổ trong năm năm trước khi nhậm chức",0,0.96,ĐÚNG,HỢP LỆ,span_extra_clause
+0015-0036-0002,PhoBERT,HasAns,zaan (voi),0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0015-0038-0005,PhoBERT,HasAns,một bảo tàng,0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
+0016-0002-0006,PhoBERT,HasAns,"các dân di cư từ Anh, Ireland, Scotland và những nơi khác ở Âu Châu",0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0032-0003,PhoBERT,HasAns,"Roosevelt ký văn kiện Hội nghị Montevideo về quyền lợi và nghĩa vụ của các quốc gia, từ bỏ quyền can thiệp đơn phương vào công việc nội bộ của các quốc gia châu Mỹ La Tinh",0,0.6296296296296297,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0055-0004,PhoBERT,HasAns,"tuy đắt giá và chậm chạp bằng chiến thuật được gọi là ""nhảy đảo"" trong vùng Thái Bình Dương",0,0.95,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0060-0007,PhoBERT,HasAns,"Ông có tất cả triệu chứng của bệnh xơ cứng mạch máu não trong thời kỳ cuối, vì vậy tôi cho rằng ông chỉ còn sống vài tháng",0,0.888888888888889,ĐÚNG,HỢP LỆ,span_too_short
+0019-0002-0003,PhoBERT,HasAns,biểu thị Texas nguyên là một nước cộng hòa độc lập và nhắc nhở đến cuộc đấu tranh giành độc lập của Texas từ México,0,0.9583333333333334,ĐÚNG,HỢP LỆ,span_extra_clause
+0019-0026-0004,PhoBERT,HasAns,hình phạt này được phục hồi trong vụ án Gregg v. Georgia,0,0.96,ĐÚNG,HỢP LỆ,span_too_short
+0001-0043-0001,PhoBERT,NoAns,"3,5 triệu dân",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0001-0059-0005,PhoBERT,NoAns,đảo Île de la Cité,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0004-0031-0007,PhoBERT,NoAns,tăng cường tập trung quân đội và giảm bớt khoảng cách tiếp tế,0,0.0,ĐÚNG,CẦN SỬA,wrong_event_or_semantics
+0009-0036-0006,PhoBERT,NoAns,người thành lập và kiểm soát hầu hết chiến dịch,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0009-0039-0005,PhoBERT,NoAns,Truyền hình New Zealand (TVNZ,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0012-0004-0004,PhoBERT,NoAns,bốn con trai,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0015-0029-0006,PhoBERT,NoAns,sự cạnh tranh lớn trên thị trường internet và điện thoại,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0001-0059-0002,PhoBERT,HasAns,"tâm của Paris, trước sân có một điểm đánh dấu cây số 0 của nước Pháp",0,0.3157894736842105,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0065-0003,PhoBERT,HasAns,là nơi lưu trữ tư liệu quan trọng bậc nhất thế giới với khoảng 30 triệu cuốn sách gồm nhiều phiên bản gốc giá trị,0,0.979591836734694,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0006-0005,PhoBERT,HasAns,hỗ trợ cho nhiều nhóm chiến binh Ả Rập và Palestine như Abu Nidal,0,0.9655172413793104,ĐÚNG,HỢP LỆ,span_too_short
+0004-0051-0002,PhoBERT,HasAns,"hệ thống Patriot đã ""hoạt động tuyệt diệu",0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0007-0008-0004,PhoBERT,HasAns,Liên bang Xô viết giải tán,0,0.923076923076923,ĐÚNG,CẦN SỬA,span_too_short
+0007-0008-0008,PhoBERT,HasAns,"các vấn đề liên quan tới các cuộc xung đột giành độc lập và lãnh thổ của Gruzia, Armenia, Azerbaijan và phần còn lại của Transcaucasus",0,0.8695652173913044,ĐÚNG,HỢP LỆ,span_extra_clause
+0008-0004-0001,PhoBERT,HasAns,"Cơ sở dữ liệu các loài kiến như ""AntBase"" và ""Hymenoptera Name Server""",0,0.5555555555555556,ĐÚNG,HỢP LỆ,span_extra_clause
+0008-0004-0007,PhoBERT,HasAns,"hầu hết chúng có màu đỏ hoặc đen, nhưng một vài loài có màu lục và các loài ở vùng nhiệt đới có ánh kim loại",0,0.2666666666666667,ĐÚNG,HỢP LỆ,span_extra_clause
+0010-0007-0006,PhoBERT,HasAns,"dễ nuôi, nhanh lớn, ít bệnh, sinh sản tốt",0,0.6206896551724138,ĐÚNG,HỢP LỆ,span_too_short
+0011-0005-0003,PhoBERT,HasAns,có ý nghĩa rằng sự phản chiếu mang tính thần học nhất đã hiện diện trong bối cảnh của cộng đoàn và hội đường Do thái giáo,0,0.92,ĐÚNG,HỢP LỆ,span_too_short
+0012-0032-0008,PhoBERT,HasAns,là một môn đồ Ấn giáo cực đoan được người đương thời cho là có mối quan hệ với cánh cực hữu của các tổ chức Ấn Độ giáo như Hindu Mahasabha,0,0.984126984126984,ĐÚNG,HỢP LỆ,span_extra_clause
+0019-0015-0003,PhoBERT,HasAns,Gonzales,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_too_short
+0019-0028-0001,PhoBERT,HasAns,thiên về bảo thủ tài chính và xã hội,0,0.8750000000000001,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0066-0003,XLM-R,NoAns,"lưu trữ một triệu cuốn sách, ảnh, bản đồ liên quan tới lịch sử thành phố",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0003-0046-0001,XLM-R,NoAns,"học sinh Canada biểu hiện tốt hơn mức trung bình của OECD, đặc biệt là trong toán học, khoa học, và đọc",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0009-0023-0001,XLM-R,NoAns,một chính sách kinh tế cánh tả,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0009-0033-0007,XLM-R,NoAns,Henri Nallet,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0012-0003-0010,XLM-R,NoAns,nền độc lập của nước nhà và đả đảo triệt để Đế quốc Anh,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0012-0040-0002,XLM-R,NoAns,Ông nói với họ bằng ngôn ngữ của họ,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0015-0005-0004,XLM-R,NoAns,Hung Nô,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0015-0014-0008,XLM-R,NoAns,trên 30.000,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0016-0002-0001,XLM-R,NoAns,các nhà truyền giáo Paul de Chomedey de Maisonneuve và Jeanne Mance,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0004-0008,XLM-R,NoAns,Liên Hiệp Quốc và Hệ thống Bretton Woods,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0007-0001,XLM-R,NoAns,"xáo trộn, bị lu mờ vì sự nổi tiếng của ông bố và bà mẹ",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0040-0003,XLM-R,NoAns,Roosevelt bác bỏ,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0043-0004,XLM-R,NoAns,Harry Hopkins,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0056-0002,XLM-R,NoAns,Stalin là một bạo chúa khi ông cảnh báo về một mối thống trị tiềm năng độc tài của Stalin đối với châu Âu,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0064-0005,XLM-R,NoAns,Anna đã sắp xếp các cuộc gặp gỡ cho Roosevelt gặp Mercer và rằng Mercer đã ở bên cạnh ông lúc ông mất,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0009-0009-0002,XLM-R,HasAns,"Masson không có quyền tuyên bố thay mặt các tù binh chiến tranh và gọi ""la relève"" là một trò bịp",0,0.7647058823529412,ĐÚNG,HỢP LỆ,span_extra_clause
+0014-0016-0004,XLM-R,HasAns,ông xua quân đánh xứ Sachsen (1756),0,0.923076923076923,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0018-0001,XLM-R,HasAns,"Hoover chê trách chủ nghĩa bi quan đó như là một sự phủ nhận ""triển vọng của cuộc sống Mỹ",0,0.851063829787234,ĐÚNG,HỢP LỆ,span_too_short
+0019-0011-0004,XLM-R,HasAns,"họ thành lập San Antonio, khu định cư dân sự đầu tiên của người Tây Ban Nha tại khu vực",0,0.9743589743589745,ĐÚNG,HỢP LỆ,span_extra_clause
+0019-0039-0004,XLM-R,HasAns,thương mại hóa,0,0.6,ĐÚNG,HỢP LỆ,span_too_short
+0001-0027-0003,XLM-R,HasAns,thành phố phải đối mặt với những khủng hoảng về kinh tế và xã hội,0,0.6956521739130436,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0073-0004,XLM-R,HasAns,quảng trường Concorde,0,0.5,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0082-0004,XLM-R,HasAns,Dưới nền Quân chủ tháng bảy,0,0.9090909090909092,ĐÚNG,HỢP LỆ,span_extra_clause
+0002-0011-0002,XLM-R,HasAns,do tại đó có độc và hàm lượng khoáng không phù hợp với hầu hết thực vật ngoại lai,0,0.972972972972973,ĐÚNG,HỢP LỆ,span_extra_clause
+0002-0021-0002,XLM-R,HasAns,đức tin của xã hội bộ lạc truyền thống,0,0.5806451612903226,ĐÚNG,HỢP LỆ,span_too_short
+0003-0003-0004,XLM-R,HasAns,Canada là một nền dân chủ đại nghị liên bang và một quốc gia quân chủ lập hiến,0,0.9090909090909092,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0038-0002,XLM-R,HasAns,để ngăn chặn tiết lộ các thông tin gây rắc rối về chính trị,0,0.962962962962963,ĐÚNG,HỢP LỆ,
+0004-0046-0003,XLM-R,HasAns,gây ra hàng loạt vụ khuyết tật ở trẻ sơ sinh và ung thư,0,0.7368421052631579,ĐÚNG,HỢP LỆ,span_extra_clause
+0006-0017-0001,XLM-R,HasAns,"Nhiều khách sạn, các khu nghỉ dưỡng, trung tâm hội thảo lớn như Trung tâm Hội nghị Puerto Rico",0,0.7741935483870968,ĐÚNG,HỢP LỆ,span_extra_clause
+0006-0019-0004,XLM-R,HasAns,Tình trạng nhập cư vào thế kỉ 19,0,0.5454545454545454,ĐÚNG,HỢP LỆ,span_extra_clause
+0009-0006-0003,XLM-R,HasAns,ngày 12 tháng 6 và 15 tháng 8 năm 1942,0,0.2857142857142858,ĐÚNG,HỢP LỆ,span_extra_clause
+0009-0017-0001,XLM-R,HasAns,"Trong cuộc bầu cử năm 1962, ông giành lại ghế trong Quốc hội với sự ủng hộ của PCF và SFIO",0,0.5517241379310345,ĐÚNG,HỢP LỆ,span_extra_clause
+0010-0002-0004,XLM-R,HasAns,nhằm mục đích cung cấp thịt gà tây,0,0.2,ĐÚNG,HỢP LỆ,span_extra_clause
+0011-0002-0004,XLM-R,HasAns,"được tìm thấy trong triết học tôn giáo, tâm lý tôn giáo và thần kinh học",0,0.967741935483871,ĐÚNG,HỢP LỆ,span_extra_clause
+0012-0033-0007,XLM-R,HasAns,Có người nghi vấn về tính có thật,0,0.7058823529411765,ĐÚNG,HỢP LỆ,span_too_short
+0012-0036-0005,XLM-R,HasAns,dệt vải từ sợi chỉ tự se,0,0.923076923076923,ĐÚNG,HỢP LỆ,span_extra_clause
+0014-0010-0006,XLM-R,HasAns,gần ngang bằng Hoàng đế,0,0.8333333333333333,ĐÚNG,CẦN SỬA,span_extra_clause
+0014-0015-0002,XLM-R,HasAns,thay đổi hoàn toàn sự cân bằng quyền lực trong Đế quốc La Mã Thần Thánh và đưa nước Phổ lên hàng liệt cường,0,0.0666666666666666,ĐÚNG,CHƯA CHẮC,span_extra_clause
+0015-0011-0004,XLM-R,HasAns,khoảng 80% hoặc 60 vạn hoặc hơn người,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0015-0017-0003,XLM-R,HasAns,tác động mạnh đến chính trường và thanh niên Mông Cổ,0,0.7777777777777778,ĐÚNG,HỢP LỆ,span_extra_clause
+0015-0038-0005,XLM-R,HasAns,một bảo tàng,0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
+0016-0002-0006,XLM-R,HasAns,"các dân di cư từ Anh, Ireland, Scotland và những nơi khác ở Âu Châu",0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0055-0004,XLM-R,HasAns,các lực lượng Úc và Mỹ bắt đầu có tiến bộ tuy đắt giá và chậm chạp,0,0.5365853658536585,ĐÚNG,HỢP LỆ,span_too_short
+0018-0004-0006,XLM-R,HasAns,"đi theo đường lối trung lập, không liên kết, ủng hộ các phong trào giải phóng dân tộc",0,0.9473684210526316,ĐÚNG,HỢP LỆ,span_too_short
+0019-0002-0003,XLM-R,HasAns,biểu thị Texas nguyên là một nước cộng hòa độc lập và nhắc nhở đến cuộc đấu tranh giành độc lập của Texas từ México,0,0.9583333333333334,ĐÚNG,HỢP LỆ,span_extra_clause
+0019-0026-0004,XLM-R,HasAns,từ khi hình phạt này được phục hồi trong vụ án Gregg v. Georgia,0,0.962962962962963,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0006-0004,XLM-R,NoAns,ngày 29 tháng 12 năm 1979,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0004-0016-0004,XLM-R,NoAns,Ngày 3 tháng 8,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0010-0006-0004,XLM-R,NoAns,có thể sử dụng rất hiệu quả thức ăn xanh,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0012-0017-0001,XLM-R,NoAns,"vì một cuộc xung đột bạo lực tại thị xã Chauri Chaura, bang Uttar Pradesh vào tháng 2 năm 1922",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0016-0003-0005,XLM-R,NoAns,"thương mại, kỹ nghệ, đầu tư, chính trị, du lịch và nhất là về các hoạt động văn hóa",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0011-0006,XLM-R,NoAns,vụ tai tiếng tình dục ở Newport xảy ra giữa các thủy thủ Hải quân và dân đồng tình luyến ái địa phương,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0027-0002,XLM-R,NoAns,"Roosevelt đã quân bình ngân sách ""thường lệ""",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0053-0004,XLM-R,NoAns,Đồng minh hoạch định chiến lược bằng một loạt các hội nghị cấp cao cũng như liên lạc qua các kênh quân sự và ngoại giao,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0017-0060-0002,XLM-R,NoAns,Ai Cập,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
+0001-0012-0005,XLM-R,HasAns,Paris vẫn là thủ đô của Pháp. Tới thế kỷ 16,0,0.1666666666666667,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0017-0003,XLM-R,HasAns,"Năm 1163, giáo mục Maurice de Sully xây dựng nhà thờ Đức Bà trên đảo Île de la Cité",0,0.6896551724137931,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0024-0002,XLM-R,HasAns,"các tác phẩm của Balzac, Victor Hugo hay Eugène Sue",0,0.7499999999999999,ĐÚNG,HỢP LỆ,span_extra_clause
+0001-0087-0004,XLM-R,HasAns,trở thành ca khúc biểu tượng cho những người cách mạng,0,0.7826086956521738,ĐÚNG,HỢP LỆ,span_extra_clause
+0002-0021-0003,XLM-R,HasAns,kỷ niệm việc Pháp sáp nhập Nouvelle-Calédonie,0,0.8571428571428571,ĐÚNG,HỢP LỆ,span_extra_clause
+0003-0001-0007,XLM-R,HasAns,Bắc Mỹ,0,0.5714285714285715,ĐÚNG,HỢP LỆ,span_too_short
+0003-0004-0004,XLM-R,HasAns,Canada là một thành viên,0,0.5714285714285715,ĐÚNG,HỢP LỆ,span_extra_clause
+0003-0011-0003,XLM-R,HasAns,bốn cuộc,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0003-0037-0006,XLM-R,HasAns,việc duy trì quan hệ đầy đủ với Cuba và từ chối chính thức tham gia trong Cuộc xâm chiếm Iraq,0,0.9545454545454544,ĐÚNG,HỢP LỆ,span_too_short
+0004-0018-0004,XLM-R,HasAns,lôi kéo sự ủng hộ từ Nhóm huynh đệ Hồi giáo và chia rẽ nhóm Hồi giáo Mu-gia-hít-đin,0,0.8936170212765957,ĐÚNG,HỢP LỆ,span_too_short
+0004-0025-0004,XLM-R,HasAns,Ả Rập Xê Út và sáu nhóm tàu sân bay của liên minh ở Vịnh Péc-xích,0,0.8666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0009-0014-0003,XLM-R,HasAns,Ông đã thay đổi sự đối lập của mình,0,0.8750000000000001,ĐÚNG,HỢP LỆ,span_extra_clause
+0010-0004-0002,XLM-R,HasAns,"nuôi nhốt như một loài chim kiểng, hay phục vụ các màn xiếc trong Sở thú",0,0.0,ĐÚNG,CẦN SỬA,wrong_entity_or_relation
+0012-0017-0003,XLM-R,HasAns,"từ chức không làm cho chính quyền, từ chối không đóng thuế và huỷ bỏ những danh hiệu, huy chương Anh",0,0.7924528301886793,ĐÚNG,HỢP LỆ,span_too_short
+0012-0024-0001,XLM-R,HasAns,"việc ông thăng tiến, nhậm chức chủ tịch",0,0.8421052631578948,ĐÚNG,HỢP LỆ,span_too_short
+0014-0002-0008,XLM-R,HasAns,dòng họ Nhà Habsburg,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
+0015-0009-0007,XLM-R,HasAns,giữa dòng hậu duệ Thành Cát Tư Hãn và người Ngõa Lạt,0,0.7586206896551724,ĐÚNG,HỢP LỆ,span_too_short
+0015-0031-0005,XLM-R,HasAns,sự rút lui hỗ trợ kinh tế và sự sụp đổ của Liên bang Xô viết,0,0.9411764705882352,ĐÚNG,HỢP LỆ,span_too_short
+0017-0008-0003,XLM-R,HasAns,Eleanor đến sống một mình trong một ngôi nhà ở Hyde Park tại Valkill,0,0.5090909090909091,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0019-0008,XLM-R,HasAns,Nền kinh tế lao xuống vực thẳm,0,0.4516129032258064,ĐÚNG,HỢP LỆ,span_too_short
+0017-0032-0002,XLM-R,HasAns,một sự tái định lượng chính sách của Hoa Kỳ đối với châu Mỹ La Tinh,0,0.9411764705882352,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0038-0003,XLM-R,HasAns,nỗi e sợ bùng nổ một cuộc thế chiến mới,0,0.9473684210526316,ĐÚNG,HỢP LỆ,span_extra_clause
+0017-0039-0004,XLM-R,HasAns,tham vọng của người Đức không chỉ giới hạn trong khu vực châu Âu mà trên toàn thế giới,0,0.8636363636363636,ĐÚNG,CẦN SỬA,span_too_short
+0017-0046-0004,XLM-R,HasAns,vì đang phải đối mặt với sự phản đối mạnh mẽ của chủ nghĩa biệt lập từ các lãnh tụ Quốc hội chống đối tái vũ trang,0,0.8181818181818181,ĐÚNG,HỢP LỆ,span_too_short
+0017-0055-0006,XLM-R,HasAns,tận lực hơn trong việc chống Nhật Bản trong khi ông luôn một mực muốn đánh bại Đức trước,0,0.9743589743589745,ĐÚNG,HỢP LỆ,span_extra_clause
+0019-0021-0002,XLM-R,HasAns,Năm,0,0.5,ĐÚNG,HỢP LỆ,span_too_short
+0019-0041-0003,XLM-R,HasAns,"một trong 12 khu vực đô thị tại Hoa Kỳ có các đội tuyển thể thao tham gia toàn bộ giải đấu chuyên nghiệp ""Big Four",0,0.981132075471698,ĐÚNG,HỢP LỆ,span_extra_clause

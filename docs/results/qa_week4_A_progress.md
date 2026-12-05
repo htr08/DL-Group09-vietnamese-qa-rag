@@ -2,7 +2,7 @@
 
 > **Cập nhật 26/11/2026:** Các kết quả trước đợt V2 được giữ làm evidence lịch sử. Nguồn kết quả mới: [QA V2](qa_v2/README.md).
 
-> Tổng hợp **kết quả Dev đã có evidence** từ Downloads; không phải báo cáo Test. Giữ nguyên B1 216 chunks và checkpoint lịch sử. Experiment freeze chưa chốt.
+> Tổng hợp **kết quả Dev đã có evidence** từ Downloads; không phải báo cáo Test. Giữ nguyên B1 216 chunks và checkpoint lịch sử. Source snapshot `1fe16cb` (2026-12-01) được ghi nhận trong manifest; chưa có hồ sơ xác nhận freeze chính thức trước Test. Evidence ghi một lượt evaluation hoàn tất cho mỗi mô hình ngày 2026-12-02, không đủ để chứng minh chưa từng có lần chạy khác.
 
 ## 1. Kết quả PhoBERT
 

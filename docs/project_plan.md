@@ -399,3 +399,12 @@ CI (GitHub Actions) chạy pytest ở mỗi Pull Request. Mỗi mốc nộp có 
 - **Theo dõi việc:** GitHub Projects; mỗi dòng trong bảng tuần ở mục 4 là một issue có người phụ trách.
 - **Khi chậm tiến độ hoặc gặp vướng mắc:** vấn đề được thông báo cho cả nhóm trong ngày; hạng mục mở rộng được cắt trước hạng mục đánh giá.
 - **Trước mỗi mốc nộp:** checklist gồm: template ACL với `\usepackage[final]{acl}`; họ tên và MSSV của ba thành viên; khổ A4 hai cột, giữ nguyên font, cỡ chữ và lề; biên dịch bằng XeLaTeX hoặc LuaLaTeX với gói tiếng Việt; trích dẫn tác giả–năm (`\citet`, `\citep`) với BibTeX; đúng giới hạn trang (phần vượt quá không được chấm); số liệu khớp log; trích dẫn đủ; khai báo công cụ AI; repo chạy lại được.
+
+
+## Week 5 execution record
+
+- Recorded source snapshot: commit `1fe16cb9c6ae4314fdf549436d78942fc619f7a8` (2026-12-01). Formal pre-test freeze approval is not evidenced; the archive records one completed evaluation per model, not proof of global run uniqueness.
+- Public Test inference: recorded 2026-12-02; 3.814 questions; inference-only; no training and no threshold tuning on Test.
+- The source/evidence archives, 29 internal evidence checksums, feature counts (4.153 PhoBERT; 4.954 XLM-R), thresholds selected on Dev, and paired bootstrap outputs are recorded under `docs/results/week5_public_test_A/reproducibility/`.
+- Review tables use working revision 1 from the 30-column source, pending group confirmation; the 23-column PR baseline remains a distinct historical version.
+- Remaining quality gates are documented in `docs/results/week5_public_test_A/reproducibility/merge_blockers.md`; do not mark the Week 5 PR merge-ready until those gates are closed.

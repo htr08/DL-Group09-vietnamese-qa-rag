@@ -1,0 +1,13 @@
+﻿question_id,field,old,proposed,reason,status
+0015-0036-0002,xlmr_final_verdict,ĐÚNG,SAI,"Câu hỏi hỏi nghĩa của danh hiệu; dự đoán chỉ lặp danh hiệu, không nêu nghĩa.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0015-0036-0002,xlmr_taxonomy,span_too_short,wrong_event_or_semantics,"Sai trọng tâm ngữ nghĩa, không chỉ thiếu biên span.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0007-0008-0004,gold_final_verdict,HỢP LỆ,CẦN SỬA,"Một đáp án chỉ mốc biên giới, không phải sự kiện làm phát sinh việc công nhận biên giới.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0007-0008-0004,xlmr_final_verdict,CẦN ĐỐI CHIẾU,SAI,Dự đoán nhầm mốc biên giới với sự kiện được hỏi.,WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0001-0074-0001,gold_final_verdict,HỢP LỆ,CẦN SỬA,Hai phương án nói hai sự kiện vào hai thời điểm khác nhau; một phương án không thuộc ngày Quốc khánh.,WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0004-0039-0007,gold_final_verdict,HỢP LỆ,CẦN SỬA,Hai phương án trái nhau về thứ tự trước/sau; nguồn phân biệt rõ.,WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0001-0020-0001,gold_final_verdict,HỢP LỆ,CẦN SỬA,"Một phương án là một cung điện khác, không phải địa điểm của cung điện được hỏi.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0017-0039-0004,gold_final_verdict,HỢP LỆ,CẦN SỬA,Một phương án chỉ thuật lại cáo buộc; câu hỏi yêu cầu lý do chính phủ lo ngại.,WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0002-0018-0005,gold_final_verdict,HỢP LỆ,CẦN SỬA,"Một phương án dùng mức tuyệt đối, trong khi ngữ cảnh chỉ xác nhận thuộc nhóm lớn nhất.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0002-0018-0005,phobert_final_verdict,ĐÚNG,SAI,"Dự đoán mức tuyệt đối, mạnh hơn thông tin ngữ cảnh.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0002-0018-0005,phobert_taxonomy,span_too_short,wrong_event_or_semantics,Việc thiếu cụm hạn định làm đổi nghĩa của đáp án.,WORKING_REVISION_PENDING_GROUP_CONFIRMATION
+0014-0010-0006,gold_final_verdict,HỢP LỆ,CẦN SỬA,"Một phương án là quy định đối với lãnh chúa, không mô tả vị trí của vua.",WORKING_REVISION_PENDING_GROUP_CONFIRMATION

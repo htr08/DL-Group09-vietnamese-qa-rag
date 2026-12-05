@@ -27,6 +27,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 from collections import Counter
 from datetime import datetime, timezone
@@ -40,6 +41,7 @@ from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
 
 EXPECTED_EVIDENCE_SHA = "dbf2eba7a3f46899ed1b10db8263c80044a0cbe962129fcf5af0da9e561edb47"
+EXPECTED_SOURCE_TREE_SHA256_LF = "e09900c17498207fd38710b31d75682f3f91db33de63c61be934adbd5d85bcd0"
 
 SOURCE_FILES = [
     "data/splits/gold_split.json", "data/splits/viquad_dev_titles.txt", "data/splits/viquad_split_meta.json",
@@ -127,16 +129,17 @@ def sha256_file(path: Path) -> str:
 
 
 def sha256_tree(root: Path) -> str:
-    """Verify the 79-file pinned source snapshot; ignore Kaggle-added metadata files."""
+    """Hash the pinned source tree after canonical LF normalization."""
     h = hashlib.sha256()
     for rel in SOURCE_FILES:
         p = root / rel
         if not p.is_file():
             raise AssertionError(f"Missing pinned source file: {rel}")
+        content = p.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
         h.update(rel.encode("utf-8"))
-        h.update(b"\0")
-        h.update(bytes.fromhex(sha256_file(p)))
-        h.update(b"\n")
+        h.update(bytes([0]))
+        h.update(hashlib.sha256(content).digest())
+        h.update(bytes([10]))
     return h.hexdigest()
 
 
@@ -161,9 +164,7 @@ def find_evidence_root(path: Path, work: Path) -> tuple[Path, str]:
         if sha256_file(path) != EXPECTED_EVIDENCE_SHA:
             raise AssertionError("Evidence ZIP SHA256 does not match the uploaded frozen evidence archive")
         dest = work / "evidence_extracted"
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.mkdir(parents=True)
+        dest.mkdir(parents=True, exist_ok=False)
         with zipfile.ZipFile(path) as zf:
             for member in zf.infolist():
                 target = (dest / member.filename).resolve()
@@ -193,9 +194,7 @@ def find_source_root(path: Path, work: Path, expected_sha: str, expected_tree: s
         if actual != expected_sha:
             raise AssertionError(f"Source ZIP SHA mismatch: {actual} != {expected_sha}")
         dest = work / "source_extracted"
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.mkdir(parents=True)
+        dest.mkdir(parents=True, exist_ok=False)
         with zipfile.ZipFile(path) as zf:
             for member in zf.infolist():
                 target = (dest / member.filename).resolve()
@@ -482,19 +481,33 @@ def main() -> None:
     ap.add_argument("--out", required=True, help="Output directory")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
-    work = Path(args.out).resolve().parent / "_t4_work"
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
+    # Use a unique temporary extraction directory; never delete a fixed user folder.
+    work = Path(tempfile.mkdtemp(prefix="week5_t4_work_"))
     out = Path(args.out).resolve()
-    out.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        raise FileExistsError(f"Refusing to overwrite existing output directory: {out}")
+    out.mkdir(parents=True, exist_ok=False)
+
+    # Refuse output paths inside the Git worktree.
+    repo_root = Path.cwd().resolve()
+    if (repo_root / ".git").exists():
+        try:
+            out.relative_to(repo_root)
+        except ValueError:
+            pass
+        else:
+            raise ValueError("Output directory must be outside the Git worktree.")
 
     evidence_root, evidence_mode = find_evidence_root(Path(args.evidence).resolve(), work)
     manifest = read_json(evidence_root / "run_manifest.json")
     source_root, source_mode = find_source_root(
         Path(args.source).resolve(), work,
-        manifest["source_archive_sha256_expected"], manifest["source_tree_sha256"]
+        manifest["source_archive_sha256_expected"], EXPECTED_SOURCE_TREE_SHA256_LF
     )
+    # Validate that the frozen V2 source snapshot contains the complete 14-label Dev taxonomy.
+    dev_taxonomy = extract_taxonomy(source_root)
+    if len(dev_taxonomy) != 14:
+        raise AssertionError("Unexpected Dev taxonomy size")
 
     # Verify every payload file listed in the evidence archive's internal SHA256 manifest.
     sha_manifest = read_json(evidence_root / "SHA256SUMS.json")
@@ -546,7 +559,8 @@ def main() -> None:
         "evidence_internal_files_verified": len(verified),
         "evidence_internal_sha256_manifest_verified": True,
         "source_archive_sha256": manifest["source_archive_sha256_expected"],
-        "source_tree_sha256": manifest["source_tree_sha256"],
+        "source_tree_sha256_recorded_raw": manifest["source_tree_sha256"],
+        "source_tree_sha256_lf": sha256_tree(source_root),
         "source_delivery_mode": source_mode,
         "source_commit": manifest["source_commit"],
         "project_metric_file_sha256": sha256_file(source_root / "src/qa_metrics.py"),

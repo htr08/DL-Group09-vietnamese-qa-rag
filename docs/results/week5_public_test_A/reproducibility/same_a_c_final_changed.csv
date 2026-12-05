@@ -1,0 +1,4 @@
+Question ID,Tiêu chí,Kết quả A,Kết quả C,Kết luận cuối,Ghi chú đối chiếu
+0017-0027-0002,PhoBERT,ĐÚNG,ĐÚNG,SAI,"Ngữ cảnh nói Roosevelt cân bằng ngân sách thường lệ, dù ngân sách khẩn cấp vẫn làm nợ tăng. XLM-R nêu đúng biện pháp được đề cập; PhoBERT từ chối dù đoạn có thông tin."
+0012-0028-0008,PhoBERT,ĐÚNG,ĐÚNG,CẦN ĐỐI CHIẾU,"Ngữ cảnh ghi ngày 9/8/1942 nhưng nói ban chấp hành Quốc hội; câu hỏi ghi 'ban chấp hành nước Anh'. Có thể là lỗi diễn đạt về chủ thể, cần xác nhận ý định câu hỏi."
+0012-0028-0008,XLM-R,ĐÚNG,ĐÚNG,CẦN ĐỐI CHIẾU,"Ngữ cảnh ghi ngày 9/8/1942 nhưng nói ban chấp hành Quốc hội; câu hỏi ghi 'ban chấp hành nước Anh'. Có thể là lỗi diễn đạt về chủ thể, cần xác nhận ý định câu hỏi."

@@ -118,7 +118,7 @@ Hash CSV phân tích được tính sau chuẩn hóa LF. Hash artifact gốc v�
 
 Không thay đổi Gold hoặc kết quả đánh giá.
 Không dùng Public Test hoặc Domain Test để tuning.
-Experiment freeze chưa chốt.
+Source snapshot `1fe16cb` (2026-12-01) được ghi nhận trong manifest; chưa có hồ sơ xác nhận freeze chính thức trước Test. Evidence ghi một lượt evaluation hoàn tất cho mỗi mô hình ngày 2026-12-02, không đủ để chứng minh chưa từng có lần chạy khác.
 
 ## So sánh mô hình
 

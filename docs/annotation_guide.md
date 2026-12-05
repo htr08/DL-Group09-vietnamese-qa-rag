@@ -223,3 +223,14 @@ Giới hạn của công cụ: kiểm tra nhất quán trường và quota, như
 |---|---|
 | 2026-11-13 | Bản đầu, lập ở Tuần 2 T2 theo kế hoạch dự án bản sau rà soát (ngày 2026-11-12). |
 | 2026-11-22 | Thêm mục 10 (công cụ kiểm tra, đồng thuận, sinh gold). |
+
+
+## Week 5 test taxonomy crosswalk
+
+For the descriptive Dev–Test comparison, the 14 Dev labels are mapped to three broad groups:
+
+- **Sai biên span:** `span_extra_clause`, `span_extra_modifier`, `span_too_short`.
+- **Khả năng trả lời / answerability:** `false_refusal_descriptive`, `false_refusal_factoid`, `gold_answerability_dispute`, `question_premise_mismatch`, and the answerability portions of `gold_context_ambiguity` and `question_type_mismatch`.
+- **Sai số liệu/thực thể hoặc ngữ nghĩa:** `wrong_actor_or_entity`, `wrong_entity_or_relation`, `wrong_event_or_scope`, `wrong_event_or_semantics`, `wrong_time_reference`, and the semantic portions of `gold_context_ambiguity` and `question_type_mismatch`.
+
+The split of the two mixed labels is recorded in `docs/results/week5_public_test_A/reproducibility/dev_taxonomy_crosswalk_14.csv`. The Dev taxonomy was prepared with model assistance and has not been independently re-annotated; this crosswalk is descriptive, not a new significance test.

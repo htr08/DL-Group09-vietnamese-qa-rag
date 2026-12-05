@@ -1,0 +1,10 @@
+{
+  "manifest_sha256": "d2579c440578b5586ec622d10f8831535cb6d7600d905565043f4af2b73962f9",
+  "elapsed_seconds": 95.5246442560001,
+  "output_sha256": {
+    "summary.json": "765b7011a787d74b53b29b5a47d29594469ce07a8b979d7488cfb469c0232383",
+    "public_test_predictions.jsonl": "a404ab8fb8574682497cdf7af2ed480f9863e0b53ed4187feb79a088377d37ac",
+    "nbest_public_test.jsonl": "1f7494cdee91f6206571e409c2c7e29a55791fb297429c1b5c67a384bce2588a",
+    "inference.log": "80059c5cdf497603944169410407a3ba186c1ca1a1ec75997444c90140d7ee23"
+  }
+}

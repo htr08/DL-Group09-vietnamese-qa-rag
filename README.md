@@ -80,7 +80,7 @@ pytest
 | 2 | Viết câu hỏi và gán nhãn miền ứng dụng | A viết 33 câu và gán nhãn 33 câu của B. Tập **30 Dev / 70 Test** là bản Gold chính thức, đã có trong repository |
 | 2–3 | B1 (BM25 + PhoBERT) — Domain Dev | **V2: 216 chunks, Top-3, 30 câu; EM 63.33%, F1 78.98% tại threshold 0.** Tuned: EM 66.67%, F1 85.28%. |
 | 3 | Tuning PhoBERT với LR `2e-5`, `3e-5`, `5e-5`; n-best và no-answer threshold | **Đã thực hiện**; xem [LR grid V2](docs/results/qa_v2/README.md#learning-rate-grid) |
-| 3–4 | Phân tích lỗi, ablation và evidence | **V2: 66 mẫu có phân loại lỗi và giải thích; 18 mẫu cần xem xét Gold.** Có XLM-R, NoSeg, n-best và 3 seed. Experiment freeze chưa chốt. |
+| 3–4 | Extractive QA Public Test và phân tích lỗi | **Public Test: 3.814 câu; PhoBERT EM/F1 61,04/72,01; XLM-R 52,86/63,09.** Mẫu rà soát bổ sung v1 từ nguồn 30 cột (chờ nhóm xác nhận): 270 câu, 13 tầng, có bootstrap và đối chiếu A/C. [Week 5 results](docs/results/week5_public_test_A/README.md). |
 
 **Gold miền ứng dụng:** `data/gold/gold_dev.jsonl` (**30 câu**) và `data/gold/gold_test.jsonl` (**70 câu**) là bản chính thức của nhóm. Mỗi câu có nhãn của tác giả và nhãn độc lập của người gán nhãn; bất đồng duy nhất (A04) được xử lý bằng resolution `rewritten` trong `data/gold/drafts/resolutions.jsonl`. Phép chia Dev/Test dùng seed 1102 và không để Khoản nào xuất hiện ở cả hai tập (`data/splits/gold_split.json`).
 
@@ -163,7 +163,7 @@ Audit: [audit_summary.json](docs/results/qa_v2/audit_summary.json).
 
 B1 V2 threshold 0: EM 63.33%, F1 78.98%.
 Các số liệu ở mục 4.1–4.4 được giữ làm evidence lịch sử; mục 4.5 là kết quả QA rerun V2 hiện hành.
-Chưa chốt experiment freeze.
+Source snapshot `1fe16cb` (2026-12-01) được ghi nhận trong manifest; chưa có hồ sơ xác nhận freeze chính thức trước Test. Evidence ghi một lượt evaluation hoàn tất cho mỗi mô hình ngày 2026-12-02, không đủ để chứng minh chưa từng có lần chạy khác.
 
 ## 5. Quy trình chạy lại pipeline QA
 
@@ -214,3 +214,13 @@ python scripts/run_b1_domain_dev.py --checkpoint "$CKPT" --top-k 3
 ```
 
 B1 nạp cặp `data/index/domain/bm25.pkl` và `chunks_meta.json` của **216 chunks** đã kiểm tra khớp ID/thứ tự. Chỉ chạy **Dev 30 câu**, không chạy lại Train/Test. Cặp index và checkpoint không commit vào Git; chỉ commit script, tài liệu và JSON summary nhỏ.
+
+
+## Week 5 Extractive QA Public Test
+
+- [Kết quả và phương pháp rà soát](docs/results/week5_public_test_A/README.md)
+- [Bản thảo phần Extractive QA](docs/results/week5_public_test_A/EXTRACTIVE_QA_DRAFT.md)
+- [Nguồn LaTeX có thể diff](docs/results/week5_public_test_A/extractive_qa_week5.tex)
+- [Provenance và tái lập](docs/results/week5_public_test_A/reproducibility/PROVENANCE.md)
+
+Lưu ý: các tệp rà soát 23 cột cũ trong PR là bản legacy; số liệu tổng hợp tạm thời được tính từ bản rà soát bổ sung v1 của nguồn 30 cột và bản CSV nhãn đã loại câu hỏi/ngữ cảnh/Gold.

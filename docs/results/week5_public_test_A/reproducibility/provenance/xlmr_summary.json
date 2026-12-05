@@ -1,0 +1,36 @@
+{
+  "model": "xlmr",
+  "split": "ViQuAD public Test",
+  "threshold_from_dev": 0.5627174377441406,
+  "dev_run": "w5mdb297",
+  "questions": 3814,
+  "em": 0.5285789197692711,
+  "f1": 0.6308914326755768,
+  "em_ci": {
+    "estimate": 0.5285789197692711,
+    "low": 0.5125852123754588,
+    "high": 0.5445726271630834,
+    "confidence": 0.95,
+    "n_resamples": 10000
+  },
+  "f1_ci": {
+    "estimate": 0.6308914326755768,
+    "low": 0.6165888018469594,
+    "high": 0.6455887937841808,
+    "confidence": 0.95,
+    "n_resamples": 10000
+  },
+  "per_category": {
+    "HasAns": {
+      "count": 2653,
+      "em": 0.5220505088578967,
+      "f1": 0.6691367976723143
+    },
+    "NoAns": {
+      "count": 1161,
+      "em": 0.5434969853574505,
+      "f1": 0.5434969853574505
+    }
+  },
+  "inference_elapsed_seconds": 95.5246442560001
+}
