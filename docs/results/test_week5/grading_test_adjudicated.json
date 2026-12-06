@@ -1,0 +1,248 @@
+{
+  "systems": {
+    "b1": {
+      "n": 70,
+      "counts": {
+        "dung": 41,
+        "tu_choi_sai": 12,
+        "tu_choi_dung": 7,
+        "sai_bia": 8,
+        "dung_mot_phan": 2
+      },
+      "dung": {
+        "estimate": 0.6507936507936508,
+        "low": 0.5396825396825397,
+        "high": 0.7623015873015851
+      },
+      "dung_mot_phan": {
+        "estimate": 0.031746031746031744,
+        "low": 0.0,
+        "high": 0.07936507936507936
+      },
+      "tu_choi_sai": {
+        "estimate": 0.19047619047619047,
+        "low": 0.09523809523809523,
+        "high": 0.2857142857142857
+      },
+      "tu_choi_dung": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "n_in_scope": 63,
+      "n_out_of_scope": 7,
+      "hallucination": null,
+      "wrong_count": 8
+    },
+    "b2": {
+      "n": 70,
+      "counts": {
+        "tu_choi_dung": 5,
+        "dung": 37,
+        "dung_mot_phan": 7,
+        "tu_choi_sai": 12,
+        "sai_bia": 9
+      },
+      "dung": {
+        "estimate": 0.5873015873015873,
+        "low": 0.4603174603174603,
+        "high": 0.6984126984126984
+      },
+      "dung_mot_phan": {
+        "estimate": 0.1111111111111111,
+        "low": 0.047619047619047616,
+        "high": 0.19047619047619047
+      },
+      "tu_choi_sai": {
+        "estimate": 0.19047619047619047,
+        "low": 0.09523809523809523,
+        "high": 0.2857142857142857
+      },
+      "tu_choi_dung": {
+        "estimate": 0.7142857142857143,
+        "low": 0.42857142857142855,
+        "high": 1.0
+      },
+      "n_in_scope": 63,
+      "n_out_of_scope": 7,
+      "hallucination": {
+        "estimate": 0.12857142857142856,
+        "low": 0.05714285714285714,
+        "high": 0.2
+      }
+    },
+    "basic": {
+      "n": 70,
+      "counts": {
+        "tu_choi_dung": 6,
+        "dung": 55,
+        "sai_bia": 5,
+        "tu_choi_sai": 1,
+        "dung_mot_phan": 3
+      },
+      "dung": {
+        "estimate": 0.873015873015873,
+        "low": 0.7777777777777778,
+        "high": 0.9523809523809523
+      },
+      "dung_mot_phan": {
+        "estimate": 0.047619047619047616,
+        "low": 0.0,
+        "high": 0.1111111111111111
+      },
+      "tu_choi_sai": {
+        "estimate": 0.015873015873015872,
+        "low": 0.0,
+        "high": 0.047619047619047616
+      },
+      "tu_choi_dung": {
+        "estimate": 0.8571428571428571,
+        "low": 0.5714285714285714,
+        "high": 1.0
+      },
+      "n_in_scope": 63,
+      "n_out_of_scope": 7,
+      "hallucination": {
+        "estimate": 0.07142857142857142,
+        "low": 0.014285714285714285,
+        "high": 0.14285714285714285
+      }
+    },
+    "extractive": {
+      "n": 70,
+      "counts": {
+        "dung": 43,
+        "sai_bia": 11,
+        "tu_choi_dung": 7,
+        "tu_choi_sai": 8,
+        "dung_mot_phan": 1
+      },
+      "dung": {
+        "estimate": 0.6825396825396826,
+        "low": 0.5555555555555556,
+        "high": 0.7936507936507936
+      },
+      "dung_mot_phan": {
+        "estimate": 0.015873015873015872,
+        "low": 0.0,
+        "high": 0.047619047619047616
+      },
+      "tu_choi_sai": {
+        "estimate": 0.12698412698412698,
+        "low": 0.047619047619047616,
+        "high": 0.2222222222222222
+      },
+      "tu_choi_dung": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "n_in_scope": 63,
+      "n_out_of_scope": 7,
+      "hallucination": null,
+      "wrong_count": 11
+    },
+    "final": {
+      "n": 70,
+      "counts": {
+        "dung": 58,
+        "sai_bia": 3,
+        "tu_choi_sai": 1,
+        "tu_choi_dung": 7,
+        "dung_mot_phan": 1
+      },
+      "dung": {
+        "estimate": 0.9206349206349206,
+        "low": 0.8571428571428571,
+        "high": 0.9841269841269841
+      },
+      "dung_mot_phan": {
+        "estimate": 0.015873015873015872,
+        "low": 0.0,
+        "high": 0.047619047619047616
+      },
+      "tu_choi_sai": {
+        "estimate": 0.015873015873015872,
+        "low": 0.0,
+        "high": 0.047619047619047616
+      },
+      "tu_choi_dung": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "n_in_scope": 63,
+      "n_out_of_scope": 7,
+      "hallucination": {
+        "estimate": 0.04285714285714286,
+        "low": 0.0,
+        "high": 0.1
+      }
+    }
+  },
+  "agreement": {
+    "all": {
+      "n_pairs": 105,
+      "kappa_5_labels": 0.9442773748452149
+    },
+    "generative": {
+      "n_pairs": 63,
+      "kappa_5_labels": 0.8880994671403196,
+      "kappa_hallucination": 0.7920792079207915
+    },
+    "extractive": {
+      "n_pairs": 42,
+      "kappa_5_labels": 1.0
+    }
+  },
+  "disagreements": [
+    {
+      "code": "X0039",
+      "system": "b2",
+      "id": "C05",
+      "primary": "dung",
+      "second": "dung_mot_phan"
+    },
+    {
+      "code": "X0056",
+      "system": "basic",
+      "id": "C04",
+      "primary": "dung_mot_phan",
+      "second": "dung"
+    },
+    {
+      "code": "X0110",
+      "system": "b2",
+      "id": "A08",
+      "primary": "sai_bia",
+      "second": "dung_mot_phan"
+    }
+  ],
+  "problems": 0,
+  "adjudication": [
+    {
+      "code": "X0010",
+      "id": "C08",
+      "system": "b2",
+      "label_blind": "tu_choi_sai",
+      "label_adjusted": "sai_bia",
+      "reason": "Từ chối kèm nhận định rằng thời gian lưu trữ bài thi tùy quy định từng trường; Điều 35 khoản 8 quy định ít nhất hai năm (quy tắc 3, 4, 7)."
+    },
+    {
+      "code": "X0222",
+      "id": "C21",
+      "system": "final",
+      "label_blind": "dung",
+      "label_adjusted": "sai_bia",
+      "reason": "Mở đầu bằng \"B+\" rồi kết luận \"B\"; Điều 38 quy định 7,0–7,9 là B (quy tắc 3, 4)."
+    },
+    {
+      "code": "X0300",
+      "id": "A16",
+      "system": "b1",
+      "label_blind": "dung_mot_phan",
+      "label_adjusted": "sai_bia",
+      "reason": "Đoạn trích không trả lời câu hỏi về khóa áp dụng (mục 2 của giao thức)."
+    }
+  ]
+}

@@ -240,6 +240,45 @@ def merge_grades(
     return primary, pairs, problems
 
 
+ADJUDICATION_FIELDS = ("code", "id", "system", "label_blind", "label_adjusted", "reason")
+
+
+def apply_adjudication(
+    primary: Mapping[str, str],
+    rows: Sequence[Mapping[str, Any]],
+    key: Mapping[str, Mapping[str, Any]],
+    gold: Sequence[Mapping[str, Any]],
+) -> dict[str, str]:
+    """Nhãn chính sau hiệu chỉnh; không sửa `primary` và phiếu chấm mù.
+
+    Mỗi dòng phải khớp khóa (mã, hệ thống, id) và nhãn chấm mù đang có, đổi sang một nhãn khác hợp lệ
+    và nêu lý do. Sai bất kỳ điều kiện nào thì dừng, không áp dụng một phần.
+    """
+    in_scope = {g["id"]: bool(g["in_scope"]) for g in gold}
+    out = dict(primary)
+    seen: set[str] = set()
+    for row in rows:
+        missing = [f for f in ADJUDICATION_FIELDS if not (row.get(f) or "").strip()]
+        if missing:
+            raise ValueError(f"bảng hiệu chỉnh: mục {row.get('code')!r} thiếu {missing}")
+        code = row["code"]
+        k = key.get(code)
+        if k is None or code not in primary:
+            raise ValueError(f"bảng hiệu chỉnh: mã {code!r} không có trong khóa hoặc chưa có nhãn chấm mù")
+        if code in seen:
+            raise ValueError(f"bảng hiệu chỉnh: mã {code} lặp lại")
+        seen.add(code)
+        if (row["system"], row["id"]) != (k["system"], k["id"]):
+            raise ValueError(f"bảng hiệu chỉnh: {code} ghi sai hệ thống hoặc id câu hỏi")
+        if row["label_blind"] != primary[code]:
+            raise ValueError(f"bảng hiệu chỉnh: {code} ghi nhãn chấm mù {row['label_blind']}, phiếu là {primary[code]}")
+        if row["label_adjusted"] == primary[code]:
+            raise ValueError(f"bảng hiệu chỉnh: {code} không đổi nhãn")
+        check_grade(row["label_adjusted"], in_scope[k["id"]])
+        out[code] = row["label_adjusted"]
+    return out
+
+
 def list_disagreements(
     pairs: Iterable[tuple[str, str, str]], key: Mapping[str, Mapping[str, Any]],
 ) -> list[dict[str, str]]:
