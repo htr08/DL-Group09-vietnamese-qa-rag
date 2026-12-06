@@ -1,0 +1,8 @@
+{
+  "source_archive_sha256": "ae1b56bdf3b508c10083369337f24d2a0d06427ac9a331aff7af0699564db727",
+  "evidence_archive_sha256": "dbf2eba7a3f46899ed1b10db8263c80044a0cbe962129fcf5af0da9e561edb47",
+  "source_tree_sha256_recorded_raw": "59eebf7c842d4607159daae43b844fc955fb1ef14a754fa19d32a5914d4669e2",
+  "source_tree_sha256_lf": "e09900c17498207fd38710b31d75682f3f91db33de63c61be934adbd5d85bcd0",
+  "pinned_source_files": 79,
+  "evidence_payload_files_verified": 29
+}

@@ -1,0 +1,7 @@
+PASS: 270 unique IDs; no question/context/Gold-answer text in sanitized input.
+PASS: design weights sum to 3814.000000; 13 strata.
+PASS: bootstrap B=10000, seed=42.
+PASS: second review selected=81, completed=81, pending=0, outside=189.
+INFO: correct EM=0 rows PhoBERT=82, XLM-R=82.
+INFO: generic Gold evidence rows=189.
+No Git operations performed; outputs only in requested external folder.

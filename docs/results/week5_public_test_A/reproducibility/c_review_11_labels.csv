@@ -1,0 +1,34 @@
+﻿question_id,criterion,a_verdict,c_verdict,revision_1_final,agreement
+0012-0040-0002,phobert,ĐÚNG,ĐÚNG,ĐÚNG,True
+0012-0040-0002,xlmr,ĐÚNG,ĐÚNG,ĐÚNG,True
+0012-0040-0002,gold,CẦN SỬA,CẦN SỬA,CẦN SỬA,True
+0016-0002-0001,phobert,ĐÚNG,ĐÚNG,ĐÚNG,True
+0016-0002-0001,xlmr,ĐÚNG,ĐÚNG,ĐÚNG,True
+0016-0002-0001,gold,CẦN SỬA,CẦN SỬA,CẦN SỬA,True
+0018-0007-0001,phobert,SAI,SAI,SAI,True
+0018-0007-0001,xlmr,SAI,SAI,SAI,True
+0018-0007-0001,gold,HỢP LỆ,HỢP LỆ,HỢP LỆ,True
+0007-0005-0004,phobert,ĐÚNG,SAI,SAI,False
+0007-0005-0004,xlmr,SAI,CẦN ĐỐI CHIẾU,CẦN ĐỐI CHIẾU,False
+0007-0005-0004,gold,HỢP LỆ,CẦN SỬA,CẦN SỬA,False
+0001-0010-0003,phobert,SAI,SAI,SAI,True
+0001-0010-0003,xlmr,SAI,SAI,SAI,True
+0001-0010-0003,gold,HỢP LỆ,CHƯA CHẮC,HỢP LỆ,False
+0004-0002-0001,phobert,CẦN ĐỐI CHIẾU,ĐÚNG,CẦN ĐỐI CHIẾU,False
+0004-0002-0001,xlmr,CẦN ĐỐI CHIẾU,ĐÚNG,CẦN ĐỐI CHIẾU,False
+0004-0002-0001,gold,HỢP LỆ,CẦN SỬA,CHƯA CHẮC,False
+0011-0002-0004,phobert,ĐÚNG,CẦN ĐỐI CHIẾU,ĐÚNG,False
+0011-0002-0004,xlmr,ĐÚNG,CẦN ĐỐI CHIẾU,ĐÚNG,False
+0011-0002-0004,gold,HỢP LỆ,CHƯA CHẮC,HỢP LỆ,False
+0019-0033-0001,phobert,CẦN ĐỐI CHIẾU,SAI,SAI,False
+0019-0033-0001,xlmr,ĐÚNG,CẦN ĐỐI CHIẾU,CẦN ĐỐI CHIẾU,False
+0019-0033-0001,gold,HỢP LỆ,CHƯA CHẮC,CHƯA CHẮC,False
+0004-0031-0007,phobert,SAI,CẦN ĐỐI CHIẾU,ĐÚNG,False
+0004-0031-0007,xlmr,ĐÚNG,CẦN ĐỐI CHIẾU,SAI,False
+0004-0031-0007,gold,HỢP LỆ,CHƯA CHẮC,CẦN SỬA,False
+0003-0040-0004,phobert,ĐÚNG,ĐÚNG,ĐÚNG,True
+0003-0040-0004,xlmr,SAI,SAI,SAI,True
+0003-0040-0004,gold,HỢP LỆ,HỢP LỆ,HỢP LỆ,True
+0006-0004-0002,phobert,ĐÚNG,ĐÚNG,ĐÚNG,True
+0006-0004-0002,xlmr,SAI,SAI,SAI,True
+0006-0004-0002,gold,HỢP LỆ,HỢP LỆ,HỢP LỆ,True

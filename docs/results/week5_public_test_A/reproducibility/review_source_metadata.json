@@ -1,0 +1,69 @@
+{
+  "source_workbook": {
+    "filename": "A_HOA_270_RASOAT_LAN_CUOI(1).xlsx",
+    "sha256": "248446f4be829ce2cb68f4bcaf15238fa6a05f639bb70aeb9546139b46dfe15a",
+    "rows": 270,
+    "columns": 30,
+    "csv_sha256": "8833a9c6a13a4cc3780ea1bbf14920ef8042661f57018754a9157128cf993af7",
+    "csv_xlsx_match": true
+  },
+  "superseded_23_column_snapshot": {
+    "note": "Historical 23-column PR baseline; 30-column source and revision 1 are working versions pending group confirmation.",
+    "model_counts": {
+      "PhoBERT": {
+        "correct": 180,
+        "incorrect": 78,
+        "needs_cross_check": 12,
+        "eligible_wrong_valid_gold": 65
+      },
+      "XLM-R": {
+        "correct": 148,
+        "incorrect": 104,
+        "needs_cross_check": 18,
+        "eligible_wrong_valid_gold": 92
+      }
+    },
+    "old_worklists": {
+      "EM0_but_correct_rows": 170,
+      "generic_gold_evidence_rows": 179
+    },
+    "new_worklists": {
+      "EM0_but_correct_rows": 164,
+      "generic_gold_evidence_rows": 189
+    }
+  },
+  "source_provenance": {
+    "source_commit": "1fe16cb9c6ae4314fdf549436d78942fc619f7a8",
+    "source_archive_sha256": "ae1b56bdf3b508c10083369337f24d2a0d06427ac9a331aff7af0699564db727",
+    "source_tree_sha256_recorded_raw": "59eebf7c842d4607159daae43b844fc955fb1ef14a754fa19d32a5914d4669e2",
+    "source_tree_sha256_lf": "e09900c17498207fd38710b31d75682f3f91db33de63c61be934adbd5d85bcd0",
+    "evidence_archive_sha256": "dbf2eba7a3f46899ed1b10db8263c80044a0cbe962129fcf5af0da9e561edb47",
+    "evidence_internal_payloads_verified": 29,
+    "dataset_revision": "406f09a45cc106a8f7b7fd0c25078883fe58cb1f",
+    "feature_counts": {
+      "PhoBERT": 4153,
+      "XLM-R": 4954
+    },
+    "wandb_run_ids": {
+      "PhoBERT": "e6fe67b4",
+      "XLM-R": "35ed9bf2"
+    }
+  },
+  "review_revision": {
+    "changes": 12,
+    "unique_ids": 8,
+    "gold_verdict_changes": 7,
+    "model_verdict_changes": 3,
+    "taxonomy_changes": 2,
+    "all_outside_second_review": true,
+    "change_log": "reproducibility/review_revision_changes.csv",
+    "group_approval": "not_recorded",
+    "source_workbook_unchanged": true
+  },
+  "c_followup": {
+    "source_filename": "PHIEU_C_XAC_NHAN_11_CAU_DA_DIEN.xlsx",
+    "source_sha256": "996a9cf4e38a0500a33a617d38b20bebd4bc98a2ebae54cce7e974e221350bac",
+    "rows": 11,
+    "scope": "Chỉ bổ sung nhãn C; lưu phiếu đầy đủ ngoài Git; chưa chốt bất đồng."
+  }
+}

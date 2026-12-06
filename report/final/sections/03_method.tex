@@ -5,7 +5,7 @@
 \todo{hình kiến trúc hệ thống: hai chế độ (sinh bằng LLM, trích xuất)}
 
 \subsection{Đọc hiểu trích xuất (A)}
-\todo{tách từ VnCoreNLP, cửa sổ trượt, lớp đầu ra start/end, vòng lặp huấn luyện, hậu xử lý n-best và ngưỡng không có đáp án}
+PhoBERT dùng tách từ VnCoreNLP \citep{vu-etal-2018-vncorenlp}; XLM-R dùng tokenizer gốc. Ngữ cảnh dài được xử lý theo cửa sổ trượt; mô hình dự đoán vị trí bắt đầu/kết thúc, hậu xử lý n-best và dùng ngưỡng từ Dev để quyết định không có đáp án. Ngưỡng được giữ cố định khi đánh giá Test.
 
 \subsection{Truy hồi (B)}
 \todo{BM25, dense BGE-M3, RRF, xếp hạng lại theo tiêu đề; cách cắt đoạn Điều--Khoản}

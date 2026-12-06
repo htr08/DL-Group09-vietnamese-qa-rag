@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-02T16:48:27.909677+00:00",
+  "manifest_sha256": "d2579c440578b5586ec622d10f8831535cb6d7600d905565043f4af2b73962f9",
+  "command": [
+    "/usr/bin/python3",
+    "/kaggle/input/datasets/hihung82/tuan05/A_WEEK5_SOURCE/scripts/eval_qa_nbest.py",
+    "--split",
+    "public_test",
+    "--checkpoint",
+    "/kaggle/working/A_WEEK5_FINAL_TEST/checkpoints/phobert/best_model",
+    "--features",
+    "/kaggle/working/A_WEEK5_FINAL_TEST/features/phobert.jsonl",
+    "--gold",
+    "/kaggle/working/A_WEEK5_FINAL_TEST/data/public_test.jsonl",
+    "--threshold-file",
+    "/kaggle/input/datasets/hihung82/tuan05/A_WEEK5_SOURCE/docs/results/qa_v2/metrics/A_v2_phobert_lr5e-5_seed12_nbest20/summary.json",
+    "--output-dir",
+    "/kaggle/working/A_WEEK5_FINAL_TEST/evaluation/phobert",
+    "--batch-size",
+    "8",
+    "--n-best",
+    "20",
+    "--max-answer-length",
+    "30",
+    "--device",
+    "cuda"
+  ]
+}

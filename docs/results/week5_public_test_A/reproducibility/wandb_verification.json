@@ -1,0 +1,78 @@
+{
+  "source": "Metadata dashboard W&B do thành viên cung cấp ngày 2026-12-06; đối chiếu với manifest và bảng kết quả đã commit, không truy vấn API độc lập.",
+  "scope": "Trạng thái Finished, config, summary và tên artifact được ghi nhận; chưa tải/kiểm tra nội dung artifact. Không chứng minh freeze trước Test hoặc số lần inference.",
+  "runs": {
+    "phobert": {
+      "state": "Finished",
+      "run_id": "e6fe67b4",
+      "run_path": "nhom09-vi-qa-rag/vi-qa-rag/e6fe67b4",
+      "url": "https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/e6fe67b4",
+      "group": "A_WEEK5_FINAL_TEST_d2579c440578b558",
+      "job_type": "final_test_evaluation",
+      "start_time_display": "2026-12-02 23:51:32",
+      "start_time_timezone": "không được cung cấp",
+      "wandb_runtime_seconds": 3,
+      "python": "3.13.16",
+      "wandb_version": "0.31.0",
+      "gpu_count": 2,
+      "gpu_type": "Tesla T4",
+      "config": {
+        "dataset_revision": "406f09a45cc106a8f7b7fd0c25078883fe58cb1f",
+        "gold_sha256": "fd120cc4b1a93e9ef3293fec8f24130a8e1153fc97c5356f21b0855db9e852b7",
+        "manifest_sha256": "d2579c440578b5586ec622d10f8831535cb6d7600d905565043f4af2b73962f9",
+        "n_best": 20,
+        "seed": 12,
+        "source_commit": "1fe16cb9c6ae4314fdf549436d78942fc619f7a8",
+        "test_tuning": false,
+        "dev_run": "j212ro7f",
+        "threshold_from_dev": 0.24795055389404297
+      },
+      "summary": {
+        "test/em": 0.6103828002097536,
+        "test/f1": 0.7200585937205666,
+        "test/hasans_f1": 0.7600088490200683,
+        "test/noans_f1": 0.6287683031869078
+      },
+      "artifact_names": [
+        "A_week5_phobert_test_e6fe67b4:v0",
+        "run-e6fe67b4-events:v0"
+      ]
+    },
+    "xlmr": {
+      "state": "Finished",
+      "run_id": "35ed9bf2",
+      "run_path": "nhom09-vi-qa-rag/vi-qa-rag/35ed9bf2",
+      "url": "https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/35ed9bf2",
+      "group": "A_WEEK5_FINAL_TEST_d2579c440578b558",
+      "job_type": "final_test_evaluation",
+      "start_time_display": "2026-12-02 23:51:40",
+      "start_time_timezone": "không được cung cấp",
+      "wandb_runtime_seconds": 3,
+      "python": "3.13.16",
+      "wandb_version": "0.31.0",
+      "gpu_count": 2,
+      "gpu_type": "Tesla T4",
+      "config": {
+        "dataset_revision": "406f09a45cc106a8f7b7fd0c25078883fe58cb1f",
+        "gold_sha256": "fd120cc4b1a93e9ef3293fec8f24130a8e1153fc97c5356f21b0855db9e852b7",
+        "manifest_sha256": "d2579c440578b5586ec622d10f8831535cb6d7600d905565043f4af2b73962f9",
+        "n_best": 20,
+        "seed": 12,
+        "source_commit": "1fe16cb9c6ae4314fdf549436d78942fc619f7a8",
+        "test_tuning": false,
+        "dev_run": "w5mdb297",
+        "threshold_from_dev": 0.5627174377441406
+      },
+      "summary": {
+        "test/em": 0.5285789197692711,
+        "test/f1": 0.6308914326755768,
+        "test/hasans_f1": 0.6691367976723143,
+        "test/noans_f1": 0.5434969853574505
+      },
+      "artifact_names": [
+        "A_week5_xlmr_test_35ed9bf2:v0",
+        "run-35ed9bf2-events:v0"
+      ]
+    }
+  }
+}
