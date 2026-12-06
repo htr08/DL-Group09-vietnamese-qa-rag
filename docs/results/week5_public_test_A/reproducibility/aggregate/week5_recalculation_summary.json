@@ -1,0 +1,328 @@
+{
+  "source_review_version": "Revision 1: nhãn cuối tạm giữ; bổ sung phiếu C, chưa phân xử hoặc xác nhận phiên bản",
+  "input_sha256": "233158f9f82b222c7bf5be857bc56093f9957604db918a661c561394b4975031",
+  "n": 270,
+  "unique_question_ids": 270,
+  "weight_sum": 3814.0,
+  "bootstrap": {
+    "B": 10000,
+    "seed": 42,
+    "strata": 13,
+    "method": "stratified percentile bootstrap over pair_group x sampling_substratum; design-weighted ratio"
+  },
+  "second_review": {
+    "selected": 81,
+    "completed": 81,
+    "pending": 0,
+    "outside_sample": 189,
+    "without_completed_second_review": 189
+  },
+  "correct_em0": {
+    "PhoBERT": 82,
+    "XLM-R": 82,
+    "total_model_rows": 164,
+    "unique_question_ids": 125,
+    "shared_by_both_models": 39
+  },
+  "generic_gold_evidence_rows": 189,
+  "generic_gold_evidence_by_final_validity": {
+    "HỢP LỆ": 175,
+    "CẦN SỬA": 11,
+    "CHƯA CHẮC": 3
+  },
+  "same_A_C_but_final_changed": {
+    "PhoBERT": {
+      "count": 2,
+      "question_ids": [
+        "0017-0027-0002",
+        "0012-0028-0008"
+      ]
+    },
+    "XLM-R": {
+      "count": 1,
+      "question_ids": [
+        "0012-0028-0008"
+      ]
+    },
+    "Gold": {
+      "count": 0,
+      "question_ids": []
+    }
+  },
+  "combined_answerability": {
+    "PhoBERT": {
+      "weighted_percent": 76.94767136362096,
+      "ci95_lower": 68.89918907727393,
+      "ci95_upper": 85.45489303922473
+    },
+    "XLM-R": {
+      "weighted_percent": 82.86834351708387,
+      "ci95_lower": 76.67455464953387,
+      "ci95_upper": 89.25371645072192
+    }
+  },
+  "table_3_2": [
+    {
+      "Đối tượng": "PhoBERT",
+      "Kết luận": "ĐÚNG",
+      "Số mẫu": 189,
+      "Tổng trọng số ước lượng": 3020.015838191811,
+      "Tỷ lệ có trọng số (%)": 79.1823764601943,
+      "CI 95% dưới (%)": 75.252337661683,
+      "CI 95% trên (%)": 82.59105677552125,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "PhoBERT",
+      "Kết luận": "SAI",
+      "Số mẫu": 74,
+      "Tổng trọng số ước lượng": 682.2286617272887,
+      "Tỷ lệ có trọng số (%)": 17.887484575964567,
+      "CI 95% dưới (%)": 15.458554496451582,
+      "CI 95% trên (%)": 20.35983076686273,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "PhoBERT",
+      "Kết luận": "CẦN ĐỐI CHIẾU",
+      "Số mẫu": 7,
+      "Tổng trọng số ước lượng": 111.75550008090055,
+      "Tỷ lệ có trọng số (%)": 2.930138963841126,
+      "CI 95% dưới (%)": 0.7284921078976222,
+      "CI 95% trên (%)": 6.342893729782214,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "XLM-R",
+      "Kết luận": "ĐÚNG",
+      "Số mẫu": 148,
+      "Tổng trọng số ước lượng": 2662.2996090505135,
+      "Tỷ lệ có trọng số (%)": 69.80334580625363,
+      "CI 95% dưới (%)": 65.7889307788702,
+      "CI 95% trên (%)": 73.32134511267657,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "XLM-R",
+      "Kết luận": "SAI",
+      "Số mẫu": 104,
+      "Tổng trọng số ước lượng": 941.6941597955697,
+      "Tỷ lệ có trọng số (%)": 24.690460403659404,
+      "CI 95% dưới (%)": 22.112546159813334,
+      "CI 95% trên (%)": 27.30851831799448,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "XLM-R",
+      "Kết luận": "CẦN ĐỐI CHIẾU",
+      "Số mẫu": 18,
+      "Tổng trọng số ước lượng": 210.00623115391699,
+      "Tỷ lệ có trọng số (%)": 5.506193790086969,
+      "CI 95% dưới (%)": 2.8220786318053452,
+      "CI 95% trên (%)": 9.161998569377063,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "Gold",
+      "Kết luận": "HỢP LỆ",
+      "Số mẫu": 217,
+      "Tổng trọng số ước lượng": 3281.174363884026,
+      "Tỷ lệ có trọng số (%)": 86.02974210498233,
+      "CI 95% dưới (%)": 81.97092143898946,
+      "CI 95% trên (%)": 89.41755340992795,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "Gold",
+      "Kết luận": "CẦN SỬA",
+      "Số mẫu": 47,
+      "Tổng trọng số ước lượng": 431.6926000698939,
+      "Tỷ lệ có trọng số (%)": 11.31863135998673,
+      "CI 95% dưới (%)": 8.894200949079977,
+      "CI 95% trên (%)": 13.784266665949197,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    },
+    {
+      "Đối tượng": "Gold",
+      "Kết luận": "CHƯA CHẮC",
+      "Số mẫu": 6,
+      "Tổng trọng số ước lượng": 101.13303604607952,
+      "Tỷ lệ có trọng số (%)": 2.651626535030926,
+      "CI 95% dưới (%)": 0.4717262400625753,
+      "CI 95% trên (%)": 5.856385591272457,
+      "Mẫu số": "Toàn bộ 3.814 câu (ước lượng từ mẫu 270)"
+    }
+  ],
+  "table_3_3": [
+    {
+      "Mô hình": "PhoBERT",
+      "Nhóm lỗi": "Trả lời khi không có đáp án (False Answer)",
+      "Số mẫu": 19,
+      "Tổng trọng số lỗi": 177.77622377622376,
+      "Tỷ trọng có trọng số trong lỗi (%)": 29.224869259623482,
+      "CI 95% dưới (%)": 21.053595883750845,
+      "CI 95% trên (%)": 36.82324731473619,
+      "Tổng lỗi đủ điều kiện (n)": 66,
+      "Tổng trọng số lỗi đủ điều kiện": 608.304599062265
+    },
+    {
+      "Mô hình": "PhoBERT",
+      "Nhóm lỗi": "Từ chối dù có đáp án (False Refusal)",
+      "Số mẫu": 32,
+      "Tổng trọng số lỗi": 290.3,
+      "Tỷ trọng có trọng số trong lỗi (%)": 47.72280210399748,
+      "CI 95% dưới (%)": 41.2177592610608,
+      "CI 95% trên (%)": 55.96828463644907,
+      "Tổng lỗi đủ điều kiện (n)": 66,
+      "Tổng trọng số lỗi đủ điều kiện": 608.304599062265
+    },
+    {
+      "Mô hình": "PhoBERT",
+      "Nhóm lỗi": "Sai biên span",
+      "Số mẫu": 1,
+      "Tổng trọng số lỗi": 9.4,
+      "Tỷ trọng có trọng số trong lỗi (%)": 1.5452784697815236,
+      "CI 95% dưới (%)": 0.0,
+      "CI 95% trên (%)": 5.015980028427605,
+      "Tổng lỗi đủ điều kiện (n)": 66,
+      "Tổng trọng số lỗi đủ điều kiện": 608.304599062265
+    },
+    {
+      "Mô hình": "PhoBERT",
+      "Nhóm lỗi": "Sai thực thể/quan hệ/sự kiện/ngữ nghĩa",
+      "Số mẫu": 14,
+      "Tổng trọng số lỗi": 130.8283752860412,
+      "Tỷ trọng có trọng số trong lỗi (%)": 21.507050166597512,
+      "CI 95% dưới (%)": 12.910715448589496,
+      "CI 95% trên (%)": 29.66498146313578,
+      "Tổng lỗi đủ điều kiện (n)": 66,
+      "Tổng trọng số lỗi đủ điều kiện": 608.304599062265
+    },
+    {
+      "Mô hình": "XLM-R",
+      "Nhóm lỗi": "Trả lời khi không có đáp án (False Answer)",
+      "Số mẫu": 26,
+      "Tổng trọng số lỗi": 233.3146853146853,
+      "Tỷ trọng có trọng số trong lỗi (%)": 27.508595186623026,
+      "CI 95% dưới (%)": 21.131732843428956,
+      "CI 95% trên (%)": 33.54294439912325,
+      "Tổng lỗi đủ điều kiện (n)": 94,
+      "Tổng trọng số lỗi đủ điều kiện": 848.1519457167424
+    },
+    {
+      "Mô hình": "XLM-R",
+      "Nhóm lỗi": "Từ chối dù có đáp án (False Refusal)",
+      "Số mẫu": 52,
+      "Tổng trọng số lỗi": 469.53478260869565,
+      "Tỷ trọng có trọng số trong lỗi (%)": 55.35974833046087,
+      "CI 95% dưới (%)": 49.399951566529495,
+      "CI 95% trên (%)": 62.076428067199764,
+      "Tổng lỗi đủ điều kiện (n)": 94,
+      "Tổng trọng số lỗi đủ điều kiện": 848.1519457167424
+    },
+    {
+      "Mô hình": "XLM-R",
+      "Nhóm lỗi": "Sai biên span",
+      "Số mẫu": 2,
+      "Tổng trọng số lỗi": 17.594202898550726,
+      "Tỷ trọng có trọng số trong lỗi (%)": 2.074416381098142,
+      "CI 95% dưới (%)": 0.0,
+      "CI 95% trên (%)": 5.129929262412845,
+      "Tổng lỗi đủ điều kiện (n)": 94,
+      "Tổng trọng số lỗi đủ điều kiện": 848.1519457167424
+    },
+    {
+      "Mô hình": "XLM-R",
+      "Nhóm lỗi": "Sai thực thể/quan hệ/sự kiện/ngữ nghĩa",
+      "Số mẫu": 14,
+      "Tổng trọng số lỗi": 127.70827489481066,
+      "Tỷ trọng có trọng số trong lỗi (%)": 15.057240101817964,
+      "CI 95% dưới (%)": 8.853427759516096,
+      "CI 95% trên (%)": 21.139605800548303,
+      "Tổng lỗi đủ điều kiện (n)": 94,
+      "Tổng trọng số lỗi đủ điều kiện": 848.1519457167424
+    }
+  ],
+  "table_3_5": [
+    {
+      "Tiêu chí": "PhoBERT",
+      "n đối chiếu": 81,
+      "Agreement (%)": 85.18518518518519,
+      "Expected agreement (%)": 51.68419448254839,
+      "Cohen's kappa": 0.6933753943217665,
+      "Phân phối A": "{\"ĐÚNG\": 55, \"SAI\": 23, \"CẦN ĐỐI CHIẾU\": 3}",
+      "Phân phối C": "{\"ĐÚNG\": 49, \"SAI\": 30, \"CẦN ĐỐI CHIẾU\": 2}",
+      "Số trùng nhãn": 69,
+      "Số câu chưa hoàn tất": 0
+    },
+    {
+      "Tiêu chí": "XLM-R",
+      "n đối chiếu": 81,
+      "Agreement (%)": 79.01234567901234,
+      "Expected agreement (%)": 45.541838134430726,
+      "Cohen's kappa": 0.614609571788413,
+      "Phân phối A": "{\"ĐÚNG\": 46, \"SAI\": 31, \"CẦN ĐỐI CHIẾU\": 4}",
+      "Phân phối C": "{\"ĐÚNG\": 39, \"SAI\": 38, \"CẦN ĐỐI CHIẾU\": 4}",
+      "Số trùng nhãn": 64,
+      "Số câu chưa hoàn tất": 0
+    },
+    {
+      "Tiêu chí": "Gold",
+      "n đối chiếu": 81,
+      "Agreement (%)": 75.30864197530865,
+      "Expected agreement (%)": 72.10791037951533,
+      "Cohen's kappa": 0.11475409836065548,
+      "Phân phối A": "{\"HỢP LỆ\": 69, \"CẦN SỬA\": 10, \"CHƯA CHẮC\": 2}",
+      "Phân phối C": "{\"HỢP LỆ\": 67, \"CẦN SỬA\": 10, \"CHƯA CHẮC\": 4}",
+      "Số trùng nhãn": 61,
+      "Số câu chưa hoàn tất": 0
+    }
+  ],
+  "dev_test": [
+    {
+      "Nhóm lỗi": "Sai biên span",
+      "Dev n": 14,
+      "Dev % mẫu 66": 21.21212121212121,
+      "PhoBERT Test n": 1,
+      "PhoBERT Test % mẫu": 1.5151515151515151,
+      "PhoBERT Test % có trọng số": 1.5452784697815236,
+      "PhoBERT Test denominator": 66,
+      "XLM-R Test n": 2,
+      "XLM-R Test % mẫu": 2.127659574468085,
+      "XLM-R Test % có trọng số": 2.074416381098142,
+      "XLM-R Test denominator": 94
+    },
+    {
+      "Nhóm lỗi": "Khả năng trả lời / answerability",
+      "Dev n": 34,
+      "Dev % mẫu 66": 51.515151515151516,
+      "PhoBERT Test n": 51,
+      "PhoBERT Test % mẫu": 77.27272727272727,
+      "PhoBERT Test % có trọng số": 76.94767136362096,
+      "PhoBERT Test denominator": 66,
+      "XLM-R Test n": 78,
+      "XLM-R Test % mẫu": 82.97872340425532,
+      "XLM-R Test % có trọng số": 82.86834351708387,
+      "XLM-R Test denominator": 94
+    },
+    {
+      "Nhóm lỗi": "Sai số liệu/thực thể hoặc ngữ nghĩa",
+      "Dev n": 18,
+      "Dev % mẫu 66": 27.27272727272727,
+      "PhoBERT Test n": 14,
+      "PhoBERT Test % mẫu": 21.21212121212121,
+      "PhoBERT Test % có trọng số": 21.507050166597512,
+      "PhoBERT Test denominator": 66,
+      "XLM-R Test n": 14,
+      "XLM-R Test % mẫu": 14.893617021276595,
+      "XLM-R Test % có trọng số": 15.057240101817964,
+      "XLM-R Test denominator": 94
+    }
+  ],
+  "limitations": [
+    "Generic Gold evidence cells still use a generic phrase and need row-specific evidence; this is an evidence-quality limitation, not proof that all corresponding Gold labels are wrong.",
+    "Remaining EM=0 and correct rows require semantic audit; consult computed counts.",
+    "Kappa uses all completed A/C pairs before adjudication; completed forms do not imply agreement.",
+    "The sanitized input contains IDs, predictions, labels, weights and review metadata only; source question/context/Gold text stays outside the repository."
+  ]
+}

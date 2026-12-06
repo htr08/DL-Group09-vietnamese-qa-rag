@@ -222,3 +222,5 @@ python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
 ```
 
 Kết quả chạy trên `domain_dev` (30 câu) bằng Hybrid RRF (`rrf_k=60`) + Qwen2.5-7B-Instruct 4-bit và bảng chấm mù ảo giác được lưu tại `docs/results/rag_k_ablation/summary.md` (`summary.json`, `items.jsonl`, `blind_items.jsonl`).
+
+- [Kết quả Extractive QA Tuần 5](docs/results/week5_public_test_A/README.md)

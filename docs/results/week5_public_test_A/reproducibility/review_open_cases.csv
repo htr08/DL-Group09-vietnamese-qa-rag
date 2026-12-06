@@ -1,0 +1,12 @@
+﻿question_id,scope,reason
+0003-0001-0007,XLM-R,"Câu hỏi gồm cả hướng và châu lục; dự đoán thiếu hướng, nhưng Gold có một đáp án chỉ nêu hướng. Cần thống nhất rubric."
+0001-0020-0001,PhoBERT,Dự đoán gồm địa điểm đúng kèm tên một cung điện khác; cần quy tắc xử lý thông tin thừa sai.
+0012-0024-0001,Gold,Cả hai phương án có căn cứ theo hai cách hiểu câu hỏi; không tự đổi.
+0017-0032-0002,Gold,Phân biệt định nghĩa vai trò và hệ quả cụ thể; cần quy tắc phạm vi câu trả lời.
+0007-0013-0008,Gold,Câu hỏi mơ hồ về giá trị hay nội dung trưng cầu dân ý.
+0006-0019-0004,Gold,Phân biệt giai đoạn tăng dân số và mốc chính sách nhập cư.
+0004-0025-0004,Gold,Cần tiêu chí mức đầy đủ của đáp án nhiều thành phần.
+0009-0014-0003,Gold,Hai mệnh đề liên quan nhưng không hoàn toàn tương đương; không tự đổi.
+0017-0019-0008,XLM-R,"Dự đoán chỉ nêu tình trạng chung, không nêu biểu hiện ngân hàng; cần rubric."
+0010-0007-0006,PhoBERT,"Dự đoán nêu nhiều thuận lợi đúng, thiếu một đặc điểm; cần rubric."
+0010-0004-0002,XLM-R,Giữ ĐÚNG vì công dụng được ngữ cảnh hỗ trợ; sửa bằng chứng mâu thuẫn. Gold đã CẦN SỬA.

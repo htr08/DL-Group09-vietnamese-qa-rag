@@ -1,0 +1,25 @@
+WEEK 5 PUBLIC TEST – RUN RECORD
+
+Source commit: 1fe16cb9c6ae4314fdf549436d78942fc619f7a8
+Source archive SHA256: ae1b56bdf3b508c10083369337f24d2a0d06427ac9a331aff7af0699564db727
+Evidence archive SHA256: dbf2eba7a3f46899ed1b10db8263c80044a0cbe962129fcf5af0da9e561edb47
+Dataset revision: 406f09a45cc106a8f7b7fd0c25078883fe58cb1f
+Test questions: 3814
+Features: PhoBERT 4153; XLM-R 4954
+Thresholds (selected on Dev and held fixed on Test): PhoBERT 0.24795055389404297; XLM-R 0.5627174377441406
+Training: false
+Test threshold tuning: false
+One completed evaluation per model is recorded in this archive; absence of other runs is not independently established.
+
+PhoBERT started: 2026-12-02T16:48:27.909677+00:00
+Command:
+['/usr/bin/python3', '/kaggle/input/datasets/hihung82/tuan05/A_WEEK5_SOURCE/scripts/eval_qa_nbest.py', '--split', 'public_test', '--checkpoint', '/kaggle/working/A_WEEK5_FINAL_TEST/checkpoints/phobert/best_model', '--features', '/kaggle/working/A_WEEK5_FINAL_TEST/features/phobert.jsonl', '--gold', '/kaggle/working/A_WEEK5_FINAL_TEST/data/public_test.jsonl', '--threshold-file', '/kaggle/input/datasets/hihung82/tuan05/A_WEEK5_SOURCE/docs/results/qa_v2/metrics/A_v2_phobert_lr5e-5_seed12_nbest20/summary.json', '--output-dir', '/kaggle/working/A_WEEK5_FINAL_TEST/evaluation/phobert', '--batch-size', '8', '--n-best', '20', '--max-answer-length', '30', '--device', 'cuda']
+
+XLM-R started: 2026-12-02T16:49:47.357755+00:00
+Command:
+['/usr/bin/python3', '/kaggle/input/datasets/hihung82/tuan05/A_WEEK5_SOURCE/scripts/eval_qa_nbest.py', '--split', 'public_test', '--checkpoint', '/kaggle/working/A_WEEK5_FINAL_TEST/checkpoints/xlmr/best_model', '--features', '/kaggle/working/A_WEEK5_FINAL_TEST/features/xlmr.jsonl', '--gold', '/kaggle/working/A_WEEK5_FINAL_TEST/data/public_test.jsonl', '--threshold-file', '/kaggle/input/datasets/hihung82/tuan05/A_WEEK5_SOURCE/docs/results/qa_v2/xlmr_subword/evaluation/summary.json', '--output-dir', '/kaggle/working/A_WEEK5_FINAL_TEST/evaluation/xlmr', '--batch-size', '8', '--n-best', '20', '--max-answer-length', '30', '--device', 'cuda']
+
+W&B PhoBERT run: e6fe67b4 – https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/e6fe67b4
+W&B XLM-R run: 35ed9bf2 – https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/35ed9bf2
+
+Independent verification rerun: 29/29 evidence payload checksums verified; 3814 paired IDs verified; predictions, question/context/category/Gold, EM/F1, automatic error types and 270-row seed-42 sample reproduced. This verification did not rerun model inference or tune thresholds.

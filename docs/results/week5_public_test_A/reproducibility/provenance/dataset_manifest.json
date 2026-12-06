@@ -1,0 +1,13 @@
+{
+  "dataset": "taidng/UIT-ViQuAD2.0",
+  "revision": "406f09a45cc106a8f7b7fd0c25078883fe58cb1f",
+  "fingerprint": "f66b618b3ccf09b3",
+  "hf_split": "validation",
+  "questions": 3814,
+  "titles": 19,
+  "gold_sha256": "fd120cc4b1a93e9ef3293fec8f24130a8e1153fc97c5356f21b0855db9e852b7",
+  "dev_gold_sha256": "738c602183e11e718a736fe37595a43138e0b91dc6426b96bce084fa459b3568",
+  "train_dev_context_overlap": 0,
+  "test_context_overlap": 0,
+  "test_title_overlap": 0
+}

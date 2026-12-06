@@ -1,0 +1,58 @@
+{
+  "selected": 81,
+  "selection_rule": "30% within each paired-EM group",
+  "groups": {
+    "both_wrong": {
+      "population": 120,
+      "selected": 36
+    },
+    "xlmr_only_wrong": {
+      "population": 80,
+      "selected": 24
+    },
+    "phobert_only_wrong": {
+      "population": 40,
+      "selected": 12
+    },
+    "both_correct_control": {
+      "population": 30,
+      "selected": 9
+    }
+  },
+  "second_reviewer": "C (as recorded in workbook)",
+  "completed": 81,
+  "pending": 0,
+  "outside_sample": 189,
+  "without_completed_second_review": 189,
+  "kappa_pre_final_adjudication": {
+    "PhoBERT": {
+      "n": 81,
+      "agreement_pct": 85.18518518518519,
+      "kappa": 0.6933753943217665
+    },
+    "XLM-R": {
+      "n": 81,
+      "agreement_pct": 79.01234567901234,
+      "kappa": 0.614609571788413
+    },
+    "Gold": {
+      "n": 81,
+      "agreement_pct": 75.30864197530865,
+      "kappa": 0.11475409836065548
+    }
+  },
+  "same_A_C_but_final_changed": {
+    "PhoBERT": 2,
+    "XLM-R": 1,
+    "Gold": 0,
+    "model_specific_changes": 3,
+    "unique_question_ids": 2,
+    "question_ids": [
+      "0012-0028-0008",
+      "0017-0027-0002"
+    ]
+  },
+  "final_adjudicator_identity": "Not recorded in current workbook",
+  "kappa_uses": "81 cặp A/C trước phân xử; hoàn thành phiếu không đồng nghĩa đồng thuận",
+  "tables_use": "Nhãn kết luận Revision 1 tạm giữ, chưa chốt"
+}

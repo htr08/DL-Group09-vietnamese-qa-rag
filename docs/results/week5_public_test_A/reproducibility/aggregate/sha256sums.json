@@ -1,0 +1,15 @@
+{
+  "algorithm": "SHA-256",
+  "normalization": "LF for text",
+  "files": {
+    "dev_test_comparison.csv": "4c2f63ac53cf7c09f6bbeececb4bf145c18907d73086dd13d6fc224b71cc8c52",
+    "em0_correct_review_minimal.csv": "32e31d4d9ec0bea760c9b803bc19147c8b3c9e6d12e0584b0185051632475973",
+    "generic_gold_evidence_ids.csv": "e187c6e809a8dc29d3c138ad964cacf973120ce1c9446f46d5f71dbb4084f62e",
+    "run_log.txt": "7c58c95d1946bcafe5615ad6e4e834dba4d2d0be562507e23bf1fb3e0549e2e1",
+    "strata_13.csv": "903e83ae7af1270584c243ae96c5ab33cb07dc93b91cd6fc40e478ee9842458d",
+    "table_3_2_weighted.csv": "2871b412f4cd4dac0dfb98a0d07f1237471879ae46aab2d90b48b5a50b8569b3",
+    "table_3_3_error_taxonomy.csv": "a365e7bb69e8fea36e5ba70192d25c19197b36661f54e94b1dabcf6395b45114",
+    "table_3_5_kappa.csv": "89a0b576d4d9fdffcae73e38bd686412df597c9f3b80fdcf2ef9159903ce1903",
+    "week5_recalculation_summary.json": "43b226dd4ba20202fc7a8ee9d081551edfaff7f9f14dcc409694209631b24628"
+  }
+}

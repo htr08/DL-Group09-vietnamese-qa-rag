@@ -1,0 +1,36 @@
+{
+  "model": "phobert",
+  "split": "ViQuAD public Test",
+  "threshold_from_dev": 0.24795055389404297,
+  "dev_run": "j212ro7f",
+  "questions": 3814,
+  "em": 0.6103828002097536,
+  "f1": 0.7200585937205666,
+  "em_ci": {
+    "estimate": 0.6103828002097536,
+    "low": 0.5949134766649187,
+    "high": 0.6255899318300996,
+    "confidence": 0.95,
+    "n_resamples": 10000
+  },
+  "f1_ci": {
+    "estimate": 0.7200585937205666,
+    "low": 0.7068594522942783,
+    "high": 0.7332051754475503,
+    "confidence": 0.95,
+    "n_resamples": 10000
+  },
+  "per_category": {
+    "HasAns": {
+      "count": 2653,
+      "em": 0.6023369770071617,
+      "f1": 0.7600088490200683
+    },
+    "NoAns": {
+      "count": 1161,
+      "em": 0.6287683031869078,
+      "f1": 0.6287683031869078
+    }
+  },
+  "inference_elapsed_seconds": 75.7174569780002
+}
