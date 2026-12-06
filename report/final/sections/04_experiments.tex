@@ -30,7 +30,32 @@ Bảng~\ref{tab:week5_public_test} và Hình~\ref{fig:week5_public_test_em_f1} t
 \end{figure}
 
 \subsection{Truy hồi (B)}
-\todo{Bảng 2: R@k, MRR@10, độ trễ}
+Bảng~\ref{tab:retrieval_test} tổng hợp kết quả truy hồi trên tập kiểm thử của hai kho chính: kho ViQuAD Public Test ($N = 2.653$ câu có đáp án trên $4.658$ đoạn văn, chọn $k_{\text{rrf}} = 15$ từ ViQuAD Dev) và tập miền Quy chế Test ($N = 63$ câu có đáp án trong $70$ câu test trên $216$ đoạn, chọn $k_{\text{rrf}} = 60$ từ Domain Dev). Trên ViQuAD Public Test, Hybrid RRF đạt $94{,}80\%$ R@10 (cao hơn BM25 ở mức $88{,}88\%$, đạt tiêu chí thành công (ii) của kế hoạch) và $90{,}88\%$ R@5, vượt cả hai retriever đơn với khoảng tin cậy bootstrap 95\% (10.000 lần, seed 42) đều dương: $\Delta\text{R@5} = +6{,}48$ điểm phần trăm ($[+5{,}35; +7{,}65]$) so với BM25 và $+3{,}62$ ($[+2{,}53; +4{,}75]$) so với Dense.
+
+Trên tập Quy chế Test ($N=63$), Hybrid RRF đạt $82{,}54\%$ R@1, $96{,}83\%$ R@3 và $0{,}8978$ MRR@10, vượt BM25 ($+11{,}11$ điểm \% R@1, CI $[+1{,}59; +20{,}63]$; $+0{,}0853$ MRR@10, CI $[+0{,}0283; +0{,}1468]$) lẫn Dense ($+9{,}52$ điểm \% R@1, CI $[+1{,}59; +19{,}05]$; $+0{,}0492$ MRR@10, CI $[+0{,}0053; +0{,}0966]$). Xếp hạng lại theo tiêu đề ($\beta = 0{,}1$) không tạo khác biệt có ý nghĩa thống kê trên cả hai kho ($\Delta\text{R@1} = -0{,}04$ điểm \%, CI $[-0{,}23; +0{,}15]$ trên ViQuAD Test và $+0{,}00$ điểm \%, CI $[-6{,}35; +6{,}35]$ trên Quy chế Test) nên không bật trong cấu hình RAG cuối.
+
+\begin{table*}[t]
+\centering\small
+\caption{Kết quả truy hồi (Bảng 2) trên tập kiểm thử hai kho chính (bỏ câu không có đáp án; độ trễ tính bằng ms/truy vấn trên CPU).}
+\label{tab:retrieval_test}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Kho (Test) & Phương pháp & R@1 & R@3 & R@5 & R@10 & R@20 & MRR@10 & Độ trễ (ms) \\
+\midrule
+ViQuAD & BM25 & 65,17 & 80,17 & 84,40 & 88,88 & 91,97 & 0,7347 & 31,5 \\
+($N=2.653$, & Dense (BGE-M3) & 66,91 & 82,40 & 87,26 & 92,05 & 94,76 & 0,7566 & 157,1 \\
+$4.658$ đoạn) & Hybrid RRF ($k=15$) & \textbf{72,33} & \textbf{86,54} & \textbf{90,88} & 94,80 & \textbf{97,25} & \textbf{0,8034} & 203,1 \\
+ & Hybrid + rerank tiêu đề & 72,30 & 86,43 & 90,80 & \textbf{94,84} & \textbf{97,25} & 0,8030 & 201,0 \\
+\midrule
+Quy chế & BM25 & 71,43 & 88,89 & 93,65 & 95,24 & \textbf{100,00} & 0,8124 & 0,7 \\
+($N=63$, & Dense (BGE-M3) & 73,02 & \textbf{96,83} & \textbf{96,83} & 98,41 & 98,41 & 0,8485 & 109,4 \\
+$216$ đoạn) & Hybrid RRF ($k=60$) & \textbf{82,54} & \textbf{96,83} & \textbf{96,83} & \textbf{100,00} & \textbf{100,00} & \textbf{0,8978} & 106,6 \\
+ & Hybrid + rerank tiêu đề & \textbf{82,54} & \textbf{96,83} & \textbf{96,83} & \textbf{100,00} & \textbf{100,00} & 0,8975 & 109,8 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Ngoài hai kho chính, trên tập phát triển tương ứng trước freeze, Hybrid đạt R@1/MRR@10 là $72{,}06\%/0{,}7986$ trên ViQuAD Dev ($N=1.886$, có rerank) và $92{,}59\%/0{,}9630$ trên Domain Dev ($N=27$). Trên thí nghiệm phụ lệch ngôn ngữ Samsung Galaxy S24 ($27$ câu tiếng Việt trên $9$ đoạn tiếng Anh), Dense đạt MRR@10 $0{,}7185$, Hybrid ($k=60$) đạt $0{,}7121$ và BM25 đạt $0{,}6370$; mọi CI ghép cặp tổng thể đều chứa 0 do cỡ mẫu và số chunk nhỏ (R@10 bão hòa ở $100\%$).
 
 \subsection{RAG toàn hệ thống (C)}
 \todo{Bảng 3: B1, B2, RAG cơ bản, RAG cuối, chế độ trích xuất; ảo giác, từ chối, CJK, độ trễ, GPU; kappa}

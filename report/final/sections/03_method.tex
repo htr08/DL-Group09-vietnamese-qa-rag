@@ -8,7 +8,11 @@
 PhoBERT dùng tách từ VnCoreNLP \citep{vu-etal-2018-vncorenlp}; XLM-R dùng tokenizer gốc. Ngữ cảnh dài được xử lý theo cửa sổ trượt; mô hình dự đoán vị trí bắt đầu/kết thúc, hậu xử lý n-best và dùng ngưỡng từ Dev để quyết định không có đáp án. Ngưỡng được giữ cố định khi đánh giá Test.
 
 \subsection{Truy hồi (B)}
-\todo{BM25, dense BGE-M3, RRF, xếp hạng lại theo tiêu đề; cách cắt đoạn Điều--Khoản}
+Đối với kho miền chính là Quy chế đào tạo đại học ĐHQGHN 2014 (48 trang, loại bỏ 3 trang mục lục ở cuối), văn bản được trích xuất bằng \texttt{pdfplumber} để bảo toàn dấu tiếng Việt và tách theo cấu trúc hai cấp \textit{Điều $\rightarrow$ Khoản}; các Khoản dài trên 200 từ được tách tiếp theo Điểm (\texttt{a, b, c...}) hoặc bằng cửa sổ trượt (tối đa 200 từ, bước nhảy 180 từ) có gắn kèm tiêu đề Điều ở đầu mỗi đoạn, tạo thành 216 chunk đánh chỉ mục. Hệ thống kết hợp hai bộ truy hồi độc lập: (i) \textbf{BM25} (\texttt{BM25Okapi}) tách từ bằng biểu thức chính quy \verb|\w+| viết thường; và (ii) \textbf{Dense} dùng mô hình đa ngôn ngữ \texttt{BAAI/bge-m3} chuẩn hóa vector đơn vị và tính tích vô hướng cosine. Danh sách kết quả từ hai nhánh được hợp nhất bằng công thức RRF:
+\[
+\text{RRF}(d) = \sum_{r \in \{\text{Dense}, \text{BM25}\}} \frac{1}{k_{\text{rrf}} + \text{rank}_r(d)},
+\]
+trong đó nhánh Dense được xếp trước trong danh sách đầu vào để phá vỡ đồng điểm theo thứ hạng ngữ nghĩa (tương tự hệ thống nền), còn hằng số làm mượt $k_{\text{rrf}} \in \{15, 60\}$ được chọn trên tập dev từng miền. Ngoài ra, thành phần xếp hạng lại theo tiêu đề điều chỉnh điểm theo độ trùng từ khóa giữa truy vấn $Q$ và tiêu đề $T$ với $\beta = 0{,}1$: $\text{score}_{\text{rerank}}(d) = \text{RRF}(d)\cdot\left(1 + \beta \cdot \frac{|Q \cap T|}{\sqrt{|Q|\cdot|T|}}\right)$ nhằm đánh giá ablation.
 
 \subsection{RAG (C)}
 \todo{prompt ràng buộc ngữ cảnh, Qwen2.5-7B 4-bit, kiểm tra ký tự CJK và sinh lại; chế độ trích xuất}

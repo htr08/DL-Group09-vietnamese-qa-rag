@@ -223,4 +223,26 @@ python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
 
 Kết quả chạy trên `domain_dev` (30 câu) bằng Hybrid RRF (`rrf_k=60`) + Qwen2.5-7B-Instruct 4-bit và bảng chấm mù ảo giác được lưu tại `docs/results/rag_k_ablation/summary.md` (`summary.json`, `items.jsonl`, `blind_items.jsonl`).
 
+### 5.3. Dựng index và chạy đánh giá Truy hồi (Retrieval)
+
+```bash
+# 1. Tải UIT-ViQuAD 2.0 (viquad_train.jsonl, viquad_validation.jsonl) và tách titles Dev
+python scripts/download_data.py
+
+# 2. Dựng BM25 + BGE-M3 index cho từng kho (lưu vào data/index/, gitignore)
+python scripts/build_index.py --corpus domain       # 216 chunks Quy chế ĐHQGHN
+python scripts/build_index.py --corpus viquad       # 4.101 đoạn ViQuAD train (dùng cho viquad_dev)
+python scripts/build_index.py --corpus viquad_test  # 4.658 đoạn gộp train + validation (dùng cho viquad_test)
+python scripts/build_index.py --corpus samsung      # 9 chunks Samsung S24 (lệch ngôn ngữ)
+
+# 3. Đánh giá Retrieval (Recall@{1,3,5,10,20}, MRR@10, bootstrap 95% CI, log W&B)
+python scripts/run_eval.py --split viquad_dev  --method all --k 1 3 5 10 20
+python scripts/run_eval.py --split domain_dev  --method all --k 1 3 5 10 20
+python scripts/run_eval.py --split samsung     --method all --k 1 3 5 10 20
+
+# Tập Test yêu cầu truyền tường minh --rrf_k đã chốt từ Dev:
+python scripts/run_eval.py --split domain_test --method all --rrf_k 60 --k 1 3 5 10 20
+python scripts/run_eval.py --split viquad_test --method all --rrf_k 15 --k 1 3 5 10 20
+```
+
 - [Kết quả Extractive QA Tuần 5](docs/results/week5_public_test_A/README.md)
