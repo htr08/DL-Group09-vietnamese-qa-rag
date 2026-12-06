@@ -80,7 +80,7 @@ pytest
 | 2 | Viết câu hỏi và gán nhãn miền ứng dụng | A viết 33 câu và gán nhãn 33 câu của B. Tập **30 Dev / 70 Test** là bản Gold chính thức, đã có trong repository |
 | 2–3 | B1 (BM25 + PhoBERT) — Domain Dev | **V2: 216 chunks, Top-3, 30 câu; EM 63.33%, F1 78.98% tại threshold 0.** Tuned: EM 66.67%, F1 85.28%. |
 | 3 | Tuning PhoBERT với LR `2e-5`, `3e-5`, `5e-5`; n-best và no-answer threshold | **Đã thực hiện**; xem [LR grid V2](docs/results/qa_v2/README.md#learning-rate-grid) |
-| 3–4 | Phân tích lỗi, ablation và evidence | **V2: 66 mẫu có phân loại lỗi và giải thích; 18 mẫu cần xem xét Gold.** Có XLM-R, NoSeg, n-best và 3 seed. Experiment freeze chưa chốt. |
+| 3–4 | Phân tích lỗi, ablation và evidence | **V2: 66 mẫu có phân loại lỗi và giải thích; 18 mẫu cần xem xét Gold.** Có XLM-R, NoSeg, n-best và 3 seed. Public Test đã chạy trong Tuần 5; chưa có biên bản freeze trước Test. Xem [Kết quả Tuần 5](docs/results/week5_public_test_A/README.md) và [hồ sơ thực nghiệm](docs/results/week5_public_test_A/reproducibility/provenance.md). |
 
 **Gold miền ứng dụng:** `data/gold/gold_dev.jsonl` (**30 câu**) và `data/gold/gold_test.jsonl` (**70 câu**) là bản chính thức của nhóm. Mỗi câu có nhãn của tác giả và nhãn độc lập của người gán nhãn; bất đồng duy nhất (A04) được xử lý bằng resolution `rewritten` trong `data/gold/drafts/resolutions.jsonl`. Phép chia Dev/Test dùng seed 1102 và không để Khoản nào xuất hiện ở cả hai tập (`data/splits/gold_split.json`).
 
@@ -114,7 +114,7 @@ Các số liệu sau lấy từ dữ liệu đã xử lý và báo cáo EDA:
 | Số context | 3.711 | 390 | 557 |
 | Câu có đáp án | 17.352 | 1.886 | 2.653 |
 | Câu không có đáp án | 8.334 | 882 | 1.161 |
-| Số QA features sạch | 29.333 | 3.155 | Chưa tạo cho báo cáo |
+| Số QA features sạch | 29.333 | 3.155 | 4.153 (PhoBERT); 4.954 (XLM-R) |
 
 **Luồng tiền xử lý:** VnCoreNLP tách từ → PhoBERT tokenizer → sliding window (`max_len=256`, `doc_stride=128`) → lưu ánh xạ về vị trí ký tự trong context gốc.
 
@@ -163,7 +163,7 @@ Audit: [audit_summary.json](docs/results/qa_v2/audit_summary.json).
 
 B1 V2 threshold 0: EM 63.33%, F1 78.98%.
 Các số liệu ở mục 4.1–4.4 được giữ làm evidence lịch sử; mục 4.5 là kết quả QA rerun V2 hiện hành.
-Chưa chốt experiment freeze.
+**Cập nhật Tuần 5:** Public Test đã chạy với ngưỡng chọn trên Dev; chưa có biên bản phê duyệt freeze trước Test. Xem [Kết quả Tuần 5](docs/results/week5_public_test_A/README.md) và [hồ sơ thực nghiệm](docs/results/week5_public_test_A/reproducibility/provenance.md).
 
 ## 5. Quy trình chạy lại pipeline QA
 

@@ -118,7 +118,7 @@ Hash CSV phân tích được tính sau chuẩn hóa LF. Hash artifact gốc v�
 
 Không thay đổi Gold hoặc kết quả đánh giá.
 Không dùng Public Test hoặc Domain Test để tuning.
-Experiment freeze chưa chốt.
+Tại thời điểm QA V2, experiment freeze chưa chốt. **Cập nhật Tuần 5:** Public Test đã chạy với ngưỡng chọn trên Dev; chưa có biên bản freeze trước Test. Xem [kết quả Tuần 5](../week5_public_test_A/README.md) và [hồ sơ thực nghiệm](../week5_public_test_A/reproducibility/provenance.md).
 
 ## So sánh mô hình
 

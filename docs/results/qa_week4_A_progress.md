@@ -2,7 +2,9 @@
 
 > **Cập nhật 26/11/2026:** Các kết quả trước đợt V2 được giữ làm evidence lịch sử. Nguồn kết quả mới: [QA V2](qa_v2/README.md).
 
-> Tổng hợp **kết quả Dev đã có evidence** từ Downloads; không phải báo cáo Test. Giữ nguyên B1 216 chunks và checkpoint lịch sử. Experiment freeze chưa chốt.
+> Tổng hợp **kết quả Dev đã có evidence** từ Downloads; không phải báo cáo Test. Giữ nguyên B1 216 chunks và checkpoint lịch sử. Tại thời điểm Tuần 4, experiment freeze chưa chốt.
+
+> **Cập nhật Tuần 5:** Public Test đã chạy với ngưỡng chọn trên Dev; chưa có biên bản freeze trước Test. Xem [kết quả Tuần 5](week5_public_test_A/README.md) và [hồ sơ thực nghiệm](week5_public_test_A/reproducibility/provenance.md).
 
 ## 1. Kết quả PhoBERT
 

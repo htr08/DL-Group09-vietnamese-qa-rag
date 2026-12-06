@@ -2,7 +2,7 @@
 \label{sec:analysis}
 
 \subsection{Đọc hiểu trích xuất}
-Mẫu phân tầng 270 câu (13 tầng, seed 42) cho thấy tỷ lệ ĐÚNG có trọng số theo hai kịch bản nhãn là 76.72--79.18\% và 66.97--69.80\%. Bảng~\ref{tab:week5_errors} trình bày khoảng giữa Revision 1 và kịch bản áp dụng 15 đề xuất NoAns; không phải khoảng tin cậy hoặc biên toàn bộ sai số nhãn. Gold theo nhãn tạm: 217 hợp lệ, 47 cần sửa, 6 chưa chắc; không dùng số này để kết luận chất lượng ViQuAD.
+Mẫu phân tầng 270 câu (13 tầng, seed 42) cho thấy tỷ lệ ĐÚNG có trọng số theo hai kịch bản nhãn là 76,72--79,18\% và 66,97--69,80\%. Bảng~\ref{tab:week5_errors} trình bày khoảng giữa Revision 1 và kịch bản áp dụng 15 đề xuất NoAns; không phải khoảng tin cậy hoặc biên toàn bộ sai số nhãn. Gold theo nhãn tạm: 217 hợp lệ, 47 cần sửa, 6 chưa chắc; không dùng số này để kết luận chất lượng ViQuAD.
 \begin{table}[t]
 \centering\small
 \caption{Tỷ trọng lỗi đủ điều kiện theo hai kịch bản (\%).}
@@ -10,9 +10,9 @@ Mẫu phân tầng 270 câu (13 tầng, seed 42) cho thấy tỷ lệ ĐÚNG có
 \begin{tabular}{lrr}
 \toprule Nhóm & PhoBERT & XLM-R \\
 \midrule
-False Answer & 29.22--38.68 & 27.51--35.69 \\
-False Refusal & 41.35--47.72 & 49.11--55.36 \\
-Hai nhóm trên & 76.95--80.03 & 82.87--84.80 \\
+False Answer & 29,22--38,68 & 27,51--35,69 \\
+False Refusal & 41,35--47,72 & 49,11--55,36 \\
+Hai nhóm trên & 76,95--80,03 & 82,87--84,80 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -29,7 +29,7 @@ Thực thể/ngữ nghĩa & 18 & 14 & 14 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Dev gồm 66 lỗi EM chọn đều 22/22/22 theo loại, gồm lệch biên và Gold có vấn đề. Test (Revision 1) chỉ gồm SAI với Gold HỢP LỆ (66/94 lượt); loại 164 lượt EM=0 nhưng chấm ĐÚNG. Do khác tiêu chí và thiết kế lấy mẫu, không suy ra lỗi biên span giảm từ Dev sang Test.
+Bảng~\ref{tab:week5_dev_test} đối chiếu số đếm theo nhóm lỗi. Dev gồm 66 lỗi EM chọn đều 22/22/22 theo loại, gồm lệch biên và Gold có vấn đề. Test (Revision 1) chỉ gồm SAI với Gold HỢP LỆ (66/94 lượt); loại 164 lượt EM=0 nhưng chấm ĐÚNG. Do khác tiêu chí và thiết kế lấy mẫu, không suy ra lỗi biên span giảm từ Dev sang Test.
 
 \paragraph{Ví dụ.} ID 0001-0023-0004 hỏi mục đích lễ hội Fédération: cả hai mô hình xác định đúng dịp kỷ niệm một năm sự kiện Bastille (EM=F1=1). ID 0002-0015-0005 hỏi tỷ lệ người từ 15 tuổi sử dụng tiếng Pháp: cả hai trả lời 97,3\% (EM=F1=1). Ngược lại ở ID 0001-0010-0003, cả hai trả lời Saint-Denis, nhầm địa điểm được hỏi. Ở ID 0015-0036-0002, XLM-R nêu danh hiệu zaan thay vì nghĩa voi. Các ví dụ minh họa, không phải bằng chứng về tần suất.
 
