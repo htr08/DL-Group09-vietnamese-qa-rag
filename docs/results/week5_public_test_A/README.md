@@ -10,6 +10,8 @@ Tỷ lệ ĐÚNG theo hai kịch bản nhãn: PhoBERT 76.72--79.18%; XLM-R 66.97
 
 ## Tái lập và hồ sơ
 
+Hai run W&B đã được ghi nhận Finished, config và summary khớp kết quả; xem [đối chiếu W&B](reproducibility/wandb_verification.json). Đây là xác nhận metadata dashboard do thành viên cung cấp, không phải xác minh nội dung artifact qua API.
+
 - [Nguồn gốc, link Drive, SHA256, môi trường](reproducibility/provenance.md).
 - [Quy trình và giới hạn rà soát](reproducibility/review_procedure.md).
 - [Bảng thống kê, Kappa và JSON duy nhất](reproducibility/aggregate/); [phân tích độ nhạy](reproducibility/label_sensitivity.csv).

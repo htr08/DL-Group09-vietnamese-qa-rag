@@ -4,7 +4,7 @@
 - Revision dữ liệu: `406f09a45cc106a8f7b7fd0c25078883fe58cb1f`; 3.814 câu, 19 tiêu đề. Kiểm tra 29/29 checksum của evidence đã khớp.
 - Ngưỡng chọn trên Dev: PhoBERT 0.2479505539, XLM-R 0.5627174377; số feature 4.153 và 4.954. Không đổi điểm EM/F1 hoặc ngưỡng theo kết quả rà soát.
 - `provenance/run_manifest.json` lưu lệnh thực thi, môi trường Kaggle Python 3.13.16, NumPy 2.1.3; khác môi trường trong requirements.txt (Python 3.12, NumPy 2.5.4 theo review). Không khẳng định inference độc lập phiên bản. Checkpoint không nằm trong hai ZIP.
-- `provenance/` lưu summary từng mô hình, bootstrap ghép cặp, log bắt đầu/kết thúc, W&B và checksum. Run W&B: `e6fe67b4`, `35ed9bf2`; hồ sơ còn `wandb_pending.json`, chưa xác minh đồng bộ trên dịch vụ. Manifest ghi một lần hoàn tất mỗi mô hình, không chứng minh chỉ có duy nhất một lần chạy trên toàn hệ thống. Chưa có biên bản freeze trước Test; đây là sai lệch hồ sơ so với kế hoạch.
+- `provenance/` lưu summary từng mô hình, bootstrap ghép cặp, log bắt đầu/kết thúc, W&B và checksum. Run W&B: `e6fe67b4`, `35ed9bf2`; cả hai run được ghi nhận Finished theo metadata dashboard do thành viên cung cấp; config và summary khớp hồ sơ. Xem [đối chiếu W&B](wandb_verification.json). Các file `wandb_pending.json` là evidence lịch sử lúc ghi nhận run, được giữ nguyên để bảo toàn checksum; không còn biểu thị trạng thái hiện tại. Chưa kiểm tra nội dung artifact hoặc xác minh bằng API độc lập. Manifest ghi một lần hoàn tất mỗi mô hình, không chứng minh chỉ có duy nhất một lần chạy trên toàn hệ thống. Chưa có biên bản freeze trước Test; đây là sai lệch hồ sơ so với kế hoạch.
 
 ## Gói nguồn và bằng chứng
 - [Shared evidence folder](https://drive.google.com/drive/folders/1RiWBy4saQdPHkC5BEtVU7jWva0GO_FRS?usp=sharing)
