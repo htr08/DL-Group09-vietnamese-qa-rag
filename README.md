@@ -246,3 +246,7 @@ python scripts/run_eval.py --split samsung     --method all --k 1 3 5 10 20
 python scripts/run_eval.py --split domain_test --method all --rrf_k 60 --k 1 3 5 10 20
 python scripts/run_eval.py --split viquad_test --method all --rrf_k 15 --k 1 3 5 10 20
 ```
+
+- **Log W&B & tệp kết quả đối chiếu của hai tập Test (Bảng 2):**
+  - `viquad_test` (`N=2.653`, `4.658` đoạn): W&B run `6gjjwa18` trên commit `f444b7c`, lưu tại `docs/results/retrieval_viquad_test.json`.
+  - `domain_test` (`N=63` trong phạm vi, `216` đoạn): độ trễ Bảng 2 lấy từ W&B run `x29cp80g` trên commit `d5f70ac` (`0,7 / 109,4 / 106,6 / 109,8` ms); tệp `docs/results/retrieval_domain_test.json` lưu bản chạy offline trên commit `f06de4c` để bổ sung `per_query` top-20 với các chỉ số Recall/MRR trùng hệt (`0,6 / 103,1 / 108,5 / 105,8` ms).
