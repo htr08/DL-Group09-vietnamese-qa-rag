@@ -117,22 +117,27 @@ def load_doc_titles(corpus: str) -> Dict[str, str]:
             with open(meta_path, encoding="utf-8") as f:
                 data = json.load(f)
             return {item["id"]: item.get("title", "") for item in data}
-    elif corpus == "viquad":
-        mapping_path = INDEX_DIR / "viquad" / "docid_to_text.json"
-        jsonl_path = RAW_DIR / "viquad_train.jsonl"
-        if not mapping_path.exists() or not jsonl_path.exists():
+    elif corpus in ("viquad", "viquad_test"):
+        mapping_path = INDEX_DIR / corpus / "docid_to_text.json"
+        raw_files = [RAW_DIR / "viquad_train.jsonl"]
+        if corpus == "viquad_test":
+            raw_files.append(RAW_DIR / "viquad_validation.jsonl")
+        if not mapping_path.exists() or not any(p.exists() for p in raw_files):
             return {}
         with open(mapping_path, encoding="utf-8") as f:
             docid_to_text = json.load(f)
-        # Dựng ánh xạ text → title từ viquad_train.jsonl
+        # Dựng ánh xạ text → title từ dữ liệu ViQuAD gốc
         text_to_title: Dict[str, str] = {}
-        with open(jsonl_path, encoding="utf-8") as f:
-            for line in f:
-                row = json.loads(line)
-                ctx = normalize_text(row.get("context", ""))
-                title = row.get("title", "")
-                if ctx and title:
-                    text_to_title[ctx] = title
+        for jsonl_path in raw_files:
+            if not jsonl_path.exists():
+                continue
+            with open(jsonl_path, encoding="utf-8") as f:
+                for line in f:
+                    row = json.loads(line)
+                    ctx = normalize_text(row.get("context", ""))
+                    title = row.get("title", "")
+                    if ctx and title:
+                        text_to_title[ctx] = title
         return {
             doc_id: text_to_title.get(normalize_text(text), "")
             for doc_id, text in docid_to_text.items()
@@ -199,6 +204,56 @@ def load_viquad_dev_queries() -> List[Dict[str, Any]]:
             })
 
     print(f"  ViQuAD dev stats: {total_dev_rows} dòng tổng | {no_answer_count} câu không đáp án | {missing_context_count} context lệch | {len(queries)} câu hợp lệ dùng đánh giá")
+    return queries
+
+
+def load_viquad_test_queries() -> List[Dict[str, Any]]:
+    """
+    Tải câu hỏi từ ViQuAD validation (Public Test, chỉ lấy câu có đáp án).
+    Tra `relevant_id` từ `data/index/viquad_test/docid_to_text.json`.
+    """
+    mapping_path = INDEX_DIR / "viquad_test" / "docid_to_text.json"
+    if not mapping_path.exists():
+        raise FileNotFoundError(
+            f"{mapping_path} chưa tồn tại. Chạy build_index.py --corpus viquad_test trước."
+        )
+    with open(mapping_path, encoding="utf-8") as f:
+        docid_to_text = json.load(f)
+    text_to_docid = {normalize_text(v): k for k, v in docid_to_text.items()}
+
+    jsonl_path = RAW_DIR / "viquad_validation.jsonl"
+    if not jsonl_path.exists():
+        raise FileNotFoundError(f"{jsonl_path} chưa tồn tại. Chạy download_data.py trước.")
+
+    queries = []
+    total_rows = 0
+    no_answer_count = 0
+    missing_context_count = 0
+    with open(jsonl_path, encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            total_rows += 1
+            answers = row.get("answers", {})
+            answer_texts = answers.get("text", [])
+            answerable = bool(answer_texts and any(a.strip() for a in answer_texts))
+            if not answerable:
+                no_answer_count += 1
+                continue
+            ctx = normalize_text(row.get("context", ""))
+            relevant_id = text_to_docid.get(ctx)
+            if relevant_id is None:
+                missing_context_count += 1
+                continue
+            queries.append({
+                "question": normalize_text(row["question"]),
+                "relevant_id": relevant_id,
+                "answerable": True,
+            })
+
+    print(
+        f"  ViQuAD test stats: {total_rows} dòng tổng | {no_answer_count} câu không đáp án | "
+        f"{missing_context_count} context lệch | {len(queries)} câu hợp lệ dùng đánh giá"
+    )
     return queries
 
 
@@ -613,7 +668,7 @@ def main():
     parser = argparse.ArgumentParser(description="Đánh giá retrieval.")
     parser.add_argument(
         "--split",
-        choices=["viquad_dev", "domain_dev", "domain_test", "samsung"],
+        choices=["viquad_dev", "viquad_test", "domain_dev", "domain_test", "samsung"],
         required=True,
         help="Tập dữ liệu đánh giá",
     )
@@ -638,6 +693,9 @@ def main():
     if args.split == "viquad_dev":
         corpus = "viquad"
         queries = load_viquad_dev_queries()
+    elif args.split == "viquad_test":
+        corpus = "viquad_test"
+        queries = load_viquad_test_queries()
     elif args.split == "domain_dev":
         corpus = "domain"
         queries = load_gold_queries("dev")

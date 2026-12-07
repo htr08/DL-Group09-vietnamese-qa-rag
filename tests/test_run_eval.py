@@ -336,3 +336,47 @@ def test_samsung_report_tables_are_rendered_from_json(tmp_path):
     assert "| Dense - BM25 | R@1 | +0.1000 | [-0.1000, +0.2000] | 42 | 10000 |" in report
     assert report.startswith("Before\n") and report.endswith("After\n")
 
+
+def test_load_viquad_test_queries_and_titles(tmp_path, monkeypatch):
+    index_dir = tmp_path / "index"
+    raw_dir = tmp_path / "raw"
+    (index_dir / "viquad_test").mkdir(parents=True)
+    raw_dir.mkdir(parents=True)
+
+    (index_dir / "viquad_test" / "docid_to_text.json").write_text(
+        json.dumps({"viquad_00000": "Đoạn train", "viquad_00001": "Đoạn validation"}),
+        encoding="utf-8",
+    )
+    (raw_dir / "viquad_train.jsonl").write_text(
+        json.dumps({"title": "Bài train", "context": "Đoạn train", "question": "Q0?", "answers": {"text": ["A0"]}}) + "\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "viquad_validation.jsonl").write_text(
+        json.dumps({"title": "Bài test", "context": "Đoạn validation", "question": "Q1?", "answers": {"text": ["A1"]}})
+        + "\n"
+        + json.dumps({"title": "Bài test", "context": "Đoạn validation", "question": "Q2?", "answers": {"text": []}})
+        + "\n",
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(run_eval, "INDEX_DIR", index_dir)
+    monkeypatch.setattr(run_eval, "RAW_DIR", raw_dir)
+
+    titles = run_eval.load_doc_titles("viquad_test")
+    assert titles == {"viquad_00000": "Bài train", "viquad_00001": "Bài test"}
+
+    queries = run_eval.load_viquad_test_queries()
+    assert len(queries) == 1
+    assert queries[0]["relevant_id"] == "viquad_00001"
+
+
+def test_viquad_test_requires_explicit_rrf_k(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["run_eval.py", "--split", "viquad_test", "--method", "hybrid"])
+    monkeypatch.setattr(run_eval, "load_viquad_test_queries", lambda: [])
+    monkeypatch.setattr(run_eval, "load_doc_titles", lambda corpus: {})
+    monkeypatch.setattr(run_eval, "load_bm25", lambda corpus: object())
+    monkeypatch.setattr(run_eval, "load_dense", lambda corpus: object())
+    with pytest.raises(ValueError, match="--rrf_k"):
+        run_eval.main()
+
+
