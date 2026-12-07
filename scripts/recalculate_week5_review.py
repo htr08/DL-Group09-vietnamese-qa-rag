@@ -287,7 +287,7 @@ def main():
         }
 
     summary={
-        "source_review_version":"Revision 1: nhãn cuối tạm giữ; bổ sung phiếu C, chưa phân xử hoặc xác nhận phiên bản",
+        "source_review_version":"Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026).",
         "input_sha256":hashlib.sha256(inp.read_bytes().replace(bytes([13,10]),bytes([10])).replace(bytes([13]),bytes([10]))).hexdigest(),"n":len(df),"unique_question_ids":int(df["question_id"].nunique()),
         "weight_sum":float(w.sum()),
         "bootstrap":{"B":args.bootstrap,"seed":args.seed,"strata":len(st),
@@ -312,7 +312,7 @@ def main():
         "dev_test":devtest.to_dict(orient="records"),
         "limitations":[
             "Generic Gold evidence cells still use a generic phrase and need row-specific evidence; this is an evidence-quality limitation, not proof that all corresponding Gold labels are wrong.",
-            "Remaining EM=0 and correct rows require semantic audit; consult computed counts.",
+            "Remaining EM=0 and correct rows outside the 52-criterion follow-up require semantic audit; consult computed counts and adjudication metadata.",
             "Kappa uses all completed A/C pairs before adjudication; completed forms do not imply agreement.",
             "The sanitized input contains IDs, predictions, labels, weights and review metadata only; source question/context/Gold text stays outside the repository."
         ]

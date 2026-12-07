@@ -1,0 +1,83 @@
+{
+  "source": "W&B Overview, Command, Config and Summary values supplied by member A; training runs, not evaluation runs.",
+  "verification_scope": "Dashboard values transcribed from the member-provided record, compared with repository training code and V2 run linkage; no independent W&B API or artifact verification.",
+  "base_code_commit": "1251e4b4ffae6401126abf58be2b9bc10e2c7541",
+  "training_code": "src/train_qa.py",
+  "shared_config": {
+    "epochs": 3,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "effective_batch_size": 16,
+    "seed": 12,
+    "learning_rate": 5e-05,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear warmup then linear decay (training code)",
+    "max_grad_norm": 1.0,
+    "early_stopping_patience": 2,
+    "mixed_precision": true,
+    "max_length": 256,
+    "doc_stride": 128,
+    "max_answer_length": 30,
+    "null_threshold_training": 0.0,
+    "num_workers": 0,
+    "architecture": "AutoModel + Linear(hidden_size, 2)",
+    "loss": "average_start_end_cross_entropy",
+    "checkpoint_selection": "Dev F1",
+    "best_epoch": 3,
+    "dev_questions": 2768,
+    "n_best_evaluation": 20
+  },
+  "hardware": {
+    "platform": "Kaggle",
+    "gpu_type": "Tesla T4",
+    "gpu_count_reported": 2,
+    "gpu_count_used_by_training_code": 1,
+    "cpu_count": 2,
+    "logical_cpu_count": 4,
+    "python": "CPython 3.13.16",
+    "wandb_version": "0.31.0",
+    "gpu_note": "The code moves the model to one CUDA device; no multi-GPU training wrapper. GPU count is the allocated hardware, not parallel usage."
+  },
+  "timing_note": "Use W&B summary total_training_time_seconds/minutes, not the rounded dashboard Runtime. The measured training loop includes Dev evaluation and checkpointing, not preprocessing or standalone Public Test inference.",
+  "runs": {
+    "PhoBERT": {
+      "run_id": "f14reeji",
+      "url": "https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/f14reeji",
+      "state": "Finished",
+      "job_type": "fine_tune",
+      "model": "vinai/phobert-base",
+      "start_date": "2026-11-26",
+      "dashboard_runtime": "24m 19s",
+      "total_training_time_seconds": 1457.525937211,
+      "total_training_time_minutes": 24.292098953516664,
+      "train_features": 29333,
+      "dev_features": 3155,
+      "total_steps": 5502,
+      "preprocessing_config_source": "train_and_dev_feature_reports",
+      "dev_evaluation_run_id": "j212ro7f"
+    },
+    "XLM-R": {
+      "run_id": "3gynf1gu",
+      "url": "https://forge.coreweave.com/wandb/nhom09-vi-qa-rag/vi-qa-rag/runs/3gynf1gu",
+      "state": "Finished",
+      "job_type": "fine_tune",
+      "model": "xlm-roberta-base",
+      "start_date": "2026-11-29",
+      "dashboard_runtime": "40m 35s",
+      "total_training_time_seconds": 2433.435654326,
+      "total_training_time_minutes": 40.55726090543333,
+      "train_features": 36480,
+      "dev_features": 3916,
+      "total_steps": 6840,
+      "preprocessing_config_source": "legacy_constants_unverified_by_feature_reports",
+      "preprocessing_config_note": "Independent repository Train/Dev feature reports confirm max_length=256 and doc_stride=128; retain original run metadata limitation.",
+      "feature_report_paths": [
+        "docs/results/qa_v2/xlmr_subword/preprocessing/features/train_report.json",
+        "docs/results/qa_v2/xlmr_subword/preprocessing/features/dev_report.json"
+      ],
+      "dev_evaluation_run_id": "w5mdb297"
+    }
+  }
+}

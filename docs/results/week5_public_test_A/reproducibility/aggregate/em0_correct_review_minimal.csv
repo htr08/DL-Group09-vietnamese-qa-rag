@@ -33,6 +33,7 @@
 0002-0021-0002,PhoBERT,HasAns,đức tin của xã hội bộ lạc truyền thống,0,0.5806451612903226,ĐÚNG,HỢP LỆ,span_too_short
 0003-0003-0004,PhoBERT,HasAns,dân chủ đại nghị liên bang và một quốc gia quân chủ lập hiến,0,0.9655172413793104,ĐÚNG,HỢP LỆ,span_extra_clause
 0003-0033-0002,PhoBERT,HasAns,Mỗi một trong số 308 nghị sĩ tại Chúng nghị viện được bầu theo đa số giản đơn trong một khu vực tuyển cử,0,0.7027027027027027,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0002-0001,PhoBERT,HasAns,"Chiến tranh vịnh Ba Tư""",0,0.1538461538461539,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0004-0012-0005,PhoBERT,HasAns,"Saddam phác ra những bất bình của mình đối với Kuwait, trong khi hứa hẹn rằng ông sẽ không xâm chiếm Kuwait trước khi tiếp diễn những cuộc đàm phán thẳng thắn khác",0,0.9523809523809523,ĐÚNG,HỢP LỆ,span_extra_clause
 0004-0035-0004,PhoBERT,HasAns,các tướng lĩnh Iraq,0,0.7272727272727273,ĐÚNG,HỢP LỆ,span_too_short
 0004-0038-0002,PhoBERT,HasAns,để bảo vệ các thông tin nhạy cảm khỏi bị tiết lộ cho Iraq nhưng trên thực tế là để ngăn chặn tiết lộ các thông tin gây rắc rối về chính trị,0,0.5652173913043478,ĐÚNG,HỢP LỆ,span_extra_clause
@@ -44,12 +45,11 @@
 0009-0005-0002,PhoBERT,HasAns,"tạp chí France, revue de l'État nouveau",0,0.8571428571428571,ĐÚNG,HỢP LỆ,span_too_short
 0009-0006-0003,PhoBERT,HasAns,ngày 12 tháng 6 và 15 tháng 8 năm 1942,0,0.2857142857142858,ĐÚNG,HỢP LỆ,span_extra_clause
 0009-0017-0001,PhoBERT,HasAns,"Trong cuộc bầu cử năm 1962, ông giành lại ghế trong Quốc hội với sự ủng hộ của PCF và SFIO",0,0.5517241379310345,ĐÚNG,HỢP LỆ,span_extra_clause
-0011-0002-0004,PhoBERT,HasAns,"Thần học bắt đầu với giả thuyết cho rằng sự thiêng liêng hiện hữu trong một số hình thái như vật lý, siêu nhiên, tâm lý hay các thực thể xã hội",0,0.967741935483871,ĐÚNG,HỢP LỆ,span_extra_clause
 0012-0033-0007,PhoBERT,HasAns,Có người nghi vấn về tính có thật của câu này,0,0.9,ĐÚNG,HỢP LỆ,span_extra_clause
 0012-0036-0005,PhoBERT,HasAns,dệt vải từ sợi chỉ tự se,0,0.923076923076923,ĐÚNG,HỢP LỆ,span_extra_clause
 0014-0005-0008,PhoBERT,HasAns,mọi chuyện đã được định đoạt bởi Thượng đế. Do đó các quân vương phải biết chăm chỉ cầu nguyện để Thượng đế soi sáng và giúp đỡ họ,0,0.3888888888888889,ĐÚNG,HỢP LỆ,span_extra_clause
 0014-0010-0006,PhoBERT,HasAns,gần ngang bằng Hoàng đế,0,0.8333333333333333,ĐÚNG,CẦN SỬA,span_extra_clause
-0014-0015-0002,PhoBERT,HasAns,Cuộc chinh phạt tỉnh Silesia đã thay đổi hoàn toàn sự cân bằng quyền lực trong Đế quốc La Mã Thần Thánh và đưa nước Phổ lên hàng liệt cường,0,0.2777777777777778,ĐÚNG,CHƯA CHẮC,span_extra_clause
+0014-0015-0002,PhoBERT,HasAns,Cuộc chinh phạt tỉnh Silesia đã thay đổi hoàn toàn sự cân bằng quyền lực trong Đế quốc La Mã Thần Thánh và đưa nước Phổ lên hàng liệt cường,0,0.2777777777777778,ĐÚNG,CẦN SỬA,span_extra_clause
 0015-0011-0004,PhoBERT,HasAns,khoảng 80% hoặc 60 vạn hoặc hơn người,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
 0015-0017-0003,PhoBERT,HasAns,chính trường và thanh niên,0,0.8333333333333333,ĐÚNG,HỢP LỆ,span_too_short
 0015-0022-0001,PhoBERT,HasAns,"phải là một người sinh ra tại Mông Cổ, ít nhất 45 tuổi, và đã sống ở Mông Cổ trong năm năm trước khi nhậm chức",0,0.9600000000000001,ĐÚNG,HỢP LỆ,span_extra_clause
@@ -63,7 +63,6 @@
 0019-0026-0004,PhoBERT,HasAns,hình phạt này được phục hồi trong vụ án Gregg v. Georgia,0,0.9600000000000001,ĐÚNG,HỢP LỆ,span_too_short
 0001-0043-0001,PhoBERT,NoAns,"3,5 triệu dân",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0001-0059-0005,PhoBERT,NoAns,đảo Île de la Cité,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
-0004-0031-0007,PhoBERT,NoAns,tăng cường tập trung quân đội và giảm bớt khoảng cách tiếp tế,0,0.0,ĐÚNG,CẦN SỬA,wrong_event_or_semantics
 0009-0036-0006,PhoBERT,NoAns,người thành lập và kiểm soát hầu hết chiến dịch,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0009-0039-0005,PhoBERT,NoAns,Truyền hình New Zealand (TVNZ,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0012-0004-0004,PhoBERT,NoAns,bốn con trai,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
@@ -99,14 +98,17 @@
 0009-0009-0002,XLM-R,HasAns,"Masson không có quyền tuyên bố thay mặt các tù binh chiến tranh và gọi ""la relève"" là một trò bịp",0,0.7647058823529412,ĐÚNG,HỢP LỆ,span_extra_clause
 0014-0016-0004,XLM-R,HasAns,ông xua quân đánh xứ Sachsen (1756),0,0.923076923076923,ĐÚNG,HỢP LỆ,span_extra_clause
 0017-0018-0001,XLM-R,HasAns,"Hoover chê trách chủ nghĩa bi quan đó như là một sự phủ nhận ""triển vọng của cuộc sống Mỹ",0,0.851063829787234,ĐÚNG,HỢP LỆ,span_too_short
+0017-0018-0005,XLM-R,HasAns,Roosevelt và Hoover thường đọc các hàng chữ của nhau,0,0.5263157894736842,ĐÚNG,HỢP LỆ,span_too_short
 0019-0011-0004,XLM-R,HasAns,"họ thành lập San Antonio, khu định cư dân sự đầu tiên của người Tây Ban Nha tại khu vực",0,0.9743589743589743,ĐÚNG,HỢP LỆ,span_extra_clause
 0019-0039-0004,XLM-R,HasAns,thương mại hóa,0,0.6,ĐÚNG,HỢP LỆ,span_too_short
+0007-0005-0004,XLM-R,HasAns,,0,0.0,ĐÚNG,CẦN SỬA,false_refusal_descriptive
 0001-0027-0003,XLM-R,HasAns,thành phố phải đối mặt với những khủng hoảng về kinh tế và xã hội,0,0.6956521739130436,ĐÚNG,HỢP LỆ,span_extra_clause
 0001-0073-0004,XLM-R,HasAns,quảng trường Concorde,0,0.5,ĐÚNG,HỢP LỆ,span_extra_clause
 0001-0082-0004,XLM-R,HasAns,Dưới nền Quân chủ tháng bảy,0,0.9090909090909091,ĐÚNG,HỢP LỆ,span_extra_clause
 0002-0011-0002,XLM-R,HasAns,do tại đó có độc và hàm lượng khoáng không phù hợp với hầu hết thực vật ngoại lai,0,0.972972972972973,ĐÚNG,HỢP LỆ,span_extra_clause
 0002-0021-0002,XLM-R,HasAns,đức tin của xã hội bộ lạc truyền thống,0,0.5806451612903226,ĐÚNG,HỢP LỆ,span_too_short
 0003-0003-0004,XLM-R,HasAns,Canada là một nền dân chủ đại nghị liên bang và một quốc gia quân chủ lập hiến,0,0.9090909090909091,ĐÚNG,HỢP LỆ,span_extra_clause
+0004-0002-0001,XLM-R,HasAns,"""Chiến tranh Vùng Vịnh"" và ""Chiến tranh vịnh Ba Tư",0,0.16,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0004-0038-0002,XLM-R,HasAns,để ngăn chặn tiết lộ các thông tin gây rắc rối về chính trị,0,0.962962962962963,ĐÚNG,HỢP LỆ,
 0004-0046-0003,XLM-R,HasAns,gây ra hàng loạt vụ khuyết tật ở trẻ sơ sinh và ung thư,0,0.7368421052631579,ĐÚNG,HỢP LỆ,span_extra_clause
 0006-0017-0001,XLM-R,HasAns,"Nhiều khách sạn, các khu nghỉ dưỡng, trung tâm hội thảo lớn như Trung tâm Hội nghị Puerto Rico",0,0.7741935483870968,ĐÚNG,HỢP LỆ,span_extra_clause
@@ -114,11 +116,10 @@
 0009-0006-0003,XLM-R,HasAns,ngày 12 tháng 6 và 15 tháng 8 năm 1942,0,0.2857142857142858,ĐÚNG,HỢP LỆ,span_extra_clause
 0009-0017-0001,XLM-R,HasAns,"Trong cuộc bầu cử năm 1962, ông giành lại ghế trong Quốc hội với sự ủng hộ của PCF và SFIO",0,0.5517241379310345,ĐÚNG,HỢP LỆ,span_extra_clause
 0010-0002-0004,XLM-R,HasAns,nhằm mục đích cung cấp thịt gà tây,0,0.2,ĐÚNG,HỢP LỆ,span_extra_clause
-0011-0002-0004,XLM-R,HasAns,"được tìm thấy trong triết học tôn giáo, tâm lý tôn giáo và thần kinh học",0,0.967741935483871,ĐÚNG,HỢP LỆ,span_extra_clause
 0012-0033-0007,XLM-R,HasAns,Có người nghi vấn về tính có thật,0,0.7058823529411765,ĐÚNG,HỢP LỆ,span_too_short
 0012-0036-0005,XLM-R,HasAns,dệt vải từ sợi chỉ tự se,0,0.923076923076923,ĐÚNG,HỢP LỆ,span_extra_clause
 0014-0010-0006,XLM-R,HasAns,gần ngang bằng Hoàng đế,0,0.8333333333333333,ĐÚNG,CẦN SỬA,span_extra_clause
-0014-0015-0002,XLM-R,HasAns,thay đổi hoàn toàn sự cân bằng quyền lực trong Đế quốc La Mã Thần Thánh và đưa nước Phổ lên hàng liệt cường,0,0.06666666666666667,ĐÚNG,CHƯA CHẮC,span_extra_clause
+0014-0015-0002,XLM-R,HasAns,thay đổi hoàn toàn sự cân bằng quyền lực trong Đế quốc La Mã Thần Thánh và đưa nước Phổ lên hàng liệt cường,0,0.06666666666666667,ĐÚNG,CẦN SỬA,span_extra_clause
 0015-0011-0004,XLM-R,HasAns,khoảng 80% hoặc 60 vạn hoặc hơn người,0,0.6666666666666666,ĐÚNG,HỢP LỆ,span_extra_clause
 0015-0017-0003,XLM-R,HasAns,tác động mạnh đến chính trường và thanh niên Mông Cổ,0,0.7777777777777778,ĐÚNG,HỢP LỆ,span_extra_clause
 0015-0038-0005,XLM-R,HasAns,một bảo tàng,0,0.8,ĐÚNG,HỢP LỆ,span_extra_clause
@@ -133,7 +134,6 @@
 0012-0017-0001,XLM-R,NoAns,"vì một cuộc xung đột bạo lực tại thị xã Chauri Chaura, bang Uttar Pradesh vào tháng 2 năm 1922",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0016-0003-0005,XLM-R,NoAns,"thương mại, kỹ nghệ, đầu tư, chính trị, du lịch và nhất là về các hoạt động văn hóa",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0017-0011-0006,XLM-R,NoAns,vụ tai tiếng tình dục ở Newport xảy ra giữa các thủy thủ Hải quân và dân đồng tình luyến ái địa phương,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
-0017-0027-0002,XLM-R,NoAns,"Roosevelt đã quân bình ngân sách ""thường lệ""",0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0017-0053-0004,XLM-R,NoAns,Đồng minh hoạch định chiến lược bằng một loạt các hội nghị cấp cao cũng như liên lạc qua các kênh quân sự và ngoại giao,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0017-0060-0002,XLM-R,NoAns,Ai Cập,0,0.0,ĐÚNG,CẦN SỬA,gold_answerability_dispute
 0001-0012-0005,XLM-R,HasAns,Paris vẫn là thủ đô của Pháp. Tới thế kỷ 16,0,0.1666666666666667,ĐÚNG,HỢP LỆ,span_extra_clause
