@@ -215,7 +215,9 @@ python scripts/run_b1_domain_dev.py --checkpoint "$CKPT" --top-k 3
 
 B1 nạp cặp `data/index/domain/bm25.pkl` và `chunks_meta.json` của **216 chunks** đã kiểm tra khớp ID/thứ tự. Chỉ chạy **Dev 30 câu**, không chạy lại Train/Test. Cặp index và checkpoint không commit vào Git; chỉ commit script, tài liệu và JSON summary nhỏ.
 
-### 5.2. Ablation số đoạn ngữ cảnh `k ∈ {3, 5, 10}` đưa vào LLM (Domain Dev)
+- [Kết quả Extractive QA Tuần 5](docs/results/week5_public_test_A/README.md)
+
+### 5.5. Ablation số đoạn ngữ cảnh `k ∈ {3, 5, 10}` đưa vào LLM (Domain Dev)
 
 ```bash
 python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
@@ -223,7 +225,7 @@ python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
 
 Kết quả chạy trên `domain_dev` (30 câu) bằng Hybrid RRF (`rrf_k=60`) + Qwen2.5-7B-Instruct 4-bit và bảng chấm mù ảo giác được lưu tại `docs/results/rag_k_ablation/summary.md` (`summary.json`, `items.jsonl`, `blind_items.jsonl`).
 
-### 5.3. Dựng index và chạy đánh giá Truy hồi (Retrieval)
+### 5.6. Dựng index và chạy đánh giá Truy hồi (Retrieval)
 
 ```bash
 # 1. Tải UIT-ViQuAD 2.0 (viquad_train.jsonl, viquad_validation.jsonl) và tách titles Dev
@@ -244,5 +246,3 @@ python scripts/run_eval.py --split samsung     --method all --k 1 3 5 10 20
 python scripts/run_eval.py --split domain_test --method all --rrf_k 60 --k 1 3 5 10 20
 python scripts/run_eval.py --split viquad_test --method all --rrf_k 15 --k 1 3 5 10 20
 ```
-
-- [Kết quả Extractive QA Tuần 5](docs/results/week5_public_test_A/README.md)

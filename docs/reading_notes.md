@@ -13,4 +13,4 @@
 - [BM25 (Robertson & Zaragoza, 2009)](https://doi.org/10.1561/1500000019): khung xếp hạng xác suất kinh điển dựa trên TF-IDF và chuẩn hóa độ dài tài liệu; nhanh, mạnh khi khớp thuật ngữ chính xác nhưng phụ thuộc từ khóa trùng lặp.
 - [DPR (Karpukhin et al., 2020)](https://aclanthology.org/2020.emnlp-main.550/): truy hồi dày dùng hai bộ mã hóa (bi-encoder) và tích vô hướng trong không gian vector liên tục, vượt hạn chế đồng nghĩa của từ khóa thưa.
 - [BGE-M3 (Chen et al., 2024)](https://aclanthology.org/2024.findings-acl.137/): mô hình embedding đa ngôn ngữ, đa độ dài ngữ cảnh (tới 8192 token) huấn luyện bằng tự chưng cất tri thức, phù hợp cho tiếng Việt và truy hồi liên ngôn ngữ.
-- [RRF (Cormack et al., 2009)](https://doi.org/10.1145/1571941.1572114): công thức hợp nhất không tham số dựa trên nghịch đảo thứ hạng $1/(k + r)$, kết hợp ổn định nhiều bộ truy hồi mà không cần chuẩn hóa thang điểm.
+- [RRF (Cormack et al., 2009)](https://doi.org/10.1145/1571941.1572114): công thức hợp nhất không cần huấn luyện, có một hằng số làm mượt $k$ dựa trên nghịch đảo thứ hạng $1/(k + r)$, kết hợp ổn định nhiều bộ truy hồi mà không cần chuẩn hóa thang điểm.
