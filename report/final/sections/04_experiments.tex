@@ -36,7 +36,7 @@ Trên ViQuAD Public Test, Hybrid RRF ($k=15$) đạt $94{,}80\%$ R@10 (cao hơn 
 
 \begin{table*}[t]
 \centering\small
-\caption{Kết quả truy hồi (Bảng 2) trên tập kiểm thử hai kho chính (bỏ câu không có đáp án; Quy chế tính đoạn đúng ở mức Khoản). Độ trễ tính bằng ms/truy vấn trên CPU theo log W\&B (\texttt{6gjjwa18} cho ViQuAD và \texttt{x29cp80g} cho Quy chế); độ trễ trên Quy chế giữa Dense ($109{,}4$~ms) và Hybrid ($106{,}6$~ms) phản ánh nhiễu đo CPU do Hybrid gồm cả bước Dense.}
+\caption{Kết quả truy hồi (Bảng 2) trên tập kiểm thử hai kho chính (bỏ câu không có đáp án; Quy chế tính đoạn đúng ở mức Khoản). Độ trễ tính bằng ms/truy vấn trên CPU theo log W\&B (\texttt{6gjjwa18} cho ViQuAD trong \texttt{retrieval\_viquad\_test.json}; \texttt{x29cp80g} ở commit \texttt{d5f70ac} cho Quy chế, còn \texttt{retrieval\_domain\_test.json} lưu bản chạy offline trên \texttt{f06de4c} với \texttt{per\_query} top-20 và độ trễ $0{,}6 / 103{,}1 / 108{,}5 / 105{,}8$~ms có chỉ số Recall/MRR trùng hệt); chênh lệch giữa Dense ($109{,}4$~ms) và Hybrid ($106{,}6$~ms) trên Quy chế phản ánh nhiễu đo CPU do Hybrid gồm cả bước Dense.}
 \label{tab:retrieval_test}
 \begin{tabular}{llrrrrrrr}
 \toprule
@@ -55,7 +55,7 @@ $216$ đoạn) & Hybrid RRF ($k=60$) & \textbf{82,54} & \textbf{96,83} & \textbf
 \end{tabular}
 \end{table*}
 
-Trên thí nghiệm phụ lệch ngôn ngữ Samsung Galaxy S24 ($27$ câu tiếng Việt trên $9$ đoạn tiếng Anh), Dense đạt MRR@10 $0{,}7185$ (R@1 $55{,}56\%$), Hybrid ($k=60$) đạt $0{,}7121$ (R@1 $51{,}85\%$) và BM25 đạt $0{,}6370$ (R@1 $51{,}85\%$); mọi CI ghép cặp tổng thể đều chứa 0 do cỡ mẫu và số chunk nhỏ (R@10 bão hòa ở $100\%$). So với Proposal ban đầu, ablation dịch câu hỏi tiếng Việt sang tiếng Anh trên kho phụ Samsung S24 chưa được thực hiện (cắt giảm theo thứ tự ưu tiên trong kế hoạch do đây chỉ là kho phụ trợ $9$ chunk).
+Trên thí nghiệm phụ lệch ngôn ngữ Samsung Galaxy S24 ($27$ câu tiếng Việt trên $9$ đoạn tiếng Anh), Dense đạt MRR@10 $0{,}7185$ (R@1 $55{,}56\%$), Hybrid ($k=60$) đạt $0{,}7121$ (R@1 $51{,}85\%$) và BM25 đạt $0{,}6370$ (R@1 $51{,}85\%$); mọi CI ghép cặp tổng thể đều chứa 0 do cỡ mẫu và số chunk nhỏ (R@10 bão hòa ở $100\%$). So với Proposal ban đầu, ablation dịch câu hỏi tiếng Việt sang tiếng Anh trên kho phụ Samsung S24 chưa được thực hiện (cắt theo thứ tự ưu tiên ở mục 4.7 của \texttt{project\_plan.md}---thứ tự cắt số 5---do giới hạn thời gian); nội dung này được ghi nhận làm hướng cải thiện cho bài toán lệch ngôn ngữ ở Mục~\ref{sec:conclusion}.
 
 \subsection{RAG toàn hệ thống (C)}
 \todo{Bảng 3: B1, B2, RAG cơ bản, RAG cuối, chế độ trích xuất; ảo giác, từ chối, CJK, độ trễ, GPU; kappa}
