@@ -8,7 +8,7 @@
     "csv_xlsx_match": true
   },
   "superseded_23_column_snapshot": {
-    "note": "Historical 23-column PR baseline; 30-column source and revision 1 are working versions pending group confirmation.",
+    "note": "Historical 23-column PR baseline; 30-column source and Revision 1 were working versions pending group confirmation at that time. Revision 2 agreement is recorded separately.",
     "model_counts": {
       "PhoBERT": {
         "correct": 180,
@@ -94,8 +94,15 @@
       "same_ac_final_changed": 0,
       "noans_proposals_sensitivity_only": 15
     },
-    "resolution": "50 tiêu chí có xác nhận Đồng ý của C; 2 tiêu chí C chưa đồng ý được B phân xử trên phiếu riêng; A yêu cầu dùng kết quả này để cập nhật qua trao đổi. Không coi đây là chữ ký từng dòng của A hoặc phê duyệt toàn nhóm.",
+    "resolution": "50 tiêu chí có xác nhận Đồng ý của C; 2 tiêu chí còn bất đồng do B phân xử trên phiếu riêng. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026).",
     "source_roles": "A, B, C theo phân công của báo cáo nhóm. Phiếu trả về không ghi chữ ký hoặc thời điểm xác nhận riêng từng dòng.",
-    "scope": "Bộ nhãn phân tích bổ sung; không sửa Gold thực nghiệm, điểm EM/F1, nhãn gốc A/C, trọng số, tập mẫu hoặc 15 đề xuất NoAns."
+    "scope": "Bộ nhãn phân tích bổ sung; không sửa Gold thực nghiệm, điểm EM/F1, nhãn gốc A/C, trọng số, tập mẫu hoặc 15 đề xuất NoAns.",
+    "group_agreement": {
+      "status": "confirmed",
+      "confirmation_date": "2026-12-07",
+      "date_meaning": "Ngày reviewer ghi nhận xác nhận của nhóm; không suy diễn ngày họp.",
+      "source": "https://github.com/htr08/DL-Group09-vietnamese-qa-rag/pull/44#pullrequestreview-6217517391",
+      "scope": "Revision 2 của bộ nhãn phân tích bổ sung"
+    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "source_review_version": "Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử; dùng làm phiên bản phân tích bổ sung theo yêu cầu A; chưa có phê duyệt chung toàn bộ bộ nhãn.",
+  "source_review_version": "Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026).",
   "input_sha256": "1dc085f482125272cd2ffddb8cdade19181ad43cf5b6b19ff56baf7579357d81",
   "n": 270,
   "unique_question_ids": 270,

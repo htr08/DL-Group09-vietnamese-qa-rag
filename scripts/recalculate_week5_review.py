@@ -287,7 +287,7 @@ def main():
         }
 
     summary={
-        "source_review_version":"Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử; dùng làm phiên bản phân tích bổ sung theo yêu cầu A; chưa có phê duyệt chung toàn bộ bộ nhãn.",
+        "source_review_version":"Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026).",
         "input_sha256":hashlib.sha256(inp.read_bytes().replace(bytes([13,10]),bytes([10])).replace(bytes([13]),bytes([10]))).hexdigest(),"n":len(df),"unique_question_ids":int(df["question_id"].nunique()),
         "weight_sum":float(w.sum()),
         "bootstrap":{"B":args.bootstrap,"seed":args.seed,"strata":len(st),

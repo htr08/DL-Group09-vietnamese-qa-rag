@@ -49,9 +49,9 @@
     "unique_question_ids": 0,
     "question_ids": []
   },
-  "final_adjudicator_identity": "50 tiêu chí: đề xuất được C (Nguyễn Thị Hiền Trang, theo phân công nhóm) đồng ý; 2 tiêu chí: B (Nguyễn Bá Hiển, theo phân công nhóm) phân xử. A yêu cầu dùng kết quả này để cập nhật; chưa có chữ ký xác nhận từng dòng hoặc phê duyệt chung.",
+  "final_adjudicator_identity": "50 tiêu chí: C (Nguyễn Thị Hiền Trang) đồng ý đề xuất; 2 tiêu chí: B (Nguyễn Bá Hiển) phân xử. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026).",
   "kappa_uses": "81 cặp A/C trước phân xử; hoàn thành phiếu không đồng nghĩa đồng thuận",
-  "tables_use": "Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử; dùng làm phiên bản phân tích bổ sung theo yêu cầu A; chưa có phê duyệt chung toàn bộ bộ nhãn.",
+  "tables_use": "Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026).",
   "same_A_C_but_final_changed_revision_1": {
     "PhoBERT": 2,
     "XLM-R": 1,

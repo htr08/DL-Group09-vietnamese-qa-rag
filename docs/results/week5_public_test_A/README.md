@@ -4,7 +4,7 @@ Public Test trên snapshot 3.814 câu: PhoBERT EM/F1 61,04/72,01; XLM-R 52,86/63
 
 ## Rà soát bổ sung (Revision 2, có điều kiện)
 
-Mẫu 270 câu, 13 tầng, trọng số 3.814. Đã nhận đủ 81 phiếu A/C (70+11), 189 ngoài mẫu. Kappa trước phân xử: PhoBERT 0,693; XLM-R 0,615; Gold 0,115. Phân xử 52 tiêu chí thuộc 27 ID: 50 đề xuất được C đồng ý, 2 do B phân xử, cập nhật 27 nhãn theo yêu cầu A. Không có biên bản phê duyệt toàn nhóm. Gold: 220 hợp lệ, 47 cần sửa, 3 chưa chắc theo Revision 2; không dùng để kết luận chất lượng ViQuAD. Xem [nhật ký phân xử](reproducibility/revision_2_adjudication.csv) và [quy trình](reproducibility/review_procedure.md).
+Mẫu 270 câu, 13 tầng, trọng số 3.814. Đã nhận đủ 81 phiếu A/C (70+11), 189 ngoài mẫu. Kappa trước phân xử: PhoBERT 0,693; XLM-R 0,615; Gold 0,115. Phân xử 52 tiêu chí thuộc 27 ID: 50 đề xuất được C đồng ý, 2 do B phân xử, cập nhật 27 nhãn theo yêu cầu A. A, B, C đã thảo luận và thống nhất Revision 2 (theo xác nhận tại review PR #44 ngày 07/12/2026). Gold: 220 hợp lệ, 47 cần sửa, 3 chưa chắc theo Revision 2; không dùng để kết luận chất lượng ViQuAD. Xem [nhật ký phân xử](reproducibility/revision_2_adjudication.csv) và [quy trình](reproducibility/review_procedure.md).
 
 Tỷ lệ ĐÚNG có trọng số theo hai kịch bản: PhoBERT 78,16--80,62%; XLM-R 68,93--71,76%. Tỷ trọng False Answer trong lỗi đủ điều kiện: PhoBERT 31,37--40,30%; XLM-R 30,33--38,12%. Hai kịch bản là giữ Revision 2 và áp dụng 15 đề xuất NoAns, không phải CI. Còn 118 lượt HasAns EM=0/ĐÚNG (109 ngoài phạm vi 52 tiêu chí) và 189 cờ bằng chứng Gold nguồn dạng câu mẫu (9 ID có căn cứ Gold riêng trong lượt này). Chưa kiểm toán ngữ nghĩa đầy đủ; kết quả là phân tích có điều kiện.
 
