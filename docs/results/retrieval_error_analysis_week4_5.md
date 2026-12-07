@@ -81,7 +81,9 @@ Sau khi mở khóa hai tập kiểm thử ở Tuần 5, kết quả đánh giá 
 | Miền Quy chế Test (`N=63`) | **Hybrid RRF (`k=60`)** | **0,8254** | **0,9683** | **0,9683** | **1,0000** | **1,0000** | **0,8978** |
 | Miền Quy chế Test (`N=63`) | Hybrid + Rerank Title (`k=60`) | 0,8254 | 0,9683 | 0,9683 | 1,0000 | 1,0000 | 0,8975 |
 
-*(Biểu đồ đường Recall@k tại `docs/results/test_week5/retrieval_recall_test_curves.svg` sẽ được sinh tự động bằng `python scripts/plot_retrieval_recall.py` từ hai tệp JSON kết quả sau khi PR #41 và PR #42 được merge; không dùng số nhập tay khi thiếu tệp nguồn.)*
+![Biểu đồ Recall@k trên hai kho kiểm thử (ViQuAD Test và Miền Quy chế Test)](test_week5/retrieval_recall_test_curves.svg)
+
+*(Biểu đồ được sinh tự động bằng `python scripts/plot_retrieval_recall.py` từ hai tệp JSON kết quả thật trên `main`: `docs/results/retrieval_viquad_test.json` và `docs/results/retrieval_domain_test.json`.)*
 
 ### 2.2. Đối chiếu các trường hợp trượt trên Miền Quy chế Test
 
