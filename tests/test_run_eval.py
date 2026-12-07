@@ -347,7 +347,8 @@ def test_domain_test_main_records_per_query_top20_and_wandb_run_id(monkeypatch, 
     monkeypatch.setenv("WANDB_MODE", "disabled")
     monkeypatch.setattr(
         sys, "argv",
-        ["run_eval.py", "--split", "domain_test", "--method", "all", "--rrf_k", "60", "--wandb_run_id", "x29cp80g"],
+        ["run_eval.py", "--split", "domain_test", "--method", "all", "--rrf_k", "60",
+         "--metrics_identical_to_wandb_run", "x29cp80g"],
     )
     (tmp_path / "docs").mkdir()
     monkeypatch.setattr(run_eval, "ROOT", tmp_path)
@@ -359,7 +360,9 @@ def test_domain_test_main_records_per_query_top20_and_wandb_run_id(monkeypatch, 
     run_eval.main()
 
     out = json.loads((tmp_path / "docs" / "results" / "retrieval_domain_test.json").read_text(encoding="utf-8"))
-    assert out["wandb_run_id"] == "x29cp80g"
+    assert out["wandb_run_id"] is None
+    assert out["metrics_identical_to_wandb_run"] == "x29cp80g"
+    assert "x29cp80g" in out["latency_note"]
     assert set(out["per_query"].keys()) == {
         "BM25", "Dense (BGE-M3)", "Hybrid RRF (k=60)", "Hybrid + Rerank Title (k=60)"
     }

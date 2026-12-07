@@ -651,8 +651,8 @@ def main():
         help="Hằng số k trong công thức RRF. Nếu không chỉ định, thử cả k=15 và k=60 rồi chọn k tốt nhất theo (MRR@10, R@1).",
     )
     parser.add_argument(
-        "--wandb_run_id", type=str, default=None,
-        help="Ghi nhận sẵn W&B run ID vào JSON (dùng khi chạy offline bổ sung per_query cho run đã log).",
+        "--metrics_identical_to_wandb_run", type=str, default=None,
+        help="Ghi nhận ID của run W&B có cùng R@k/MRR/CI (không gán vào wandb_run_id khi chạy offline khác độ trễ).",
     )
     parser.add_argument(
         "--save_per_query", action="store_true",
@@ -976,13 +976,21 @@ def main():
         )
 
     save_per_query = args.save_per_query or len(queries) <= 500
-    wandb_run_id = args.wandb_run_id
+    ref_wandb_run = args.metrics_identical_to_wandb_run
+    latency_note = (
+        f"Latency (ms) trong file là của lần chạy offline này; các chỉ số Recall, MRR@10, "
+        f"Bootstrap CI và xếp hạng per_query trùng hệt với run W&B {ref_wandb_run}."
+        if ref_wandb_run
+        else None
+    )
 
     output_data = {
         "split": args.split,
         "commit_hash": git_commit_hash(),
         "working_tree_dirty": git_working_tree_dirty(),
-        "wandb_run_id": wandb_run_id,
+        "wandb_run_id": None,
+        "metrics_identical_to_wandb_run": ref_wandb_run,
+        "latency_note": latency_note,
         "n_chunks": n_chunks,
         "device": device_str,
         "model": "BAAI/bge-m3" if (run_dense or run_hybrid) else None,
@@ -1033,7 +1041,7 @@ def main():
                         "commit": git_commit_hash(),
                     },
                 )
-                output_data["wandb_run_id"] = getattr(wb_run, "id", wandb_run_id)
+                output_data["wandb_run_id"] = getattr(wb_run, "id", None)
                 with open(out_path, "w", encoding="utf-8") as f:
                     json.dump(output_data, f, ensure_ascii=False, indent=2)
                 for row in rows:
