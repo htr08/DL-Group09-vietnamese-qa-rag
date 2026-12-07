@@ -117,22 +117,27 @@ def load_doc_titles(corpus: str) -> Dict[str, str]:
             with open(meta_path, encoding="utf-8") as f:
                 data = json.load(f)
             return {item["id"]: item.get("title", "") for item in data}
-    elif corpus == "viquad":
-        mapping_path = INDEX_DIR / "viquad" / "docid_to_text.json"
-        jsonl_path = RAW_DIR / "viquad_train.jsonl"
-        if not mapping_path.exists() or not jsonl_path.exists():
+    elif corpus in ("viquad", "viquad_test"):
+        mapping_path = INDEX_DIR / corpus / "docid_to_text.json"
+        raw_files = [RAW_DIR / "viquad_train.jsonl"]
+        if corpus == "viquad_test":
+            raw_files.append(RAW_DIR / "viquad_validation.jsonl")
+        if not mapping_path.exists() or not any(p.exists() for p in raw_files):
             return {}
         with open(mapping_path, encoding="utf-8") as f:
             docid_to_text = json.load(f)
-        # Dựng ánh xạ text → title từ viquad_train.jsonl
+        # Dựng ánh xạ text → title từ dữ liệu ViQuAD gốc
         text_to_title: Dict[str, str] = {}
-        with open(jsonl_path, encoding="utf-8") as f:
-            for line in f:
-                row = json.loads(line)
-                ctx = normalize_text(row.get("context", ""))
-                title = row.get("title", "")
-                if ctx and title:
-                    text_to_title[ctx] = title
+        for jsonl_path in raw_files:
+            if not jsonl_path.exists():
+                continue
+            with open(jsonl_path, encoding="utf-8") as f:
+                for line in f:
+                    row = json.loads(line)
+                    ctx = normalize_text(row.get("context", ""))
+                    title = row.get("title", "")
+                    if ctx and title:
+                        text_to_title[ctx] = title
         return {
             doc_id: text_to_title.get(normalize_text(text), "")
             for doc_id, text in docid_to_text.items()
@@ -202,6 +207,56 @@ def load_viquad_dev_queries() -> List[Dict[str, Any]]:
     return queries
 
 
+def load_viquad_test_queries() -> List[Dict[str, Any]]:
+    """
+    Tải câu hỏi từ ViQuAD validation (Public Test, chỉ lấy câu có đáp án).
+    Tra `relevant_id` từ `data/index/viquad_test/docid_to_text.json`.
+    """
+    mapping_path = INDEX_DIR / "viquad_test" / "docid_to_text.json"
+    if not mapping_path.exists():
+        raise FileNotFoundError(
+            f"{mapping_path} chưa tồn tại. Chạy build_index.py --corpus viquad_test trước."
+        )
+    with open(mapping_path, encoding="utf-8") as f:
+        docid_to_text = json.load(f)
+    text_to_docid = {normalize_text(v): k for k, v in docid_to_text.items()}
+
+    jsonl_path = RAW_DIR / "viquad_validation.jsonl"
+    if not jsonl_path.exists():
+        raise FileNotFoundError(f"{jsonl_path} chưa tồn tại. Chạy download_data.py trước.")
+
+    queries = []
+    total_rows = 0
+    no_answer_count = 0
+    missing_context_count = 0
+    with open(jsonl_path, encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            total_rows += 1
+            answers = row.get("answers", {})
+            answer_texts = answers.get("text", [])
+            answerable = bool(answer_texts and any(a.strip() for a in answer_texts))
+            if not answerable:
+                no_answer_count += 1
+                continue
+            ctx = normalize_text(row.get("context", ""))
+            relevant_id = text_to_docid.get(ctx)
+            if relevant_id is None:
+                missing_context_count += 1
+                continue
+            queries.append({
+                "question": normalize_text(row["question"]),
+                "relevant_id": relevant_id,
+                "answerable": True,
+            })
+
+    print(
+        f"  ViQuAD test stats: {total_rows} dòng tổng | {no_answer_count} câu không đáp án | "
+        f"{missing_context_count} context lệch | {len(queries)} câu hợp lệ dùng đánh giá"
+    )
+    return queries
+
+
 def load_gold_queries(split: str = "dev") -> List[Dict[str, Any]]:
     """
     Tải tập câu hỏi gold của miền chính (dev hoặc test).
@@ -254,6 +309,7 @@ def load_gold_queries(split: str = "dev") -> List[Dict[str, Any]]:
                 )
 
             queries.append({
+                "id": item.get("id"),
                 "question": normalize_text(item["question"]),
                 "relevant_id": relevant_id,
                 "answerable": True,
@@ -497,6 +553,16 @@ def _article_metrics(recalls, mrrs):
     return metrics
 
 
+def _build_per_query_record(q: Dict[str, Any], retrieved_ids: List[str], mrr_val: float) -> Dict[str, Any]:
+    """Ghi nhận top-20 ID truy hồi và MRR@10 cho từng câu hỏi để kiểm tra câu trượt."""
+    return {
+        "id": q.get("id"),
+        "relevant_id": q["relevant_id"],
+        "mrr10": round(mrr_val, 4),
+        "top_20_ids": retrieved_ids[:20],
+    }
+
+
 def evaluate_retriever(retriever, queries: List[Dict], ks: List[int],
                        method_name: str, top_k_retrieve: int = 20,
                        article_level: bool = False):
@@ -506,6 +572,7 @@ def evaluate_retriever(retriever, queries: List[Dict], ks: List[int],
     article_recalls = {k: [] for k in ks}
     article_mrrs = []
     latencies = []
+    per_query_records = []
 
     # Warm-up 1-2 truy vấn trước khi đo để loại bỏ chi phí khởi động/load tensor
     if queries:
@@ -523,7 +590,9 @@ def evaluate_retriever(retriever, queries: List[Dict], ks: List[int],
         retrieved_ids = [doc_id for doc_id, _ in results]
         for k in ks:
             recalls[k].append(recall_at_k(retrieved_ids, relevant_id, k))
-        mrrs.append(mrr_at_k(retrieved_ids, relevant_id, k=10))
+        mrr_val = mrr_at_k(retrieved_ids, relevant_id, k=10)
+        mrrs.append(mrr_val)
+        per_query_records.append(_build_per_query_record(q, retrieved_ids, mrr_val))
         if article_level:
             _add_article_scores(retrieved_ids, relevant_id, ks, article_recalls, article_mrrs)
 
@@ -534,6 +603,7 @@ def evaluate_retriever(retriever, queries: List[Dict], ks: List[int],
     if article_level:
         metrics.update(_article_metrics(article_recalls, article_mrrs))
     recalls["mrr"] = mrrs
+    recalls["per_query"] = per_query_records
     return metrics, recalls
 
 
@@ -547,6 +617,7 @@ def evaluate_hybrid(bm25_retriever, dense_retriever, queries: List[Dict],
     article_recalls = {k: [] for k in ks}
     article_mrrs = []
     latencies = []
+    per_query_records = []
 
     # Warm-up 1-2 truy vấn trước khi đo
     if queries:
@@ -566,7 +637,9 @@ def evaluate_hybrid(bm25_retriever, dense_retriever, queries: List[Dict],
 
         for k in ks:
             recalls[k].append(recall_at_k(retrieved_ids, relevant_id, k))
-        mrrs.append(mrr_at_k(retrieved_ids, relevant_id, k=10))
+        mrr_val = mrr_at_k(retrieved_ids, relevant_id, k=10)
+        mrrs.append(mrr_val)
+        per_query_records.append(_build_per_query_record(q, retrieved_ids, mrr_val))
         if article_level:
             _add_article_scores(retrieved_ids, relevant_id, ks, article_recalls, article_mrrs)
 
@@ -577,6 +650,7 @@ def evaluate_hybrid(bm25_retriever, dense_retriever, queries: List[Dict],
     if article_level:
         metrics.update(_article_metrics(article_recalls, article_mrrs))
     recalls["mrr"] = mrrs
+    recalls["per_query"] = per_query_records
     return metrics, recalls
 
 
@@ -613,7 +687,7 @@ def main():
     parser = argparse.ArgumentParser(description="Đánh giá retrieval.")
     parser.add_argument(
         "--split",
-        choices=["viquad_dev", "domain_dev", "domain_test", "samsung"],
+        choices=["viquad_dev", "viquad_test", "domain_dev", "domain_test", "samsung"],
         required=True,
         help="Tập dữ liệu đánh giá",
     )
@@ -631,6 +705,14 @@ def main():
         "--rrf_k", type=int, default=None,
         help="Hằng số k trong công thức RRF. Nếu không chỉ định, thử cả k=15 và k=60 rồi chọn k tốt nhất theo (MRR@10, R@1).",
     )
+    parser.add_argument(
+        "--metrics_identical_to_wandb_run", type=str, default=None,
+        help="Ghi nhận ID của run W&B có cùng R@k/MRR/CI (không gán vào wandb_run_id khi chạy offline khác độ trễ).",
+    )
+    parser.add_argument(
+        "--save_per_query", action="store_true",
+        help="Ép lưu top-20 từng câu vào JSON (mặc định tự động lưu khi <= 500 câu).",
+    )
     args = parser.parse_args()
 
     ks = sorted(args.k)
@@ -638,6 +720,9 @@ def main():
     if args.split == "viquad_dev":
         corpus = "viquad"
         queries = load_viquad_dev_queries()
+    elif args.split == "viquad_test":
+        corpus = "viquad_test"
+        queries = load_viquad_test_queries()
     elif args.split == "domain_dev":
         corpus = "domain"
         queries = load_gold_queries("dev")
@@ -687,18 +772,20 @@ def main():
               + ", ".join(f"{key}={value:.3f}" for key, value in random_baseline.items()))
         print(f"    - Do R@10 = 1.000 cho mọi phương pháp, chỉ số chính để phân biệt là R@1 và MRR@10.")
 
-    # Điểm từng câu cho BM25 và Dense (dùng tính Bootstrap CI)
+    # Điểm từng câu cho BM25 và Dense (dùng tính Bootstrap CI) và lưu top-20 từng câu
     bm25_r1_scores: List[float] = []
     bm25_r5_scores: List[float] = []
     bm25_mrr_scores: List[float] = []
     dense_r1_scores: List[float] = []
     dense_r5_scores: List[float] = []
     dense_mrr_scores: List[float] = []
+    per_query_by_method: Dict[str, List[Dict[str, Any]]] = {}
 
     if run_bm25 and bm25_ret:
         print("Đánh giá BM25...")
         m, bm25_recalls = evaluate_retriever(bm25_ret, queries, ks, "BM25", article_level=article_level)
         rows.append({"method": "BM25", **m})
+        per_query_by_method["BM25"] = bm25_recalls.get("per_query", [])
         bm25_r1_scores = bm25_recalls.get(1, [])
         bm25_r5_scores = bm25_recalls.get(5, [])
         bm25_mrr_scores = bm25_recalls.get("mrr", [])
@@ -707,6 +794,7 @@ def main():
         print("Đánh giá Dense (BGE-M3)...")
         m, dense_recalls = evaluate_retriever(dense_ret, queries, ks, "Dense", article_level=article_level)
         rows.append({"method": "Dense (BGE-M3)", **m})
+        per_query_by_method["Dense (BGE-M3)"] = dense_recalls.get("per_query", [])
         dense_r1_scores = dense_recalls.get(1, [])
         dense_r5_scores = dense_recalls.get(5, [])
         dense_mrr_scores = dense_recalls.get("mrr", [])
@@ -750,6 +838,7 @@ def main():
             m, h_recalls = evaluate_hybrid(bm25_ret, dense_ret, queries, ks, rrf_k=rrf_k,
                                            article_level=article_level)
             rows.append({"method": label, **m})
+            per_query_by_method[label] = h_recalls.get("per_query", [])
             hybrid_metrics[rrf_k] = m
             # Chọn theo MRR@10 (hòa thì theo R@1)
             curr_tuple = (m.get("MRR@10", 0.0), m.get("R@1", 0.0))
@@ -837,7 +926,9 @@ def main():
             m_rerank, rerank_recalls = evaluate_hybrid(bm25_ret, dense_ret, queries, ks, rrf_k=best_rrf_k,
                                                        doc_titles=doc_titles, do_rerank=True,
                                                        article_level=article_level)
-            rows.append({"method": f"Hybrid + Rerank Title (k={best_rrf_k})", **m_rerank})
+            rerank_label = f"Hybrid + Rerank Title (k={best_rrf_k})"
+            rows.append({"method": rerank_label, **m_rerank})
+            per_query_by_method[rerank_label] = rerank_recalls.get("per_query", [])
             if hybrid_r5_scores:
                 rerank_ci_info = paired_ci_info(
                     f"Hybrid + Rerank Title (k={best_rrf_k}) vs Hybrid (k={best_rrf_k})",
@@ -942,10 +1033,22 @@ def main():
             f"MRR@10={random_baseline.get('MRR@10', 0.0):.4f}."
         )
 
+    save_per_query = args.save_per_query or len(queries) <= 500
+    ref_wandb_run = args.metrics_identical_to_wandb_run
+    latency_note = (
+        f"Latency (ms) trong file là của lần chạy offline này; các chỉ số Recall, MRR@10, "
+        f"Bootstrap CI và xếp hạng per_query trùng hệt với run W&B {ref_wandb_run}."
+        if ref_wandb_run
+        else None
+    )
+
     output_data = {
         "split": args.split,
         "commit_hash": git_commit_hash(),
         "working_tree_dirty": git_working_tree_dirty(),
+        "wandb_run_id": None,
+        "metrics_identical_to_wandb_run": ref_wandb_run,
+        "latency_note": latency_note,
         "n_chunks": n_chunks,
         "device": device_str,
         "model": "BAAI/bge-m3" if (run_dense or run_hybrid) else None,
@@ -961,6 +1064,7 @@ def main():
         "bootstrap_ci_rerank": rerank_ci_info,
         "results": rows,
         "stratified_results": stratified_results if args.split == "samsung" else None,
+        "per_query": per_query_by_method if save_per_query else None,
     }
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output_data, f, ensure_ascii=False, indent=2)
@@ -995,6 +1099,9 @@ def main():
                         "commit": git_commit_hash(),
                     },
                 )
+                output_data["wandb_run_id"] = getattr(wb_run, "id", None)
+                with open(out_path, "w", encoding="utf-8") as f:
+                    json.dump(output_data, f, ensure_ascii=False, indent=2)
                 for row in rows:
                     m_prefix = row["method"].replace(" ", "_").replace("(", "").replace(")", "")
                     for metric_k, metric_v in row.items():
@@ -1015,7 +1122,7 @@ def main():
                             wb_run.summary[f"bootstrap_ci/rerank_vs_hybrid/{m_k}/ci_low"] = sub_c["ci_low"]
                             wb_run.summary[f"bootstrap_ci/rerank_vs_hybrid/{m_k}/ci_high"] = sub_c["ci_high"]
                 wb_run.finish()
-                print(f"✓ Đã log W&B run '{run_name}' lên dự án nhom09-vi-qa-rag/vi-qa-rag")
+                print(f"✓ Đã log W&B run '{run_name}' (id={output_data['wandb_run_id']}) lên dự án nhom09-vi-qa-rag/vi-qa-rag")
             else:
                 print("  [W&B Note] Chưa đăng nhập tài khoản W&B. Chạy 'wandb login' để tự động sync lên dashboard nhóm.")
         except Exception as exc:

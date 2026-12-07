@@ -177,6 +177,7 @@ def test_load_gold_queries_follows_annotation_guide_schema(tmp_path, monkeypatch
 
     # Điều 15 không chia Khoản nên nhãn ở mức Điều; câu ngoài phạm vi bị tách ra.
     assert [q["relevant_id"] for q in queries] == ["dieu21_khoan2", "dieu15"]
+    assert [q["id"] for q in queries] == ["B01", "B02"]
 
 
 def test_load_gold_queries_raises_when_in_scope_question_has_no_source(tmp_path, monkeypatch):
@@ -335,4 +336,80 @@ def test_samsung_report_tables_are_rendered_from_json(tmp_path):
     assert "| BM25 | 0.5000 | 0.8000 | 0.9000 | 1.0000 | 0.6000 | 1.2 | 2 |" in report
     assert "| Dense - BM25 | R@1 | +0.1000 | [-0.1000, +0.2000] | 42 | 10000 |" in report
     assert report.startswith("Before\n") and report.endswith("After\n")
+
+
+def test_domain_test_main_records_per_query_top20_and_wandb_run_id(monkeypatch, tmp_path):
+    ids = [f"dieu{i}_khoan1" for i in range(1, 26)]
+    queries = [
+        {"id": "A16", "question": "q1", "relevant_id": "dieu22_khoan1", "answerable": True},
+        {"id": "B06", "question": "q2", "relevant_id": "dieu5_khoan1", "answerable": True},
+    ]
+    monkeypatch.setenv("WANDB_MODE", "disabled")
+    monkeypatch.setattr(
+        sys, "argv",
+        ["run_eval.py", "--split", "domain_test", "--method", "all", "--rrf_k", "60",
+         "--metrics_identical_to_wandb_run", "x29cp80g"],
+    )
+    (tmp_path / "docs").mkdir()
+    monkeypatch.setattr(run_eval, "ROOT", tmp_path)
+    monkeypatch.setattr(run_eval, "load_gold_queries", lambda split: queries)
+    monkeypatch.setattr(run_eval, "load_doc_titles", lambda corpus: {"dieu5_khoan1": "tiêu đề"})
+    monkeypatch.setattr(run_eval, "load_bm25", lambda corpus: FakeRetriever(ids))
+    monkeypatch.setattr(run_eval, "load_dense", lambda corpus: FakeRetriever(ids[::-1]))
+
+    run_eval.main()
+
+    out = json.loads((tmp_path / "docs" / "results" / "retrieval_domain_test.json").read_text(encoding="utf-8"))
+    assert out["wandb_run_id"] is None
+    assert out["metrics_identical_to_wandb_run"] == "x29cp80g"
+    assert "x29cp80g" in out["latency_note"]
+    assert set(out["per_query"].keys()) == {
+        "BM25", "Dense (BGE-M3)", "Hybrid RRF (k=60)", "Hybrid + Rerank Title (k=60)"
+    }
+    for method_records in out["per_query"].values():
+        assert len(method_records) == 2
+        assert method_records[0]["id"] == "A16"
+        assert len(method_records[0]["top_20_ids"]) == 20
+def test_load_viquad_test_queries_and_titles(tmp_path, monkeypatch):
+    index_dir = tmp_path / "index"
+    raw_dir = tmp_path / "raw"
+    (index_dir / "viquad_test").mkdir(parents=True)
+    raw_dir.mkdir(parents=True)
+
+    (index_dir / "viquad_test" / "docid_to_text.json").write_text(
+        json.dumps({"viquad_00000": "Đoạn train", "viquad_00001": "Đoạn validation"}),
+        encoding="utf-8",
+    )
+    (raw_dir / "viquad_train.jsonl").write_text(
+        json.dumps({"title": "Bài train", "context": "Đoạn train", "question": "Q0?", "answers": {"text": ["A0"]}}) + "\n",
+        encoding="utf-8",
+    )
+    (raw_dir / "viquad_validation.jsonl").write_text(
+        json.dumps({"title": "Bài test", "context": "Đoạn validation", "question": "Q1?", "answers": {"text": ["A1"]}})
+        + "\n"
+        + json.dumps({"title": "Bài test", "context": "Đoạn validation", "question": "Q2?", "answers": {"text": []}})
+        + "\n",
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(run_eval, "INDEX_DIR", index_dir)
+    monkeypatch.setattr(run_eval, "RAW_DIR", raw_dir)
+
+    titles = run_eval.load_doc_titles("viquad_test")
+    assert titles == {"viquad_00000": "Bài train", "viquad_00001": "Bài test"}
+
+    queries = run_eval.load_viquad_test_queries()
+    assert len(queries) == 1
+    assert queries[0]["relevant_id"] == "viquad_00001"
+
+
+def test_viquad_test_requires_explicit_rrf_k(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["run_eval.py", "--split", "viquad_test", "--method", "hybrid"])
+    monkeypatch.setattr(run_eval, "load_viquad_test_queries", lambda: [])
+    monkeypatch.setattr(run_eval, "load_doc_titles", lambda corpus: {})
+    monkeypatch.setattr(run_eval, "load_bm25", lambda corpus: object())
+    monkeypatch.setattr(run_eval, "load_dense", lambda corpus: object())
+    with pytest.raises(ValueError, match="--rrf_k"):
+        run_eval.main()
+
 

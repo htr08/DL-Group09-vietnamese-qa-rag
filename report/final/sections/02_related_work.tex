@@ -4,6 +4,6 @@
 
 \paragraph{Đọc hiểu trích xuất.} SQuAD 2.0 bổ sung câu hỏi không có đáp án \citep{rajpurkar-etal-2018-know}; UIT-ViQuAD và ViMRC mở rộng đánh giá đọc hiểu tiếng Việt \citep{nguyen-etal-2020-vietnamese,nguyen2022vimrc}. Nhóm so sánh encoder đơn ngữ PhoBERT \citep{nguyen-tuan-nguyen-2020-phobert} với XLM-R đa ngôn ngữ \citep{conneau-etal-2020-unsupervised}.
 
-\paragraph{Truy hồi (Hiển, B).} \todo{BM25 \citep{robertson2009bm25}, DPR \citep{karpukhin-etal-2020-dense}, BGE-M3 \citep{chen-etal-2024-m3}, RRF \citep{cormack2009rrf}}
+\paragraph{Truy hồi (Hiển, B).} Truy hồi dựa trên khớp từ khóa như BM25 \citep{robertson2009bm25} vẫn giữ vai trò nền tảng hiệu quả về tốc độ và độ chính xác với thuật ngữ chuyên biệt, nhưng dễ suy giảm khi câu hỏi và văn bản dùng cách diễn đạt đồng nghĩa hoặc khác ngôn ngữ. Để khắc phục, các mô hình truy hồi dày như DPR \citep{karpukhin-etal-2020-dense} mã hóa câu hỏi và đoạn văn vào không gian vector liên tục; gần đây, BGE-M3 \citep{chen-etal-2024-m3} mở rộng biểu diễn đa ngôn ngữ và đa độ dài cho tiếng Việt lẫn truy vấn liên ngôn ngữ. Để tận dụng cả khớp từ khóa lẫn ngữ nghĩa mà không cần huấn luyện lại trọng số điểm số khác miền, Reciprocal Rank Fusion (RRF) \citep{cormack2009rrf} hợp nhất danh sách xếp hạng theo nghịch đảo thứ hạng và được nhóm sử dụng làm bộ kết hợp chính.
 
 \paragraph{RAG và ảo giác (Trang, C).} \todo{RAG \citep{lewis2020rag}, khảo sát về ảo giác \citep{ji2023hallucination}}
