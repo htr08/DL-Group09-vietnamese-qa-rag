@@ -10,6 +10,8 @@ Tỷ lệ ĐÚNG có trọng số theo hai kịch bản: PhoBERT 78,16--80,62%; 
 
 ## Tái lập và hồ sơ
 
+- [Thiết lập và thời gian huấn luyện PhoBERT/XLM-R (W&B training runs)](reproducibility/training_setup_wandb.json).
+
 Hai run W&B đã được ghi nhận Finished, config và summary khớp kết quả; xem [đối chiếu W&B](reproducibility/wandb_verification.json). Đây là xác nhận metadata dashboard do thành viên cung cấp, không phải xác minh nội dung artifact qua API.
 
 - [Nguồn gốc, link Drive, SHA256, môi trường](reproducibility/provenance.md).

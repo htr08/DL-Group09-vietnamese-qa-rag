@@ -6,6 +6,8 @@
 \todo{ViQuAD 2.0 (số đếm thực tế 28.454 và 3.814); tập 100 câu và chia 30 dev / 70 test; tỉ lệ đồng thuận gán nhãn; seed; GPU}
 
 \subsection{Đọc hiểu trích xuất (A)}
+\paragraph{Thiết lập huấn luyện.} PhoBERT-base và XLM-R-base được fine-tune trên Kaggle (2 GPU Tesla T4 được cấp, mã huấn luyện sử dụng một thiết bị CUDA), với AdamW, learning rate $5\times10^{-5}$, weight decay $0{,}01$, warmup $10\%$, giảm learning rate tuyến tính, gradient clipping $1{,}0$ và mixed precision. Cả hai chạy 3 epoch, batch size 8, tích lũy gradient 2 (batch hiệu dụng 16), seed 12, độ dài tối đa 256 token và doc stride 128. Early stopping có patience 2; chọn checkpoint theo F1 trên Dev (epoch 3 cho cả hai). PhoBERT và XLM-R có lần lượt 29.333 và 36.480 feature huấn luyện, với 5.502 và 6.840 bước tối ưu; tổng thời gian vòng lặp huấn luyện (gồm đánh giá Dev và lưu checkpoint) lần lượt là 24,29 và 40,56 phút theo W\&B. Khi đánh giá, dùng n-best 20 và độ dài đáp án tối đa 30 token.
+
 \begin{table*}[t]
 \centering\small
 \caption{Kết quả đọc hiểu trích xuất (\%). B3 là số tham chiếu ViMRC trên 3.821 câu, không chạy lại cùng snapshot.}
