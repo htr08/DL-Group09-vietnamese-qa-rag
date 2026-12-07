@@ -177,6 +177,7 @@ def test_load_gold_queries_follows_annotation_guide_schema(tmp_path, monkeypatch
 
     # Điều 15 không chia Khoản nên nhãn ở mức Điều; câu ngoài phạm vi bị tách ra.
     assert [q["relevant_id"] for q in queries] == ["dieu21_khoan2", "dieu15"]
+    assert [q["id"] for q in queries] == ["B01", "B02"]
 
 
 def test_load_gold_queries_raises_when_in_scope_question_has_no_source(tmp_path, monkeypatch):
@@ -335,4 +336,35 @@ def test_samsung_report_tables_are_rendered_from_json(tmp_path):
     assert "| BM25 | 0.5000 | 0.8000 | 0.9000 | 1.0000 | 0.6000 | 1.2 | 2 |" in report
     assert "| Dense - BM25 | R@1 | +0.1000 | [-0.1000, +0.2000] | 42 | 10000 |" in report
     assert report.startswith("Before\n") and report.endswith("After\n")
+
+
+def test_domain_test_main_records_per_query_top20_and_wandb_run_id(monkeypatch, tmp_path):
+    ids = [f"dieu{i}_khoan1" for i in range(1, 26)]
+    queries = [
+        {"id": "A16", "question": "q1", "relevant_id": "dieu22_khoan1", "answerable": True},
+        {"id": "B06", "question": "q2", "relevant_id": "dieu5_khoan1", "answerable": True},
+    ]
+    monkeypatch.setenv("WANDB_MODE", "disabled")
+    monkeypatch.setattr(
+        sys, "argv",
+        ["run_eval.py", "--split", "domain_test", "--method", "all", "--rrf_k", "60", "--wandb_run_id", "x29cp80g"],
+    )
+    (tmp_path / "docs").mkdir()
+    monkeypatch.setattr(run_eval, "ROOT", tmp_path)
+    monkeypatch.setattr(run_eval, "load_gold_queries", lambda split: queries)
+    monkeypatch.setattr(run_eval, "load_doc_titles", lambda corpus: {"dieu5_khoan1": "tiêu đề"})
+    monkeypatch.setattr(run_eval, "load_bm25", lambda corpus: FakeRetriever(ids))
+    monkeypatch.setattr(run_eval, "load_dense", lambda corpus: FakeRetriever(ids[::-1]))
+
+    run_eval.main()
+
+    out = json.loads((tmp_path / "docs" / "results" / "retrieval_domain_test.json").read_text(encoding="utf-8"))
+    assert out["wandb_run_id"] == "x29cp80g"
+    assert set(out["per_query"].keys()) == {
+        "BM25", "Dense (BGE-M3)", "Hybrid RRF (k=60)", "Hybrid + Rerank Title (k=60)"
+    }
+    for method_records in out["per_query"].values():
+        assert len(method_records) == 2
+        assert method_records[0]["id"] == "A16"
+        assert len(method_records[0]["top_20_ids"]) == 20
 
