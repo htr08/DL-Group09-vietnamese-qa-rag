@@ -215,7 +215,9 @@ python scripts/run_b1_domain_dev.py --checkpoint "$CKPT" --top-k 3
 
 B1 nạp cặp `data/index/domain/bm25.pkl` và `chunks_meta.json` của **216 chunks** đã kiểm tra khớp ID/thứ tự. Chỉ chạy **Dev 30 câu**, không chạy lại Train/Test. Cặp index và checkpoint không commit vào Git; chỉ commit script, tài liệu và JSON summary nhỏ.
 
-### 5.2. Ablation số đoạn ngữ cảnh `k ∈ {3, 5, 10}` đưa vào LLM (Domain Dev)
+- [Kết quả Extractive QA Tuần 5](docs/results/week5_public_test_A/README.md)
+
+### 5.5. Ablation số đoạn ngữ cảnh `k ∈ {3, 5, 10}` đưa vào LLM (Domain Dev)
 
 ```bash
 python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
@@ -223,4 +225,28 @@ python scripts/eval_rag_ablation.py --ks 3 5 10 --rrf-k 60 --wandb
 
 Kết quả chạy trên `domain_dev` (30 câu) bằng Hybrid RRF (`rrf_k=60`) + Qwen2.5-7B-Instruct 4-bit và bảng chấm mù ảo giác được lưu tại `docs/results/rag_k_ablation/summary.md` (`summary.json`, `items.jsonl`, `blind_items.jsonl`).
 
-- [Kết quả Extractive QA Tuần 5](docs/results/week5_public_test_A/README.md)
+### 5.6. Dựng index và chạy đánh giá Truy hồi (Retrieval)
+
+```bash
+# 1. Tải UIT-ViQuAD 2.0 (viquad_train.jsonl, viquad_validation.jsonl) và tách titles Dev
+python scripts/download_data.py
+
+# 2. Dựng BM25 + BGE-M3 index cho từng kho (lưu vào data/index/, gitignore)
+python scripts/build_index.py --corpus domain       # 216 chunks Quy chế ĐHQGHN
+python scripts/build_index.py --corpus viquad       # 4.101 đoạn ViQuAD train (dùng cho viquad_dev)
+python scripts/build_index.py --corpus viquad_test  # 4.658 đoạn gộp train + validation (dùng cho viquad_test)
+python scripts/build_index.py --corpus samsung      # 9 chunks Samsung S24 (lệch ngôn ngữ)
+
+# 3. Đánh giá Retrieval (Recall@{1,3,5,10,20}, MRR@10, bootstrap 95% CI, log W&B)
+python scripts/run_eval.py --split viquad_dev  --method all --k 1 3 5 10 20
+python scripts/run_eval.py --split domain_dev  --method all --k 1 3 5 10 20
+python scripts/run_eval.py --split samsung     --method all --k 1 3 5 10 20
+
+# Tập Test yêu cầu truyền tường minh --rrf_k đã chốt từ Dev:
+python scripts/run_eval.py --split domain_test --method all --rrf_k 60 --k 1 3 5 10 20
+python scripts/run_eval.py --split viquad_test --method all --rrf_k 15 --k 1 3 5 10 20
+```
+
+- **Log W&B & tệp kết quả đối chiếu của hai tập Test (Bảng 2):**
+  - `viquad_test` (`N=2.653`, `4.658` đoạn): W&B run `6gjjwa18` trên commit `f444b7c`, lưu tại `docs/results/retrieval_viquad_test.json`.
+  - `domain_test` (`N=63` trong phạm vi, `216` đoạn): độ trễ Bảng 2 lấy từ W&B run `x29cp80g` trên commit `d5f70ac` (`0,7 / 109,4 / 106,6 / 109,8` ms); tệp `docs/results/retrieval_domain_test.json` lưu bản chạy offline trên commit `f06de4c` để bổ sung `per_query` top-20 với các chỉ số Recall/MRR trùng hệt (`0,6 / 103,1 / 108,5 / 105,8` ms).
