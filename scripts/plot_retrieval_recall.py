@@ -1,8 +1,8 @@
 """Vẽ biểu đồ Recall@k cho hai kho kiểm thử (ViQuAD Public Test và Miền Quy chế Test).
 
 Mục tiêu: đáp ứng hạng mục Tuần 5 T4 ("hình Recall@k") và review PR #40.
-Đọc số liệu từ `docs/results/retrieval_viquad_test.json` và `docs/results/retrieval_domain_test.json`
-nếu tệp tồn tại; nếu chạy trên nhánh tách biệt chưa merge PR #41/#42 thì dùng snapshot đã xác minh.
+Đọc trực tiếp từ `docs/results/retrieval_viquad_test.json` và `docs/results/retrieval_domain_test.json`;
+báo lỗi nếu thiếu tệp JSON nguồn để bảo đảm không dùng số chép tay.
 """
 from __future__ import annotations
 
@@ -10,32 +10,10 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Sequence
+from typing import Any, Dict, List, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 KS = [1, 3, 5, 10, 20]
-
-# Snapshot đối chiếu từ PR #42 (commit 9bc633f) và PR #41 (commit 0554fc1)
-FALLBACK_SERIES: Dict[str, Dict[str, Any]] = {
-    "viquad_test": {
-        "title": "ViQuAD Public Test (N=2.653, 4.658 đoạn)",
-        "methods": {
-            "BM25": [0.6517, 0.8017, 0.8440, 0.8888, 0.9197],
-            "Dense (BGE-M3)": [0.6691, 0.8240, 0.8726, 0.9205, 0.9476],
-            "Hybrid RRF (k=15)": [0.7233, 0.8654, 0.9088, 0.9480, 0.9725],
-            "Hybrid + Rerank": [0.7230, 0.8643, 0.9080, 0.9484, 0.9725],
-        },
-    },
-    "domain_test": {
-        "title": "Miền Quy chế Test (N=63, 216 đoạn)",
-        "methods": {
-            "BM25": [0.7143, 0.8889, 0.9365, 0.9524, 1.0000],
-            "Dense (BGE-M3)": [0.7302, 0.9683, 0.9683, 0.9841, 0.9841],
-            "Hybrid RRF (k=60)": [0.8254, 0.9683, 0.9683, 1.0000, 1.0000],
-            "Hybrid + Rerank": [0.8254, 0.9683, 0.9683, 1.0000, 1.0000],
-        },
-    },
-}
 
 STYLES = [
     ("BM25", "#4e79a7", "none", "2.2"),
@@ -66,17 +44,17 @@ def _extract_panel_from_json(path: Path, title_prefix: str) -> Dict[str, Any]:
     }
 
 
-def _normalize_fallback(raw: Mapping[str, Any]) -> Dict[str, Any]:
-    methods = {}
-    for m_name, vals in raw["methods"].items():
-        if m_name.startswith("Hybrid RRF"):
-            key = "Hybrid RRF"
-        elif m_name.startswith("Hybrid + Rerank"):
-            key = "Hybrid + Rerank"
-        else:
-            key = m_name
-        methods[key] = vals
-    return {"title": raw["title"], "methods": methods}
+def load_panels(viquad_json: Path, domain_json: Path) -> tuple[Dict[str, Any], Dict[str, Any]]:
+    """Đọc hai tệp JSON kết quả test; báo FileNotFoundError nếu thiếu tệp nguồn."""
+    missing = [str(p) for p in (viquad_json, domain_json) if not p.exists()]
+    if missing:
+        raise FileNotFoundError(
+            "Thiếu tệp JSON kết quả test (chỉ sinh biểu đồ từ JSON thật, không dùng fallback): "
+            + ", ".join(missing)
+        )
+    viquad_panel = _extract_panel_from_json(viquad_json, "ViQuAD Public Test")
+    domain_panel = _extract_panel_from_json(domain_json, "Miền Quy chế Test")
+    return viquad_panel, domain_panel
 
 
 def render_recall_svg(viquad_panel: Mapping[str, Any], domain_panel: Mapping[str, Any]) -> str:
@@ -156,16 +134,7 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "docs" / "results" / "test_week5" / "retrieval_recall_test_curves.svg")
     args = parser.parse_args()
 
-    viquad_panel = (
-        _extract_panel_from_json(args.viquad_json, "ViQuAD Public Test")
-        if args.viquad_json.exists()
-        else _normalize_fallback(FALLBACK_SERIES["viquad_test"])
-    )
-    domain_panel = (
-        _extract_panel_from_json(args.domain_json, "Miền Quy chế Test")
-        if args.domain_json.exists()
-        else _normalize_fallback(FALLBACK_SERIES["domain_test"])
-    )
+    viquad_panel, domain_panel = load_panels(args.viquad_json, args.domain_json)
 
     svg = render_recall_svg(viquad_panel, domain_panel)
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -81,13 +81,11 @@ Sau khi mở khóa hai tập kiểm thử ở Tuần 5, kết quả đánh giá 
 | Miền Quy chế Test (`N=63`) | **Hybrid RRF (`k=60`)** | **0,8254** | **0,9683** | **0,9683** | **1,0000** | **1,0000** | **0,8978** |
 | Miền Quy chế Test (`N=63`) | Hybrid + Rerank Title (`k=60`) | 0,8254 | 0,9683 | 0,9683 | 1,0000 | 1,0000 | 0,8975 |
 
-![Biểu đồ Recall@k trên hai kho kiểm thử (ViQuAD Test và Miền Quy chế Test)](test_week5/retrieval_recall_test_curves.svg)
-
-*(Biểu đồ được sinh từ `scripts/plot_retrieval_recall.py`, lưu tại `docs/results/test_week5/retrieval_recall_test_curves.svg`.)*
+*(Biểu đồ đường Recall@k tại `docs/results/test_week5/retrieval_recall_test_curves.svg` sẽ được sinh tự động bằng `python scripts/plot_retrieval_recall.py` từ hai tệp JSON kết quả sau khi PR #41 và PR #42 được merge; không dùng số nhập tay khi thiếu tệp nguồn.)*
 
 ### 2.2. Đối chiếu các trường hợp trượt trên Miền Quy chế Test
 
-- Trong cấu hình `Hybrid RRF (k=60)` (PR #41, `per_query` top-20), toàn bộ `63/63` câu đều xuất hiện trong **top 10** (`R@10 = 1,0000`, `R@20 = 1,0000`). Ở mức `top-3` và `top-5`, vẫn có đúng **2 câu trượt** (`R@3 = R@5 = 61/63 = 0,9683`), khớp hoàn toàn với top-3 nguồn đã lưu ở lần chạy RAG ngày 3/12:
+- Trong cấu hình `Hybrid RRF (k=60)` (PR #41, `run_eval.py` hợp nhất top-20 mỗi nhánh, lưu `per_query`), toàn bộ `63/63` câu đều xuất hiện trong **top 10** (`R@10 = 1,0000`, `R@20 = 1,0000`). Ở mức `top-3` và `top-5`, có đúng **2 câu trượt** (`R@3 = R@5 = 61/63 = 0,9683`), **cùng tập câu trượt ở top 3** (`A16`, `B06`) với lần chạy RAG ngày 3/12 (`commit 7378688`). Tuy nhiên, danh sách và thứ tự 3 đoạn top-3 giữa hai bên khác nhau ở mức ID vì RAG (`src/pipeline.py`) gọi `hybrid_retrieve(..., top_k=3)` nên chỉ hợp nhất top-3 của mỗi nhánh, còn Bảng 2 (`scripts/run_eval.py`) hợp nhất top-20 mỗi nhánh (`A16`: RAG trả về `dieu1_khoan1`, `dieu7_khoan2`, `dieu1_khoan2` còn `per_query` trả về `dieu1_khoan1`, `dieu1_khoan2`, `dieu7_khoan1`; `B06`: RAG kết thúc ở `dieu36_khoan4` còn `per_query` kết thúc ở `dieu4_khoan3`):
 
 | ID | Gold | Hạng thực tế (Hybrid RRF `k=60`) | Top-5 ID trả về | Nhận xét |
 |---|---|---:|---|---|
