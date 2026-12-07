@@ -1,7 +1,7 @@
 {
   "split": "viquad_test",
-  "commit_hash": "0cb91d1",
-  "working_tree_dirty": true,
+  "commit_hash": "f444b7c",
+  "working_tree_dirty": false,
   "n_chunks": 4658,
   "device": "cpu",
   "model": "BAAI/bge-m3",
@@ -298,7 +298,7 @@
       "R@10": 0.8888,
       "R@20": 0.9197,
       "MRR@10": 0.7347,
-      "Latency (ms)": 31.5,
+      "Latency (ms)": 17.8,
       "n_queries": 2653
     },
     {
@@ -309,7 +309,7 @@
       "R@10": 0.9205,
       "R@20": 0.9476,
       "MRR@10": 0.7566,
-      "Latency (ms)": 157.1,
+      "Latency (ms)": 110.1,
       "n_queries": 2653
     },
     {
@@ -320,7 +320,7 @@
       "R@10": 0.948,
       "R@20": 0.9725,
       "MRR@10": 0.8034,
-      "Latency (ms)": 203.1,
+      "Latency (ms)": 161.5,
       "n_queries": 2653
     },
     {
@@ -331,7 +331,7 @@
       "R@10": 0.9484,
       "R@20": 0.9725,
       "MRR@10": 0.803,
-      "Latency (ms)": 201.0,
+      "Latency (ms)": 202.2,
       "n_queries": 2653
     }
   ],
