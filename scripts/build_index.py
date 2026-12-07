@@ -209,6 +209,92 @@ def build_viquad_index(log_wandb: bool = False):
     print(f"  Ánh xạ → {mp_path}")
 
 
+def build_viquad_test_index(log_wandb: bool = False):
+    """Dựng index cho kho ViQuAD Public Test: gộp mọi đoạn duy nhất từ train + validation."""
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
+
+    train_path = RAW_DIR / "viquad_train.jsonl"
+    val_path = RAW_DIR / "viquad_validation.jsonl"
+    for p in (train_path, val_path):
+        if not p.exists():
+            raise FileNotFoundError(
+                f"{p} chưa tồn tại. Chạy scripts/download_data.py trước."
+            )
+
+    print("\n=== Kho ViQuAD Public Test (train + validation) ===")
+    seen_contexts: Dict[str, str] = {}
+    for p in (train_path, val_path):
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                row = json.loads(line)
+                ctx = normalize_text(row["context"])
+                if ctx not in seen_contexts:
+                    doc_id = f"viquad_{len(seen_contexts):05d}"
+                    seen_contexts[ctx] = doc_id
+
+    doc_ids = list(seen_contexts.values())
+    corpus_texts = list(seen_contexts.keys())
+    print(f"  Tổng {len(doc_ids)} đoạn văn duy nhất (train + validation)")
+
+    out_dir = INDEX_DIR / "viquad_test"
+    save_bm25_index(doc_ids, corpus_texts, out_dir / "bm25.pkl")
+
+    # Tận dụng vector đã encode ở kho viquad nếu khớp 100% đoạn đầu để tránh encode lại 4.101 đoạn
+    base_npy = INDEX_DIR / "viquad" / "dense.npy"
+    base_ids_path = INDEX_DIR / "viquad" / "dense_ids.json"
+    base_map_path = INDEX_DIR / "viquad" / "docid_to_text.json"
+    reused_embeddings = None
+    reused_count = 0
+    if base_npy.exists() and base_ids_path.exists() and base_map_path.exists():
+        base_ids = json.loads(base_ids_path.read_text(encoding="utf-8"))
+        base_map = json.loads(base_map_path.read_text(encoding="utf-8"))
+        if (
+            len(base_ids) <= len(doc_ids)
+            and doc_ids[:len(base_ids)] == base_ids
+            and all(normalize_text(base_map[did]) == corpus_texts[i] for i, did in enumerate(base_ids))
+        ):
+            reused_embeddings = np.load(str(base_npy))
+            reused_count = len(base_ids)
+            print(f"  Tái sử dụng {reused_count} vector từ {base_npy}")
+
+    if reused_embeddings is not None and reused_count == len(doc_ids):
+        embeddings = reused_embeddings
+        encode_time = 0.0
+    elif reused_embeddings is not None:
+        new_texts = corpus_texts[reused_count:]
+        model = SentenceTransformer("BAAI/bge-m3")
+        print(f"  Encoding {len(new_texts)} đoạn mới từ validation với BGE-M3...")
+        t0 = time.time()
+        new_emb = model.encode(
+            new_texts,
+            batch_size=16,
+            show_progress_bar=True,
+            normalize_embeddings=True,
+        )
+        encode_time = time.time() - t0
+        embeddings = np.vstack([reused_embeddings, new_emb])
+    else:
+        encode_time = save_dense_index(doc_ids, corpus_texts, "viquad_test", out_dir / "dense")
+        embeddings = None
+
+    if embeddings is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        np.save(str(out_dir / "dense.npy"), embeddings)
+        with open(out_dir / "dense_ids.json", "w", encoding="utf-8") as f:
+            json.dump(doc_ids, f, ensure_ascii=False)
+        print(f"  Dense file lưu tại: {out_dir / 'dense.npy'} + {out_dir / 'dense_ids.json'}")
+
+    if log_wandb:
+        log_index_run("viquad_test", len(doc_ids), encode_time)
+
+    mapping = {did: txt for did, txt in zip(doc_ids, corpus_texts)}
+    mp_path = out_dir / "docid_to_text.json"
+    with open(mp_path, "w", encoding="utf-8") as f:
+        json.dump(mapping, f, ensure_ascii=False)
+    print(f"  Ánh xạ → {mp_path}")
+
+
 # ---------------------------------------------------------------------------
 # Kho Quy chế ĐHQGHN (miền chính)
 # ---------------------------------------------------------------------------
@@ -402,7 +488,7 @@ def build_samsung_index(log_wandb: bool = False):
 def main():
     parser = argparse.ArgumentParser(description="Dựng index BM25 và dense.")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--corpus", choices=["viquad", "domain", "samsung"])
+    group.add_argument("--corpus", choices=["viquad", "viquad_test", "domain", "samsung"])
     group.add_argument("--all", action="store_true", help="Dựng tất cả các kho")
     parser.add_argument("--wandb", action="store_true",
                         help="Log số chunk và thời gian encode lên W&B (cần đăng nhập W&B)")
@@ -410,6 +496,8 @@ def main():
 
     if args.all or args.corpus == "viquad":
         build_viquad_index(log_wandb=args.wandb)
+    if args.all or args.corpus == "viquad_test":
+        build_viquad_test_index(log_wandb=args.wandb)
     if args.all or args.corpus == "domain":
         build_domain_index(log_wandb=args.wandb)
     if args.all or args.corpus == "samsung":
