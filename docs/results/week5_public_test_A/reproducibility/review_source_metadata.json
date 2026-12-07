@@ -65,5 +65,37 @@
     "source_sha256": "996a9cf4e38a0500a33a617d38b20bebd4bc98a2ebae54cce7e974e221350bac",
     "rows": 11,
     "scope": "Chỉ bổ sung nhãn C; lưu phiếu đầy đủ ngoài Git; chưa chốt bất đồng."
+  },
+  "revision_2": {
+    "version": "revision_2",
+    "based_on_commit": "bf6f1490bb43c332f1356be3dd2c911dabe7b36b",
+    "source_workbook_sha256": {
+      "PHIEU_AC_DE_XUAT_CHOT_52 (1).xlsx": "f4f4e137ff6fb1b6021d6aa1c82616a739d68fef3f7f710c3837a75a0c0d62b0",
+      "PHIEU_B_PHAN_XU_2_TIEU_CHI_WEEK5_da_dien.xlsx": "7d578d8ce2c0ac569afd3a6b3d30598bbb0ccc6ff4dd531eaaa53b6a9c73e430"
+    },
+    "revision_1_label_sha256": "233158f9f82b222c7bf5be857bc56093f9957604db918a661c561394b4975031",
+    "revision_2_label_sha256": "1dc085f482125272cd2ffddb8cdade19181ad43cf5b6b19ff56baf7579357d81",
+    "decision_log": "reproducibility/revision_2_adjudication.csv",
+    "counts": {
+      "criteria": 52,
+      "ids": 27,
+      "c_agreed": 50,
+      "b_resolved": 2,
+      "verdict_changes": {
+        "phobert": 6,
+        "xlmr": 12,
+        "gold": 9
+      },
+      "cautious_verdicts": 6,
+      "hasans_em0_correct": 118,
+      "hasans_em0_correct_outside_52": 109,
+      "generic_gold_source_flags": 189,
+      "generic_gold_with_followup_basis": 9,
+      "same_ac_final_changed": 0,
+      "noans_proposals_sensitivity_only": 15
+    },
+    "resolution": "50 tiêu chí có xác nhận Đồng ý của C; 2 tiêu chí C chưa đồng ý được B phân xử trên phiếu riêng; A yêu cầu dùng kết quả này để cập nhật qua trao đổi. Không coi đây là chữ ký từng dòng của A hoặc phê duyệt toàn nhóm.",
+    "source_roles": "A, B, C theo phân công của báo cáo nhóm. Phiếu trả về không ghi chữ ký hoặc thời điểm xác nhận riêng từng dòng.",
+    "scope": "Bộ nhãn phân tích bổ sung; không sửa Gold thực nghiệm, điểm EM/F1, nhãn gốc A/C, trọng số, tập mẫu hoặc 15 đề xuất NoAns."
   }
 }

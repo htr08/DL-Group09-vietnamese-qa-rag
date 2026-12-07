@@ -42,6 +42,17 @@
     }
   },
   "same_A_C_but_final_changed": {
+    "PhoBERT": 0,
+    "XLM-R": 0,
+    "Gold": 0,
+    "model_specific_changes": 0,
+    "unique_question_ids": 0,
+    "question_ids": []
+  },
+  "final_adjudicator_identity": "50 tiêu chí: đề xuất được C (Nguyễn Thị Hiền Trang, theo phân công nhóm) đồng ý; 2 tiêu chí: B (Nguyễn Bá Hiển, theo phân công nhóm) phân xử. A yêu cầu dùng kết quả này để cập nhật; chưa có chữ ký xác nhận từng dòng hoặc phê duyệt chung.",
+  "kappa_uses": "81 cặp A/C trước phân xử; hoàn thành phiếu không đồng nghĩa đồng thuận",
+  "tables_use": "Revision 2: 52 tiêu chí rà soát, 50 được C đồng ý, 2 do B phân xử; dùng làm phiên bản phân tích bổ sung theo yêu cầu A; chưa có phê duyệt chung toàn bộ bộ nhãn.",
+  "same_A_C_but_final_changed_revision_1": {
     "PhoBERT": 2,
     "XLM-R": 1,
     "Gold": 0,
@@ -52,7 +63,22 @@
       "0017-0027-0002"
     ]
   },
-  "final_adjudicator_identity": "Not recorded in current workbook",
-  "kappa_uses": "81 cặp A/C trước phân xử; hoàn thành phiếu không đồng nghĩa đồng thuận",
-  "tables_use": "Nhãn kết luận Revision 1 tạm giữ, chưa chốt"
+  "revision_2_counts": {
+    "criteria": 52,
+    "ids": 27,
+    "c_agreed": 50,
+    "b_resolved": 2,
+    "verdict_changes": {
+      "phobert": 6,
+      "xlmr": 12,
+      "gold": 9
+    },
+    "cautious_verdicts": 6,
+    "hasans_em0_correct": 118,
+    "hasans_em0_correct_outside_52": 109,
+    "generic_gold_source_flags": 189,
+    "generic_gold_with_followup_basis": 9,
+    "same_ac_final_changed": 0,
+    "noans_proposals_sensitivity_only": 15
+  }
 }

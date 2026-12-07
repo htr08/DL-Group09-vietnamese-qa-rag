@@ -20,7 +20,7 @@ def calculate(df,findings):
         after.loc[ix,"gold_final_verdict"]="HỢP LỆ"
     results=[]
     for model,pfx in [("PhoBERT","phobert"),("XLM-R","xlmr")]:
-        for name,d in [("revision_1",before),("15_noans_proposals",after)]:
+        for name,d in [("revision_2",before),("15_noans_proposals",after)]:
             w=d.design_weight; correct=d[pfx+"_final_verdict"].eq("ĐÚNG")
             eligible=d[pfx+"_final_verdict"].eq("SAI")&d.gold_final_verdict.eq("HỢP LỆ")
             cats=d.apply(lambda r:classify(r,model),axis=1)
